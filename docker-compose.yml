@@ -1,3 +1,5 @@
+version: "3.8"
+
 services:
   # 1. Application (PHP-FPM)
   training-app:
@@ -5,7 +7,7 @@ services:
     build:
       context: .
       dockerfile: docker/php/Dockerfile
-    image: training-laravel:${APP_TAG:-latest} # ใช้ APP_TAG
+    image: training-laravel:${APP_TAG:-latest}
     restart: unless-stopped
     working_dir: /var/www/html
     volumes:
@@ -17,10 +19,15 @@ services:
       DB_DATABASE: training_db
       DB_USERNAME: training
       DB_PASSWORD: "Training@2025"
+      # เพิ่ม Config ให้รู้จัก Redis และ Mailpit
+      REDIS_HOST: training-redis
+      MAIL_HOST: training-mailpit
+      MAIL_PORT: 1025
     networks:
       - training_net
     depends_on:
       - training-db
+      - training-redis # ควรรอให้ Redis พร้อมก่อน
 
   # 2. Web Server (Nginx) - Port 8310
   training-nginx:
@@ -28,7 +35,8 @@ services:
     # container_name: training-nginx
     restart: unless-stopped
     ports:
-      - "${NGINX_HOST_PORT}:80" # Web Port
+      # ใช้ค่า Default 8310 ถ้าไม่มีใน .env
+      - "${NGINX_HOST_PORT:-8310}:80"
     volumes:
       - ./app:/var/www/html
       - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
@@ -50,7 +58,8 @@ services:
       - training_net
     restart: always
     ports:
-      - "${DB_HOST_PORT}:3306" # DB Port
+      # ใช้ค่า Default 8311 ถ้าไม่มีใน .env
+      - "${DB_HOST_PORT:-8311}:3306"
     volumes:
       - db-data:/var/lib/mysql
 
@@ -62,12 +71,36 @@ services:
       PMA_HOST: training-db
       MYSQL_ROOT_PASSWORD: "Training@2025"
     ports:
-      - "${MYADMIN_HOST_PORT}:80" # MyAdmin Port
+      # ใช้ค่า Default 8312 ถ้าไม่มีใน .env
+      - "${MYADMIN_HOST_PORT:-8312}:80"
     networks:
       - training_net
     restart: always
     depends_on:
       - training-db
+
+  # 5. Redis (ย้ายมาอยู่ตรงนี้ ในระดับเดียวกับ service อื่น)
+  training-redis:
+    image: "redis:alpine"
+    container_name: training-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - training_net
+    volumes:
+      - "redis-data:/data"
+
+  # 6. Mailpit (ย้ายมาอยู่ตรงนี้ ในระดับเดียวกับ service อื่น)
+  training-mailpit:
+    image: "axllent/mailpit:latest"
+    container_name: training-mailpit
+    ports:
+      - "1025:1025" # SMTP Port
+      - "8025:8025" # Web UI Port
+    networks:
+      - training_net
+
+# จบส่วน Services
 
 networks:
   training_net:
@@ -75,3 +108,4 @@ networks:
 
 volumes:
   db-data:
+  redis-data:
