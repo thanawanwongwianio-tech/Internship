@@ -1,0 +1,77 @@
+services:
+  # 1. Application (PHP-FPM)
+  training-app:
+    container_name: training-app
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    image: training-laravel:latest
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - ./app:/var/www/html
+    environment:
+      DB_CONNECTION: mysql
+      DB_HOST: training-db
+      DB_PORT: 3306
+      DB_DATABASE: training_db
+      DB_USERNAME: training
+      DB_PASSWORD: "Training@2025."
+    networks:
+      - training_net
+    depends_on:
+      - training-db
+
+  # 2. Web Server (Nginx) - Port 8310
+  training-nginx:
+    image: nginx:alpine
+    container_name: training-nginx
+    restart: unless-stopped
+    ports:
+      - "8310:80" # Web Port
+    volumes:
+      - ./app:/var/www/html
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - training-app
+    networks:
+      - training_net
+
+  # 3. Database (MySQL) - Port 8311
+  training-db:
+    container_name: training-db
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: "Training@2025."
+      MYSQL_DATABASE: training_db
+      MYSQL_USER: training
+      MYSQL_PASSWORD: "Training@2025."
+    networks:
+      - training_net
+    restart: always
+    ports:
+      - "8311:3306" # DB Port
+    volumes:
+      - db-data:/var/lib/mysql
+
+  # 4. Database UI (phpMyAdmin) - Port 8312
+  training-myadmin:
+    container_name: training-myadmin
+    image: phpmyadmin/phpmyadmin
+    environment:
+      PMA_HOST: training-db
+      MYSQL_ROOT_PASSWORD: "Training@2025."
+    ports:
+      - "8312:80" # MyAdmin Port
+    networks:
+      - training_net
+    restart: always
+    depends_on:
+      - training-db
+
+networks:
+  training_net:
+    driver: bridge
+
+volumes:
+  db-data:
