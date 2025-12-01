@@ -29,30 +29,29 @@
         <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 mb-6 mt-4">
             <div class="flex flex-col md:flex-row md:items-center gap-4 flex-1 ml-4">
                 <div class="relative w-full md:w-64">
-                    <input 
-                        type="search" 
-                        class="block w-full p-2 pl-4 pr-10 text-sm text-gray-900 border border-gray-400 rounded bg-white focus:ring-blue-500 focus:border-blue-500 placeholder-gray-400" 
-                        placeholder="ค้นหาคอร์ส" 
-                    />
+                    <input
+                        type="search"
+                        class="block w-full p-2 pl-4 pr-10 text-sm text-gray-900 border border-gray-400 rounded bg-white focus:ring-blue-500 focus:border-blue-500 placeholder-gray-400"
+                        placeholder="ค้นหาคอร์ส" />
                     <button class="absolute inset-y-0 end-0 flex items-center pr-3 pointer-events-none text-gray-500">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
                     </button>
                 </div>
                 {{-- ส่วนของ เลือกวันที่อบรม         --}}
                 <div class="flex items-center gap-2">
                     <label class="text-sm text-gray-700 whitespace-nowrap">เลือกวันที่อบรม</label>
-                    <input 
-                        type="date" 
-                        class="block w-full md:w-auto p-2 text-sm text-gray-900 border border-gray-400 rounded bg-white focus:ring-blue-500 focus:border-blue-500"
-                    />
+                    <input
+                        type="date"
+                        class="block w-full md:w-auto p-2 text-sm text-gray-900 border border-gray-400 rounded bg-white focus:ring-blue-500 focus:border-blue-500" />
                 </div>
                 {{-- ส่วนของ เลือกเวลา botton         --}}
                 <div class="flex items-center gap-2">
                     <label class="text-sm text-gray-700 whitespace-nowrap">เลือกเวลาอบรม</label>
-                    <input 
-                        type="time" 
-                        class="block w-full md:w-auto p-2 text-sm text-gray-900 border border-gray-400 rounded bg-white focus:ring-blue-500 focus:border-blue-500"
-                    />
+                    <input
+                        type="time"
+                        class="block w-full md:w-auto p-2 text-sm text-gray-900 border border-gray-400 rounded bg-white focus:ring-blue-500 focus:border-blue-500" />
                 </div>
             </div>
             {{-- ส่วนของ ปฎิทิน botton         --}}
@@ -171,6 +170,7 @@
             });
         }
     </script>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
     @stack('scripts')
 </body>
 
