@@ -1,5 +1,15 @@
-<header class="bg-yellow-400 px-6 h-16 flex justify-between items-center shadow-md z-50 flex-shrink-0">
+<header class="fixed top-0 w-full bg-yellow-400 px-6 h-16 flex justify-between items-center shadow-md z-50 flex-shrink-0">
     <div class="flex items-center gap-1">
+        <button id="sidebar-toggle" type="button"
+            class="inline-flex items-center p-2 text-sm text-gray-800 rounded-lg hover:bg-yellow-400 focus:outline-none focus:ring-2 focus:ring-gray-200">
+            <span class="sr-only">Open sidebar</span>
+            <svg class="w-6 h-6" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg">
+                <path clip-rule="evenodd" fill-rule="evenodd"
+                    d="M3 6.75A.75.75 0 013.75 6h16.5a.75.75 0 010 1.5H3.75A.75.75 0 013 6.75zM3 12a.75.75 0 01.75-.75h16.5a.75.75 0 010 1.5H3.75A.75.75 0 013 12zm0 5.25a.75.75 0 01.75-.75h16.5a.75.75 0 010 1.5H3.75a.75.75 0 01-.75-.75z">
+                </path>
+            </svg>
+        </button>
         <div class="h-10 w-10 flex items-center justify-center shadow-sm flex-shrink-0">
             <img src="{{ asset('asset/images/Buu-logo.png') }}"
                 alt="Logo"
