@@ -6,12 +6,12 @@
             <li>
                 <a href="{{ route('homepage') }}"
                     class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-100 group">
-                    <span class="ml-3 text-lg font-bold">หน้าแรก</span>
+                    <span class="flex-1 ml-3 text-lg whitespace-nowrap">หน้าแรก</span>
                 </a>
             </li>
             <li>
                 <a href="#" class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-100 group">
-                    <span class="flex-1 ml-3 text-lg whitespace-nowrap">สถานะการลง<br>ทะเบียน</span>
+                    <span class="flex-1 ml-3 text-lg whitespace-nowrap">สถานะการลงทะเบียน</span>
                 </a>
             </li>
             <li>
