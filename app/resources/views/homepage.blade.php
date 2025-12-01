@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="th">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,23 +8,133 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Sarabun', sans-serif; }
+        body {
+            font-family: 'Sarabun', sans-serif;
+        }
     </style>
 </head>
 
 <body class="bg-gray-100 flex flex-col h-screen overflow-hidden">
-    <header class="bg-yellow-400 px-6 h-16 flex justify-between items-center shadow-md z-50 flex-shrink-0">
-        <div class="flex items-center gap-4">
-            <img src="{{ asset('asset/images/logo.png') }}" 
-                alt="Logo" 
-                class="h-12 w-auto object-contain drop-shadow-lg">            
-            <div class="h-8 w-px bg-gray-800/20 mx-2 hidden md:block"></div>
-            <h2 class="text-gray-800 text-lg font-bold hidden md:block">ระบบลงทะเบียนเข้าร่วมฝึกอบรม</h2>
-        </div>
-        <button class="bg-white border border-gray-300 text-gray-800 px-5 py-1.5 rounded hover:bg-gray-50 transition text-sm font-medium shadow-sm">
-            เข้าสู่ระบบ
-        </button>
-    </header>
 
+    <!-- Header -->
+    @include('layouts.header')
+
+    <!-- Sidebar -->
+    @include('layouts.sidebar')
+
+    <!-- Main Content -->
+    <main id="main-content" class="flex-1 overflow-y-auto p-6">
+        <h1 class="text-2xl font-bold mb-4">หน้าแรก</h1>
+        <p>หน้าแรก</p>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // อ้างอิงถึง Element ต่างๆ
+            const sidebarToggle = document.getElementById('sidebar-toggle');
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('main-content');
+            const contentHeader = document.getElementById('content-header'); // Content Header ที่ต้องการควบคุม
+
+            // ตรวจสอบว่า Element หลักมีอยู่จริงหรือไม่
+            if (!sidebar || !mainContent) {
+                console.error("Sidebar or Main Content element not found. Please ensure IDs 'sidebar' and 'main-content' are present.");
+                return;
+            }
+
+            // กำหนดคลาสของ Tailwind CSS สำหรับควบคุมการจัดวาง
+            const sidebarWidthClass = 'lg:ml-64'; // Margin ของ Content หลัก เมื่อ Sidebar เปิด
+            const headerLeftClass = 'lg:left-64'; // Left position ของ Header เมื่อ Sidebar เปิด
+            const headerCollapsedClass = 'lg:left-0'; // Left position ของ Header เมื่อ Sidebar ปิด (ชิดซ้าย)
+
+            let isSidebarOpen = true;
+
+            // ฟังก์ชันกำหนดสถานะเริ่มต้นของ Sidebar
+            function initializeSidebarState() {
+                const isDesktop = window.innerWidth >= 1024;
+
+                if (isDesktop) {
+                    // หน้าจอใหญ่: เปิดโดย default
+                    isSidebarOpen = true;
+                    sidebar.classList.remove('-translate-x-full');
+                    sidebar.classList.add('translate-x-0');
+                    mainContent.classList.add(sidebarWidthClass);
+
+                    if (contentHeader) {
+                        // Header ขยับไป 64 หน่วย
+                        contentHeader.classList.add(headerLeftClass);
+                        contentHeader.classList.remove(headerCollapsedClass);
+                    }
+                } else {
+                    // หน้าจอเล็ก: ซ่อนโดย default
+                    isSidebarOpen = false;
+                    sidebar.classList.add('-translate-x-full');
+                    sidebar.classList.remove('translate-x-0');
+                    mainContent.classList.remove(sidebarWidthClass);
+
+                    if (contentHeader) {
+                        // บนจอเล็ก Header จะมี left: 4px เสมอ (ตามคลาส left-4 ที่มีอยู่)
+                        contentHeader.classList.remove(headerLeftClass);
+                        contentHeader.classList.remove(headerCollapsedClass);
+                    }
+                }
+            }
+
+            // ฟังก์ชันหลักในการเปิด/ปิด Sidebar เมื่อกดปุ่ม
+            function toggleSidebar() {
+                const isDesktop = window.innerWidth >= 1024;
+                isSidebarOpen = !isSidebarOpen;
+
+                if (isSidebarOpen) {
+                    // *** สถานะ: เปิด ***
+                    sidebar.classList.remove('-translate-x-full');
+                    sidebar.classList.add('translate-x-0');
+
+                    if (isDesktop) {
+                        mainContent.classList.add(sidebarWidthClass);
+
+                        if (contentHeader) {
+                            // Header เปิด: ขยับไป 64 หน่วย
+                            contentHeader.classList.add(headerLeftClass);
+                            contentHeader.classList.remove(headerCollapsedClass);
+                        }
+                    }
+                } else {
+                    // *** สถานะ: ปิด ***
+                    sidebar.classList.add('-translate-x-full');
+                    sidebar.classList.remove('translate-x-0');
+
+                    mainContent.classList.remove(sidebarWidthClass);
+
+                    if (isDesktop) {
+                        if (contentHeader) {
+                            // Header ปิด: ขยับมาชิดซ้าย (4 หน่วย)
+                            contentHeader.classList.add(headerCollapsedClass);
+                            contentHeader.classList.remove(headerLeftClass);
+                        }
+                    }
+                }
+            }
+
+            // ผูกปุ่ม Toggle เข้ากับฟังก์ชัน
+            if (sidebarToggle) {
+                sidebarToggle.addEventListener('click', toggleSidebar);
+            }
+
+            // เริ่มต้นการทำงาน
+            initializeSidebarState();
+
+            // ปรับสถานะเมื่อมีการปรับขนาดหน้าจอ
+            window.addEventListener('resize', initializeSidebarState);
+        });
+
+        if (dropdownToggle && dropdownMenu) {
+            dropdownToggle.addEventListener('click', function() {
+                dropdownMenu.classList.toggle('hidden');
+            });
+        }
+    </script>
+    @stack('scripts')
 </body>
+
 </html>
