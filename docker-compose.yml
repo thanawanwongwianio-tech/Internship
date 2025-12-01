@@ -19,10 +19,15 @@ services:
       DB_DATABASE: training_db
       DB_USERNAME: training
       DB_PASSWORD: "Training@2025"
+      # เพิ่ม Config ให้รู้จัก Redis และ Mailpit
+      REDIS_HOST: training-redis
+      MAIL_HOST: training-mailpit
+      MAIL_PORT: 1025
     networks:
       - training_net
     depends_on:
       - training-db
+      - training-redis # ควรรอให้ Redis พร้อมก่อน
 
   # 2. Web Server (Nginx) - Port 8310
   training-nginx:
