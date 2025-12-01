@@ -79,33 +79,9 @@ services:
     depends_on:
       - training-db
 
-  # 5. Redis (ย้ายมาอยู่ตรงนี้ ในระดับเดียวกับ service อื่น)
-  training-redis:
-    image: "redis:alpine"
-    container_name: training-redis
-    ports:
-      - "6379:6379"
-    networks:
-      - training_net
-    volumes:
-      - "redis-data:/data"
-
-  # 6. Mailpit (ย้ายมาอยู่ตรงนี้ ในระดับเดียวกับ service อื่น)
-  training-mailpit:
-    image: "axllent/mailpit:latest"
-    container_name: training-mailpit
-    ports:
-      - "1025:1025" # SMTP Port
-      - "8025:8025" # Web UI Port
-    networks:
-      - training_net
-
-# จบส่วน Services
-
 networks:
   training_net:
     driver: bridge
 
 volumes:
   db-data:
-  redis-data:
