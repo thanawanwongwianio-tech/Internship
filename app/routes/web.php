@@ -9,3 +9,7 @@ Route::get('/', function () {
 Route::get('/calendar', function () {
     return view('pages.calendar');
 })->name('calendar');
+
+Route::get('/login', function () {
+    return view('pages.login');
+})->name('login');
