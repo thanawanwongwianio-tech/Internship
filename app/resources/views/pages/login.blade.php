@@ -116,7 +116,7 @@
                         </a>
                     </div>
 
-                    <!-- Register -->
+                    <!-- สมัครสมาชิก หน้านี้ยังไม่ได้ทำ -->
                     <div class="text-center pt-2">
                         <span class="text-sm text-gray-500 font-medium">คุณไม่มีสมาชิกใช่หรือไม่?</span>
                         <a href="#" class="text-sm font-bold text-yellow-600 hover:text-yellow-700 hover:underline ml-1 decoration-2 underline-offset-4">

@@ -26,7 +26,8 @@
         <h2 class="text-gray-800 text-lg font-bold hidden md:block">ระบบลงทะเบียนเข้าร่วมฝึกอบรม</h2>
     </div>
 
-    <button class="bg-white border border-gray-300 text-gray-800 px-5 py-1.5 rounded hover:bg-gray-50 transition text-sm font-medium shadow-sm">
+    <a href="{{ route('login') }}" 
+        class="bg-white border border-gray-300 text-gray-800 px-5 py-1.5 rounded hover:bg-gray-50 transition text-sm font-medium shadow-sm inline-block">
         เข้าสู่ระบบ
-    </button>
+    </a>
 </header>
