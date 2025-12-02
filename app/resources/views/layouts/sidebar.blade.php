@@ -5,7 +5,9 @@
     </svg>
 </button> -->
 
-<aside id="sidebar" class="fixed top-16 left-0 z-40 w-64 h-screen transition-transform lg:translate-x-0 -translate-x-full" aria-label="Sidebar">
+<aside id="sidebar"
+    class="fixed top-16 left-0 z-40 w-64 h-screen transition-transform duration-300 -translate-x-full"
+    aria-label="Sidebar">
     <div class="h-full px-3 py-4 overflow-y-auto bg-neutral-primary-soft border-e border-default">
         <ul class="space-y-2 font-medium">
             <li>
