@@ -2,14 +2,14 @@
 
 @section('content')
 <div id="content-header"
-    class="fixed top-16 left-4 lg:left-64 right-0 z-30 bg-gray-900 px-4 py-3 shadow-md transition-all duration-300">
+    class="bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 flex-shrink-0">
     <div class="text-md font-medium text-white">
         <a href="{{ route('home') }}" class="text-gray-400">หน้าแรก / </a>
         <a href="{{ route('calendar') }}" class="text-white">ปฏิทินการอบรม</a>
     </div>
 </div>
 
-<div class="mt-10 p-6 bg-white border border-gray-200 rounded-lg shadow-sm">
+<div class="p-6 border border-gray-200 rounded-lg shadow-sm">
     <div class="flex items-center gap-4 mb-6">
         <a href="{{ route('home') }}"
             class="flex items-center gap-2 px-4 py-2 text-sm font-medium text-red-600 transition-colors bg-white border border-red-600 rounded-lg hover:bg-red-50">
@@ -22,7 +22,9 @@
         <h2 class="text-xl font-bold text-gray-900">การอบรมที่กำลังจะมีขึ้น</h2>
     </div>
 
-    <div id="calendar"></div>
+    <div class="bg-white p-4 rounded-lg">
+        <div id="calendar"></div>
+    </div>
 </div>
 @endsection
 
