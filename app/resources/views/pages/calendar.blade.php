@@ -1,0 +1,89 @@
+@extends('layouts.main')
+
+@section('content')
+<div id="content-header"
+    class="fixed top-16 left-4 lg:left-64 right-0 z-30 bg-gray-900 px-4 py-3 shadow-md transition-all duration-300">
+    <div class="text-md font-medium text-white">
+        <a href="{{ route('home') }}" class="text-gray-400">หน้าแรก / </a>
+        <a href="{{ route('calendar') }}" class="text-white">ปฏิทินการอบรม</a>
+    </div>
+</div>
+
+<div class="mt-10 p-6 bg-white border border-gray-200 rounded-lg shadow-sm">
+    <div class="flex items-center gap-4 mb-6">
+        <a href="{{ route('home') }}"
+            class="flex items-center gap-2 px-4 py-2 text-sm font-medium text-red-600 transition-colors bg-white border border-red-600 rounded-lg hover:bg-red-50">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                stroke="currentColor" class="w-5 h-5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+            </svg>
+            ย้อนกลับ
+        </a>
+        <h2 class="text-xl font-bold text-gray-900">การอบรมที่กำลังจะมีขึ้น</h2>
+    </div>
+
+    <div id="calendar"></div>
+</div>
+@endsection
+
+@push('scripts')
+<script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js'></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var calendarEl = document.getElementById('calendar');
+        var calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: 'dayGridMonth',
+            locale: 'th',
+            headerToolbar: {
+                left: 'dayGridMonth,timeGridWeek',
+                center: 'title',
+                right: 'today prev,next'
+            },
+            buttonText: {
+                today: 'วันนี้',
+                month: 'เดือน',
+                week: 'สัปดาห์',
+                day: 'วัน',
+                list: 'รายการ'
+            },
+            height: 'auto',
+            events: [],
+            dayCellClassNames: function(arg) {
+                if (arg.isToday) {
+                    return ['bg-yellow-50'];
+                }
+                return [];
+            }
+        });
+        calendar.render();
+    });
+</script>
+<style>
+    .fc-toolbar-title {
+        font-size: 1.5rem !important;
+        font-weight: bold !important;
+    }
+
+    .fc-button-primary {
+        background-color: #fff !important;
+        color: #374151 !important;
+        border-color: #D1D5DB !important;
+        font-weight: 500 !important;
+    }
+
+    .fc-button-primary:hover {
+        background-color: #F3F4F6 !important;
+        border-color: #9CA3AF !important;
+    }
+
+    .fc-button-active {
+        background-color: #E5E7EB !important;
+        border-color: #9CA3AF !important;
+        color: #111827 !important;
+    }
+
+    .fc-day-today {
+        background-color: #FEFCE8 !important;
+    }
+</style>
+@endpush
