@@ -13,3 +13,7 @@ Route::get('/calendar', function () {
 Route::get('/login', function () {
     return view('pages.login');
 })->name('login');
+
+Route::get('/detailcourse', function () {
+    return view('pages.detailcourse');
+})->name('detailcourse');
