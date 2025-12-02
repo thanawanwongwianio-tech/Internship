@@ -4,7 +4,7 @@
     class="fixed top-16 left-4 lg:left-64 right-0 z-30 bg-gray-900 px-4 py-3 shadow-md transition-all duration-300">
     <div class="text-md font-medium text-white">
         <a href="{{ route('home') }}" class="text-gray-400">หน้าแรก / </a>
-        <a href="{{ route('calendar') }}" class="text-white">รายละเอียดการอบรม</a>
+        <a href="{{ route('detailcourse') }}" class="text-white">รายละเอียดการอบรม</a>
     </div>
 </div>
 {{-- ส่วนของการ์ด รายละเอียดการอบรม --}}
@@ -89,7 +89,7 @@
         
         {{-- ปุ่มลงทะเบียน (Registration Button) --}}
         <div class="flex justify-center mt-6 pt-4"> {{-- ปรับ mt-8 เป็น mt-6 --}}
-            <a href="#" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2.5 px-8 rounded-lg transition duration-150 ease-in-out shadow-lg shadow-green-500/50">
+            <a href="/" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2.5 px-8 rounded-lg transition duration-150 ease-in-out shadow-lg shadow-green-500/50">
                 ลงทะเบียน
             </a>
         </div>

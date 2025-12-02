@@ -21,3 +21,7 @@ Route::get('/detailcourse', function () {
 Route::get('/register', function () {
     return view('pages.register');
 })->name('register');
+
+Route::get('/statusenrollment', function () {
+    return view('pages.statusenrollment');
+})->name('statusenrollment');
