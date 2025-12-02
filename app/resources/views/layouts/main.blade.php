@@ -32,6 +32,8 @@
     </div>
 
     <script>
+        let globalCalendarInstance = null;
+
         document.addEventListener('DOMContentLoaded', function() {
             // อ้างอิงถึง Element ต่างๆ
             const sidebarToggle = document.getElementById('sidebar-toggle');
@@ -87,6 +89,14 @@
             function toggleSidebar() {
                 const isDesktop = window.innerWidth >= 1024;
                 isSidebarOpen = !isSidebarOpen;
+
+                // --- เพิ่มโค้ดนี้เพื่อปรับขนาด Calendar ---
+                setTimeout(() => {
+                    if (globalCalendarInstance) {
+                        globalCalendarInstance.updateSize();
+                        // console.log('Calendar size updated after sidebar toggle.');
+                    }
+                }, 350); // ดีเลย์เล็กน้อยเพื่อให้ Transition ของ Sidebar เสร็จสิ้น
 
                 if (isSidebarOpen) {
                     // *** สถานะ: เปิด ***

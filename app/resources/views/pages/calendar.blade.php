@@ -55,7 +55,19 @@
                 return [];
             }
         });
+
+        // 1. บันทึก Instance ไปยังตัวแปร Global (globalCalendarInstance ถูกประกาศใน layouts/main.blade.php)
+        if (typeof globalCalendarInstance !== 'undefined') {
+            globalCalendarInstance = calendar;
+        }
+
+        // 2. สั่ง render
         calendar.render();
+
+        // 3. ปรับขนาดเมื่อโหลดเสร็จ (เผื่อเหตุการณ์ที่ไม่คาดคิด)
+        setTimeout(() => {
+            calendar.updateSize();
+        }, 100);
     });
 </script>
 <style>
