@@ -84,9 +84,9 @@
                     <!-- กรอก Username -->
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
-                            <!-- Icon: User -->
-                            <svg class="w-5 h-5 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
-                                <path d="M10 0a10 10 0 1 0 10 10A10.011 10.011 0 0 0 10 0Zm0 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm0 13a8.949 8.949 0 0 1-4.951-1.488A3.987 3.987 0 0 1 9 13h2a3.987 3.987 0 0 1 3.951 3.512A8.949 8.949 0 0 1 10 18Z"/>
+                            <!-- ไอคอน User -->
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="gray" viewBox="0 0 24 24" class="size-6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
                             </svg>
                         </div>
                         <input type="text" name="username" id="username" 
@@ -97,9 +97,9 @@
                     <!-- กรอก Password -->
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
-                            <!-- Icon: Key -->
-                            <svg class="w-5 h-5 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
-                                <path d="M18.257 12.357a7.962 7.962 0 0 0 1.294-3.214 1.353 1.353 0 1 0-2.707 0 7.97 7.97 0 0 0-1.772 4.981l-1.393 1.393-2.327-2.327a1.353 1.353 0 1 0-1.914 1.914l4.242 4.242a1.353 1.353 0 1 0 1.914-1.914l-1.393-1.393a7.97 7.97 0 0 0 4.057-3.682ZM10 1a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 16a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/>
+                            <!-- ไอคอน Key -->
+                            <svg class="w-5 h-5 text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="gray" viewBox="0 0 24 24" class="size-6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1 1 21.75 8.25Z" />
                             </svg>
                         </div>
                         <input type="password" name="password" id="password" 
@@ -114,6 +114,14 @@
                             เข้าสู่ระบบ
                         </a>
                     </div>
+
+                    <!-- ปุ่ม เข้าสู่ระบบ แบบ Button เดี๋ยวลองกลับมาใช้ตอนทำ Backend แล้ว-->
+                    <!-- <div class="pt-2">
+                        <button type="submit" 
+                            class="w-full text-gray-900 bg-yellow-400 hover:bg-yellow-500 focus:ring-4 focus:outline-none focus:ring-yellow-200 font-bold rounded-lg text-lg px-5 py-4 text-center shadow-lg transition-all transform hover:scale-[1.01] uppercase tracking-wide">
+                            เข้าสู่ระบบ
+                        </button>
+                    </div> -->
 
                     <!-- สมัครสมาชิก หน้านี้ยังไม่ได้ทำ -->
                     <div class="text-center pt-2">
