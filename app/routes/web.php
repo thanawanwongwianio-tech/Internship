@@ -17,3 +17,7 @@ Route::get('/login', function () {
 Route::get('/detailcourse', function () {
     return view('pages.detailcourse');
 })->name('detailcourse');
+
+Route::get('/register', function () {
+    return view('pages.register');
+})->name('register');
