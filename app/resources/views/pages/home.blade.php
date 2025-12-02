@@ -2,13 +2,13 @@
 
 @section('content')
 <div id="content-header"
-    class="fixed top-16 left-4 lg:left-64 right-0 z-30 bg-gray-900 px-4 py-3 shadow-md transition-all duration-300">
-    <div class="text-lg font-medium text-white">
+    class="bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 flex-shrink-0">
+    <div class="text-md font-medium text-white">
         <span class="text-white">หน้าแรก</span>
     </div>
 </div>
-{{-- ส่วนของ search botton --}}
-<div class="mt-10 p-4 mb-6 bg-gray-100 rounded-lg">
+<!-- ส่วนของ search botton -->
+<div class="p-4 mb-6 bg-gray-100 rounded-lg">
     <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
         <div class="flex flex-col w-full gap-4 md:flex-row md:w-auto flex-1">
             <div class="relative w-full md:w-64">
@@ -25,7 +25,7 @@
             </div>
 
             <div class="flex items-center w-full gap-2 md:w-auto">
-                <label class="text-sm font-medium text-gray-900 whitespace-nowrap">เลือกวันที่อบรม</label>
+                <label class="text-sm font-medium text-gray-900 whitespace-nowrap sm:w-30">เลือกวันที่อบรม</label>
                 <div class="relative w-full md:w-40">
                     <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
                         <svg class="w-4 h-4 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
@@ -35,13 +35,13 @@
                         </svg>
                     </div>
                     <input type="text"
-                        class="bg-white border border-gray-400 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2.5 text-center"
+                        class="w-full bg-white border border-gray-400 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2.5 text-center"
                         placeholder="-">
                 </div>
             </div>
 
             <div class="flex items-center w-full gap-2 md:w-auto">
-                <label class="text-sm font-medium text-gray-900 whitespace-nowrap">ถึงวันที่</label>
+                <label class="text-sm font-medium text-gray-900 whitespace-nowrap sm:w-30">ถึงวันที่</label>
                 <div class="relative w-full md:w-40">
                     <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
                         <svg class="w-4 h-4 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
@@ -51,7 +51,7 @@
                         </svg>
                     </div>
                     <input type="text"
-                        class="bg-white border border-gray-400 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2.5 text-center"
+                        class="w-full bg-white border border-gray-400 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2.5 text-center"
                         placeholder="-">
                 </div>
             </div>

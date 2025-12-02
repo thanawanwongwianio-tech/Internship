@@ -25,8 +25,8 @@
     @include('layouts.sidebar')
 
     <!-- Main Content -->
-    <div id="main-content" class="flex-1 overflow-y-auto bg-gray-100 p-0 relative">
-        <div class="p-4">
+    <div id="main-content" class="flex-1 overflow-y-auto bg-gray-100 relative">
+        <div class="pt-16 transition-all duration-300">
             @yield('content')
         </div>
     </div>
