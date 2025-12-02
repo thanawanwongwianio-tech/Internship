@@ -6,36 +6,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>เข้าสู่ระบบ</title>
-    
-    <!-- Libraries ที่จำเป็นต้องมี -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
     <style>
         body {
             font-family: 'Sarabun', sans-serif;
         }
     </style>
-    
-    <!-- Config Tailwind Theme ให้ตรงกับ CI -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Sarabun', 'sans-serif'],
-                    },
-                    colors: {
-                        yellow: {
-                            400: '#FACC15',
-                            500: '#EAB308',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
 </head>
 
 <body class="bg-white flex flex-col h-screen overflow-hidden">
@@ -43,14 +21,14 @@
     <!-- Header Section -->
     <header class="fixed top-0 w-full bg-yellow-400 px-6 h-16 flex justify-between items-center shadow-md z-50">
         <div class="flex items-center gap-2">
-            <!-- Logo Image Small (Header) -->
+            <!-- Logo ตรง Header -->
             <div class="h-10 w-10 flex items-center justify-center">
                 <img src="{{ asset('asset/images/Buu-logo.png') }}" 
                      alt="Logo" 
                      class="h-full w-auto object-contain">
             </div>
             
-            <!-- Text Logo -->
+            <!-- ข้อความ Logo -->
             <div class="flex flex-col justify-center leading-none">
                 <h1 class="text-gray-900 text-2xl font-bold uppercase tracking-tight">BUU LIB</h1>
                 <p class="text-gray-700 text-[10px] font-bold tracking-wider uppercase">Burapha University Library</p>
@@ -67,20 +45,20 @@
     <!-- Main Content Section -->
     <main class="flex-1 flex pt-16 h-full">
         
-        <!-- Left Side: Background Image & Centered Logo -->
+        <!-- ซ้าย Background และ  Logo -->
         <div class="hidden lg:flex lg:w-1/2 h-full bg-cover bg-center relative items-center justify-center"
              style="background-image: url('{{ asset('asset/images/login_bg.jpg') }}');">
              
-             <!-- Overlay สีดำจางๆ เพื่อให้ Logo เด่นขึ้น -->
+             <!-- พื้นสีดำจางๆ เพื่อให้ Logo เด่น -->
              <div class="absolute inset-0 bg-black/20"></div>
 
              <!-- Logo BUU ตรงกลาง Background ฝั่งซ้าย -->
              <div class="relative z-10 flex flex-col items-center justify-center p-10">
                 <img src="{{ asset('asset/images/Buu-logo.png') }}" 
                      alt="BUU Logo Big" 
-                     class="h-36 w-auto object-contain drop-shadow-2xl animate-fade-in-up">
+                     class="h-24 w-auto object-contain drop-shadow-2xl animate-fade-in-up">
             </div>
-                <!-- เพิ่มข้อความ Branding ใต้โลโก้ฝั่งซ้ายด้วย (ถ้าต้องการ) -->
+                <!-- ข้อความโลโก้ฝั่งซ้ายด้วย -->
             <div class="flex flex-col justify-center leading-none">
                 <h1 class="text-4xl font-extrabold uppercase tracking-widest">BUU LIB</h1>
                 <p class="text-sm font-medium tracking-[0.3em] uppercase mt-2">Burapha University Library</p>
@@ -88,20 +66,17 @@
             
         </div>
 
-        <!-- Right Side: Login Form -->
+        <!-- ขวา Login Form -->
         <div class="w-full lg:w-1/2 bg-white flex items-center justify-center p-8 lg:p-16 overflow-y-auto">
             
-            <!-- ปรับขนาด max-w-md ให้กว้างขึ้นเพื่อให้ปุ่มยาวสวย -->
+            <!-- ปรับขนาด max-w-md -->
             <div class="w-full max-w-md space-y-8">
                 
                 <!-- Header ของฟอร์ม -->
                 <div class="text-center space-y-2">
                     <h3 class="text-2xl font-bold text-gray-800 uppercase tracking-wide">
-                        เข้าสู่ระบบ
-                    </h3>
-                    <p class="text-gray-500 font-medium">
                         ระบบลงทะเบียนเข้าร่วมฝึกอบรม
-                    </p>
+                    </h3>
                 </div>
 
                 <form action="#" method="POST" class="space-y-6">
@@ -133,15 +108,15 @@
                             placeholder="password" required>
                     </div>
 
-                    <!-- Submit Button (Full Width) -->
-                    <div class="pt-2">
-                        <button type="submit" 
-                            class="w-full text-gray-900 bg-yellow-400 hover:bg-yellow-500 focus:ring-4 focus:outline-none focus:ring-yellow-200 font-bold rounded-lg text-lg px-5 py-4 text-center shadow-lg transition-all transform hover:scale-[1.01] uppercase tracking-wide">
+                    <!-- ปุ่ม เข้าสู่ระบบ -->
+                    <div class="text-center pt-2">
+                        <a href="{{ route('home') }}" 
+                            class="inline-block w-48 text-gray-900 bg-yellow-400 hover:bg-yellow-500 font-bold rounded-lg text-lg px-5 py-4 text-center transition-all uppercase">
                             เข้าสู่ระบบ
-                        </button>
+                        </a>
                     </div>
 
-                    <!-- Register Link -->
+                    <!-- Register -->
                     <div class="text-center pt-2">
                         <span class="text-sm text-gray-500 font-medium">คุณไม่มีสมาชิกใช่หรือไม่?</span>
                         <a href="#" class="text-sm font-bold text-yellow-600 hover:text-yellow-700 hover:underline ml-1 decoration-2 underline-offset-4">
