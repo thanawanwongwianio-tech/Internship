@@ -45,25 +45,24 @@
     <!-- Main Content Section -->
     <main class="flex-1 flex pt-16 h-full">
         
-        <!-- ซ้าย Background และ  Logo -->
-        <div class="hidden lg:flex lg:w-1/2 h-full bg-cover bg-center relative items-center justify-center"
-             style="background-image: url('{{ asset('asset/images/login_bg.jpg') }}');">
-             
-             <!-- พื้นสีดำจางๆ เพื่อให้ Logo เด่น -->
-             <div class="absolute inset-0 bg-black/20"></div>
+        <!-- ซ้าย รูปพื้นหลัง และ  Logo -->
+        <div class="hidden lg:flex lg:w-1/2 h-full bg-cover bg-center relative items-center justify-center">
+            <!-- พื้นหลัง -->
+            <div class="absolute inset-0 bg-cover bg-center opacity-40"
+                style="background-image: url('{{ asset('asset/images/login_bg.jpg') }}');">
+            </div>
 
              <!-- Logo BUU ตรงกลาง Background ฝั่งซ้าย -->
-             <div class="relative z-10 flex flex-col items-center justify-center p-10">
+             <div class="relative z-10 p-5">
                 <img src="{{ asset('asset/images/Buu-logo.png') }}" 
                      alt="BUU Logo Big" 
-                     class="h-24 w-auto object-contain drop-shadow-2xl animate-fade-in-up">
+                     class="h-28 object-contain drop-shadow-2xl animate-fade-in-up">
             </div>
                 <!-- ข้อความโลโก้ฝั่งซ้ายด้วย -->
-            <div class="flex flex-col justify-center leading-none">
-                <h1 class="text-4xl font-extrabold uppercase tracking-widest">BUU LIB</h1>
-                <p class="text-sm font-medium tracking-[0.3em] uppercase mt-2">Burapha University Library</p>
+            <div class="relative">
+                <h1 class="text-6xl font-extrabold uppercase tracking-widest">BUU LIB</h1>
+                <p class="text-xl font-medium tracking-[0.3em] uppercase mt-2">Burapha University Library</p>
             </div>
-            
         </div>
 
         <!-- ขวา Login Form -->
