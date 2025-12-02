@@ -48,7 +48,7 @@
         <!-- ซ้าย รูปพื้นหลัง และ  Logo -->
         <div class="hidden lg:flex lg:w-1/2 h-full bg-cover bg-center relative items-center justify-center">
             <!-- พื้นหลัง -->
-            <div class="absolute inset-0 bg-cover bg-center opacity-40"
+            <div class="absolute inset-0 bg-cover bg-right opacity-40"
                 style="background-image: url('{{ asset('asset/images/login_bg.jpg') }}');">
             </div>
 

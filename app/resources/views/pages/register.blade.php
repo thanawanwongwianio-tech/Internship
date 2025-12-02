@@ -18,6 +18,33 @@
 
 <body class="h-screen overflow-hidden relative">
 
+<!-- Header Section -->
+    <header class="fixed top-0 w-full bg-yellow-400 px-6 h-16 flex justify-between items-center shadow-md z-50">
+        <div class="flex items-center gap-2">
+            <!-- Logo ตรง Header -->
+            <div class="h-10 w-10 flex items-center justify-center">
+                <img src="{{ asset('asset/images/Buu-logo.png') }}" 
+                     alt="Logo" 
+                     class="h-full w-auto object-contain">
+            </div>
+            
+            <!-- ข้อความ Logo -->
+            <div class="flex flex-col justify-center leading-none">
+                <h1 class="text-gray-900 text-2xl font-bold uppercase tracking-tight">BUU LIB</h1>
+                <p class="text-gray-700 text-[10px] font-bold tracking-wider uppercase">Burapha University Library</p>
+            </div>
+
+            <!-- Divider -->
+            <div class="h-8 w-px bg-gray-800/20 mx-4 hidden md:block"></div>
+
+            <!-- Title -->
+            <h2 class="text-gray-900 text-lg font-bold hidden md:block">ระบบลงทะเบียนเข้าร่วมฝึกอบรม</h2>
+        </div>
+    </header>
+
+    <!-- Main Content Section -->
+    <main class="relative z-10 flex items-center justify-center h-full px-4 pt-16">
+
     <div class="absolute inset-0 z-0">
         <img src="{{ asset('asset/images/login_bg.jpg') }}" 
              alt="Background" 
@@ -25,8 +52,7 @@
         <div class="absolute inset-0 bg-white/30 backdrop-blur-[2px]"></div>
     </div>
 
-    <main class="relative z-10 flex items-center justify-center h-full px-4">
-        
+    
         <div class="w-full max-w-4xl bg-white/90 backdrop-blur-md rounded-3xl shadow-2xl p-8 md:p-10 space-y-6">
             
             <div class="text-center space-y-2">
@@ -121,7 +147,7 @@
                             <path d="M7 9a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm2 1H5a5.006 5.006 0 0 0-5 5v2a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2a5.006 5.006 0 0 0-5-5Z"/>
                         </svg>
                     </div>
-                    <select id="status" name="status" class="bg-gray-50 border border-gray-300 text-gray-500 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 block w-full ps-10 p-2.5">
+                    <select id="status" name="status" class="bg-gray-50 border border-gray-300 text-gray-500 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 block ps-10 p-2.5" >
                         <option selected>สถานะ</option>
                         <option value="student">นิสิต</option>
                         <option value="staff">บุคลากรภายใน</option>
