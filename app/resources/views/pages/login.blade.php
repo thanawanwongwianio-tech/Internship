@@ -82,7 +82,7 @@
                 <form action="#" method="POST" class="space-y-6">
                     @csrf
                     
-                    <!-- Username Input -->
+                    <!-- กรอก Username -->
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
                             <!-- Icon: User -->
@@ -95,7 +95,7 @@
                             placeholder="username@domain.com" required>
                     </div>
 
-                    <!-- Password Input -->
+                    <!-- กรอก Password -->
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
                             <!-- Icon: Key -->
