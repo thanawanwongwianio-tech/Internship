@@ -88,7 +88,7 @@
                     </td>
                     <td class="px-6 py-4">
                         <div class="flex items-center justify-end gap-4">
-                            <button data-modal-target="cancel-dg" data-modal-toggle="cancel-dg" class="flex items-center text-red-500 hover:text-red-700 font-medium text-xs">
+                            <button data-modal-target="cancelcourse-dg" data-modal-toggle="cancelcourse-dg" class="flex items-center text-red-500 hover:text-red-700 font-medium text-xs">
                                 <svg class="w-4 h-4 mr-1 border border-red-500 rounded-sm p-[1px]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path></svg>
                                 ยกเลิก
                             </button>
@@ -119,7 +119,7 @@
                     </td>
                     <td class="px-6 py-4">
                         <div class="flex items-center justify-end gap-4">
-                             <button data-modal-target="cancel-dg" data-modal-toggle="cancel-dg" class="flex items-center text-red-500 hover:text-red-700 font-medium text-xs">
+                             <button data-modal-target="cancelcourse-dg" data-modal-toggle="cancelcourse-dg" class="flex items-center text-red-500 hover:text-red-700 font-medium text-xs">
                                 <svg class="w-4 h-4 mr-1 border border-red-500 rounded-sm p-[1px]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path></svg>
                                 ยกเลิก
                             </button>
@@ -181,5 +181,26 @@
     </div>
 </div>
 {{-- ส่วนของ cancel-dg  --}}
-
+<div id="cancelcourse-dg" tabindex="-1" aria-hidden="true" class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
+    <div class="relative p-4 w-full max-w-md max-h-full">
+        <div class="relative bg-white border border-gray-200 rounded-lg shadow-xl p-6">
+            <div class="flex items-center justify-between pb-4">
+                <h3 class="text-lg font-normal text-gray-900"></h3>
+                <button type="button" class="text-body bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-base text-sm w-9 h-9 inline-flex justify-center items-center" data-modal-hide="cancelcourse-dg">
+                    <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"/></svg>
+                    <span class="sr-only">Close modal</span>
+                </button>
+            </div>
+            <div class="text-center">
+                <p class="mb-5 text-base text-gray-700">คุณแน่ใจหรือไม่ที่จะยกเลิกการลงทะเบียนอบรมนี้?</p>
+                <button data-modal-hide="cancelcourse-dg" type="button" class="text-white bg-red-600 hover:bg-red-700 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2">
+                    ตกลง
+                </button>
+                <button data-modal-hide="cancelcourse-dg" type="button" class="text-gray-500 bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-gray-200 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10">
+                    ยกเลิก
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
 @endsection
