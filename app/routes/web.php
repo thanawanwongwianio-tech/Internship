@@ -33,3 +33,7 @@ Route::get('/course', function () {
 Route::get('/course/add', function () {
     return view('pages.course-form');
 })->name('add-course');
+
+Route::get('/course_session', function () {
+    return view('pages.course_session');
+})->name('course_session');
