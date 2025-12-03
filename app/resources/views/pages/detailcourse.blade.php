@@ -113,7 +113,7 @@
             </div>
 
          <div class="flex justify-center mt-6 pt-4"> {{-- ปรับ mt-8 เป็น mt-6 --}}
-            <a href="/" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2.5 px-8 rounded-lg transition duration-150 ease-in-out shadow-lg shadow-green-500/50">
+            <a href="{{ route('home') }}" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2.5 px-8 rounded-lg transition duration-150 ease-in-out shadow-lg shadow-green-500/50">
                 ลงทะเบียน
             </a>
         </div>
