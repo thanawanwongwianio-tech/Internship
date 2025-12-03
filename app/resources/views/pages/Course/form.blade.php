@@ -6,17 +6,25 @@
     <div class="text-md font-medium text-white">
         <a href="#" class="text-gray-400">การจัดการ / </a>
         <a href="{{ route('course') }}" class="text-gray-400">หลักสูตรอบรม / </a>
-        <a href="#" class="text-white">เพิ่มหลักสูตรอบรม</a>
+        <a href="#" class="text-white">{{ $course ? 'แก้ไขหลักสูตรอบรม' : 'เพิ่มหลักสูตรอบรม' }}</a>
     </div>
 </div>
 
 <div class="p-4">
     <div class="p-6 border border-gray-200 rounded-lg bg-white shadow-sm">
         <div class="flex items-center gap-4 mb-6">
-            <h2 class="text-xl font-bold text-gray-900">เพิ่มหลักสูตรอบรม</h2>
+            <h2 class="text-xl font-bold text-gray-900">{{ $course ? 'แก้ไขหลักสูตรอบรม' : 'เพิ่มหลักสูตรอบรม' }}</h2>
         </div>
-        <form action="{{ route('course.store') }}" method="POST">
+        <form
+            action="{{ $course 
+                ? route('course.update', $course->course_id) 
+                : route('course.store') 
+            }}"
+            method="POST">
             @csrf
+            @if ($course)
+            @method('PUT')
+            @endif
             <div class="mb-6">
                 <label for="course_name_th" class="block mb-2 text-sm font-medium text-gray-900">ชื่อหลักสูตรอบรม (ภาษาไทย)</label>
                 <input type="text" id="course_name_th" name="course_name_th" placeholder="กรอกชื่อหลักสูตรอบรม (ภาษาไทย)" value="{{ old('course_name_th', $course->course_name_th ?? '') }}"

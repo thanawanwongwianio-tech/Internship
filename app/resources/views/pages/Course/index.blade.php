@@ -102,14 +102,14 @@
                     <th scope="col" class="px-6 py-3 font-medium text-heading">
                         สถานะ
                     </th>
-                    <th scope="col" class="px-6 py-3 font-medium text-heading">
-                        <span class="sr-only">จัดการ</span>
+                    <th scope="col" class="px-6 py-4 text-center w-[200px]">
+                        จัดการ
                     </th>
                 </tr>
             </thead>
             <tbody>
                 @foreach ($courses as $course)
-                <tr class="bg-neutral-primary-soft border-b  border-default">
+                <tr class="bg-neutral-primary-soft border-b border-default hover:bg-gray-50">
                     <th scope="row" class="px-6 py-4 font-medium text-heading whitespace-nowrap">
                         {{ $loop->iteration }}
                     </th>
@@ -135,13 +135,17 @@
                                 </svg>
                                 แก้ไข
                             </a>
-                            <a href="{{ route('course.delete', $course->course_id) }}" type="button"
-                                class="text-red-600 hover:bg-yellow-400 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center">
-                                <svg class="w-6 h-6 text-red-600" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z" />
-                                </svg>
-                                ลบ
-                            </a>
+                            <form action="{{ route('course.delete', $course->course_id) }}" method="POST">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit"
+                                    class="text-red-600 hover:bg-yellow-400 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center">
+                                    <svg class="w-6 h-6 text-red-600" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z" />
+                                    </svg>
+                                    ลบ
+                                </button>
+                            </form>
                         </div>
                     </td>
                 </tr>
