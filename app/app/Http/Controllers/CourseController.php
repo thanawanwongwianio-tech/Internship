@@ -13,7 +13,7 @@ class CourseController extends Controller
     public function index()
     {
         $courses = Course::all();
-        return view('pages.course', compact('courses'));
+        return view('pages.Course.index', compact('courses'));
     }
 
     /**
@@ -21,7 +21,7 @@ class CourseController extends Controller
      */
     public function create()
     {
-        return view('pages.course-form', ['course' => null]);
+        return view('pages.Course.form', ['course' => null]);
     }
 
     /**
