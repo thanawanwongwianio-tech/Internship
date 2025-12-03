@@ -21,9 +21,7 @@ class CourseController extends Controller
      */
     public function create()
     {
-        return view('pages.course-form', [
-            'course' => null,
-        ]);
+        return view('pages.course-form', ['course' => null]);
     }
 
     /**

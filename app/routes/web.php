@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CourseController;
 
 Route::get('/', function () {
     return view('pages.home');
@@ -26,13 +27,11 @@ Route::get('/statusenrollment', function () {
     return view('pages.statusenrollment');
 })->name('statusenrollment');
 
-Route::get('/course', function () {
-    return view('pages.course');
-})->name('course');
-
-Route::get('/course/add', function () {
-    return view('pages.course-form');
-})->name('add-course');
+Route::prefix('course')->group(function () {
+    Route::get('/', [CourseController::class, 'index'])->name('course');
+    Route::get('/add', [CourseController::class, 'create'])->name('course.add');
+    Route::post('/store', [CourseController::class, 'store'])->name('course.store');
+});
 
 Route::get('/course_session', function () {
     return view('pages.course_session');

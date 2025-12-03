@@ -53,7 +53,7 @@
 
         </div>
         <div class="flex items-center justify-end gap-2">
-            <a href="{{ route('add-course') }}"
+            <a href="{{ route('course.add') }}"
                 class="text-blue-600 bg-white border border-blue-600 hover:bg-yellow-400 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center">
                 <svg class="w-6 h-6 text-blue-600" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7 7V5" />
@@ -108,22 +108,23 @@
                 </tr>
             </thead>
             <tbody>
+                @foreach ($courses as $course)
                 <tr class="bg-neutral-primary-soft border-b  border-default">
                     <th scope="row" class="px-6 py-4 font-medium text-heading whitespace-nowrap">
-                        1
+                        {{ $loop->iteration }}
                     </th>
                     <td class="px-6 py-4">
-                        การใช้ CINAHL และ Sport Disscuss
+                        {{ $course->course_name_th }}
                     </td>
                     <td class="px-6 py-4">
-                        CINAHL and Sport Disscuss Usage
+                        {{ $course->course_name_en }}
                     </td>
                     <td class="px-6 py-4">
-                        <label class="inline-flex items-center me-5 cursor-pointer">
-                            <input type="checkbox" value="" class="sr-only peer" checked>
-                            <div class="relative w-9 h-5 bg-neutral-quaternary rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600 dark:peer-checked:bg-green-600"></div>
-                            <span class="select-none ms-3 text-sm font-medium text-heading">เปิดใช้งาน</span>
-                        </label>
+                        @if ($course->status == 1)
+                        <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-1.5 rounded-full">เปิดใช้งาน</span>
+                        @else
+                        <span class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-1.5 rounded-full">ปิดใช้งาน</span>
+                        @endif
                     </td>
                     <td class="text-right">
                         <div class="flex items-center gap-2">
@@ -144,6 +145,7 @@
                         </div>
                     </td>
                 </tr>
+                @endforeach
             </tbody>
         </table>
     </div>

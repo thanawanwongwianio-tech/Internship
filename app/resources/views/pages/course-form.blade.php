@@ -15,25 +15,26 @@
         <div class="flex items-center gap-4 mb-6">
             <h2 class="text-xl font-bold text-gray-900">เพิ่มหลักสูตรอบรม</h2>
         </div>
-        <form action="">
+        <form action="{{ route('course.store') }}" method="POST">
+            @csrf
             <div class="mb-6">
                 <label for="name" class="block mb-2 text-sm font-medium text-gray-900">ชื่อหลักสูตรอบรม (ภาษาไทย)</label>
-                <input type="text" id="name" name="name" placeholder="กรอกชื่อหลักสูตรอบรม (ภาษาไทย)"
+                <input type="text" id="name" name="name" placeholder="กรอกชื่อหลักสูตรอบรม (ภาษาไทย)" value="{{ old('course_name_th', $course->course_name_th ?? '') }}"
                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
             </div>
             <div class="mb-6">
                 <label for="name" class="block mb-2 text-sm font-medium text-gray-900">ชื่อหลักสูตรอบรม (ภาษาอังกฤษ)</label>
-                <input type="text" id="name" name="name" placeholder="กรอกชื่อหลักสูตรอบรม (ภาษาอังกฤษ)"
+                <input type="text" id="name" name="name" placeholder="กรอกชื่อหลักสูตรอบรม (ภาษาอังกฤษ)" value="{{ old('course_name_en', $course->course_name_en ?? '') }}"
                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
             </div>
             <div class="mb-6">
                 <label for="description" class="block mb-2 text-sm font-medium text-gray-900">รายละเอียดหลักสูตรอบรม (ภาษาไทย)</label>
-                <textarea id="description" name="description" placeholder="กรอกรายละเอียดหลักสูตรอบรม"
+                <textarea id="description" name="description" placeholder="กรอกรายละเอียดหลักสูตรอบรม" value="{{ old('description', $course->description ?? '') }}"
                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5"></textarea>
             </div>
             <div class="mb-6">
                 <label for="status" class="inline-flex items-center me-5 cursor-pointer">
-                    <input type="checkbox" value="1" id="status" name="status" class="sr-only peer" checked>
+                    <input type="checkbox" value="{{ old('status', $course->status ?? 1) }}" id="status" name="status" class="sr-only peer" checked>
                     <div class="relative w-9 h-5 bg-neutral-quaternary rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600 dark:peer-checked:bg-green-600"></div>
                     <span id="status-text" class="select-none ms-3 text-sm font-medium text-heading">เปิดใช้งาน</span>
                 </label>
