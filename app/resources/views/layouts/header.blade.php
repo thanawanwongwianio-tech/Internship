@@ -1,4 +1,4 @@
-<header class="fixed top-0 w-full bg-yellow-400 px-6 h-16 flex justify-between items-center shadow-md z-50 flex-shrink-0">
+<header class="fixed top-0 w-full bg-yellow-400 px-6 h-20 flex justify-between items-center shadow-md z-50 flex-shrink-0">
     <div class="flex items-center gap-1">
         <button id="sidebar-toggle" type="button"
             class="inline-flex items-center p-2 text-sm text-gray-800 rounded-lg hover:bg-yellow-400 focus:outline-none focus:ring-2 focus:ring-gray-200">
