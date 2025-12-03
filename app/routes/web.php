@@ -29,3 +29,7 @@ Route::get('/statusenrollment', function () {
 Route::get('/course', function () {
     return view('pages.course');
 })->name('course');
+
+Route::get('/course/add', function () {
+    return view('pages.course-form');
+})->name('add-course');

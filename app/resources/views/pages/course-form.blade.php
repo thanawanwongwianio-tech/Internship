@@ -1,0 +1,82 @@
+@extends('layouts.main')
+
+@section('content')
+<div id="content-header"
+    class="bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 flex-shrink-0 mt-4">
+    <div class="text-md font-medium text-white">
+        <a href="#" class="text-gray-400">การจัดการ / </a>
+        <a href="{{ route('course') }}" class="text-gray-400">หลักสูตรอบรม / </a>
+        <a href="#" class="text-white">เพิ่มหลักสูตรอบรม</a>
+    </div>
+</div>
+
+<div class="p-4">
+    <div class="p-6 border border-gray-200 rounded-lg bg-white shadow-sm">
+        <div class="flex items-center gap-4 mb-6">
+            <h2 class="text-xl font-bold text-gray-900">เพิ่มหลักสูตรอบรม</h2>
+        </div>
+        <form action="">
+            <div class="mb-6">
+                <label for="name" class="block mb-2 text-sm font-medium text-gray-900">ชื่อหลักสูตรอบรม (ภาษาไทย)</label>
+                <input type="text" id="name" name="name" placeholder="กรอกชื่อหลักสูตรอบรม (ภาษาไทย)"
+                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+            </div>
+            <div class="mb-6">
+                <label for="name" class="block mb-2 text-sm font-medium text-gray-900">ชื่อหลักสูตรอบรม (ภาษาอังกฤษ)</label>
+                <input type="text" id="name" name="name" placeholder="กรอกชื่อหลักสูตรอบรม (ภาษาอังกฤษ)"
+                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+            </div>
+            <div class="mb-6">
+                <label for="description" class="block mb-2 text-sm font-medium text-gray-900">รายละเอียดหลักสูตรอบรม (ภาษาไทย)</label>
+                <textarea id="description" name="description" placeholder="กรอกรายละเอียดหลักสูตรอบรม"
+                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5"></textarea>
+            </div>
+            <div class="mb-6">
+                <label for="status" class="inline-flex items-center me-5 cursor-pointer">
+                    <input type="checkbox" value="1" id="status" name="status" class="sr-only peer" checked>
+                    <div class="relative w-9 h-5 bg-neutral-quaternary rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600 dark:peer-checked:bg-green-600"></div>
+                    <span id="status-text" class="select-none ms-3 text-sm font-medium text-heading">เปิดใช้งาน</span>
+                </label>
+            </div>
+            <div class="flex items-center gap-4">
+                <button type="submit"
+                    class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center">ยืนยัน</button>
+                <button type="button" onclick="window.location.href='{{ route('course') }}'"
+                    class="text-gray-900 bg-white border border-gray-200 hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-gray-200 font-medium rounded-lg text-sm px-5 py-2.5 text-center">ยกเลิก</button>
+            </div>
+        </form>
+    </div>
+</div>
+<script>
+    document.getElementById('status').addEventListener('change', function() {
+        if (this.checked) {
+            this.value = 1;
+        } else {
+            this.value = 0;
+        }
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+        // 1. อ้างอิงถึง element
+        const statusCheckbox = document.getElementById('status');
+        const statusText = document.getElementById('status-text');
+
+        // 2. ฟังก์ชันสำหรับอัปเดตข้อความ
+        function updateStatusText() {
+            if (statusCheckbox.checked) {
+                // ถ้า checkbox ถูกเลือก (Checked) -> แสดง "เปิดใช้งาน"
+                statusText.textContent = 'เปิดใช้งาน';
+            } else {
+                // ถ้า checkbox ไม่ถูกเลือก (Unchecked) -> แสดง "ปิดใช้งาน"
+                statusText.textContent = 'ปิดใช้งาน';
+            }
+        }
+
+        // 3. เพิ่ม Event Listener เพื่อดักจับการเปลี่ยนแปลงสถานะ
+        statusCheckbox.addEventListener('change', updateStatusText);
+
+        // 4. เรียกใช้ฟังก์ชันหนึ่งครั้งเมื่อโหลดหน้า เพื่อให้แน่ใจว่าข้อความถูกต้องตามสถานะเริ่มต้น (checked)
+        updateStatusText();
+    });
+</script>
+@endsection
