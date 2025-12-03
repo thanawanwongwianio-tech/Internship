@@ -52,8 +52,8 @@
         <div class="absolute inset-0 bg-white/30 backdrop-blur-[2px]"></div>
     </div>
 
-    
-        <div class="w-full max-w-4xl bg-white/90 backdrop-blur-md rounded-3xl shadow-2xl p-8 md:p-10 space-y-6">
+        <!-- พื้นหลังสีขาว -->
+        <div class="w-full max-w-4xl bg-white/60 backdrop-blur-md rounded-3xl shadow-2xl p-8">
             
             <div class="text-center space-y-2">
                 <h1 class="text-2xl md:text-3xl font-bold text-gray-800">
@@ -63,7 +63,7 @@
 
             <form action="#" method="POST" class="space-y-5">
                 @csrf
-
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5"> <!-- ทำให้กล่องนี้เป็นแบบ Grid จอมือถือ 1 column จอยาว(md) 2 column -->
                 <div>
                     <select id="prefix" name="prefix" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 block w-full p-2.5">
                         <option selected>เลือกคำนำหน้า</option>
@@ -74,7 +74,7 @@
                         <option value="prof">นาง</option>
                     </select>
                 </div>
-
+                </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     
                     <div class="relative">
@@ -141,20 +141,22 @@
                     </div>
                 </div>
 
-                <div class="relative">
-                     <div class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
-                        <svg class="w-4 h-4 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M7 9a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm2 1H5a5.006 5.006 0 0 0-5 5v2a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2a5.006 5.006 0 0 0-5-5Z"/>
-                        </svg>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-5">
+                    <div class="relative">
+                        <div class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
+                            <svg class="w-4 h-4 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M7 9a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm2 1H5a5.006 5.006 0 0 0-5 5v2a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2a5.006 5.006 0 0 0-5-5Z"/>
+                            </svg>
+                        </div>
+                        <select id="status" name="status" class="bg-gray-50 border border-gray-300 text-gray-500 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 block w-full ps-10 p-2.5" >
+                            <option selected>สถานะ</option>
+                            <option value="student">นิสิต</option>
+                            <option value="staff">บุคลากรภายใน</option>
+                            <option value="public">บุคลากรภายนอก</option>
+                        </select>
                     </div>
-                    <select id="status" name="status" class="bg-gray-50 border border-gray-300 text-gray-500 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 block ps-10 p-2.5" >
-                        <option selected>สถานะ</option>
-                        <option value="student">นิสิต</option>
-                        <option value="staff">บุคลากรภายใน</option>
-                        <option value="public">บุคลากรภายนอก</option>
-                    </select>
                 </div>
-
+    <!-- เดี๋ยวกลับมาลองใช้ปุ่มหลังทำ Backend กับ Database แล้ว -->
                 <div class="pt-2 text-center">
                     <button type="submit" class="w-48 text-gray-900 bg-yellow-300 hover:bg-yellow-400 focus:ring-4 focus:ring-yellow-100 font-bold rounded-lg text-lg px-5 py-2.5 shadow-md transition-all">
                         สมัครสมาชิก
