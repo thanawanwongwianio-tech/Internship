@@ -2,7 +2,7 @@
 
 @section('content')
 <div id="content-header"
-    class="bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 flex-shrink-0">
+    class="bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 flex-shrink-0 mt-4">
     <div class="text-md font-medium text-white">
         <a href="{{ route('home') }}" class="text-gray-400">หน้าแรก / </a>
         <a href="{{ route('calendar') }}" class="text-white">ปฏิทินการอบรม</a>
