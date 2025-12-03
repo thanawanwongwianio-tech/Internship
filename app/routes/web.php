@@ -29,8 +29,11 @@ Route::get('/statusenrollment', function () {
 
 Route::prefix('course')->group(function () {
     Route::get('/', [CourseController::class, 'index'])->name('course');
-    Route::get('/add', [CourseController::class, 'create'])->name('course.add');
+    Route::get('/create', [CourseController::class, 'create'])->name('course.create');
     Route::post('/store', [CourseController::class, 'store'])->name('course.store');
+    Route::get('/edit/{id}', [CourseController::class, 'edit'])->name('course.edit');
+    Route::put('/update/{id}', [CourseController::class, 'update'])->name('course.update');
+    Route::delete('/delete/{id}', [CourseController::class, 'delete'])->name('course.delete');
 });
 
 Route::get('/course_session', function () {

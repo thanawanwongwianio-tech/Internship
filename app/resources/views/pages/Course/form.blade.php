@@ -18,13 +18,13 @@
         <form action="{{ route('course.store') }}" method="POST">
             @csrf
             <div class="mb-6">
-                <label for="name" class="block mb-2 text-sm font-medium text-gray-900">ชื่อหลักสูตรอบรม (ภาษาไทย)</label>
-                <input type="text" id="name" name="name" placeholder="กรอกชื่อหลักสูตรอบรม (ภาษาไทย)" value="{{ old('course_name_th', $course->course_name_th ?? '') }}"
+                <label for="course_name_th" class="block mb-2 text-sm font-medium text-gray-900">ชื่อหลักสูตรอบรม (ภาษาไทย)</label>
+                <input type="text" id="course_name_th" name="course_name_th" placeholder="กรอกชื่อหลักสูตรอบรม (ภาษาไทย)" value="{{ old('course_name_th', $course->course_name_th ?? '') }}"
                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
             </div>
             <div class="mb-6">
-                <label for="name" class="block mb-2 text-sm font-medium text-gray-900">ชื่อหลักสูตรอบรม (ภาษาอังกฤษ)</label>
-                <input type="text" id="name" name="name" placeholder="กรอกชื่อหลักสูตรอบรม (ภาษาอังกฤษ)" value="{{ old('course_name_en', $course->course_name_en ?? '') }}"
+                <label for="course_name_en" class="block mb-2 text-sm font-medium text-gray-900">ชื่อหลักสูตรอบรม (ภาษาอังกฤษ)</label>
+                <input type="text" id="course_name_en" name="course_name_en" placeholder="กรอกชื่อหลักสูตรอบรม (ภาษาอังกฤษ)" value="{{ old('course_name_en', $course->course_name_en ?? '') }}"
                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
             </div>
             <div class="mb-6">
@@ -33,8 +33,18 @@
                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5"></textarea>
             </div>
             <div class="mb-6">
+                @php
+                // 1. กำหนดสถานะเริ่มต้น:
+                // - ถ้ามี old('status') ใช้ค่าจาก old
+                // - ถ้ามี $course ใช้ค่าจาก $course->status
+                // - ถ้าเป็นโหมดเพิ่ม ให้ค่าเริ่มต้นเป็น 1 (เปิดใช้งาน)
+                $statusChecked = old('status', $course->status ?? 1);
+
+                // 2. กำหนดค่า value ให้เป็น 1 เสมอ (สำหรับเมื่อถูกเลือก)
+                // *Note: ถ้าเป็น mode edit เราควรใช้ค่าจาก model ในการกำหนดสถานะ 'checked' เท่านั้น*
+                @endphp
                 <label for="status" class="inline-flex items-center me-5 cursor-pointer">
-                    <input type="checkbox" value="{{ old('status', $course->status ?? 1) }}" id="status" name="status" class="sr-only peer" checked>
+                    <input type="checkbox" value="{{ $statusChecked }}" id="status" name="status" class="sr-only peer" {{ $statusChecked ? 'checked' : '' }}>
                     <div class="relative w-9 h-5 bg-neutral-quaternary rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600 dark:peer-checked:bg-green-600"></div>
                     <span id="status-text" class="select-none ms-3 text-sm font-medium text-heading">เปิดใช้งาน</span>
                 </label>
@@ -49,14 +59,6 @@
     </div>
 </div>
 <script>
-    document.getElementById('status').addEventListener('change', function() {
-        if (this.checked) {
-            this.value = 1;
-        } else {
-            this.value = 0;
-        }
-    });
-
     document.addEventListener('DOMContentLoaded', function() {
         // 1. อ้างอิงถึง element
         const statusCheckbox = document.getElementById('status');
