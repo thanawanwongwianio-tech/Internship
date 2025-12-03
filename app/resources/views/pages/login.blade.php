@@ -19,7 +19,7 @@
 <body class="bg-white flex flex-col h-screen overflow-hidden">
 
     <!-- Header Section -->
-    <header class="fixed top-0 w-full bg-yellow-400 px-6 h-16 flex justify-between items-center shadow-md z-50">
+    <header class="fixed top-0 w-full bg-yellow-400 px-6 h-20 flex justify-between items-center shadow-md z-50 flex-shrink-0">
         <div class="flex items-center gap-2">
             <!-- Logo ตรง Header -->
             <div class="h-10 w-10 flex items-center justify-center">

@@ -19,7 +19,7 @@
 <body class="h-screen overflow-hidden relative">
 
 <!-- Header Section -->
-    <header class="fixed top-0 w-full bg-yellow-400 px-6 h-16 flex justify-between items-center shadow-md z-50">
+    <header class="fixed top-0 w-full bg-yellow-400 px-6 h-20 flex justify-between items-center shadow-md z-50 flex-shrink-0">
         <div class="flex items-center gap-2">
             <!-- Logo ตรง Header -->
             <div class="h-10 w-10 flex items-center justify-center">
@@ -63,7 +63,7 @@
 
             <form action="#" method="POST" class="space-y-5">
                 @csrf
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5"> <!-- ทำให้กล่องนี้เป็นแบบ Grid จอมือถือ 1 column จอยาว(md) 2 column -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5"> <!-- ทำให้กล่องนี้เป็นแบบ Grid, จอมือถือ 1 column จอยาว(md) 2 column -->
                 <div>
                     <select id="prefix" name="prefix" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 block w-full p-2.5">
                         <option selected>เลือกคำนำหน้า</option>
@@ -157,10 +157,16 @@
                     </div>
                 </div>
     <!-- เดี๋ยวกลับมาลองใช้ปุ่มหลังทำ Backend กับ Database แล้ว -->
-                <div class="pt-2 text-center">
+                <!-- <div class="pt-2 text-center">
                     <button type="submit" class="w-48 text-gray-900 bg-yellow-300 hover:bg-yellow-400 focus:ring-4 focus:ring-yellow-100 font-bold rounded-lg text-lg px-5 py-2.5 shadow-md transition-all">
                         สมัครสมาชิก
                     </button>
+                </div> -->
+
+                <div class="pt-2 text-center">
+                    <a href="{{ route('home') }}" class="w-48 text-gray-900 bg-yellow-300 hover:bg-yellow-400 focus:ring-4 focus:ring-yellow-100 font-bold rounded-lg text-lg px-5 py-2.5 shadow-md transition-all">
+                        สมัครสมาชิก
+                    </a>
                 </div>
 
                 <div class="text-center pt-2">
