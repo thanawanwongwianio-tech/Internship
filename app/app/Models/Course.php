@@ -8,6 +8,7 @@ class Course extends Model
 {
     protected $table = 'Course';
     protected $primaryKey = 'course_id';
+    public $timestamps = false;
 
     protected $fillable = [
         'course_id',

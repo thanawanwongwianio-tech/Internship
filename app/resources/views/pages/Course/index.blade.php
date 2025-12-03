@@ -53,7 +53,7 @@
 
         </div>
         <div class="flex items-center justify-end gap-2">
-            <a href="{{ route('course.add') }}"
+            <a href="{{ route('course.create') }}"
                 class="text-blue-600 bg-white border border-blue-600 hover:bg-yellow-400 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center">
                 <svg class="w-6 h-6 text-blue-600" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7 7V5" />
@@ -128,20 +128,20 @@
                     </td>
                     <td class="text-right">
                         <div class="flex items-center gap-2">
-                            <button type="button"
+                            <a href="{{ route('course.edit', $course->course_id) }}" type="button"
                                 class="text-blue-600 hover:bg-yellow-400 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center">
                                 <svg class="w-6 h-6 text-blue-600" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m14.304 4.844 2.852 2.852M7 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4.5m2.409-9.91a2.017 2.017 0 0 1 0 2.853l-6.844 6.844L8 14l.713-3.565 6.844-6.844a2.015 2.015 0 0 1 2.852 0Z" />
                                 </svg>
                                 แก้ไข
-                            </button>
-                            <button type="button"
+                            </a>
+                            <a href="{{ route('course.delete', $course->course_id) }}" type="button"
                                 class="text-red-600 hover:bg-yellow-400 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center">
                                 <svg class="w-6 h-6 text-red-600" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z" />
                                 </svg>
                                 ลบ
-                            </button>
+                            </a>
                         </div>
                     </td>
                 </tr>

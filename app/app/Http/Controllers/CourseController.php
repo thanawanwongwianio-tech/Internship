@@ -12,7 +12,7 @@ class CourseController extends Controller
      */
     public function index()
     {
-        $courses = Course::all();
+        $courses = Course::where('deleted_at', null)->get();
         return view('pages.Course.index', compact('courses'));
     }
 
@@ -33,42 +33,51 @@ class CourseController extends Controller
             'course_name_th' => 'required|string|max:255',
             'course_name_en' => 'required|string|max:255',
             'description' => 'nullable|string',
-            'status' => 'boolean',
         ]);
+        $validated['status'] = $request->input('status') ? 1 : 0;
+        $validated['created_at'] = now();
 
         $course = Course::create($validated);
-        return redirect()->route('page.course')->with('success', 'Course created successfully');
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
+        return redirect()->route('course')->with('success', 'Course created successfully');
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(int $id)
     {
-        //
+        $course = Course::findOrFail($id);
+        echo "<script>";
+        echo "console.log(" . json_encode($course) . ");";
+        echo "</script>";
+        return view('pages.Course.form', ['course' => $course]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, int $id)
     {
-        //
+        $validated = $request->validate([
+            'course_name_th' => 'required|string|max:255',
+            'course_name_en' => 'required|string|max:255',
+            'description' => 'nullable|string',
+        ]);
+        $validated['status'] = $request->input('status') ? 1 : 0;
+
+        $course = Course::findOrFail($id);
+        $course->update($validated);
+        return redirect()->route('course')->with('success', 'Course updated successfully');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function delete(int $id)
     {
-        //
+        $course = Course::findOrFail($id);
+        $course['deleted_at'] = now();
+        $course->save();
+        return redirect()->route('course')->with('success', 'Course deleted successfully');
     }
 }
