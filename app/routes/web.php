@@ -34,7 +34,7 @@ Route::prefix('course')->group(function () {
 });
 
 Route::get('/course_session', function () {
-    return view('pages.course_session');
+    return view('pages.Course_Session.course_session');
 })->name('course_session');
 
 Route::get('/historyenrollment', function () {
