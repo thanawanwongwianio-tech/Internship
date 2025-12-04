@@ -12,7 +12,8 @@ class CourseController extends Controller
      */
     public function index()
     {
-        $courses = Course::where('deleted_at', null)->get();
+        $courses = Course::where('deleted_at', null)->paginate(10);
+
         return view('pages.Course.index', compact('courses'));
     }
 

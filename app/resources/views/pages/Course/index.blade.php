@@ -111,7 +111,7 @@
                 @foreach ($courses as $course)
                 <tr class="bg-neutral-primary-soft border-b border-default hover:bg-gray-50">
                     <th scope="row" class="px-6 py-4 font-medium text-heading whitespace-nowrap">
-                        {{ $loop->iteration }}
+                        {{ $courses->firstItem() + $loop->index }}
                     </th>
                     <td class="px-6 py-4">
                         {{ $course->course_name_th }}
@@ -152,6 +152,17 @@
                 @endforeach
             </tbody>
         </table>
+        <nav class="flex items-center flex-column flex-wrap md:flex-row justify-between p-4" aria-label="Table navigation">
+            <!-- <span class="text-sm font-normal text-body mb-4 md:mb-0 block w-full md:inline md:w-auto">
+                กำลังแสดงผล
+                <span class="font-semibold text-heading">{{ $courses->firstItem() }}</span>
+                -
+                <span class="font-semibold text-heading">{{ $courses->lastItem() }}</span>
+                จาก
+                <span class="font-semibold text-heading">{{ $courses->total() }}</span>
+            </span> -->
+            {{ $courses->links('pagination::tailwind') }}
+        </nav>
     </div>
 </div>
 @endsection
