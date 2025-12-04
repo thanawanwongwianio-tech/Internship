@@ -37,8 +37,8 @@
             </div>
             <div class="mb-6">
                 <label for="description" class="block mb-2 text-sm font-medium text-gray-900">รายละเอียดหลักสูตรอบรม (ภาษาไทย)</label>
-                <textarea id="description" name="description" placeholder="กรอกรายละเอียดหลักสูตรอบรม" value="{{ old('description', $course->description ?? '') }}"
-                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5"></textarea>
+                <textarea id="description" name="description" placeholder="กรอกรายละเอียดหลักสูตรอบรม"
+                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">{{ old('description', $course->description ?? '') }}</textarea>
             </div>
             <div class="mb-6">
                 @php
@@ -52,7 +52,8 @@
                 // *Note: ถ้าเป็น mode edit เราควรใช้ค่าจาก model ในการกำหนดสถานะ 'checked' เท่านั้น*
                 @endphp
                 <label for="status" class="inline-flex items-center me-5 cursor-pointer">
-                    <input type="checkbox" value="{{ $statusChecked }}" id="status" name="status" class="sr-only peer" {{ $statusChecked ? 'checked' : '' }}>
+                    <input type="hidden" name="status" value="0">
+                    <input type="checkbox" value="1" id="status" name="status" class="sr-only peer" {{ $statusChecked ? 'checked' : '' }}>
                     <div class="relative w-9 h-5 bg-neutral-quaternary rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600 dark:peer-checked:bg-green-600"></div>
                     <span id="status-text" class="select-none ms-3 text-sm font-medium text-heading">เปิดใช้งาน</span>
                 </label>
