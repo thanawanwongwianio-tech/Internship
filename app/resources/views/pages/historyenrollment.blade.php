@@ -23,6 +23,150 @@
         </div>
     </div>
 
+    <div class="px-4 py-4">
+
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 
+        <div class="relative overflow-x-auto shadow-sm rounded-lg border border-gray-200">
+            <table class="w-full text-sm text-left text-gray-800">
+                {{-- ส่วนหัวตาราง --}}
+                <thead class="text-sm text-body bg-yellow-300 border-b border-default-medium">
+                    <tr>
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center w-12">
+                            <div class="flex items-center justify-center">
+                                ลำดับ
+                                <a href="#">
+                                    <svg class="w-4 h-4 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                        width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </th>
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center min-w-[200px]">
+                            <div class="flex items-center justify-center">
+                                ชื่อหลักสูตรอบรม
+                                <a href="#">
+                                    <svg class="w-4 h-4 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                        width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </th>
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
+                            <div class="flex items-center justify-center">
+                                วันที่เริ่ม
+                                <a href="#">
+                                    <svg class="w-4 h-4 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                        width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </th>
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
+                            <div class="flex items-center justify-center">
+                                วันที่สิ้นสุด
+                                <a href="#">
+                                    <svg class="w-4 h-4 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                        width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </th>
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
+                            <div class="flex items-center justify-center">
+                                ผลการอบรม
+                                <a href="#">
+                                    <svg class="w-4 h-4 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                        width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </th>
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center">
+                            จัดการ
+                        </th>
+                    </tr>
+                </thead>
+                {{-- ส่วนเนื้อหาตาราง --}}
+                <tbody>
+                    <tr class="bg-white hover:bg-gray-50">
+                        <td class="px-6 py-4 text-center font-medium">1</td>
+                        <td class="px-6 py-4">
+                            เจาะลึก 5 ทักษะสำคัญในยุค AI
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            13 ตุลาคม 2568<br>
+                            <span class="text-gray-500">13.00 น.</span>
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            13 ตุลาคม 2568<br>
+                            <span class="text-gray-500">16.00 น.</span>
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            ผ่าน
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            <div class="flex items-center justify-center gap-6">
+                                <!-- ประเมิน -->
+                                <button data-modal-target="ratecourse-dg" data-modal-toggle="ratecourse-dg"
+                                    title="ประเมิน" aria-label="ประเมิน"
+                                    class="flex flex-col items-center text-gray-600 hover:text-gray-900">
+                                    <span
+                                        class="w-9 h-9 rounded-full bg-white hover:bg-gray-100 flex items-center justify-center shadow-sm">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M11 5h6M4 7v12a2 2 0 002 2h12a2 2 0 002-2V7M7 7l10 0M9 11l6 0M9 15l6 0" />
+                                        </svg>
+                                    </span>
+                                    <span class="text-xs mt-1">ประเมิน</span>
+                                </button>
+
+                                <!-- วุฒิบัตร / ดาวน์โหลด -->
+                                <button data-modal-target="certificate-dg" data-modal-toggle="certificate-dg"
+                                    title="วุฒิบัตร" aria-label="วุฒิบัตร"
+                                    class="flex flex-col items-center text-green-600 hover:text-green-800">
+                                    <span
+                                        class="w-9 h-9 rounded-full bg-white hover:bg-gray-100 flex items-center justify-center shadow-sm">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M12 8v8m0 0l3-3m-3 3l-3-3M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                    </span>
+                                    <span class="text-xs mt-1">วุฒิบัตร</span>
+                                </button>
+
+                                <!-- ดูเพิ่มเติม -->
+                                <button data-modal-target="detailcourse-dg" data-modal-toggle="detailcourse-dg"
+                                    title="ดูเพิ่มเติม" aria-label="ดูเพิ่มเติม"
+                                    class="flex flex-col items-center text-blue-600 hover:text-blue-800">
+                                    <span
+                                        class="w-9 h-9 rounded-full bg-white hover:bg-gray-100 flex items-center justify-center shadow-sm">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                        </svg>
+                                    </span>
+                                    <span class="text-xs mt-1">ดูเพิ่มเติม</span>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+
+
+                </tbody>
+            </table>
+        </div>
+    </div>
 @endsection

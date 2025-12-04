@@ -32,45 +32,69 @@
         <div class="relative overflow-x-auto shadow-sm rounded-lg border border-gray-200">
             <table class="w-full text-sm text-left text-gray-800">
                 {{-- ส่วนหัวตาราง --}}
-                <thead class="text-sm font-bold text-gray-900 bg-yellow-300 border-b border-yellow-400">
+                <thead class="text-sm text-body bg-yellow-300 border-b border-default-medium">
                     <tr>
-                        <th scope="col" class="px-6 py-4 text-center w-[80px]">
-                            ลำดับ
-                        </th>
-                        <th scope="col" class="px-6 py-4 text-center">
-                            <div class="flex items-center justify-center gap-1 cursor-pointer">
-                                ชื่อหลักสูตร
-                                <svg class="w-3 h-3 text-gray-700" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor" viewBox="0 0 24 24">
-                                    <path
-                                        d="M8.574 11.024h6.852a2.075 2.075 0 0 0 1.847-1.086 1.9 1.9 0 0 0-.11-1.986L13.736 2.9a2.122 2.122 0 0 0-3.472 0L6.837 7.952a1.9 1.9 0 0 0-.11 1.986 2.074 2.074 0 0 0 1.847 1.086Zm6.852 1.952H8.574a2.072 2.072 0 0 0-1.847 1.087 1.9 1.9 0 0 0 .11 1.985l3.426 5.05a2.123 2.123 0 0 0 3.472 0l3.427-5.05a1.9 1.9 0 0 0 .11-1.985 2.074 2.074 0 0 0-1.849-1.087Z" />
-                                </svg>
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center w-12">
+                            <div class="flex items-center justify-center">
+                                ลำดับ
+                                <a href="#">
+                                    <svg class="w-4 h-4 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                        width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                    </svg>
+                                </a>
                             </div>
                         </th>
-                        <th scope="col" class="px-6 py-4 text-center">
-                            <div class="flex items-center justify-center gap-1 cursor-pointer">
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center min-w-[200px]">
+                            <div class="flex items-center justify-center">
+                                ชื่อหลักสูตรอบรม
+                                <a href="#">
+                                    <svg class="w-4 h-4 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                        width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </th>
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
+                            <div class="flex items-center justify-center">
                                 วันที่ลงทะเบียน
-                                <svg class="w-3 h-3 text-gray-700" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor" viewBox="0 0 24 24">
-                                    <path
-                                        d="M8.574 11.024h6.852a2.075 2.075 0 0 0 1.847-1.086 1.9 1.9 0 0 0-.11-1.986L13.736 2.9a2.122 2.122 0 0 0-3.472 0L6.837 7.952a1.9 1.9 0 0 0-.11 1.986 2.074 2.074 0 0 0 1.847 1.086Zm6.852 1.952H8.574a2.072 2.072 0 0 0-1.847 1.087 1.9 1.9 0 0 0 .11 1.985l3.426 5.05a2.123 2.123 0 0 0 3.472 0l3.427-5.05a1.9 1.9 0 0 0 .11-1.985 2.074 2.074 0 0 0-1.849-1.087Z" />
-                                </svg>
+                                <a href="#">
+                                    <svg class="w-4 h-4 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                        width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                    </svg>
+                                </a>
                             </div>
                         </th>
-                        <th scope="col" class="px-6 py-4 text-center">
-                            <div class="flex items-center justify-center gap-1 cursor-pointer">
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
+                            <div class="flex items-center justify-center">
                                 จำนวนที่นั่ง/เหลือ
-                                <svg class="w-3 h-3 text-gray-700" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor" viewBox="0 0 24 24">
-                                    <path
-                                        d="M8.574 11.024h6.852a2.075 2.075 0 0 0 1.847-1.086 1.9 1.9 0 0 0-.11-1.986L13.736 2.9a2.122 2.122 0 0 0-3.472 0L6.837 7.952a1.9 1.9 0 0 0-.11 1.986 2.074 2.074 0 0 0 1.847 1.086Zm6.852 1.952H8.574a2.072 2.072 0 0 0-1.847 1.087 1.9 1.9 0 0 0 .11 1.985l3.426 5.05a2.123 2.123 0 0 0 3.472 0l3.427-5.05a1.9 1.9 0 0 0 .11-1.985 2.074 2.074 0 0 0-1.849-1.087Z" />
-                                </svg>
+                                <a href="#">
+                                    <svg class="w-4 h-4 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                        width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                    </svg>
+                                </a>
                             </div>
                         </th>
-                        <th scope="col" class="px-6 py-4 text-center w-[150px]">
-                            ผลการยืนยัน
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
+                            <div class="flex items-center justify-center">
+                                ผลการยืนยัน
+                                <a href="#">
+                                    <svg class="w-4 h-4 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                        width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                    </svg>
+                                </a>
+                            </div>
                         </th>
-                        <th scope="col" class="px-6 py-4 text-center w-[200px]">
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center">
                             จัดการ
                         </th>
                     </tr>
