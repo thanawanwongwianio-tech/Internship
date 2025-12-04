@@ -55,3 +55,7 @@ Route::get('/location', function () {
 Route::get('/user_manage', function () {
     return view('pages.User_Management.user_manage');
 })->name('user_manage');
+
+Route::get('/user_manage/add', function () {
+    return view('pages.User_Management.add_user');
+})->name('add_user');

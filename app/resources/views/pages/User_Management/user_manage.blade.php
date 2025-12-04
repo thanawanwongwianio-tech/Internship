@@ -189,6 +189,29 @@
                         </div>
                     </td>
                 </tr>
+
+                 <!-- แถว 5 -->
+                <tr class="bg-white border-b hover:bg-gray-50">
+                    <th scope="row" class="px-4 py-4 font-medium text-gray-900 text-center">4</th>
+                    <td class="px-4 py-4 font-medium text-gray-900">มานะ เก่งกาจ</td>
+                    <td class="px-4 py-4 text-gray-600">manakeng@gmail.com</td>
+                    <td class="px-4 py-4 text-center">-</td>
+                    <td class="px-4 py-4 text-center">บุคลากรภายนอก</td>
+                    <td class="px-4 py-4 text-center">User</td>
+                    <td class="px-4 py-4 text-center">
+                        <div class="flex items-center justify-center gap-3 text-sm whitespace-nowrap">
+                            <a href="#" class="text-blue-600 hover:underline flex items-center gap-1">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                ดูเพิ่มเติม
+                            </a>
+                            <span class="text-gray-300">|</span>
+                            <a href="#" class="text-red-600 hover:underline flex items-center gap-1">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                ลบ
+                            </a>
+                        </div>
+                    </td>
+                </tr>
             </tbody>
         </table>
     </div>
