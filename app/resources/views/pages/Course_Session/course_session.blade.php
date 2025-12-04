@@ -64,9 +64,9 @@
         </div>
     </div>
 </div>
-
+<!-- ตาราง -->
 <div class="px-4 pb-8">
-    <div class="relative bg-neutral-primary-soft shadow-xs rounded-base border border-default">
+    <div class="relative bg-neutral-primary-soft shadow-xs rounded-lg border border-gray-200">
         <table class="w-full text-sm text-left rtl:text-right text-body">
             <thead class="text-sm text-body bg-yellow-300 border-b border-default-medium">
                 <tr>
