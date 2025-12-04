@@ -31,7 +31,7 @@
         </div>
 
         <div class="flex items-center justify-end gap-2">
-            <a href="#"
+            <a href="{{ route('add_user') }}"
                 class="text-blue-600 bg-white border border-blue-600 hover:bg-blue-400 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center">
                 <svg class="w-6 h-6 text-blue-600 mr-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7 7V5" />
