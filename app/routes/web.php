@@ -44,7 +44,6 @@ Route::get('/course_session/add', function () {
     return view('pages.Course_Session.add');
 })->name('add_course_session');
 
-
 Route::get('/historyenrollment', function () {
     return view('pages.historyenrollment');
 })->name('historyenrollment');
@@ -52,3 +51,7 @@ Route::get('/historyenrollment', function () {
 Route::get('/location', function () {
     return view('pages.Location.location');
 })->name('location');
+
+Route::get('/user_manage', function () {
+    return view('pages.User_Management.user_manage');
+})->name('user_manage');

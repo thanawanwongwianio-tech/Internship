@@ -16,7 +16,7 @@
         <div class="border-b px-1 -mt-3 mb-4 flex justify-between items-end">
             <div class="text-xl font-semibold text-gray-800">เพิ่มรอบการอบรม</div>
         </div>
-        
+<!-- ส่วนกรอกข้อมูล -->
         <div class="bg-white rounded-b-lg shadow overflow-hidden pb-6">
             
             <form action="#" method="POST">

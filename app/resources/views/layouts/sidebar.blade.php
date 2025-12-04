@@ -65,7 +65,7 @@
                 </button>
                 <ul id="dropdown-example" class="hidden py-2 space-y-2">
                     <li>
-                        <a href="#"
+                        <a href="{{ route('user_manage') }}"
                             class="pl-10 flex items-center px-2 py-1.5 text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group">ข้อมูลผู้ใช้งานและสิทธิ์การใช้งาน</a>
                     </li>
                     <li>
