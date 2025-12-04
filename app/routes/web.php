@@ -4,11 +4,11 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CourseController;
 
 Route::get('/', function () {
-    return view('pages.home');
+    return view('pages.Homepage.home');
 })->name('home');
 
 Route::get('/calendar', function () {
-    return view('pages.calendar');
+    return view('pages.Homepage.calendar');
 })->name('calendar');
 
 Route::get('/login', function () {
@@ -16,7 +16,7 @@ Route::get('/login', function () {
 })->name('login');
 
 Route::get('/detailcourse', function () {
-    return view('pages.detailcourse');
+    return view('pages.Homepage.detailcourse');
 })->name('detailcourse');
 
 Route::get('/register', function () {
