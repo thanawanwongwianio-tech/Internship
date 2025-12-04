@@ -1,0 +1,150 @@
+@extends('layouts.main')
+@section('content')
+    <div id="content-header" class="bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 flex-shrink-0 mt-4">
+        <div class="text-md font-medium text-white">
+            <span class="text-gray-400">การจัดการ / </span>
+            <a href="{{ route('course_session') }}" class="text-white">สถานที่</a>
+        </div>
+    </div>
+
+    <div class="p-4">
+        <h2 class="text-gray-800 text-lg font-bold hidden md:block">ประเภทการอบรม</h2>
+    </div>
+
+    <div class="px-4 mb-6 bg-gray-100 rounded-lg">
+        <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
+            <div class="flex flex-col w-full gap-4 md:flex-row md:w-auto flex-1">
+                <div class="relative w-full md:w-96">
+                    <input type="text"
+                        class="bg-white border border-gray-400 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-4 p-2.5"
+                        placeholder="ค้นหาสถานที่อบรม">
+                    <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                        <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-2">
+                <a href="#"
+                    class="text-blue-600 bg-white border border-blue-600 hover:bg-yellow-400 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center">
+                    <svg class="w-6 h-6 text-blue-600 mr-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                        width="24" height="24" fill="none" viewBox="0 0 24 24">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M5 12h14m-7 7V5" />
+                    </svg>
+                    เพิ่มสถานที่อบรม
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="px-4 pb-8">
+        <div class="relative bg-neutral-primary-soft shadow-xs rounded-base border border-default">
+            <table class="w-full text-sm text-left rtl:text-right text-body">
+                <thead class="text-sm text-body bg-yellow-300 border-b border-default-medium">
+                    <tr>
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center w-12">
+                            <div class="flex items-center justify-center">
+                                ลำดับ
+                                <a href="#">
+                                    <svg class="w-4 h-4 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                        width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </th>
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center min-w-[200px]">
+                            <div class="flex items-center justify-center">
+                                ประเภท/สถานที่
+                                <a href="#">
+                                    <svg class="w-4 h-4 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                        width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </th>
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
+                            <div class="flex items-center justify-center">
+                                ชื่อห้อง
+                                <a href="#">
+                                    <svg class="w-4 h-4 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                        width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </th>
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
+                            <div class="flex items-center justify-center">
+                                ชั้น
+                                <a href="#">
+                                    <svg class="w-4 h-4 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                        width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </th>
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
+                            <div class="flex items-center justify-center">
+                                ตารางการใช้ห้อง
+                            </div>
+                        </th>
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center">
+                            จัดการ
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr class="bg-white hover:bg-gray-50">
+                        <td class="px-6 py-4 text-center font-medium">1</td>
+                        <td class="px-6 py-4 text-center">
+                            ออนไลน์
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            BUU LMS
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            -
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            -
+                        </td>
+
+                        <td class="items-center px-6 py-4">
+                            <div class="flex items-center justify-center gap-2">
+                                <label class="inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" value="" class="sr-only peer">
+                                    <div
+                                        class="relative w-9 h-5 bg-neutral-quaternary rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600">
+                                    </div>
+                                </label>
+                                <button type="button"
+                                    class="text-red-600 hover:bg-yellow-400 font-medium rounded-lg text-sm p-2 text-center inline-flex items-center">
+                                    <svg class="w-6 h-6 text-red-600" aria-hidden="true"
+                                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
+                                        viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2"
+                                            d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+@endsection
