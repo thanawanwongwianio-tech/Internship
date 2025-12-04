@@ -1,5 +1,25 @@
 @extends('layouts.main')
 
+@php
+// Helper function สำหรับสร้าง URL ลิงก์ Sort
+function sortableUrl($column, $currentSortColumn, $currentSortDirection) {
+// หากคลิกคอลัมน์เดิม ให้สลับทิศทาง (asc/desc)
+if ($column === $currentSortColumn) {
+$direction = ($currentSortDirection === 'asc') ? 'desc' : 'asc';
+} else {
+// หากคลิกคอลัมน์ใหม่ ให้เริ่มต้นด้วย 'asc'
+$direction = 'asc';
+}
+
+// ใช้ request()->except('page') เพื่อไม่ส่งค่า page กลับไปในการ Sort ครั้งแรก
+// และใช้ request()->query() เพื่อรักษา Query Parameter อื่นๆ (เช่น search, filter)
+return request()->fullUrlWithQuery(array_merge(
+request()->except(['page', 'sort', 'direction']),
+['sort' => $column, 'direction' => $direction]
+));
+}
+@endphp
+
 @section('content')
 <div id="content-header"
     class="bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 flex-shrink-0 mt-4">
@@ -72,9 +92,14 @@
                     <th scope="col" class="px-6 py-3 font-medium text-heading">
                         <div class="flex items-center">
                             ลำดับ
-                            <a href="#">
+                            <a href="{{ sortableUrl('course_id', $sortColumn, $sortDirection) }}">
                                 <svg class="w-4 h-4 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                    {{-- สัญลักษณ์ Sort: แสดงลูกศรตามทิศทางปัจจุบัน --}}
+                                    @if ($sortColumn == 'course_id' && $sortDirection == 'asc')
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 15l4 4 4-4m0-6-4-4-4 4" />
+                                    @else
                                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                    @endif
                                 </svg>
                             </a>
                         </div>
@@ -82,9 +107,14 @@
                     <th scope="col" class="px-6 py-3 font-medium text-heading">
                         <div class="flex items-center">
                             ชื่อหลักสูตร (ภาษาไทย)
-                            <a href="#">
+                            <a href="{{ sortableUrl('course_name_th', $sortColumn, $sortDirection) }}">
                                 <svg class="w-4 h-4 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                    {{-- สัญลักษณ์ Sort: แสดงลูกศรตามทิศทางปัจจุบัน --}}
+                                    @if ($sortColumn == 'course_name_th' && $sortDirection == 'asc')
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 15l4 4 4-4m0-6-4-4-4 4" />
+                                    @else
                                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                    @endif
                                 </svg>
                             </a>
                         </div>
@@ -92,9 +122,14 @@
                     <th scope="col" class="px-6 py-3 font-medium text-heading">
                         <div class="flex items-center">
                             ชื่อหลักสูตร (ภาษาอังกฤษ)
-                            <a href="#">
+                            <a href="{{ sortableUrl('course_name_en', $sortColumn, $sortDirection) }}">
                                 <svg class="w-4 h-4 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                    {{-- สัญลักษณ์ Sort: แสดงลูกศรตามทิศทางปัจจุบัน --}}
+                                    @if ($sortColumn == 'course_name_en' && $sortDirection == 'asc')
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 15l4 4 4-4m0-6-4-4-4 4" />
+                                    @else
                                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                    @endif
                                 </svg>
                             </a>
                         </div>

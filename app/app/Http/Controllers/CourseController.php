@@ -10,11 +10,23 @@ class CourseController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $courses = Course::where('deleted_at', null)->paginate(10);
+        $sortColumn = $request->get('sort', 'course_id');
+        $sortDirection = $request->get('direction', 'asc');
 
-        return view('pages.Course.index', compact('courses'));
+        $allowedColumns = ['course_id', 'course_name_th', 'course_name_en', 'status'];
+        if (!in_array($sortColumn, $allowedColumns)) {
+            $sortColumn = 'course_id';
+        }
+
+        if (!in_array($sortDirection, ['asc', 'desc'])) {
+            $sortDirection = 'asc';
+        }
+
+        $courses = Course::where('deleted_at', null)->orderBy($sortColumn, $sortDirection)->paginate(10);
+
+        return view('pages.Course.index', compact('courses', 'sortColumn', 'sortDirection'));
     }
 
     /**
