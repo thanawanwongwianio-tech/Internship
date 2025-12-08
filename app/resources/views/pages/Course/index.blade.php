@@ -188,14 +188,14 @@ request()->except(['page', 'sort', 'direction']),
             </tbody>
         </table>
         <nav class="flex items-center flex-column flex-wrap md:flex-row justify-between p-4" aria-label="Table navigation">
-            <!-- <span class="text-sm font-normal text-body mb-4 md:mb-0 block w-full md:inline md:w-auto">
+            <span class="text-sm font-normal text-body mb-4 md:mb-0 block w-full md:inline md:w-auto">
                 กำลังแสดงผล
                 <span class="font-semibold text-heading">{{ $courses->firstItem() }}</span>
                 -
                 <span class="font-semibold text-heading">{{ $courses->lastItem() }}</span>
                 จาก
                 <span class="font-semibold text-heading">{{ $courses->total() }}</span>
-            </span> -->
+            </span>
             {{ $courses->links('pagination::tailwind') }}
         </nav>
     </div>
