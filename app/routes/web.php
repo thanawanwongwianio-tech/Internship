@@ -33,7 +33,7 @@ Route::prefix('course')->group(function () {
     Route::post('/store', [CourseController::class, 'store'])->name('course.store');
     Route::get('/edit/{id}', [CourseController::class, 'edit'])->name('course.edit');
     Route::put('/update/{id}', [CourseController::class, 'update'])->name('course.update');
-    Route::delete('/delete/{id}', [CourseController::class, 'delete'])->name('course.delete');
+    Route::delete('/delete/{id}', [CourseController::class, 'destroy'])->name('course.delete');
 });
 
 Route::get('/course_session', function () {
