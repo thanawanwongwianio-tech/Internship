@@ -90,10 +90,14 @@
                     </div>
 
                     <div class="flex justify-center gap-4 pt-4 w-full">
-                        <button type="submit" 
+                        <!-- <button type="submit" 
                             class="text-gray-900 bg-blue-400 font-bold rounded-lg text-lg px-8 py-2 text-center shadow-md transition-all">
                             บันทึก
-                        </button>
+                        </button> -->
+                        <a href="{{ route('add_info_user') }}" 
+                            class="text-gray-900 bg-blue-400 font-bold rounded-lg text-lg px-8 py-2 text-center shadow-md transition-all">
+                            บันทึก
+                        </a> 
                         
                         <a href="{{ route('user_manage') }}" 
                             class="text-gray-600 bg-red-400 font-bold rounded-lg text-lg px-8 py-2 text-center shadow-md transition-all">

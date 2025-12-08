@@ -86,7 +86,7 @@ class CourseController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function delete(int $id)
+    public function destroy(int $id)
     {
         $course = Course::findOrFail($id);
         $course['deleted_at'] = now();
