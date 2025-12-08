@@ -59,3 +59,7 @@ Route::get('/user_manage', function () {
 Route::get('/user_manage/add', function () {
     return view('pages.User_Management.add_user');
 })->name('add_user');
+
+Route::get('/user_manage/add_info', function () {
+    return view('pages.User_Management.add_info_user');
+})->name('add_info_user');
