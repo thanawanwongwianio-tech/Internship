@@ -10,27 +10,22 @@
     </div>
 </div>
 
-<div class="mt-20 px-4 lg:px-6 pb-2 h-[calc(100vh-120px)] flex flex-col">
-    
-    <div class="mb-2 shrink-0">
-        <h2 class="text-xl font-bold text-gray-800">เพิ่มข้อมูลส่วนตัว</h2>
-    </div>
+<div class="mt-20 px-4 lg:px-6 space-y-0.5">
 
     <div class="flex items-end pl-1 relative z-10 space-x-1 shrink-0">
-        <a href="{{ route('add_user') }}" class="flex items-center gap-2 bg-gray-300 hover:bg-gray-200 text-gray-600 text-sm font-medium px-6 py-2 rounded-t-lg shadow-inner border-t border-l border-r border-gray-300 transition-colors">
+        <a href="{{ route('add_user') }}" class="flex items-center gap-2 bg-gray-300 hover:bg-gray-200 text-gray-600 text-sm font-medium px-6 py-3 rounded-t-lg shadow-inner border-t border-l border-r border-gray-300 transition-colors">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
             ข้อมูลผู้ใช้งาน
         </a>
 
-        <div class="flex items-center gap-2 bg-white text-yellow-600 text-sm font-bold px-6 py-2 rounded-t-lg shadow-sm border-t border-l border-r border-gray-200 relative -mb-px z-20 cursor-default">
+        <div class="flex items-center gap-2 bg-white text-yellow-600 text-sm font-bold px-6 py-3 rounded-t-lg shadow-sm border-t border-l border-r border-gray-200 relative -mb-px z-20 cursor-default">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"></path></svg>
             ข้อมูลส่วนตัว
         </div>
     </div>
 
-    <div class="bg-gray-200 p-4 rounded-b-lg rounded-tr-lg shadow-md relative z-0 flex-1 flex flex-col overflow-hidden">
         
-        <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-200 h-full overflow-y-auto">
+        <div class="bg-white shadow-sm p-8 border border-gray-200 relative">
             <form action="#" method="POST" class="h-full flex flex-col">
                 @csrf
                 
@@ -112,14 +107,14 @@
                                         <select id="status" name="status" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 block w-full p-2">
                                             <option selected disabled>เลือกสถานะ</option>
                                             <option value="student">นิสิต</option>
-                                            <option value="staff">บุคลากร</option>
+                                            <option value="staff">บุคลากรภายใน</option>
                                             <option value="outsider">บุคคลภายนอก</option>
                                         </select>
                                     </div>
                                 </div>
                                 <div class="flex-1 flex flex-col md:flex-row border-t md:border-t-0 md:border-l border-gray-200">
                                     <div class="w-full md:w-[180px] bg-gray-50 p-2 flex items-center justify-start border-r border-gray-200">
-                                        <label for="faculty" class="font-bold text-gray-600 text-sm pl-2">คณะ/หน่วยงาน :</label>
+                                        <label for="faculty" class="font-bold text-gray-600 text-xs pl-2">คณะ/หน่วยงาน :<br><span class="font-normal text-[10px]">(สำหรับนิสิต/บุคลากร)</span></label>
                                     </div>
                                     <div class="flex-1 p-2 bg-white flex items-center justify-start">
                                         <input type="text" id="faculty" name="faculty" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 block w-full p-2" placeholder="ระบุคณะหรือหน่วยงาน">
@@ -130,7 +125,7 @@
                             <div class="flex flex-col md:flex-row">
                                 <div class="flex-1 flex flex-col md:flex-row">
                                     <div class="w-full md:w-[180px] bg-gray-50 p-2 flex items-center justify-start border-r border-gray-200">
-                                        <label for="major" class="font-bold text-gray-600 text-sm pl-2">หลักสูตร/สาขา :</label>
+                                        <label for="major" class="font-bold text-gray-600 text-xs pl-2">หลักสูตร/สาขา :<br><span class="font-normal text-[10px]">(สำหรับนิสิต/บุคลากร)</span></label>
                                     </div>
                                     <div class="flex-1 p-2 bg-white flex items-center justify-start">
                                         <input type="text" id="major" name="major" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 block w-full p-2" placeholder="ระบุหลักสูตร/สาขา">
@@ -138,7 +133,7 @@
                                 </div>
                                 <div class="flex-1 flex flex-col md:flex-row border-t md:border-t-0 md:border-l border-gray-200">
                                     <div class="w-full md:w-[180px] bg-gray-50 p-2 flex items-center justify-start border-r border-gray-200">
-                                        <label for="organization" class="font-bold text-gray-600 text-sm pl-2">ชื่อองค์กร/หน่วยงาน/สถาบัน :</label>
+                                        <label for="organization" class="font-bold text-gray-600 text-xs pl-2">ชื่อองค์กร/หน่วยงาน :<br><span class="font-normal text-[10px]">(สำหรับบุคคลภายนอก)</span></label>
                                     </div>
                                     <div class="flex-1 p-2 bg-white flex items-center justify-start">
                                         <input type="text" id="organization" name="organization" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 block w-full p-2" placeholder="ระบุชื่อองค์กร (สำหรับบุคคลภายนอก)">

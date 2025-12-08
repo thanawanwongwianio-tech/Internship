@@ -65,7 +65,10 @@ Route::get('/user_manage/add', function () {
     return view('pages.User_Management.add_user');
 })->name('add_user');
 
-
 Route::get('/user_manage/add_info', function () {
     return view('pages.User_Management.add_info_user');
 })->name('add_info_user');
+
+Route::get('/user_manage/add_info', function () {
+    return view('components.User_Management.delete_user_modal');
+})->name('delete_user_modal');
