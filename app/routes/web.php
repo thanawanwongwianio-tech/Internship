@@ -48,9 +48,14 @@ Route::get('/historyenrollment', function () {
     return view('pages.historyenrollment');
 })->name('historyenrollment');
 
-Route::get('/location', function () {
-    return view('pages.Location.location');
-})->name('location');
+Route::prefix('location')->group(function () {
+    Route::get('/', [LocationController::class, 'index'])->name('location');
+    Route::get('/create', [LocationController::class, 'create'])->name('location.create');
+    // Route::post('/store', [LocationController::class, 'store'])->name('location.store');
+    Route::get('/edit/{id}', [LocationController::class, 'edit'])->name('location.edit');
+    Route::put('/update/{id}', [LocationController::class, 'update'])->name('location.update');
+    Route::delete('/delete/{id}', [LocationController::class, 'delete'])->name('location.delete');
+});
 
 Route::get('/user_manage', function () {
     return view('pages.User_Management.user_manage');
