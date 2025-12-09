@@ -10,7 +10,7 @@
 </div>
 
 <div class="p-4">
-    <h2 class="text-gray-800 text-lg font-bold hidden md:block">จัดการรอบการอบรม</h2>
+    <h2 class="text-gray-800 text-lg font-bold hidden md:block">จัดการข้อมูลผู้ใช้งานและสิทธิ์การใช้งาน</h2>
 </div>
 <!-- ช่องค้นหา -->
 <div class="px-4 mb-6 bg-gray-100 rounded-lg">
