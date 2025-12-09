@@ -5,7 +5,7 @@
     class="fixed top-16 left-4 lg:left-64 right-0 z-30 bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 mt-4">
     <div class="text-md font-medium text-white">
         <span class="text-gray-400">การจัดการ / </span>
-        <a href="{{ route('user_manage') }}" class="text-gray-400 hover:text-white transition">ข้อมูลและสิทธิ์ผู้ใช้งาน / </a>
+        <a href="{{ route('user_manage') }}" class="text-gray-400 hover:text-white transition">ข้อมูลผู้ใช้งานและสิทธิ์การใช้งาน / </a>
         <span class="text-white">เพิ่มข้อมูลผู้ใช้งาน</span>
     </div>
 </div>
