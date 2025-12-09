@@ -7,14 +7,6 @@ use App\Models\Location;
 
 class LocationController extends Controller
 {
-//    public function Index()
-//     {
-//         // ดึงข้อมูลสถานที่ทั้งหมด (เปลี่ยนเป็น paginate() ถ้าต้องการ)
-//         $locations = Location::orderBy('location_id')->get();
-
-//         return view('pages.Location.location', compact('locations'));
-//     }
-
     public function index(Request $request)
     {
         $sortColumn = $request->get('sort', 'location_id');
@@ -32,5 +24,40 @@ class LocationController extends Controller
         $locations = Location::where('deleted_at', null)->orderBy($sortColumn, $sortDirection)->paginate(10);
 
         return view('pages.Location.location', compact('locations', 'sortColumn', 'sortDirection'));
+    }
+        // ✅ Store
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'location_type' => 'required|string|max:50',
+            'room_name'     => 'required|string|max:255',
+            'floor'         => 'nullable|string|max:50',
+            'is_active'     => 'nullable|boolean'
+        ]);
+
+        // Checkbox (ไม่มี = inactive)
+        $validated['is_active'] = $request->has('is_active') ? 1 : 0;
+
+        Location::create($validated);
+
+        return redirect()->back()->with('success', 'เพิ่มสถานที่เรียบร้อย');
+    }
+
+    // ✅ Update
+    public function update(Request $request, $id)
+    {
+        $validated = $request->validate([
+            'location_type' => 'required|string|max:50',
+            'room_name'     => 'required|string|max:255',
+            'floor'         => 'nullable|string|max:50',
+            'is_active'     => 'nullable|boolean'
+        ]);
+
+        $validated['is_active'] = $request->has('is_active') ? 1 : 0;
+
+        $loc = Location::findOrFail($id);
+        $loc->update($validated);
+
+        return redirect()->back()->with('success', 'อัปเดตข้อมูลเรียบร้อย');
     }
 }
