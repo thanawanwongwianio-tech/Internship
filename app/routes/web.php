@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CourseController;
+use App\Http\Controllers\LocationController;
 
 Route::get('/', function () {
     return view('pages.Homepage.home');
@@ -64,6 +65,7 @@ Route::get('/user_manage', function () {
 Route::get('/user_manage/add', function () {
     return view('pages.User_Management.add_user');
 })->name('add_user');
+
 
 Route::get('/user_manage/add_info', function () {
     return view('pages.User_Management.add_info_user');
