@@ -3,20 +3,20 @@
 @php
 // Helper function สำหรับสร้าง URL ลิงก์ Sort
 function sortableUrl($column, $currentSortColumn, $currentSortDirection) {
-// หากคลิกคอลัมน์เดิม ให้สลับทิศทาง (asc/desc)
-if ($column === $currentSortColumn) {
-$direction = ($currentSortDirection === 'asc') ? 'desc' : 'asc';
-} else {
-// หากคลิกคอลัมน์ใหม่ ให้เริ่มต้นด้วย 'asc'
-$direction = 'asc';
-}
+    // หากคลิกคอลัมน์เดิม ให้สลับทิศทาง (asc/desc)
+    if ($column === $currentSortColumn) {
+        $direction = ($currentSortDirection === 'asc') ? 'desc' : 'asc';
+    } else {
+        // หากคลิกคอลัมน์ใหม่ ให้เริ่มต้นด้วย 'asc'
+        $direction = 'asc';
+    }
 
-// ใช้ request()->except('page') เพื่อไม่ส่งค่า page กลับไปในการ Sort ครั้งแรก
-// และใช้ request()->query() เพื่อรักษา Query Parameter อื่นๆ (เช่น search, filter)
-return request()->fullUrlWithQuery(array_merge(
-request()->except(['page', 'sort', 'direction']),
-['sort' => $column, 'direction' => $direction]
-));
+    // ใช้ request()->except('page') เพื่อไม่ส่งค่า page กลับไปในการ Sort ครั้งแรก
+    // และใช้ request()->query() เพื่อรักษา Query Parameter อื่นๆ (เช่น search, filter)
+    return request()->fullUrlWithQuery(array_merge(
+    request()->except(['page', 'sort', 'direction']),
+    ['sort' => $column, 'direction' => $direction]
+    ));
 }
 @endphp
 
@@ -25,7 +25,7 @@ request()->except(['page', 'sort', 'direction']),
     class="bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 flex-shrink-0 mt-4">
     <div class="text-md font-medium text-white">
         <a href="#" class="text-gray-400">การจัดการ / </a>
-        <a href="{{ route('course') }}" class="text-white">หลักสูตรอบรม</a>
+        <a href="{{ route('course.index') }}" class="text-white">หลักสูตรอบรม</a>
     </div>
 </div>
 
@@ -36,18 +36,22 @@ request()->except(['page', 'sort', 'direction']),
 <div class="px-4 mb-6 bg-gray-100 rounded-lg">
     <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
         <div class="flex flex-col w-full gap-4 md:flex-row md:w-auto flex-1">
-            <div class="relative w-full md:w-96">
+            <form action="{{ route('course.index') }}" method="GET" class="w-full md:w-96">
+            <div class="relative w-full">
                 <input type="text"
+                    name="search"
+                    value="{{ request('search') }}"
                     class="bg-white border border-gray-400 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-4 p-2.5"
                     placeholder="ค้นหาหลักสูตรอบรม">
-                <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
-                    <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                <button type="submit" class="absolute inset-y-0 right-0 flex items-center pr-3">
+                    <svg class="w-5 h-5 text-gray-500 hover:text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                         xmlns="http://www.w3.org/2000/svg">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                     </svg>
-                </div>
+                </button>
             </div>
+        </form>
         </div>
         <div class="flex flex-col w-full gap-4 md:flex-row md:w-auto flex-1">
             <ul class="items-center w-full text-sm font-medium text-heading bg-neutral-primary-soft border border-default rounded-lg sm:flex">
@@ -84,7 +88,7 @@ request()->except(['page', 'sort', 'direction']),
     </div>
 </div>
 
-<div class="px-4">
+<div class="px-4 mb-6">
     <div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
         <table class="w-full text-sm text-left rtl:text-right text-body">
             <thead class="text-sm text-body bg-yellow-300 border-b border-default-medium">
