@@ -17,7 +17,7 @@ class CourseController extends Controller
         $search = $request->get('search');
 
         // ตรวจสอบ $sortColumn และ $sortDirection
-        $allowedColumns = ['course_id', 'course_name_th', 'course_name_en', 'status'];
+        $allowedColumns = ['course_id', 'course_name_th', 'course_name_en'];
         if (!in_array($sortColumn, $allowedColumns)) {
             $sortColumn = 'course_id';
         }

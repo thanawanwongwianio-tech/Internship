@@ -14,9 +14,9 @@ function sortableUrl($column, $currentSortColumn, $currentSortDirection) {
     // ใช้ request()->except('page') เพื่อไม่ส่งค่า page กลับไปในการ Sort ครั้งแรก
     // และใช้ request()->query() เพื่อรักษา Query Parameter อื่นๆ (เช่น search, filter)
     return request()->fullUrlWithQuery(array_merge(
-    request()->except(['page', 'sort', 'direction']),
-    ['sort' => $column, 'direction' => $direction]
-    ));
+        request()->except(['page', 'sort', 'direction']),
+        ['sort' => $column, 'direction' => $direction]
+        ));
 }
 @endphp
 
@@ -147,7 +147,7 @@ function sortableUrl($column, $currentSortColumn, $currentSortDirection) {
                 </tr>
             </thead>
             <tbody>
-                @foreach ($courses as $course)
+                @forelse ($courses as $course)
                 <tr class="bg-neutral-primary-soft border-b border-default hover:bg-gray-50">
                     <th scope="row" class="px-6 py-4 font-medium text-heading whitespace-nowrap">
                         {{ $courses->firstItem() + $loop->index }}
@@ -188,7 +188,11 @@ function sortableUrl($column, $currentSortColumn, $currentSortDirection) {
                         </div>
                     </td>
                 </tr>
-                @endforeach
+                @empty
+                        <tr class="bg-white">
+                            <td class="px-6 py-4 text-center" colspan="6">ไม่มีข้อมูลหลักสูตรอบรม</td>
+                        </tr>
+                @endforelse
             </tbody>
         </table>
         <nav class="flex items-center flex-column flex-wrap md:flex-row justify-between p-4" aria-label="Table navigation">
@@ -206,5 +210,25 @@ function sortableUrl($column, $currentSortColumn, $currentSortDirection) {
 </div>
 
 @include('components.Course.delete-modal')
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const deleteForm = document.getElementById('deleteForm');
+
+        // *** กำหนด ID Placeholder ให้ง่ายและแน่นอน ***
+        const deleteUrl = '{{ route("course.destroy", ["id" => "__id__"]) }}'; 
+
+        document.querySelectorAll('.delete-btn').forEach(button => {
+            button.addEventListener('click', function () {
+                const courseId = this.getAttribute('data-course-id');
+                
+                // *** แทนที่ Placeholder ที่แน่นอนด้วย ID ***
+                const finalUrl = deleteUrl.replace('__id__', courseId);
+                
+                deleteForm.setAttribute('action', finalUrl);
+            });
+        });
+    });
+</script>
 
 @endsection
