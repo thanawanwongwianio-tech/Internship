@@ -52,7 +52,7 @@ Route::get('/historyenrollment', function () {
 Route::prefix('location')->group(function () {
     Route::get('/', [LocationController::class, 'index'])->name('location');
     Route::get('/create', [LocationController::class, 'create'])->name('location.create');
-    // Route::post('/store', [LocationController::class, 'store'])->name('location.store');
+    Route::post('/store', [LocationController::class, 'store'])->name('location.store');
     Route::get('/edit/{id}', [LocationController::class, 'edit'])->name('location.edit');
     Route::put('/update/{id}', [LocationController::class, 'update'])->name('location.update');
     Route::delete('/delete/{id}', [LocationController::class, 'delete'])->name('location.delete');
