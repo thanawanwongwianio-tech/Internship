@@ -107,42 +107,51 @@
                 </thead>
                 <tbody>
 
-                    <tr class="bg-white hover:bg-gray-50">
-                        <td class="px-6 py-4 text-center font-medium">1</td>
-                        <td class="px-6 py-4 text-center">
-                            ออนไลน์
-                        </td>
-                        <td class="px-6 py-4 text-center">
-                            BUU LMS
-                        </td>
-                        <td class="px-6 py-4 text-center">
-                            -
-                        </td>
-                        <td class="px-6 py-4 text-center">
-                            -
-                        </td>
+                    @forelse($locations as $loc)
+                        <tr class="bg-white hover:bg-gray-50">
+                            <td class="px-6 py-4 text-center font-medium">{{ $loop->iteration }}</td>
+                            <td class="px-6 py-4 text-center">
+                                {{ $loc->location_type ?? '-' }}
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                {{ $loc->room_name ?? '-' }}
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                {{ $loc->floor ?? '-' }}
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                {{-- ตารางการใช้ห้อง (ยังไม่มีข้อมูล) --}}
+                                -
+                            </td>
 
-                        <td class="items-center px-6 py-4">
-                            <div class="flex items-center justify-center gap-2">
-                                <label class="inline-flex items-center cursor-pointer">
-                                    <input type="checkbox" value="" class="sr-only peer">
-                                    <div
-                                        class="relative w-9 h-5 bg-neutral-quaternary rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600">
-                                    </div>
-                                </label>
-                                <button type="button"
-                                    class="text-red-600 hover:bg-yellow-400 font-medium rounded-lg text-sm p-2 text-center inline-flex items-center">
-                                    <svg class="w-6 h-6 text-red-600" aria-hidden="true"
-                                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
-                                        viewBox="0 0 24 24">
-                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                                            stroke-width="2"
-                                            d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z" />
-                                    </svg>
-                                </button>
-                            </div>
-                        </td>
-                    </tr>
+                            <td class="items-center px-6 py-4">
+                                <div class="flex items-center justify-center gap-2">
+                                    <label class="inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" value="" class="sr-only peer"
+                                            {{ $loc->is_active ? 'checked' : '' }}>
+                                        <div
+                                            class="relative w-9 h-5 bg-neutral-quaternary rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600">
+                                        </div>
+                                    </label>
+                                    <button type="button"
+                                        class="text-red-600 hover:bg-yellow-400 font-medium rounded-lg text-sm p-2 text-center inline-flex items-center"
+                                        data-id="{{ $loc->location_id }}">
+                                        <svg class="w-6 h-6 text-red-600" aria-hidden="true"
+                                            xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                            fill="none" viewBox="0 0 24 24">
+                                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                                stroke-width="2"
+                                                d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr class="bg-white">
+                            <td class="px-6 py-4 text-center" colspan="6">ไม่มีข้อมูลสถานที่</td>
+                        </tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>
