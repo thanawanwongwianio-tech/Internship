@@ -14,7 +14,9 @@ class CourseController extends Controller
     {
         $sortColumn = $request->get('sort', 'course_id');
         $sortDirection = $request->get('direction', 'asc');
+        $search = $request->get('search');
 
+        // ตรวจสอบ $sortColumn และ $sortDirection
         $allowedColumns = ['course_id', 'course_name_th', 'course_name_en', 'status'];
         if (!in_array($sortColumn, $allowedColumns)) {
             $sortColumn = 'course_id';
@@ -24,9 +26,24 @@ class CourseController extends Controller
             $sortDirection = 'asc';
         }
 
-        $courses = Course::where('deleted_at', null)->orderBy($sortColumn, $sortDirection)->paginate(10);
+        // 2. เริ่มต้น Query Builder
+        $query = Course::where('deleted_at', null);
+        
+        // 3. เงื่อนไข Search (ถ้ามีคำค้นหา)
+        if ($search) {
+            // ใช้ where() และ orWhere() เพื่อค้นหาใน 2 คอลัมน์พร้อมกัน
+            $query->where(function ($q) use ($search) {
+                $searchTerm = '%' . $search . '%';
+                $q->where('course_name_th', 'LIKE', $searchTerm)
+                ->orWhere('course_name_en', 'LIKE', $searchTerm);
+            });
+        }
 
-        return view('pages.Course.index', compact('courses', 'sortColumn', 'sortDirection'));
+        // 4. ดึงข้อมูลพร้อม Sort และ Pagination
+        // ใช้ $query แทน Course::
+        $courses = $query->orderBy($sortColumn, $sortDirection)->paginate(10);
+
+        return view('pages.Course.index', compact('courses', 'sortColumn', 'sortDirection', 'search'));
     }
 
     /**
@@ -51,7 +68,7 @@ class CourseController extends Controller
         $validated['created_at'] = now();
 
         $course = Course::create($validated);
-        return redirect()->route('course')->with('success', 'Course created successfully');
+        return redirect()->route('course.index')->with('success', 'Course created successfully');
     }
 
     /**
@@ -80,7 +97,7 @@ class CourseController extends Controller
 
         $course = Course::findOrFail($id);
         $course->update($validated);
-        return redirect()->route('course')->with('success', 'Course updated successfully');
+        return redirect()->route('course.index')->with('success', 'Course updated successfully');
     }
 
     /**
@@ -91,6 +108,6 @@ class CourseController extends Controller
         $course = Course::findOrFail($id);
         $course['deleted_at'] = now();
         $course->save();
-        return redirect()->route('course')->with('success', 'Course deleted successfully');
+        return redirect()->route('course.index')->with('success', 'Course deleted successfully');
     }
 }

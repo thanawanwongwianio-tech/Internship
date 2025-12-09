@@ -73,7 +73,7 @@
                             class="pl-10 flex items-center px-2 py-1.5 text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group">สถานที่อบรม</a>
                     </li>
                     <li>
-                        <a href="{{ route('course') }}"
+                        <a href="{{ route('course.index') }}"
                             class="pl-10 flex items-center px-2 py-1.5 text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group">หลักสูตรอบรม</a>
                     </li>
                     <li>
