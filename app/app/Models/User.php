@@ -2,47 +2,47 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Foundation\Auth\User as Authenticatable; // ใช้แบบนี้เพื่อให้ Login ได้
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\SoftDeletes; // ลบแบบกู้คืนได้ และบันทึกเวลาใน deleted_at
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable;
+    use Notifiable, SoftDeletes;
+    protected $table = 'User';
+    protected $primaryKey = 'username';
+    public $incrementing = false;
+    protected $keyType = 'string';
+    public $timestamps = false;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
+    const CREATED_AT = 'created_at';
+    // const UPDATED_AT = null; // ไม่มี updated_at
+
     protected $fillable = [
-        'name',
-        'email',
-        'password',
+        'username',     
+        'email',        
+        'password',     
+        'is_internal',  // 1=ภายใน, 0=ภายนอก
+        'role_id',     
     ];
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
-     */
+     // ถูกซ่อนเมื่อแปลงเป็น JSON (เพื่อความปลอดภัย)
     protected $hidden = [
         'password',
-        'remember_token',
     ];
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
+    //แปลงประเภทข้อมูลอัตโนมัติ Casting
+    protected $casts = [
+        'password' => 'hashed', // เข้ารหัส Password ให้อัตโนมัติเมื่อ Save
+        'is_internal' => 'boolean', // แปลง 1/0 เป็น true/false
+        'created_at' => 'datetime',
+        'deleted_at' => 'datetime',
+    ];
+    
+    //User 1 คน มีข้อมูลส่วนตัว 1 ชุด
+    public function information()
     {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-        ];
+        // เชื่อมไปที่ Model UserInformation ใช้ 'username' เป็นตัวเชื่อม
+        return $this->hasOne(UserInformation::class, 'username', 'username');
     }
 }
