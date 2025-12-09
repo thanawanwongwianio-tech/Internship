@@ -55,24 +55,61 @@ function sortableUrl($column, $currentSortColumn, $currentSortDirection) {
         </div>
         <div class="flex flex-col w-full gap-4 md:flex-row md:w-auto flex-1">
             <ul class="items-center w-full text-sm font-medium text-heading bg-neutral-primary-soft border border-default rounded-lg sm:flex">
-                <li class="w-full border-b border-default sm:border-b-0 sm:border-r">
-                    <div class="flex items-center ps-3">
-                        <input checked id="horizontal-list-radio-license" type="radio" value="" name="list-radio" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
-                        <label for="horizontal-list-radio-license" class="w-full py-3 select-none ms-2 text-sm font-medium text-heading">หลักสูตรทั้งหมด</label>
-                    </div>
-                </li>
-                <li class="w-full border-b border-default sm:border-b-0 sm:border-r">
-                    <div class="flex items-center ps-3">
-                        <input id="horizontal-list-radio-id" type="radio" value="" name="list-radio" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
-                        <label for="horizontal-list-radio-id" class="w-full py-3 select-none ms-2 text-sm font-medium text-heading">หลักสูตรที่เปิดเท่านั้น</label>
-                    </div>
-                </li>
-                <li class="w-full border-b border-default sm:border-b-0 sm:border-r">
-                    <div class="flex items-center ps-3">
-                        <input id="horizontal-list-radio-military" type="radio" value="" name="list-radio" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
-                        <label for="horizontal-list-radio-military" class="w-full py-3 select-none ms-2 text-sm font-medium text-heading">หลักสูตรที่ปิดเท่านั้น</label>
-                    </div>
-                </li>
+        
+                {{-- *** Main Form สำหรับ Filter (ใช้ GET) *** --}}
+                <form id="filterForm" action="{{ route('course.index') }}" method="GET" style="display: contents;">
+                    <input type="hidden" name="search" value="{{ request('search') }}">
+                    <input type="hidden" name="sort" value="{{ request('sort') }}">
+                    <input type="hidden" name="direction" value="{{ request('direction') }}">
+
+                    {{-- หลักสูตรทั้งหมด (all) --}}
+                    <li class="w-full border-b border-default sm:border-b-0 sm:border-r">
+                        <div class="flex items-center ps-3">
+                            <input 
+                                id="filter-all" 
+                                type="radio" 
+                                value="all" 
+                                name="filter" 
+                                onchange="document.getElementById('filterForm').submit()"
+                                class="w-4 h-4 text-neutral-primary border border-default-medium rounded-full"
+                                {{ $filter === 'all' ? 'checked' : '' }}
+                            >
+                            <label for="filter-all" class="w-full py-3 select-none ms-2 text-sm font-medium text-heading">หลักสูตรทั้งหมด</label>
+                        </div>
+                    </li>
+
+                    {{-- หลักสูตรที่เปิดเท่านั้น (open) --}}
+                    <li class="w-full border-b border-default sm:border-b-0 sm:border-r">
+                        <div class="flex items-center ps-3">
+                            <input 
+                                id="filter-open" 
+                                type="radio" 
+                                value="open" 
+                                name="filter" 
+                                onchange="document.getElementById('filterForm').submit()"
+                                class="w-4 h-4 text-neutral-primary border border-default-medium rounded-full"
+                                {{ $filter === 'open' ? 'checked' : '' }}
+                            >
+                            <label for="filter-open" class="w-full py-3 select-none ms-2 text-sm font-medium text-heading">หลักสูตรที่เปิดเท่านั้น</label>
+                        </div>
+                    </li>
+
+                    {{-- หลักสูตรที่ปิดเท่านั้น (close) --}}
+                    <li class="w-full border-b border-default sm:border-b-0 sm:border-r">
+                        <div class="flex items-center ps-3">
+                            <input 
+                                id="filter-close" 
+                                type="radio" 
+                                value="close" 
+                                name="filter" 
+                                onchange="document.getElementById('filterForm').submit()"
+                                class="w-4 h-4 text-neutral-primary border border-default-medium rounded-full"
+                                {{ $filter === 'close' ? 'checked' : '' }}
+                            >
+                            <label for="filter-close" class="w-full py-3 select-none ms-2 text-sm font-medium text-heading">หลักสูตรที่ปิดเท่านั้น</label>
+                        </div>
+                    </li>
+                </form>
             </ul>
 
         </div>

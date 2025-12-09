@@ -15,6 +15,7 @@ class CourseController extends Controller
         $sortColumn = $request->get('sort', 'course_id');
         $sortDirection = $request->get('direction', 'asc');
         $search = $request->get('search');
+        $filter = $request->get('filter', 'all');
 
         // ตรวจสอบ $sortColumn และ $sortDirection
         $allowedColumns = ['course_id', 'course_name_th', 'course_name_en'];
@@ -39,11 +40,18 @@ class CourseController extends Controller
             });
         }
 
-        // 4. ดึงข้อมูลพร้อม Sort และ Pagination
+        // *** 4. เงื่อนไข Filter สถานะ ***
+        if ($filter === 'open') {
+            $query->where('status', 1);
+        } elseif ($filter === 'close') {
+            $query->where('status', 0);
+        }
+
+        // 5. ดึงข้อมูลพร้อม Sort และ Pagination
         // ใช้ $query แทน Course::
         $courses = $query->orderBy($sortColumn, $sortDirection)->paginate(10);
 
-        return view('pages.Course.index', compact('courses', 'sortColumn', 'sortDirection', 'search'));
+        return view('pages.Course.index', compact('courses', 'sortColumn', 'sortDirection', 'search', 'filter'));
     }
 
     /**
