@@ -2,24 +2,29 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class UserInformation extends Model
 {
+    use HasFactory, SoftDeletes;
+
     protected $table = 'UserInformation';
     protected $primaryKey = 'user_information_id';
     public $timestamps = false;
 
+
     protected $fillable = [
         'title',            
         'firstname',        
-        'lastname',       
+        'lastname',        
         'phone_number',     
         'institute',        
         'contact_address',  
         'username',         // FK  User
-        'faculty_id',       // FK คณะ สำหรับภายนใน
-        'department_id',    // FK สาขา/หน่วยงาน สำหรับภายใน
+        'faculty_id',       // ID คณะ/หน่วยงาน NULL ได้
+        'department_id',    // ID แผนก NULL ได้
     ];
 
     public function user()

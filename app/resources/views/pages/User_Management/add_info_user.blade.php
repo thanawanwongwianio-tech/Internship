@@ -119,7 +119,7 @@
                                     </div>
                                     <div class="p-2 bg-white flex items-center justify-start flex-1">
                                         <select id="faculty" name="faculty" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 w-full p-2">
-                                            <option selected disabled>เลือกแผนก</option>
+                                            <option selected disabled>เลือกคณะ/หน่วยงาน</option>
                                             <option value="1">คณะวิทยาการสารสนเทศ</option>
                                             <option value="2">คณะศึกษาศาสตร์</option>
                                             <option value="3">คณะวิทยาศาสตร์</option>
