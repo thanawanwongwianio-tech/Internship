@@ -107,9 +107,9 @@
                                     <div class="p-2 bg-white flex items-center justify-start flex-1">
                                         <select id="status" name="status" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 w-full p-2">
                                             <option selected disabled>เลือกสถานะ</option>
-                                            <option value="student">นิสิต</option>
-                                            <option value="staff">บุคลากร</option>
-                                            <option value="outsider">บุคคลภายนอก</option>
+                                            <option value="นิสิต">นิสิต</option>
+                                            <option value="บุคลากร">บุคลากร</option>
+                                            <option value="บุคคลภายนอก">บุคคลภายนอก</option>
                                         </select>
                                     </div>
                                 </div>
