@@ -19,28 +19,7 @@
 <body class="bg-white flex flex-col h-screen overflow-hidden">
 
     <!-- Header Section -->
-    <header class="fixed top-0 w-full bg-yellow-400 px-6 h-20 flex justify-between items-center shadow-md z-50 flex-shrink-0">
-        <div class="flex items-center gap-2">
-            <!-- Logo ตรง Header -->
-            <div class="h-10 w-10 flex items-center justify-center">
-                <img src="{{ asset('asset/images/Buu-logo.png') }}" 
-                     alt="Logo" 
-                     class="h-full w-auto object-contain">
-            </div>
-            
-            <!-- ข้อความ Logo -->
-            <div class="flex flex-col justify-center leading-none">
-                <h1 class="text-gray-900 text-2xl font-bold uppercase tracking-tight">BUU LIB</h1>
-                <p class="text-gray-700 text-[10px] font-bold tracking-wider uppercase">Burapha University Library</p>
-            </div>
-
-            <!-- Divider -->
-            <div class="h-8 w-px bg-gray-800/20 mx-4 hidden md:block"></div>
-
-            <!-- Title -->
-            <h2 class="text-gray-900 text-lg font-bold hidden md:block">ระบบลงทะเบียนเข้าร่วมฝึกอบรม</h2>
-        </div>
-    </header>
+    @include('layouts.header-auth')
 
     <!-- Main Content Section -->
     <main class="flex-1 flex pt-16 h-full">

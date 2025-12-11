@@ -13,7 +13,7 @@ Route::get('/calendar', function () {
 })->name('calendar');
 
 Route::get('/login', function () {
-    return view('pages.login');
+    return view('pages.Auth.login');
 })->name('login');
 
 Route::get('/detailcourse', function () {
@@ -21,7 +21,7 @@ Route::get('/detailcourse', function () {
 })->name('detailcourse');
 
 Route::get('/register', function () {
-    return view('pages.register');
+    return view('pages.Auth.register');
 })->name('register');
 
 Route::get('/statusenrollment', function () {
