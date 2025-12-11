@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\LocationController;
+use App\Http\Controllers\UserController;
 
 Route::get('/', function () {
     return view('pages.Homepage.home');
@@ -60,19 +61,11 @@ Route::prefix('location')->group(function () {
 
 });
 
-Route::get('/user_manage', function () {
-    return view('pages.User_Management.user_manage');
-})->name('user_manage');
-
-Route::get('/user_manage/add', function () {
-    return view('pages.User_Management.add_user');
-})->name('add_user');
-
-
-Route::get('/user_manage/add_info', function () {
-    return view('pages.User_Management.add_info_user');
-})->name('add_info_user');
-
-Route::get('/user_manage/delete_user', function () {
-    return view('components.User_Management.delete_user_modal');
-})->name('delete_user_modal');
+Route::prefix('user_manage')->group(function () {
+    Route::get('/', [UserController::class, 'index'])->name('user_manage');
+    Route::get('/add', [UserController::class, 'create'])->name('add_user');
+    Route::post('/add', [UserController::class, 'store'])->name('user.store');
+    Route::get('/{username}/info', [UserController::class, 'createInfo'])->name('user.create_info');
+    Route::post('/{username}/info', [UserController::class, 'storeInfo'])->name('user.store_info');
+    Route::delete('/{username}', [UserController::class, 'destroy'])->name('user.destroy');
+});
