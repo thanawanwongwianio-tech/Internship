@@ -73,5 +73,14 @@ public function toggle(Request $request, $id)
         'status' => $loc->is_active
     ]);
 }
-
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(int $id)
+    {
+        $location = Location::findOrFail($id);
+        $location['deleted_at'] = now();
+        $location->save();
+        return redirect()->route('location.index')->with('success', 'Location deleted successfully');
+    }
 }
