@@ -29,19 +29,6 @@
             </div>
 
             {{-- Dialog เพิ่ม --}}
-
-
-            {{-- <div class="flex items-center justify-end gap-2">
-                <a href="#"
-                    class="text-blue-600 bg-white border border-blue-600 hover:bg-blue-400 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center">
-                    <svg class="w-6 h-6 text-blue-600 mr-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-                        width="24" height="24" fill="none" viewBox="0 0 24 24">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M5 12h14m-7 7V5" />
-                    </svg>
-                    เพิ่มสถานที่อบรม
-                </a>
-            </div> --}}
             <button type="button" data-modal-toggle="addlocation-dg"
                 class="text-blue-600 bg-white border border-blue-600 hover:bg-blue-400 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center">
                 <svg class="w-6 h-6 text-blue-600 mr-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
@@ -139,12 +126,16 @@
                             <td class="items-center px-6 py-4">
                                 <div class="flex items-center justify-center gap-2">
                                     <label class="inline-flex items-center cursor-pointer">
-                                        <input type="checkbox" value="" class="sr-only peer"
-                                            {{ $loc->is_active ? 'checked' : '' }}>
+                                        <input type="checkbox" class="sr-only peer toggle-switch"
+                                            data-id="{{ $loc->location_id }}" {{ $loc->is_active ? 'checked' : '' }}>
                                         <div
-                                            class="relative w-9 h-5 bg-neutral-quaternary rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-4 rtl:peer-checked:after:-translate-x-4 peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600">
+                                            class="relative w-9 h-5 bg-neutral-quaternary rounded-full peer dark:bg-gray-700
+                                                    peer-checked:after:translate-x-4 after:content-[''] after:absolute after:top-0.5
+                                                    after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4
+                                                    after:transition-all peer-checked:bg-green-600">
                                         </div>
                                     </label>
+
                                     <button type="button"
                                         class="text-red-600 hover:bg-yellow-400 font-medium rounded-lg text-sm p-2 text-center inline-flex items-center"
                                         data-id="{{ $loc->location_id }}">
@@ -169,4 +160,27 @@
         </div>
     </div>
     @include('pages.Location.dialogAddlocation')
+
+    {{-- ส่วนของ อัปเดต toggle สถานะ --}}
+    <script>
+        document.addEventListener("change", function(e) {
+            if (e.target.classList.contains("toggle-switch")) {
+
+                let id = e.target.dataset.id;
+
+                fetch("/location/toggle/" + id, {
+                        method: "POST",
+                        headers: {
+                            "X-CSRF-TOKEN": "{{ csrf_token() }}",
+                            "Content-Type": "application/json",
+                        },
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        console.log("Status updated:", data.status);
+                    })
+                    .catch(err => console.error(err));
+            }
+        });
+    </script>
 @endsection

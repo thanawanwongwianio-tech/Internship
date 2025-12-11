@@ -60,4 +60,18 @@ class LocationController extends Controller
 
         return redirect()->back()->with('success', 'อัปเดตข้อมูลเรียบร้อย');
     }
+public function toggle(Request $request, $id)
+{
+    $loc = Location::findOrFail($id);
+
+    // toggle active/inactive
+    $loc->is_active = $loc->is_active ? 0 : 1;
+    $loc->save();
+
+    return response()->json([
+        'success' => true,
+        'status' => $loc->is_active
+    ]);
+}
+
 }
