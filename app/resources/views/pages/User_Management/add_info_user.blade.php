@@ -39,10 +39,10 @@
                             <div class="mb-4">
                                 <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row w-full md:w-1/2">
                                     <div class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center justify-start border-r border-gray-200">
-                                        <label for="prefix" class="font-bold text-gray-600 text-sm pl-2">คำนำหน้า :</label>
+                                        <label for="title" class="font-bold text-gray-600 text-sm pl-2">คำนำหน้า :</label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center justify-start flex-1">
-                                        <select id="prefix" name="prefix" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 block w-full p-2">
+                                        <select id="title" name="title" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 w-full p-2">
                                             <option selected disabled>เลือกคำนำหน้า</option>
                                             <option value="boy">เด็กชาย</option>
                                             <option value="girl">เด็กหญิง</option>
@@ -56,38 +56,38 @@
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
                                 <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row">
-                                    <div class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center justify-start border-r border-gray-200">
-                                        <label for="fullname_th" class="font-bold text-gray-600 text-sm pl-2">ชื่อ - นามสกุล :</label>
+                                    <div class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center border-r border-gray-200">
+                                        <label for="firstname" class="font-bold text-gray-600 text-sm pl-2">ชื่อ :</label>
                                     </div>
-                                    <div class="p-2 bg-white flex items-center justify-start flex-1">
-                                        <input type="text" id="fullname_th" name="fullname_th" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 block w-full p-2" placeholder="ระบุชื่อ-นามสกุล">
+                                    <div class="p-2 bg-white flex items-center flex-1">
+                                        <input type="text" id="firstname" name="firstname" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 w-full p-2" placeholder="ระบุชื่อ">
                                     </div>
                                 </div>
                                 <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row">
-                                    <div class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center justify-start border-r border-gray-200">
-                                        <label for="fullname_en" class="font-bold text-gray-600 text-sm pl-2">ชื่อ (อังกฤษ) :</label>
+                                    <div class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center border-r border-gray-200">
+                                        <label for="lastname" class="font-bold text-gray-600 text-sm pl-2">นามสกุล :</label>
                                     </div>
-                                    <div class="p-2 bg-white flex items-center justify-start flex-1">
-                                        <input type="text" id="fullname_en" name="fullname_en" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 block w-full p-2" placeholder="Name - Surname">
+                                    <div class="p-2 bg-white flex items-center flex-1">
+                                        <input type="text" id="lastname" name="lastname" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 w-full p-2" placeholder="ระบุนามสกุล">
                                     </div>
                                 </div>
                             </div>
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row h-fit">
-                                    <div class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center justify-start border-r border-gray-200">
-                                        <label for="phone" class="font-bold text-gray-600 text-sm pl-2">เบอร์โทรศัพท์ :</label>
+                                    <div class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center border-r border-gray-200">
+                                        <label for="phone_number" class="font-bold text-gray-600 text-sm pl-2">เบอร์โทรศัพท์ :</label>
                                     </div>
-                                    <div class="p-2 bg-white flex items-center justify-start flex-1">
-                                        <input type="tel" id="phone" name="phone" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 block w-full p-2" placeholder="08xxxxxxxx">
+                                    <div class="p-2 bg-white flex items-center flex-1">
+                                        <input type="tel" id="phone_number" name="phone" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 w-full p-2" placeholder="08xxxxxxxx">
                                     </div>
                                 </div>
                                 <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row">
-                                    <div class="w-full md:w-[150px] bg-gray-50 p-2 flex items-start pt-3 justify-start border-r border-gray-200">
-                                        <label for="address" class="font-bold text-gray-600 text-sm pl-2">ที่อยู่ติดต่อได้ :</label>
+                                    <div class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center border-r border-gray-200">
+                                        <label for="contact_address" class="font-bold text-gray-600 text-sm pl-2">ที่อยู่ติดต่อได้ :</label>
                                     </div>
-                                    <div class="p-2 bg-white flex items-center justify-start flex-1">
-                                        <textarea id="address" name="address" rows="2" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 block w-full p-2 resize-none" placeholder="ระบุที่อยู่ติดต่อ"></textarea>
+                                    <div class="p-2 bg-white flex items-center flex-1">
+                                        <input type="text" id="contact_address" name="contact_address" rows="2" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 w-full p-2" placeholder="ระบุที่อยู่ที่สามารถติดต่อได้">
                                     </div>
                                 </div>
                             </div>
@@ -105,7 +105,7 @@
                                         <label for="status" class="font-bold text-gray-600 text-sm pl-2">สถานะผู้เข้าร่วม :</label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center justify-start flex-1">
-                                        <select id="status" name="status" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 block w-full p-2">
+                                        <select id="status" name="status" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 w-full p-2">
                                             <option selected disabled>เลือกสถานะ</option>
                                             <option value="student">นิสิต</option>
                                             <option value="staff">บุคลากร</option>
@@ -118,7 +118,12 @@
                                         <label for="faculty" class="font-bold text-gray-600 text-xs pl-2">คณะ/หน่วยงาน :<br><span class="font-normal text-[10px]">(สำหรับนิสิต/บุคลากร)</span></label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center justify-start flex-1">
-                                        <input type="text" id="faculty" name="faculty" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 block w-full p-2" placeholder="ระบุคณะหรือหน่วยงาน">
+                                        <select id="faculty" name="faculty" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 w-full p-2">
+                                            <option selected disabled>เลือกแผนก</option>
+                                            <option value="1">คณะวิทยาการสารสนเทศ</option>
+                                            <option value="2">คณะศึกษาศาสตร์</option>
+                                            <option value="3">คณะวิทยาศาสตร์</option>
+                                        </select>
                                     </div>
                                 </div>
                             </div>
@@ -126,18 +131,24 @@
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row">
                                     <div class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center justify-start border-r border-gray-200">
-                                        <label for="major" class="font-bold text-gray-600 text-xs pl-2">หลักสูตร/สาขา :<br><span class="font-normal text-[10px]">(สำหรับนิสิต/บุคลากร)</span></label>
+                                        <label for="department" class="font-bold text-gray-600 text-xs pl-2">แผนก :<br><span class="font-normal text-[10px]">(สำหรับบุคคลในสำนักหอสมุด)</span></label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center justify-start flex-1">
-                                        <input type="text" id="major" name="major" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 block w-full p-2" placeholder="ระบุหลักสูตร/สาขา">
+                                        <select id="department" name="department" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 w-full p-2">
+                                            <option selected disabled>เลือกแผนก</option>
+                                            <option value="1">ฝ่ายเทคโนโลยีสารสนเทศและนวัตกรรมดิจิทัล</option>
+                                            <option value="2">ฝ่ายบริการสารสนเทศและนวัตกรรมการเรียนรู้</option>
+                                            <option value="3">ฝ่ายบริหารจัดการทรัพยากรสารสนเทศและคลังปัญญา</option>
+                                            <option value="4">สำนักงานผู้อำนวยการ</option>
+                                        </select>
                                     </div>
                                 </div>
                                 <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row">
                                     <div class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center justify-start border-r border-gray-200">
-                                        <label for="organization" class="font-bold text-gray-600 text-xs pl-2">ชื่อองค์กร/สถาบัน :<br><span class="font-normal text-[10px]">(สำหรับบุคคลภายนอก)</span></label>
+                                        <label for="institute" class="font-bold text-gray-600 text-xs pl-2">ชื่อองค์กร/สถาบัน :<br><span class="font-normal text-[10px]">(สำหรับบุคคลภายนอก)</span></label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center justify-start flex-1">
-                                        <input type="text" id="organization" name="organization" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 block w-full p-2" placeholder="ระบุชื่อองค์กร (สำหรับบุคคลภายนอก)">
+                                        <input type="text" id="institute" name="institute" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 w-full p-2" placeholder="ระบุชื่อองค์กรหรือสถาบัน">
                                     </div>
                                 </div>
                             </div>

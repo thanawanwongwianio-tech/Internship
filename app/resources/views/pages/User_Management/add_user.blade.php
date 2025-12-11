@@ -33,21 +33,32 @@
                 <div class="space-y-3 max-w-4xl mx-auto flex flex-col items-center"> 
                     
                     <div> 
-                        <h3 class="text-lg font-bold text-gray-800 mb-2 pl-2 ">อีเมล (Email)</h3>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">อีเมล (Email) และชื่อผู้ใช้ (Username)</h3>
                         <div class="border border-gray-200 rounded-sm flex flex-col md:flex-row">
                             <div class="w-full md:w-[150px] p-3 flex items-center justify-start border-r border-gray-200">
                                 <label for="email" class="font-bold text-gray-600 text-sm">อีเมล :</label>
                             </div>
                             <div class="p-2 bg-white flex items-center justify-start"> 
                                 <input type="email" id="email" name="email" 
-                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 block w-80 p-2" 
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg w-80 p-2" 
                                     placeholder="name@example.com" required>
+                            </div>
+                        </div>
+                        <div class="border border-gray-200 rounded-sm flex flex-col md:flex-row">
+                            <div class="w-full md:w-[150px] p-3 flex items-center justify-start border-r border-gray-200">
+                                <label for="username" class="font-bold text-gray-600 text-sm">ชื่อผู้ใช้ :</label>
+                            </div>
+                            <div class="p-2 bg-white flex items-center justify-start"> 
+                                <input type="text" id="username" name="username" 
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg w-80 p-2" 
+                                    placeholder="กรอกชื่อผู้ใช้" required>
                             </div>
                         </div>
                     </div>
 
+
                     <div>
-                        <h3 class="text-lg font-bold text-gray-800">รหัสผ่าน (Password)</h3>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">รหัสผ่าน (Password)</h3>
                         <div class="border border-gray-200 rounded-sm">
                             <div class="flex flex-col md:flex-row border-b border-gray-200">
                                 <div class="w-full md:w-[150px] p-3 flex items-center justify-start border-r border-gray-200">
@@ -74,12 +85,12 @@
 
                     <div>
                         <div class="rounded-sm flex flex-col md:flex-row">
-                            <div class="w-full md:w-[150px] p-3 flex items-center justify-start">
+                            <div class="w-full md:w-[150px] p-3 flex justify-end">
                                 <label for="role" class="font-bold text-gray-600 text-sm">สิทธิ์การใช้งาน :</label>
                             </div>
-                            <div class="p-2 bg-white flex"> 
+                            <div class="bg-white flex"> 
                                 <select id="role" name="role" 
-                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 block w-64 p-2 justify-start">
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg w-64 p-2">
                                     <option selected disabled>เลือกสิทธิ์การใช้งาน</option>
                                     <option value="super_admin">SuperAdmin</option>
                                     <option value="admin">Admin</option>

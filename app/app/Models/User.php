@@ -16,22 +16,19 @@ class User extends Authenticatable
     public $timestamps = false;
 
     const CREATED_AT = 'created_at';
-    // const UPDATED_AT = null; // ไม่มี updated_at
 
     protected $fillable = [
         'username',     
         'email',        
         'password',     
-        'is_internal',  // 1=ภายใน, 0=ภายนอก
+        'is_internal',  // 1=ใน, 0=นอก
         'role_id',     
     ];
 
-     // ถูกซ่อนเมื่อแปลงเป็น JSON (เพื่อความปลอดภัย)
     protected $hidden = [
         'password',
     ];
 
-    //แปลงประเภทข้อมูลอัตโนมัติ Casting
     protected $casts = [
         'password' => 'hashed', // เข้ารหัส Password ให้อัตโนมัติเมื่อ Save
         'is_internal' => 'boolean', // แปลง 1/0 เป็น true/false
@@ -39,10 +36,8 @@ class User extends Authenticatable
         'deleted_at' => 'datetime',
     ];
     
-    //User 1 คน มีข้อมูลส่วนตัว 1 ชุด
     public function information()
     {
-        // เชื่อมไปที่ Model UserInformation ใช้ 'username' เป็นตัวเชื่อม
         return $this->hasOne(UserInformation::class, 'username', 'username');
     }
 }
