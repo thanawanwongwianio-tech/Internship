@@ -37,6 +37,7 @@ class LocationController extends Controller
 
         // Checkbox (ไม่มี = inactive)
         $validated['is_active'] = $request->has('is_active') ? 1 : 0;
+        $validated['created_at'] = now();
 
         Location::create($validated);
 
@@ -76,11 +77,11 @@ public function toggle(Request $request, $id)
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(int $id)
+    public function destroy($id)
     {
-        $location = Location::findOrFail($id);
-        $location['deleted_at'] = now();
+        $location = Location::findOrFail((int)$id);
+        $location->deleted_at = now();
         $location->save();
-        return redirect()->route('location.index')->with('success', 'Location deleted successfully');
+        return redirect()->route('location')->with('success', 'ลบสถานที่เรียบร้อย');
     }
 }

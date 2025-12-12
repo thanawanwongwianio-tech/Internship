@@ -32,7 +32,7 @@ Toggle modal
                             class="text-body bg-blue-500 box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
                             ใช่, ฉันแน่ใจ
                         </button>
-                        <button data-modal-hide="popup-modal" type="button"
+                        <button data-modal-hide="popup-location-modal" type="button"
                             class="text-body bg-red-500 box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
                             ไม่, ยกเลิก
                         </button>
