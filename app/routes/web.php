@@ -68,4 +68,6 @@ Route::prefix('user_manage')->group(function () {
     Route::get('/{username}/info', [UserController::class, 'createInfo'])->name('user.create_info');
     Route::post('/{username}/info', [UserController::class, 'storeInfo'])->name('user.store_info');
     Route::delete('/{username}', [UserController::class, 'destroy'])->name('user.destroy');
+    Route::get('/{username}/edit', [UserController::class, 'edit'])->name('user.edit');
+    Route::put('/{username}', [UserController::class, 'update'])->name('user.update');
 });

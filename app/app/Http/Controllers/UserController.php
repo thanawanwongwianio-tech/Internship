@@ -92,4 +92,58 @@ class UserController extends Controller
         $user->delete();
         return redirect()->route('user_manage')->with('success', 'ลบผู้ใช้งานเรียบร้อยแล้ว');
     }
+
+    public function edit($username)
+    {
+        $user = User::findOrFail($username);
+        return view('pages.User_Management.edit_user', compact('user'));
+    }
+
+    /**
+     * อัปเดตข้อมูลผู้ใช้งาน (Update)
+     * URI: PUT /user_manage/{username}
+     */
+    public function update(Request $request, $username)
+    {
+        $user = User::findOrFail($username);
+
+        // 1. Validation
+        $request->validate([
+            // เช็ค username ซ้ำ (ยกเว้นตัวเอง)
+            'username' => 'required|string|unique:User,username,'.$user->username.',username', 
+            // เช็ค email ซ้ำ (ยกเว้นตัวเอง)
+            'email' => 'required|email|unique:User,email,'.$user->username.',username', 
+            'role' => 'required',
+        ]);
+
+        // 2. ถ้ามีการเปลี่ยน Password ต้องเช็ค Password เดิมก่อน
+        if ($request->filled('current_password') || $request->filled('password')) {
+            $request->validate([
+                'current_password' => 'required',
+                'password' => 'required|min:8|confirmed',
+            ]);
+
+            // เช็ครหัสเดิมว่าถูกไหม
+            if (!Hash::check($request->current_password, $user->password)) {
+                return back()->withErrors(['current_password' => 'รหัสผ่านเดิมไม่ถูกต้อง']);
+            }
+
+            // ถ้าถูก ให้อัปเดตรหัสผ่านใหม่
+            $user->password = Hash::make($request->password);
+        }
+
+        // 3. อัปเดตข้อมูลทั่วไป
+        // กรณีแก้ Username (ซึ่งเป็น PK) อาจมีปัญหากับ Foreign Key ถ้า DB ไม่ได้ทำ ON UPDATE CASCADE
+        // แต่ในโค้ดนี้เราจะลองอัปเดตดูครับ
+        $user->username = $request->username;
+        $user->email = $request->email;
+        $user->role_id = $request->role;
+        $user->save();
+
+        // 4. ส่งกลับไปหน้าเดิม (Edit) พร้อมข้อความ Success 
+        // หน้าจะรีโหลดกลับมาเป็นสถานะ Disabled ตาม Logic ใน View
+        // ถ้ามีการแก้ username ต้อง Redirect ไป route ใหม่ที่มี username ใหม่
+        return redirect()->route('user.edit', ['username' => $user->username])
+                         ->with('success', 'อัปเดตข้อมูลผู้ใช้งานเรียบร้อยแล้ว');
+    }
 }
