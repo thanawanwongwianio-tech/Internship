@@ -37,6 +37,7 @@ class LocationController extends Controller
 
         // Checkbox (ไม่มี = inactive)
         $validated['is_active'] = $request->has('is_active') ? 1 : 0;
+        $validated['created_at'] = now();
 
         Location::create($validated);
 
