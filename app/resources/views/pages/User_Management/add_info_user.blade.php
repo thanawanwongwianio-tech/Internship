@@ -112,7 +112,7 @@
                                         <select id="status" name="status" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 w-full p-2" required>
                                             <option selected disabled>เลือกสถานะ</option>
                                             <option value="นิสิต">นิสิต</option>
-                                            <option value="บุคคลภายใน">บุคคลภายใน</option>
+                                            <option value="บุคคลภายใน">บ</option>
                                             <option value="บุคคลภายนอก">บุคคลภายนอก</option>
                                         </select>
                                     </div>

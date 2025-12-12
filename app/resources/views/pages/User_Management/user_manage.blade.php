@@ -28,7 +28,7 @@
                 <input type="text" name="search" value="{{ request('search') }}"
                     class="bg-white border border-gray-400 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-4 p-2.5"
                     placeholder="ค้นหาผู้ใช้งาน (ชื่อ, อีเมล)">
-                <button type="submit" class="absolute inset-y-0 right-0 flex items-center pr-3 cursor-pointer">
+                <button type="submit" class="absolute inset-y-0 right-0 flex items-center pr-3 cursor-pointer border-none bg-transparent">
                     <svg class="w-5 h-5 text-gray-500 hover:text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                     </svg>
@@ -69,12 +69,10 @@
                         {{ $users->firstItem() + $index }}
                     </td>
                     <td class="px-4 py-4 font-medium text-gray-900">
-                        {{-- ดึงชื่อจาก UserInformation ถ้าไม่มีให้แสดง - --}}
                         {{ $user->information ? $user->information->title . ' ' . $user->information->firstname . ' ' . $user->information->lastname : '-' }}
                     </td>
                     <td class="px-4 py-4 text-gray-600">{{ $user->email }}</td>
                     <td class="px-4 py-4 text-center">
-                        {{-- แสดงชื่อคณะ หรือหน่วยงาน (ในที่นี้แสดง ID ไปก่อน หรือถ้าจะแสดงชื่อต้อง join กับตาราง Faculty) --}}
                         {{ $user->information ? ($user->information->institute ?? $user->information->faculty_id ?? '-') : '-' }}
                     </td>
                     <td class="px-4 py-4 text-center">{{ $user->status }}</td>
@@ -91,14 +89,13 @@
                                 แก้ไข
                             </a>
                             <span class="text-gray-300">|</span>
-                            <form action="{{ route('user.destroy', $user->username) }}" method="POST" onsubmit="return confirm('ยืนยันการลบผู้ใช้งาน {{ $user->username }}?');" class="inline">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="text-red-600 hover:underline flex items-center gap-1 border-none bg-transparent cursor-pointer p-0">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                                    ลบ
-                                </button>
-                            </form>
+                            
+                            <button type="button" 
+                                onclick="openDeleteModal('{{ route('user.destroy', $user->username) }}')"
+                                class="text-red-600 hover:underline flex items-center gap-1 border-none bg-transparent cursor-pointer p-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                ลบ
+                            </button>
                         </div>
                     </td>
                 </tr>
@@ -114,4 +111,34 @@
         {{ $users->links() }}
     </div>
 </div>
+
+@include('components.User_Management.delete_user_modal')
+
+<script>
+    function openDeleteModal(actionUrl) {
+        // 1. เปลี่ยนชื่อ ID ให้ตรงกับ Modal ของคุณ (deleteUserModal)
+        const modal = document.getElementById('deleteUserModal'); 
+        
+        // 2. หา Form ข้างใน
+        const form = modal.querySelector('form');
+        
+        if (form) {
+            form.action = actionUrl; // ใส่ URL ลบเข้าไป
+            
+            // 3. สั่งเปิด Modal
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+    }
+
+    // สั่งปิด Modal (สำหรับปุ่มที่มี data-modal-hide="deleteUserModal")
+    document.querySelectorAll('[data-modal-hide="deleteUserModal"]').forEach(button => {
+        button.addEventListener('click', () => {
+            const modal = document.getElementById('deleteUserModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        });
+    });
+</script>
+
 @endsection
