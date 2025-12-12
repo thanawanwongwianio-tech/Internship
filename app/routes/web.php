@@ -56,7 +56,7 @@ Route::prefix('location')->group(function () {
     Route::post('/store', [LocationController::class, 'store'])->name('location.store');
     Route::get('/edit/{id}', [LocationController::class, 'edit'])->name('location.edit');
     Route::put('/update/{id}', [LocationController::class, 'update'])->name('location.update');
-    Route::delete('/destroy/{id}', [LocationController::class, 'destroy'])->name('location.destroy');
+    Route::delete('/destroy/{id}', [LocationController::class, 'destroy'])->whereNumber('id')->name('location.destroy');
     Route::post('/toggle/{id}', [LocationController::class, 'toggle'])->name('location.toggle');
 
 });

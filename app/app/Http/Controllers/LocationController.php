@@ -76,11 +76,11 @@ public function toggle(Request $request, $id)
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(int $id)
+    public function destroy($id)
     {
-        $loc = Location::findOrFail($id);
-        $loc['deleted_at'] = now();
-        $loc->save();
-        return redirect()->route('location.index')->with('success', 'Location deleted successfully');
+        $location = Location::findOrFail((int)$id);
+        $location->deleted_at = now();
+        $location->save();
+        return redirect()->route('location')->with('success', 'ลบสถานที่เรียบร้อย');
     }
 }

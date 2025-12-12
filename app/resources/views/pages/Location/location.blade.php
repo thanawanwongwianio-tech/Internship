@@ -138,7 +138,7 @@
 
                                     <button data-modal-target="popup-location-modal"
                                         data-modal-toggle="popup-location-modal" type="button"
-                                        data-course-id="{{ $loc->location_id }}"
+                                        data-location-id="{{ $loc->location_id }}"
                                         class="delete-btn text-red-600 hover:underline flex items-center gap-1">
                                         <svg class="w-6 h-6 text-red-600" aria-hidden="true"
                                             xmlns="http://www.w3.org/2000/svg" width="24" height="24"
@@ -186,6 +186,53 @@
         });
     </script>
 
-    @include('components.Location.delete-location-modal')
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const deleteForm = document.getElementById('deleteForm');
+            const deleteUrl = '{{ route('location.destroy', ['id' => '__id__']) }}';
 
+            document.querySelectorAll('.delete-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const locationId = this.dataset.locationId || this.getAttribute(
+                        'data-location-id') || this.getAttribute('data-course-id');
+                    if (!locationId) return;
+                    const finalUrl = deleteUrl.replace('__id__', locationId);
+                    deleteForm.setAttribute('action', finalUrl);
+
+                    // show modal
+                    const modal = document.getElementById('popup-location-modal');
+                    if (modal) {
+                        modal.classList.remove('hidden');
+                        document.body.style.overflow = 'hidden';
+                    }
+                });
+            });
+            // hide modal when clicking data-modal-hide or clicking outside
+            document.addEventListener('click', function(e) {
+                const closeBtn = e.target.closest('[data-modal-hide="popup-location-modal"]');
+                const modal = document.getElementById('popup-location-modal');
+                if (closeBtn && modal) {
+                    modal.classList.add('hidden');
+                    document.body.style.overflow = '';
+                }
+                // clicking the backdrop directly (id or class) - fallback
+                if (e.target.id === 'popup-location-modal' && modal) {
+                    modal.classList.add('hidden');
+                    document.body.style.overflow = '';
+                }
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    const modal = document.getElementById('popup-location-modal');
+                    if (modal && !modal.classList.contains('hidden')) {
+                        modal.classList.add('hidden');
+                        document.body.style.overflow = '';
+                    }
+                }
+            });
+        });
+    </script>
+
+    @include('components.Location.delete-location-modal')
 @endsection
