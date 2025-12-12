@@ -23,10 +23,8 @@
             ข้อมูลส่วนตัว
         </div>
     </div>
-
-    <div class="bg-gray-200 p-4 rounded-b-lg rounded-tr-lg shadow-md relative z-0 flex-1 flex flex-col overflow-hidden">
         
-        <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-200 h-full overflow-y-auto">
+        <div class="bg-white shadow-sm p-8 border border-gray-200 relative">
             <form action="{{ route('user.store_info', ['username' => $user->username]) }}" method="POST" class="h-full flex flex-col">
                 @csrf
                 
@@ -112,7 +110,7 @@
                                         <select id="status" name="status" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 w-full p-2" required>
                                             <option selected disabled>เลือกสถานะ</option>
                                             <option value="นิสิต">นิสิต</option>
-                                            <option value="บุคคลภายใน">บ</option>
+                                            <option value="บุคคลภายใน">บุคคลภายใน</option>
                                             <option value="บุคคลภายนอก">บุคคลภายนอก</option>
                                         </select>
                                     </div>
@@ -152,7 +150,7 @@
                                         <label for="institute" class="font-bold text-gray-600 text-xs pl-2">ชื่อองค์กร/สถาบัน :<br><span class="font-normal text-[10px]">(สำหรับบุคคลภายนอก)</span></label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center justify-start flex-1">
-                                        <input type="text" id="institute" name="organization" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 w-full p-2" placeholder="ระบุชื่อองค์กรหรือสถาบัน">
+                                        <input type="text" id="institute" name="institute" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 w-full p-2" placeholder="ระบุชื่อองค์กรหรือสถาบัน">
                                     </div>
                                 </div>
                             </div>
