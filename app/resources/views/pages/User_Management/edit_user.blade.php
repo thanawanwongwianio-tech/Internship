@@ -127,18 +127,21 @@
 
                 <div class="flex justify-center gap-4 pt-4 w-full">
                     <button type="button" id="editBtn" onclick="enableEditMode()"
-                        class="text-gray-900 bg-yellow-400 hover:bg-yellow-500 font-bold rounded-lg text-lg px-8 py-2 text-center shadow-md transition-all">
+                        class="flex items-center gap-2 text-blue-600 bg-white border border-blue-600 hover:bg-blue-50 font-bold rounded-lg text-lg px-8 py-2 text-center shadow-md transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
                         แก้ไขข้อมูลผู้ใช้งาน
                     </button>
 
                     <div id="saveCancelGroup" class="hidden gap-4">
                         <button type="submit" 
-                            class="text-gray-900 bg-blue-400 hover:bg-blue-500 font-bold rounded-lg text-lg px-8 py-2 text-center shadow-md transition-all">
+                            class="flex items-center gap-2 text-gray-900 bg-blue-400 hover:bg-blue-500 font-bold rounded-lg text-lg px-8 py-2 text-center shadow-md transition-all">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
                             บันทึก
                         </button> 
                         
                         <button type="button" onclick="cancelEditMode()"
-                            class="text-gray-600 bg-red-400 hover:bg-red-500 font-bold rounded-lg text-lg px-8 py-2 text-center shadow-md transition-all">
+                            class="flex items-center gap-2 text-gray-600 bg-red-400 hover:bg-red-500 font-bold rounded-lg text-lg px-8 py-2 text-center shadow-md transition-all">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                             ยกเลิก
                         </button>
                     </div>
@@ -151,27 +154,22 @@
 
 <script>
     function enableEditMode() {
-        // 1. สลับปุ่ม
         document.getElementById('editBtn').classList.add('hidden');
         const saveGroup = document.getElementById('saveCancelGroup');
         saveGroup.classList.remove('hidden');
-        saveGroup.classList.add('flex'); // เพิ่ม flex เพื่อให้ปุ่มเรียงกันสวย
+        saveGroup.classList.add('flex');
 
-        // 2. แสดงคำแนะนำรหัสผ่าน
         document.getElementById('password-hint').classList.remove('hidden');
 
-        // 3. ปลดล็อกช่องกรอกข้อมูลทั้งหมด
         const inputs = document.querySelectorAll('.editable-input');
         inputs.forEach(input => {
             input.disabled = false;
-            // เปลี่ยนสีพื้นหลังและสีตัวอักษรให้เหมือนสถานะปกติ (copy class จาก add_user)
             input.classList.remove('bg-gray-100', 'text-gray-500', 'cursor-not-allowed');
             input.classList.add('bg-white', 'text-gray-900', 'focus:ring-yellow-400', 'focus:border-yellow-400');
         });
     }
 
     function cancelEditMode() {
-        // รีโหลดหน้าจอเพื่อคืนค่าเดิม
         window.location.reload();
     }
 </script>
