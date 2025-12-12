@@ -78,9 +78,9 @@ public function toggle(Request $request, $id)
      */
     public function destroy(int $id)
     {
-        $location = Location::findOrFail($id);
-        $location['deleted_at'] = now();
-        $location->save();
+        $loc = Location::findOrFail($id);
+        $loc['deleted_at'] = now();
+        $loc->save();
         return redirect()->route('location.index')->with('success', 'Location deleted successfully');
     }
 }

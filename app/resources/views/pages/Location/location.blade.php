@@ -136,8 +136,9 @@
                                         </div>
                                     </label>
 
-                                    <button data-modal-target="popup-modal" data-modal-toggle="popup-modal"
-                                        type="button" data-course-id="{{ $loc->location_id }}"
+                                    <button data-modal-target="popup-location-modal"
+                                        data-modal-toggle="popup-location-modal" type="button"
+                                        data-course-id="{{ $loc->location_id }}"
                                         class="delete-btn text-red-600 hover:underline flex items-center gap-1">
                                         <svg class="w-6 h-6 text-red-600" aria-hidden="true"
                                             xmlns="http://www.w3.org/2000/svg" width="24" height="24"
@@ -184,25 +185,7 @@
             }
         });
     </script>
-    @include('components.Course.delete-modal')
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const deleteForm = document.getElementById('deleteForm');
+    @include('components.Location.delete-location-modal')
 
-            // *** กำหนด ID Placeholder ให้ง่ายและแน่นอน ***
-            const deleteUrl = '{{ route('location.destroy', ['id' => '__id__']) }}';
-
-            document.querySelectorAll('.delete-btn').forEach(button => {
-                button.addEventListener('click', function() {
-                    const locationId = this.getAttribute('data-location-id');
-
-                    // *** แทนที่ Placeholder ที่แน่นอนด้วย ID ***
-                    const finalUrl = deleteUrl.replace('__id__', locationId);
-
-                    deleteForm.setAttribute('action', finalUrl);
-                });
-            });
-        });
-    </script>
 @endsection
