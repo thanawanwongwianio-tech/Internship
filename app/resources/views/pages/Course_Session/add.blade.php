@@ -47,6 +47,7 @@
                                 สถานที่ :
                             </div>
                             <div class="flex-1 p-2 flex items-center font-medium">
+                                <button type="button" data-modal-target="select-location-modal" data-modal-toggle="select-location-modal" class="w-full">
                                 <a href="#" class="flex items-center w-full bg-gray-50 border border-gray-300 text-gray-500 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 p-2.5 hover:bg-gray-100 transition">
                                     <svg class="w-4 h-4 mr-2 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
                                         <path fill-rule="evenodd" d="M11.906 1.994a8.002 8.002 0 0 1 8.09 8.421 7.996 7.996 0 0 1-1.297 3.957.996.996 0 0 1-.133.204l-.108.129c-.178.243-.37.477-.573.699l-5.112 6.224a1 1 0 0 1-1.545 0L5.982 15.26l-.002-.002a18.146 18.146 0 0 1-.309-.38l-.133-.163a.999.999 0 0 1-.13-.202 7.995 7.995 0 0 1 6.498-12.518ZM15 9.997a3 3 0 1 1-5.999 0 3 3 0 0 1 5.999 0Z" clip-rule="evenodd"/>
@@ -54,6 +55,7 @@
                                     เลือกสถานที่
                                 </a>
                                 <input type="hidden" name="location" id="location_id">
+                                </button>
                             </div>
                         </div>
                         
@@ -175,4 +177,7 @@
         </div>
     </div>
 </div>
+
+@include('components.CourseSession.select-location-modal')
+
 @endsection
