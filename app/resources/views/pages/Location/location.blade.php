@@ -36,20 +36,65 @@
     <div class="px-4 mb-6 bg-gray-100 rounded-lg">
         <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
             <div class="flex flex-col w-full gap-4 md:flex-row md:w-auto flex-1">
-                <div class="relative w-full md:w-96">
-                    <input type="text"
-                        class="bg-white border border-gray-400 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-4 p-2.5"
-                        placeholder="ค้นหาสถานที่อบรม">
-                    <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
-                        <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                        </svg>
+                <form action="{{ route('location') }}" method="GET" class="w-full md:w-96">
+                    <div class="relative w-full">
+                        <input type="text" name="search" value="{{ request('search') ?? ($search ?? '') }}"
+                            class="bg-white border border-gray-400 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-4 p-2.5"
+                            placeholder="ค้นหาสถานที่อบรม">
+                        <button type="submit" class="absolute inset-y-0 right-0 flex items-center pr-3">
+                            <svg class="w-5 h-5 text-gray-500 hover:text-gray-700" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </button>
                     </div>
-                </div>
+                </form>
             </div>
 
+            <div class="flex flex-col w-full gap-4 md:flex-row md:w-auto flex-1">
+                <ul
+                    class="items-center w-full text-sm font-medium text-heading bg-neutral-primary-soft border border-default rounded-lg sm:flex">
+                    <form id="filterForm" action="{{ route('location') }}" method="GET" style="display: contents;">
+                        <input type="hidden" name="search" value="{{ request('search') }}">
+                        <input type="hidden" name="sort" value="{{ request('sort') }}">
+                        <input type="hidden" name="direction" value="{{ request('direction') }}">
+
+                        <li class="w-full border-b border-default sm:border-b-0 sm:border-r">
+                            <div class="flex items-center ps-3">
+                                <input id="filter-all" type="radio" value="all" name="filter"
+                                    onchange="document.getElementById('filterForm').submit()"
+                                    class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none"
+                                    {{ isset($filter) && $filter === 'all' ? 'checked' : '' }}>
+                                <label for="filter-all"
+                                    class="w-full py-3 select-none ms-2 text-sm font-medium text-heading">สถานะทั้งหมด</label>
+                            </div>
+                        </li>
+
+                        <li class="w-full border-b border-default sm:border-b-0 sm:border-r">
+                            <div class="flex items-center ps-3">
+                                <input id="filter-open" type="radio" value="open" name="filter"
+                                    onchange="document.getElementById('filterForm').submit()"
+                                    class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none"
+                                    {{ isset($filter) && $filter === 'open' ? 'checked' : '' }}>
+                                <label for="filter-open"
+                                    class="w-full py-3 select-none ms-2 text-sm font-medium text-heading">สถานะที่เปิดใช้งาน</label>
+                            </div>
+                        </li>
+
+                        <li class="w-full border-b border-default sm:border-b-0 sm:border-r">
+                            <div class="flex items-center ps-3">
+                                <input id="filter-closed" type="radio" value="close" name="filter"
+                                    onchange="document.getElementById('filterForm').submit()"
+                                    class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none"
+                                    {{ isset($filter) && $filter === 'close' ? 'checked' : '' }}>
+                                <label for="filter-closed"
+                                    class="w-full py-3 select-none ms-2 text-sm font-medium text-heading">สถานะที่ปิดใช้งาน</label>
+                            </div>
+                        </li>
+                    </form>
+                </ul>
+            </div>
             {{-- Dialog เพิ่ม --}}
             <button type="button" data-modal-toggle="addlocation-dg"
                 class="text-blue-600 bg-white border border-blue-600 hover:bg-blue-400 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center">
@@ -154,7 +199,8 @@
 
                     @forelse($locations as $loc)
                         <tr class="bg-white hover:bg-gray-50">
-                            <td class="px-6 py-4 text-center font-medium">{{ $loop->iteration }}</td>
+                            <td class="px-6 py-4 text-center font-medium">{{ $locations->firstItem() + $loop->index }}
+                            </td>
                             <td class="px-6 py-4 text-center">
                                 {{ $loc->location_type ?? '-' }}
                             </td>

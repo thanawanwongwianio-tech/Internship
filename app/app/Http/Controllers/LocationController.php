@@ -14,7 +14,7 @@ class LocationController extends Controller
         $search = $request->get('search');
         $filter = $request->get('filter', 'all');
 
-        $allowedColumns = ['location_id', 'location_type', 'room_name', 'floor', 'is_active'];
+        $allowedColumns = ['location_id', 'location_type', 'room_name', 'floor', 'is_active', 'created_at'];
         if (!in_array($sortColumn, $allowedColumns)) {
             $sortColumn = 'location_id';
         }
@@ -44,9 +44,9 @@ class LocationController extends Controller
         }
 
 
-        $locations = Location::where('deleted_at', null)->orderBy($sortColumn, $sortDirection)->paginate(10);
+        $locations = $query->orderBy($sortColumn, $sortDirection)->paginate(10)->withQueryString();
 
-        return view('pages.Location.location', compact('locations', 'sortColumn', 'sortDirection'));
+        return view('pages.Location.location', compact('locations', 'sortColumn', 'sortDirection', 'filter', 'search'));
     }
         // ✅ Store
     public function store(Request $request)
