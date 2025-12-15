@@ -1,4 +1,26 @@
 @extends('layouts.main')
+@php
+    // Helper function สำหรับสร้าง URL ลิงก์ Sort
+    function sortableUrl($column, $currentSortColumn, $currentSortDirection)
+    {
+        // หากคลิกคอลัมน์เดิม ให้สลับทิศทาง (asc/desc)
+        if ($column === $currentSortColumn) {
+            $direction = $currentSortDirection === 'asc' ? 'desc' : 'asc';
+        } else {
+            // หากคลิกคอลัมน์ใหม่ ให้เริ่มต้นด้วย 'asc'
+            $direction = 'asc';
+        }
+
+        // ใช้ request()->except('page') เพื่อไม่ส่งค่า page กลับไปในการ Sort ครั้งแรก
+        // และใช้ request()->query() เพื่อรักษา Query Parameter อื่นๆ (เช่น search, filter)
+        return request()->fullUrlWithQuery(
+            array_merge(request()->except(['page', 'sort', 'direction']), [
+                'sort' => $column,
+                'direction' => $direction,
+            ]),
+        );
+    }
+@endphp
 @section('content')
     <div id="content-header" class="bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 flex-shrink-0 mt-4">
         <div class="text-md font-medium text-white">
@@ -49,11 +71,17 @@
                         <th scope="col" class="px-4 py-3 font-medium text-heading text-center w-12">
                             <div class="flex items-center justify-center">
                                 ลำดับ
-                                <a href="#">
+                                <a href="{{ sortableUrl('location_id', $sortColumn, $sortDirection) }}">
                                     <svg class="w-4 h-4 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
                                         width="24" height="24" fill="none" viewBox="0 0 24 24">
-                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                                            stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                        {{-- สัญลักษณ์ Sort: แสดงลูกศรตามทิศทางปัจจุบัน --}}
+                                        @if ($sortColumn == 'location_id' && $sortDirection == 'asc')
+                                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                                stroke-width="2" d="M8 15l4 4 4-4m0-6-4-4-4 4" />
+                                        @else
+                                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                                stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                        @endif
                                     </svg>
                                 </a>
                             </div>
@@ -61,11 +89,17 @@
                         <th scope="col" class="px-4 py-3 font-medium text-heading text-center min-w-[200px]">
                             <div class="flex items-center justify-center">
                                 ประเภท/สถานที่
-                                <a href="#">
+                                <a href="{{ sortableUrl('location_type', $sortColumn, $sortDirection) }}">
                                     <svg class="w-4 h-4 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
                                         width="24" height="24" fill="none" viewBox="0 0 24 24">
-                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                                            stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                        {{-- สัญลักษณ์ Sort: แสดงลูกศรตามทิศทางปัจจุบัน --}}
+                                        @if ($sortColumn == 'course_name_th' && $sortDirection == 'asc')
+                                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                                stroke-width="2" d="M8 15l4 4 4-4m0-6-4-4-4 4" />
+                                        @else
+                                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                                stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                        @endif
                                     </svg>
                                 </a>
                             </div>
@@ -73,11 +107,17 @@
                         <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
                             <div class="flex items-center justify-center">
                                 ชื่อห้อง
-                                <a href="#">
+                                <a href="{{ sortableUrl('room_name', $sortColumn, $sortDirection) }}">
                                     <svg class="w-4 h-4 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
                                         width="24" height="24" fill="none" viewBox="0 0 24 24">
-                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                                            stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                        {{-- สัญลักษณ์ Sort: แสดงลูกศรตามทิศทางปัจจุบัน --}}
+                                        @if ($sortColumn == 'course_name_th' && $sortDirection == 'asc')
+                                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                                stroke-width="2" d="M8 15l4 4 4-4m0-6-4-4-4 4" />
+                                        @else
+                                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                                stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                        @endif
                                     </svg>
                                 </a>
                             </div>
@@ -85,11 +125,17 @@
                         <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
                             <div class="flex items-center justify-center">
                                 ชั้น
-                                <a href="#">
+                                <a href="{{ sortableUrl('floor', $sortColumn, $sortDirection) }}">
                                     <svg class="w-4 h-4 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
                                         width="24" height="24" fill="none" viewBox="0 0 24 24">
-                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                                            stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                        {{-- สัญลักษณ์ Sort: แสดงลูกศรตามทิศทางปัจจุบัน --}}
+                                        @if ($sortColumn == 'course_name_th' && $sortDirection == 'asc')
+                                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                                stroke-width="2" d="M8 15l4 4 4-4m0-6-4-4-4 4" />
+                                        @else
+                                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                                stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                        @endif
                                     </svg>
                                 </a>
                             </div>

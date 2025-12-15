@@ -11,6 +11,8 @@ class LocationController extends Controller
     {
         $sortColumn = $request->get('sort', 'location_id');
         $sortDirection = $request->get('direction', 'asc');
+        $search = $request->get('search');
+        $filter = $request->get('filter', 'all');
 
         $allowedColumns = ['location_id', 'location_type', 'room_name', 'floor', 'is_active'];
         if (!in_array($sortColumn, $allowedColumns)) {
@@ -20,6 +22,27 @@ class LocationController extends Controller
         if (!in_array($sortDirection, ['asc', 'desc'])) {
             $sortDirection = 'asc';
         }
+
+        // 2. เริ่มต้น Query Builder
+        $query = Location::where('deleted_at', null);
+
+        // 3. เงื่อนไข Search (ถ้ามีคำค้นหา)
+        if ($search) {
+            // ใช้ where() และ orWhere() เพื่อค้นหาใน 2 คอลัมน์พร้อมกัน
+            $query->where(function ($q) use ($search) {
+                $searchTerm = '%' . $search . '%';
+                $q->where('location_type', 'LIKE', $searchTerm)
+                ->orWhere('room_name', 'LIKE', $searchTerm);
+            });
+        }
+
+        // *** 4. เงื่อนไข Filter สถานะ ***
+        if ($filter === 'open') {
+            $query->where('is_active', 1);
+        } elseif ($filter === 'close') {
+            $query->where('is_active', 0);
+        }
+
 
         $locations = Location::where('deleted_at', null)->orderBy($sortColumn, $sortDirection)->paginate(10);
 
