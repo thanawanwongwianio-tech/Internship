@@ -28,6 +28,12 @@ class UserInformation extends Model
         'department_id',    // ID แผนก NULL ได้
     ];
 
+    protected $casts = [
+        'password' => 'hashed',
+        'created_at' => 'datetime',
+        'deleted_at' => 'datetime',
+    ];
+
     public function user()
     {
         return $this->belongsTo(User::class, 'username', 'username');

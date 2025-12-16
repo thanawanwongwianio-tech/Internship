@@ -27,14 +27,50 @@
                         <div class="w-full md:w-[200px] p-3 md:text-right font-bold text-gray-600 flex items-center justify-start md:justify-end bg-gray-50">
                             ชื่อหลักสูตร :
                         </div>
-                        <div class="flex-1 p-2 flex items-center">
-                            <select name="course_name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 block w-full p-2.5">
-                                <option selected disabled>เลือกชื่อหลักสูตร</option>
-                                <option value="1">การใช้ CINAHL และ Sport Disscuss</option>
-                                <option value="2">การใช้ฐานข้อมูล Knovel</option>
-                                <option value="3">Gale Empowering Research</option>
-                                {{-- เพิ่มตัวเลือกอื่นๆ หรือ Loop จาก Database --}}
-                            </select>
+                        <div class="flex-1 p-2 flex items-center relative">
+                            <input type="hidden" name="course_name" id="course_name_input">
+
+                            <button type="button" id="courseDropdownButton" onclick="toggleCourseDropdown()" 
+                                class="flex justify-between items-center w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 p-2.5 text-left">
+                                <span id="selected_course_text" class="text-gray-500">เลือกชื่อหลักสูตร</span>
+                                <svg class="w-2.5 h-2.5 ms-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>
+                                </svg>
+                            </button>
+
+                            <div id="courseDropdown" class="hidden z-10 absolute top-full left-2 right-2 mt-1 bg-white rounded-lg shadow-lg border border-gray-200">
+                                <div class="p-3">
+                                    <label for="input-course-search" class="sr-only">Search</label>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                                            <svg class="w-4 h-4 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
+                                            </svg>
+                                        </div>
+                                        <input type="text" id="input-course-search" onkeyup="filterCourses()" 
+                                            class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-yellow-400 focus:border-yellow-400" 
+                                            placeholder="พิมพ์เพื่อค้นหา...">
+                                    </div>
+                                </div>
+                                <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700" id="course_list">
+                                    <li>
+                                        <div class="flex items-center ps-2 rounded hover:bg-gray-100 cursor-pointer p-2" onclick="selectCourse('1', 'การใช้ CINAHL และ Sport Disscuss')">
+                                            <span class="w-full ms-2 text-sm font-medium text-gray-900">การใช้ CINAHL และ Sport Disscuss</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="flex items-center ps-2 rounded hover:bg-gray-100 cursor-pointer p-2" onclick="selectCourse('2', 'การใช้ฐานข้อมูล Knovel')">
+                                            <span class="w-full ms-2 text-sm font-medium text-gray-900">การใช้ฐานข้อมูล Knovel</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="flex items-center ps-2 rounded hover:bg-gray-100 cursor-pointer p-2" onclick="selectCourse('3', 'Gale Empowering Research')">
+                                            <span class="w-full ms-2 text-sm font-medium text-gray-900">Gale Empowering Research</span>
+                                        </div>
+                                    </li>
+                                    {{-- เพิ่มรายการอื่นๆ ตรงนี้ --}}
+                                </ul>
+                            </div>
                         </div>
                     </div>
 
@@ -179,8 +215,8 @@
                         </div>
                     </div>
 
-                    <div class="flex flex-row bg-white">
-                        <div class="p-4 flex flex-row gap-2">
+                    <div class="flex flex-col bg-white">
+                        <div class="p-4 flex flex-col gap-2">
                              <label class="inline-flex items-center cursor-pointer">
                                 <input type="checkbox" name="auto_close" class="sr-only peer" checked>
                                 <div class="relative w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>
@@ -214,20 +250,61 @@
 @include('components.CourseSession.select-location-modal')
 
 <script>
-    // ฟังก์ชันเปิด/ปิดช่องกรอกจำนวนครั้งที่เช็คชื่อ
+    // 1. Logic สำหรับ Searchable Dropdown
+    function toggleCourseDropdown() {
+        const dropdown = document.getElementById('courseDropdown');
+        dropdown.classList.toggle('hidden');
+    }
+
+    // ปิด Dropdown เมื่อคลิกที่อื่น
+    document.addEventListener('click', function(e) {
+        const button = document.getElementById('courseDropdownButton');
+        const dropdown = document.getElementById('courseDropdown');
+        if (!button.contains(e.target) && !dropdown.contains(e.target)) {
+            dropdown.classList.add('hidden');
+        }
+    });
+
+    function filterCourses() {
+        const input = document.getElementById('input-course-search');
+        const filter = input.value.toLowerCase();
+        const ul = document.getElementById('course_list');
+        const li = ul.getElementsByTagName('li');
+
+        for (let i = 0; i < li.length; i++) {
+            const span = li[i].getElementsByTagName("span")[0];
+            const txtValue = span.textContent || span.innerText;
+            if (txtValue.toLowerCase().indexOf(filter) > -1) {
+                li[i].style.display = "";
+            } else {
+                li[i].style.display = "none";
+            }
+        }
+    }
+
+    function selectCourse(id, name) {
+        // อัปเดต Input ซ่อน และ Text บนปุ่ม
+        document.getElementById('course_name_input').value = id;
+        document.getElementById('selected_course_text').textContent = name;
+        document.getElementById('selected_course_text').classList.remove('text-gray-500');
+        document.getElementById('selected_course_text').classList.add('text-gray-900');
+        
+        // ปิด Dropdown
+        document.getElementById('courseDropdown').classList.add('hidden');
+    }
+
+    // 2. Logic สำหรับเช็คชื่อ
     function toggleCheckName() {
         const checkbox = document.getElementById('is_check_name');
         const input = document.getElementById('check_name_count');
         
         if (checkbox.checked) {
-            // เปิดใช้งาน: เปลี่ยนสีเป็นขาว และลบ disabled
             input.disabled = false;
             input.classList.remove('bg-gray-200', 'cursor-not-allowed', 'text-gray-500');
             input.classList.add('bg-gray-50', 'text-gray-900');
         } else {
-            // ปิดใช้งาน: เปลี่ยนสีเป็นเทา และใส่ disabled
             input.disabled = true;
-            input.value = ''; // ล้างค่าออกด้วยถ้าต้องการ
+            input.value = ''; 
             input.classList.add('bg-gray-200', 'cursor-not-allowed', 'text-gray-500');
             input.classList.remove('bg-gray-50', 'text-gray-900');
         }
