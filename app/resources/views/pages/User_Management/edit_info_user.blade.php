@@ -146,10 +146,12 @@
                                     <div class="p-2 bg-white flex items-center justify-start flex-1">
                                         <select id="faculty" name="faculty" class="editable-input bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg w-full p-2 cursor-not-allowed" disabled>
                                             <option selected disabled value="">เลือกคณะ</option>
-                                            @php $currentFaculty = old('faculty', $user->information->faculty_id ?? ''); @endphp
-                                            <option value="1" {{ $currentFaculty == '1' ? 'selected' : '' }}>คณะวิทยาการสารสนเทศ</option>
-                                            <option value="2" {{ $currentFaculty == '2' ? 'selected' : '' }}>คณะศึกษาศาสตร์</option>
-                                            <option value="3" {{ $currentFaculty == '3' ? 'selected' : '' }}>คณะวิทยาศาสตร์</option>
+                                            @foreach($faculties as $faculty)
+                                                <option value="{{ $faculty->faculty_id }}" 
+                                                    {{ (old('faculty', $user->information->faculty_id ?? '') == $faculty->faculty_id) ? 'selected' : '' }}>
+                                                    {{ $faculty->faculty_name }}
+                                                </option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </div>
@@ -163,11 +165,12 @@
                                     <div class="p-2 bg-white flex items-center justify-start flex-1">
                                         <select id="department" name="department" class="editable-input bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg w-full p-2 cursor-not-allowed" disabled>
                                             <option selected disabled value="">เลือกแผนก</option>
-                                            @php $currentDept = old('department', $user->information->department_id ?? ''); @endphp
-                                            <option value="1" {{ $currentDept == '1' ? 'selected' : '' }}>ฝ่ายเทคโนโลยีสารสนเทศ</option>
-                                            <option value="2" {{ $currentDept == '2' ? 'selected' : '' }}>ฝ่ายบริการสารสนเทศ</option>
-                                            <option value="3" {{ $currentDept == '3' ? 'selected' : '' }}>ฝ่ายบริหารจัดการทรัพยากร</option>
-                                            <option value="4" {{ $currentDept == '4' ? 'selected' : '' }}>สำนักงานผู้อำนวยการ</option>
+                                            @foreach($departments as $department)
+                                                <option value="{{ $department->department_id }}" 
+                                                    {{ (old('department', $user->information->department_id ?? '') == $department->department_id) ? 'selected' : '' }}>
+                                                    {{ $department->department_name }}
+                                                </option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </div>

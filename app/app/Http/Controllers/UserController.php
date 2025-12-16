@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Models\UserInformation;
+use App\Models\Faculty;
+use App\Models\Department;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
@@ -97,7 +99,13 @@ class UserController extends Controller
     public function createInfo($username)
     {
         $user = User::findOrFail($username);
-        return view('pages.User_Management.add_info_user', compact('user'));
+        
+        // ดึงข้อมูลคณะและแผนกทั้งหมด
+        $faculties = Faculty::all(); 
+        $departments = Department::all();
+
+        // ส่งตัวแปรไปที่ View
+        return view('pages.User_Management.add_info_user', compact('user', 'faculties', 'departments'));
     }
 
     public function storeInfo(Request $request, $username)
@@ -189,7 +197,12 @@ class UserController extends Controller
     public function editInfo($username)
     {
         $user = User::with('information')->findOrFail($username);
-        return view('pages.User_Management.edit_info_user', compact('user'));
+        
+        // ดึงข้อมูลคณะและแผนกทั้งหมด
+        $faculties = Faculty::all();
+        $departments = Department::all();
+
+        return view('pages.User_Management.edit_info_user', compact('user', 'faculties', 'departments'));
     }
 
     // update ข้อมูลผูส่วนตัว

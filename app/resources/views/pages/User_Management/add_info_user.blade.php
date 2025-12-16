@@ -116,18 +116,18 @@
                                     </div>
                                 </div>
                                 <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row">
-                                    <div class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center justify-start border-r border-gray-200">
+                                        <div class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center justify-start border-r border-gray-200">
                                         <label for="faculty" class="font-bold text-gray-600 text-xs pl-2">คณะ/หน่วยงาน :<br><span class="font-normal text-[10px]">(สำหรับนิสิต/บุคลากร)</span></label>
-                                    </div>
-                                    <div class="p-2 bg-white flex items-center justify-start flex-1">
-                                        <select id="faculty" name="faculty" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 w-full p-2">
-                                            <option selected disabled value="">เลือกคณะ</option>
-                                            <option value="1">คณะวิทยาการสารสนเทศ</option>
-                                            <option value="2">คณะศึกษาศาสตร์</option>
-                                            <option value="3">คณะวิทยาศาสตร์</option>
-                                        </select>
-                                    </div>
-                                </div>
+                                            </div>
+                                            <div class="p-2 bg-white flex items-center justify-start flex-1">
+                                                <select id="faculty" name="faculty" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 w-full p-2">
+                                                    <option selected disabled value="">เลือกคณะ</option>
+                                                    @foreach($faculties as $faculty)
+                                                        <option value="{{ $faculty->faculty_id }}">{{ $faculty->faculty_name }}</option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                        </div>
                             </div>
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -138,10 +138,9 @@
                                     <div class="p-2 bg-white flex items-center justify-start flex-1">
                                         <select id="department" name="department" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 w-full p-2">
                                             <option selected disabled value="">เลือกแผนก</option>
-                                            <option value="1">ฝ่ายเทคโนโลยีสารสนเทศและนวัตกรรมดิจิทัล</option>
-                                            <option value="2">ฝ่ายบริการสารสนเทศและนวัตกรรมการเรียนรู้</option>
-                                            <option value="3">ฝ่ายบริหารจัดการทรัพยากรสารสนเทศและคลังปัญญา</option>
-                                            <option value="4">สำนักงานผู้อำนวยการ</option>
+                                            @foreach($departments as $department)
+                                                <option value="{{ $department->department_id }}">{{ $department->department_name }}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </div>
