@@ -16,40 +16,81 @@
 <div class="px-4 mb-6 bg-gray-100 rounded-lg">
     <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
         <div class="flex flex-col w-full gap-4 md:flex-row md:w-auto flex-1">
-            <div class="relative w-full md:w-96">
+            <form action="{{ route('course-session.index') }}" method="GET" class="w-full md:w-96">
+            <div class="relative w-full">
                 <input type="text"
+                    name="search"
+                    value="{{ request('search') }}"
                     class="bg-white border border-gray-400 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-4 p-2.5"
                     placeholder="ค้นหารอบการอบรม">
-                <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
-                    <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                <button type="submit" class="absolute inset-y-0 right-0 flex items-center pr-3">
+                    <svg class="w-5 h-5 text-gray-500 hover:text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                         xmlns="http://www.w3.org/2000/svg">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                     </svg>
-                </div>
+                </button>
             </div>
+            </form>
         </div>
 
         <div class="flex flex-col w-full gap-4 md:flex-row md:w-auto flex-1">
             <ul class="items-center w-full text-sm font-medium text-heading bg-neutral-primary-soft border border-default rounded-lg sm:flex">
-                <li class="w-full border-b border-default sm:border-b-0 sm:border-r">
-                    <div class="flex items-center ps-3">
-                        <input checked id="filter-all" type="radio" value="" name="filter-session" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
-                        <label for="filter-all" class="w-full py-3 select-none ms-2 text-sm font-medium text-heading">รอบอบรมทั้งหมด</label>
-                    </div>
-                </li>
-                <li class="w-full border-b border-default sm:border-b-0 sm:border-r">
-                    <div class="flex items-center ps-3">
-                        <input id="filter-open" type="radio" value="" name="filter-session" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
-                        <label for="filter-open" class="w-full py-3 select-none ms-2 text-sm font-medium text-heading">รอบอบรมที่เปิดเท่านั้น</label>
-                    </div>
-                </li>
-                <li class="w-full border-b border-default sm:border-b-0 sm:border-r">
-                    <div class="flex items-center ps-3">
-                        <input id="filter-closed" type="radio" value="" name="filter-session" class="w-4 h-4 text-neutral-primary border-default-medium bg-neutral-secondary-medium rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
-                        <label for="filter-closed" class="w-full py-3 select-none ms-2 text-sm font-medium text-heading">รอบอบรมที่ปิดเท่านั้น</label>
-                    </div>
-                </li>
+        
+                {{-- *** Main Form สำหรับ Filter (ใช้ GET) *** --}}
+                <form id="filterForm" action="{{ route('course-session.index') }}" method="GET" style="display: contents;">
+                    <input type="hidden" name="search" value="{{ request('search') }}">
+                    <input type="hidden" name="sort" value="{{ request('sort') }}">
+                    <input type="hidden" name="direction" value="{{ request('direction') }}">
+
+                    {{-- รอบการอบรมทั้งหมด (all) --}}
+                    <li class="w-full border-b border-default sm:border-b-0 sm:border-r">
+                        <div class="flex items-center ps-3">
+                            <input 
+                                id="filter-all" 
+                                type="radio" 
+                                value="all" 
+                                name="filter" 
+                                onchange="document.getElementById('filterForm').submit()"
+                                class="w-4 h-4 text-neutral-primary border border-default-medium rounded-full"
+                                {{ $filter === 'all' ? 'checked' : '' }}
+                            >
+                            <label for="filter-all" class="w-full py-3 select-none ms-2 text-sm font-medium text-heading">รอบการอบรมทั้งหมด</label>
+                        </div>
+                    </li>
+
+                    {{-- รอบการอบรมที่เปิดเท่านั้น (open) --}}
+                    <li class="w-full border-b border-default sm:border-b-0 sm:border-r">
+                        <div class="flex items-center ps-3">
+                            <input 
+                                id="filter-open" 
+                                type="radio" 
+                                value="open" 
+                                name="filter" 
+                                onchange="document.getElementById('filterForm').submit()"
+                                class="w-4 h-4 text-neutral-primary border border-default-medium rounded-full"
+                                {{ $filter === 'open' ? 'checked' : '' }}
+                            >
+                            <label for="filter-open" class="w-full py-3 select-none ms-2 text-sm font-medium text-heading">รอบการอบรมที่เปิด</label>
+                        </div>
+                    </li>
+
+                    {{-- รอบการอบรมที่ปิดเท่านั้น (close) --}}
+                    <li class="w-full border-b border-default sm:border-b-0 sm:border-r">
+                        <div class="flex items-center ps-3">
+                            <input 
+                                id="filter-close" 
+                                type="radio" 
+                                value="close" 
+                                name="filter" 
+                                onchange="document.getElementById('filterForm').submit()"
+                                class="w-4 h-4 text-neutral-primary border border-default-medium rounded-full"
+                                {{ $filter === 'close' ? 'checked' : '' }}
+                            >
+                            <label for="filter-close" class="w-full py-3 select-none ms-2 text-sm font-medium text-heading">รอบการอบรมที่ปิด</label>
+                        </div>
+                    </li>
+                </form>
             </ul>
         </div>
 

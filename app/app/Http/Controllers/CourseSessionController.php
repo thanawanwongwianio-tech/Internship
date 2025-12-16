@@ -32,18 +32,20 @@ class CourseSessionController extends Controller
         
         // 3. เงื่อนไข Search (ถ้ามีคำค้นหา)
         if ($search) {
+            $searchTerm = '%' . $search . '%';
             // ใช้ where() และ orWhere() เพื่อค้นหาใน 2 คอลัมน์พร้อมกัน
-            $query->where(function ($q) use ($search) {
-                $searchTerm = '%' . $search . '%';
-                $q->where('course_name_th', 'LIKE', $searchTerm);
+            $query->whereHas('course', function ($q) use ($searchTerm) {
+                // $q คือ Query Builder ที่กำลังทำงานกับตาราง Course
+                $q->where('course_name_th', 'LIKE', $searchTerm)
+                ->orWhere('course_name_en', 'LIKE', $searchTerm);
             });
         }
 
         // *** 4. เงื่อนไข Filter สถานะ ***
         if ($filter === 'open') {
-            $query->where('status', 1);
+            $query->where('session_status', 'open');
         } elseif ($filter === 'close') {
-            $query->where('status', 0);
+            $query->where('session_status', 'closed');
         }
 
         // 5. ดึงข้อมูลพร้อม Sort และ Pagination
