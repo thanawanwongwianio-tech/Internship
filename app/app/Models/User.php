@@ -20,11 +20,11 @@ class User extends Authenticatable
     const CREATED_AT = 'created_at';
 
     protected $fillable = [
-        'username', 
+        'username',
         'email',
         'password',
-        'status',   
-        'role_id', 
+        'status',
+        'role_id',
     ];
 
     protected $hidden = [
@@ -42,4 +42,14 @@ class User extends Authenticatable
     {
         return $this->hasOne(UserInformation::class, 'username', 'username');
     }
+
+    public function enrollments()
+{
+    return $this->hasMany(
+        Enrollment::class,
+        'username',
+        'username'
+    );
+}
+
 }

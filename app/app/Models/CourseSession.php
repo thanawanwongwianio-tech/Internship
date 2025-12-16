@@ -12,7 +12,7 @@ class CourseSession extends Model
         'session_start_datetime' => 'datetime',
         'session_end_datetime' => 'datetime',
     ];
-    
+
     public $timestamps = false;
 
     protected $fillable = [
@@ -56,4 +56,14 @@ class CourseSession extends Model
             'location_id'
         );
     }
+
+    public function enrollments()
+{
+    return $this->hasMany(
+        Enrollment::class,
+        'course_session_id',
+        'course_session_id'
+    );
+}
+
 }

@@ -20,4 +20,32 @@ class Enrollment extends Model
         'course_session_id',
         'username',
     ];
+    protected $casts = [
+        'registration_date' => 'datetime',
+        'final_score' => 'decimal:2',
+    ];
+    /**
+     * Enrollment belongs to CourseSession
+     */
+public function courseSession()
+    {
+        return $this->belongsTo(
+            CourseSession::class,
+            'course_session_id',
+            'course_session_id'
+        );
+    }
+
+    /**
+     * Enrollment belongs to User
+     */
+    public function user()
+    {
+        return $this->belongsTo(
+            User::class,
+            'username',
+            'username'
+        );
+    }
+
 }
