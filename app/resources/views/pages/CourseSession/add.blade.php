@@ -5,7 +5,7 @@
     class="fixed top-16 left-4 lg:left-64 right-0 z-30 bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 mt-4">
     <div class="text-md font-medium text-white">
         <span class="text-gray-400">การจัดการ / </span>
-        <a href="{{ route('course-session.index') }}" class="text-gray-400 hover:text-white transition">รอบการอบรม / </a>
+        <a href="#" class="text-gray-400 hover:text-white transition">รอบการอบรม / </a>
         <span class="text-white">เพิ่มรอบการอบรม</span>
     </div>
 </div>
@@ -16,7 +16,7 @@
         <div class="border-b px-1 -mt-3 mb-4 flex justify-between items-end">
             <div class="text-xl font-semibold text-gray-800">เพิ่มรอบการอบรม</div>
         </div>
-<!-- ส่วนกรอกข้อมูล -->
+        
         <div class="bg-white rounded-b-lg shadow overflow-hidden pb-6">
             
             <form action="#" method="POST">
@@ -28,16 +28,22 @@
                             ชื่อหลักสูตร :
                         </div>
                         <div class="flex-1 p-2 flex items-center">
-                            <input type="text" name="course_name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 block w-full p-2.5" placeholder="กรอกชื่อหลักสูตรอบรม" required>
+                            <select name="course_name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 block w-full p-2.5">
+                                <option selected disabled>เลือกชื่อหลักสูตร</option>
+                                <option value="1">การใช้ CINAHL และ Sport Disscuss</option>
+                                <option value="2">การใช้ฐานข้อมูล Knovel</option>
+                                <option value="3">Gale Empowering Research</option>
+                                {{-- เพิ่มตัวเลือกอื่นๆ หรือ Loop จาก Database --}}
+                            </select>
                         </div>
                     </div>
 
                     <div class="flex flex-col md:flex-row bg-white border-b border-gray-200">
-                        <div class="w-full md:w-[200px] p-3 md:text-right font-bold text-gray-600 flex items-start justify-start md:justify-end bg-gray-50">
-                            รายละเอียด :
+                        <div class="w-full md:w-[200px] p-3 md:text-right font-bold text-gray-600 flex items-center justify-start md:justify-end bg-gray-50">
+                            ชื่อวิทยากร :
                         </div>
-                        <div class="flex-1 p-2 flex items-start">
-                            <textarea name="description" rows="3" class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-yellow-400 focus:border-yellow-400" placeholder="กรอกรายละเอียดหลักสูตรอบรม"></textarea>
+                        <div class="flex-1 p-2 flex items-center">
+                            <input type="text" name="lecturer_name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 block w-full p-2.5" placeholder="กรอกชื่อวิทยากร" required>
                         </div>
                     </div>
 
@@ -48,12 +54,12 @@
                             </div>
                             <div class="flex-1 p-2 flex items-center font-medium">
                                 <button type="button" data-modal-target="select-location-modal" data-modal-toggle="select-location-modal" class="w-full">
-                                <a href="#" class="flex items-center w-full bg-gray-50 border border-gray-300 text-gray-500 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 p-2.5 hover:bg-gray-100 transition">
+                                <div class="flex items-center w-full bg-gray-50 border border-gray-300 text-gray-500 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 p-2.5 hover:bg-gray-100 transition cursor-pointer">
                                     <svg class="w-4 h-4 mr-2 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
                                         <path fill-rule="evenodd" d="M11.906 1.994a8.002 8.002 0 0 1 8.09 8.421 7.996 7.996 0 0 1-1.297 3.957.996.996 0 0 1-.133.204l-.108.129c-.178.243-.37.477-.573.699l-5.112 6.224a1 1 0 0 1-1.545 0L5.982 15.26l-.002-.002a18.146 18.146 0 0 1-.309-.38l-.133-.163a.999.999 0 0 1-.13-.202 7.995 7.995 0 0 1 6.498-12.518ZM15 9.997a3 3 0 1 1-5.999 0 3 3 0 0 1 5.999 0Z" clip-rule="evenodd"/>
                                     </svg>
                                     เลือกสถานที่
-                                </a>
+                                </div>
                                 <input type="hidden" name="location" id="location_id">
                                 </button>
                             </div>
@@ -144,14 +150,44 @@
                                 <input type="number" name="capacity" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 block w-full p-2.5" placeholder="กรอกจำนวนที่นั่ง" required>
                             </div>
                         </div>
-                        <div class="flex-1 flex flex-col justify-center border-t md:border-t-0 md:border-l border-gray-100 bg-white">
-                             <label class="p-3 inline-flex items-center cursor-pointer">
-                                <input type="checkbox" value="" class="sr-only peer" checked>
+                        <div class="flex-1 hidden md:block border-l border-gray-100"></div> {{-- Spacer ฝั่งขวา --}}
+                    </div>
+
+                    <div class="flex flex-col md:flex-row bg-white border-b border-gray-200">
+                        <div class="flex-1 flex flex-col md:flex-row">
+                            <div class="w-full md:w-[200px] p-3 md:text-right font-bold text-gray-600 flex items-center justify-start md:justify-end bg-gray-50">
+                                การเช็คชื่อ :
+                            </div>
+                            <div class="flex-1 p-2 flex items-center">
+                                <label class="inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" id="is_check_name" name="is_check_name" class="sr-only peer" onchange="toggleCheckName()">
+                                    <div class="relative w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>
+                                    <span class="ms-3 text-sm font-medium text-gray-900">เช็คชื่อผู้เข้าอบรม</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="flex-1 flex flex-col md:flex-row border-t md:border-t-0 md:border-l border-gray-100">
+                            <div class="w-full md:w-[150px] p-3 md:text-right font-bold text-gray-600 flex items-center justify-start md:justify-end bg-gray-50">
+                                จำนวนครั้งที่เช็คชื่อ :
+                            </div>
+                            <div class="flex-1 p-2 flex items-center">
+                                <input type="number" id="check_name_count" name="check_name_count" 
+                                    class="bg-gray-200 border border-gray-300 text-gray-500 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 block w-full p-2.5 cursor-not-allowed" 
+                                    placeholder="ระบุจำนวนครั้ง" disabled>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col bg-white">
+                        <div class="p-4 flex flex-col gap-2">
+                             <label class="inline-flex items-center cursor-pointer">
+                                <input type="checkbox" name="auto_close" class="sr-only peer" checked>
                                 <div class="relative w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>
                                 <span class="ms-3 text-sm font-medium text-gray-900">ปิดรับลงทะเบียนอัตโนมัติเมื่อที่นั่งเต็ม</span>
                             </label>
-                            <label class="p-3 inline-flex items-center cursor-pointer">
-                                <input type="checkbox" value="" class="sr-only peer">
+                            <label class="inline-flex items-center cursor-pointer">
+                                <input type="checkbox" name="auto_approve" class="sr-only peer">
                                 <div class="relative w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>
                                 <span class="ms-3 text-sm font-medium text-gray-900">อนุมัติการลงทะเบียนอัตโนมัติ</span>
                             </label>
@@ -161,13 +197,10 @@
                 </div>
 
                 <div class="flex justify-center mt-6 pt-4 gap-4">
-                    <!-- <button type="submit" class="text-gray-900 bg-blue-400 focus:ring-4 focus:outline-none font-bold rounded-lg text-lg px-8 py-2.5 text-center shadow-md transition-all">
-                        ยืนยัน
-                    </button> -->
-                    <a href="{{ route('course-session.index') }}" class="text-gray-900 bg-blue-400 focus:ring-4 focus:outline-none font-bold rounded-lg text-lg px-8 py-2.5 text-center shadow-md transition-all">
+                    <a href="#" class="text-gray-900 bg-blue-400 focus:ring-4 focus:outline-none font-bold rounded-lg text-lg px-8 py-2.5 text-center shadow-md transition-all">
                         ยืนยัน
                     </a>
-                    <a href="{{ route('course-session.index') }}" class="text-gray-900 bg-red-400 focus:ring-4 focus:outline-none font-bold rounded-lg text-lg px-8 py-2.5 text-center shadow-md transition-all">
+                    <a href="#" class="text-gray-900 bg-red-400 focus:ring-4 focus:outline-none font-bold rounded-lg text-lg px-8 py-2.5 text-center shadow-md transition-all">
                         ยกเลิก
                     </a>
                 </div>
@@ -179,5 +212,26 @@
 </div>
 
 @include('components.CourseSession.select-location-modal')
+
+<script>
+    // ฟังก์ชันเปิด/ปิดช่องกรอกจำนวนครั้งที่เช็คชื่อ
+    function toggleCheckName() {
+        const checkbox = document.getElementById('is_check_name');
+        const input = document.getElementById('check_name_count');
+        
+        if (checkbox.checked) {
+            // เปิดใช้งาน: เปลี่ยนสีเป็นขาว และลบ disabled
+            input.disabled = false;
+            input.classList.remove('bg-gray-200', 'cursor-not-allowed', 'text-gray-500');
+            input.classList.add('bg-gray-50', 'text-gray-900');
+        } else {
+            // ปิดใช้งาน: เปลี่ยนสีเป็นเทา และใส่ disabled
+            input.disabled = true;
+            input.value = ''; // ล้างค่าออกด้วยถ้าต้องการ
+            input.classList.add('bg-gray-200', 'cursor-not-allowed', 'text-gray-500');
+            input.classList.remove('bg-gray-50', 'text-gray-900');
+        }
+    }
+</script>
 
 @endsection
