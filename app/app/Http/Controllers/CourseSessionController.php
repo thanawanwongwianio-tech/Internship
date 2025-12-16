@@ -58,7 +58,7 @@ class CourseSessionController extends Controller
      */
     public function create()
     {
-        
+        return view('pages.CourseSession.add');
     }
 
     /**

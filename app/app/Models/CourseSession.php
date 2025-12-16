@@ -8,6 +8,10 @@ class CourseSession extends Model
 {
     protected $table = 'CourseSession';
     protected $primaryKey = 'course_session_id';
+    protected $casts = [
+        'session_start_datetime' => 'datetime',
+        'session_end_datetime' => 'datetime',
+    ];
     
     public $timestamps = false;
 

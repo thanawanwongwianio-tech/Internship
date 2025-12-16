@@ -159,23 +159,40 @@
                         {{-- วนลูปผ่าน Locations ที่เกี่ยวข้อง --}}
                         @forelse ($courseSession->locations as $location)
                             <span class="block text-sm">
-                                {{ $location->room_name }}
+                                {{ $location->room_name }}<br>
                             </span>
                         @empty
                             <span class="text-xs text-gray-500">ไม่ระบุ</span>
                         @endforelse
                     </td>
                     <td class="px-4 py-4 whitespace-nowrap text-center">
-                        {{ $courseSession->session_start_datetime }}<br>
+                        @php
+                            $start_datetime = \Carbon\Carbon::parse($courseSession->session_start_datetime)->locale('th');
+                            $start_date = $start_datetime->translatedFormat('d F Y');
+                            $start_time = $start_datetime->translatedFormat('H:i น.');
+                        @endphp
+                        
+                        {{ $start_date }}
+                        <p class="mt-1 text-sm text-gray-700">{{ $start_time }}</p>
                     </td>
                     <td class="px-4 py-4 whitespace-nowrap text-center">
-                        {{ $courseSession->session_end_datetime }}<br>
+                        @php
+                            $end_datetime = \Carbon\Carbon::parse($courseSession->session_end_datetime)->locale('th');
+                            $end_date = $end_datetime->translatedFormat('d F Y');
+                            $end_time = $end_datetime->translatedFormat('H:i น.');
+                        @endphp
+                        {{ $end_date }}
+                        <p class="mt-1 text-sm text-gray-700">{{ $end_time }}</p>
                     </td>
                     <td class="px-4 py-4 text-center">
                         {{ $courseSession->seats_total }}
                     </td>
                     <td class="text-center">
-                        <span class="text-green-600 font-medium"> {{ $courseSession->session_status }}</span>
+                        @if ($courseSession->session_status == 'open')
+                        <span class="text-green-600 font-medium">เปิดลงทะเบียน</span>
+                        @else
+                        <span class="text-red-600 font-medium">ปิดลงทะเบียน</span>
+                        @endif
                     </td>
                     <td class="text-right px-6 py-4">
                         <div class="flex items-center justify-end gap-2">
