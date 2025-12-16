@@ -1,5 +1,28 @@
 @extends('layouts.main')
 
+@php
+    // Helper function สำหรับสร้าง URL ลิงก์ Sort (ก๊อปปี้มาจากหน้า Location ตามที่คุณต้องการ)
+    function sortableUrl($column, $currentSortColumn, $currentSortDirection)
+    {
+        // หากคลิกคอลัมน์เดิม ให้สลับทิศทาง (asc/desc)
+        if ($column === $currentSortColumn) {
+            $direction = $currentSortDirection === 'asc' ? 'desc' : 'asc';
+        } else {
+            // หากคลิกคอลัมน์ใหม่ ให้เริ่มต้นด้วย 'asc'
+            $direction = 'asc';
+        }
+
+        // ใช้ request()->except('page') เพื่อไม่ส่งค่า page กลับไปในการ Sort ครั้งแรก
+        // และใช้ request()->query() เพื่อรักษา Query Parameter อื่นๆ (เช่น search, filter)
+        return request()->fullUrlWithQuery(
+            array_merge(request()->except(['page', 'sort', 'direction']), [
+                'sort' => $column,
+                'direction' => $direction,
+            ]),
+        );
+    }
+@endphp
+
 @section('content')
 <div id="content-header"
     class="bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 flex-shrink-0 mt-4">
@@ -28,6 +51,10 @@
                 <input type="text" name="search" value="{{ request('search') }}"
                     class="bg-white border border-gray-400 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-4 p-2.5"
                     placeholder="ค้นหาผู้ใช้งาน (ชื่อ, อีเมล)">
+                
+                <input type="hidden" name="sort" value="{{ request('sort') }}">
+                <input type="hidden" name="direction" value="{{ request('direction') }}">
+
                 <button type="submit" class="absolute inset-y-0 right-0 flex items-center pr-3 cursor-pointer border-none bg-transparent">
                     <svg class="w-5 h-5 text-gray-500 hover:text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
@@ -51,17 +78,105 @@
 <div class="px-4 pb-8">
     <div class="relative bg-white shadow-md rounded-lg border border-gray-200">
         <table class="w-full text-sm text-left rtl:text-right text-gray-700">
+            
             <thead class="text-sm text-gray-800 bg-yellow-300 border-b border-default-medium">
                 <tr>
-                    <th scope="col" class="px-4 py-3 font-medium text-heading text-center">ลำดับที่</th>
-                    <th scope="col" class="px-4 py-3 font-medium text-heading min-w-[150px]">ชื่อ-นามสกุล</th>
-                    <th scope="col" class="px-4 py-3 font-medium text-heading">Email</th>
-                    <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">คณะ/หน่วยงาน</th>
-                    <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">สถานะ</th>
-                    <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">สิทธิ์การใช้งาน</th>
-                    <th scope="col" class="px-4 py-3 font-medium text-heading text-center w-32">จัดการ</th>
+                    <th scope="col" class="px-4 py-3 font-medium text-heading text-center">
+                        <div class="flex items-center justify-center">
+                            ลำดับที่
+                            <a href="{{ sortableUrl('created_at', request('sort'), request('direction')) }}">
+                                <svg class="w-4 h-4 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                    @if (request('sort') == 'created_at' && request('direction') == 'asc')
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 15l4 4 4-4m0-6-4-4-4 4" />
+                                    @else
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                    @endif
+                                </svg>
+                            </a>
+                        </div>
+                    </th>
+
+                    <th scope="col" class="px-4 py-3 font-medium text-heading min-w-[150px]">
+                        <div class="flex items-center">
+                            ชื่อ-นามสกุล
+                            <a href="{{ sortableUrl('name', request('sort'), request('direction')) }}">
+                                <svg class="w-4 h-4 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                    @if (request('sort') == 'name' && request('direction') == 'asc')
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 15l4 4 4-4m0-6-4-4-4 4" />
+                                    @else
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                    @endif
+                                </svg>
+                            </a>
+                        </div>
+                    </th>
+
+                    <th scope="col" class="px-4 py-3 font-medium text-heading">
+                        <div class="flex items-center">
+                            Email
+                            <a href="{{ sortableUrl('email', request('sort'), request('direction')) }}">
+                                <svg class="w-4 h-4 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                    @if (request('sort') == 'email' && request('direction') == 'asc')
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 15l4 4 4-4m0-6-4-4-4 4" />
+                                    @else
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                    @endif
+                                </svg>
+                            </a>
+                        </div>
+                    </th>
+
+                    <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
+                        <div class="flex items-center justify-center">
+                            คณะ/หน่วยงาน
+                            <a href="{{ sortableUrl('faculty', request('sort'), request('direction')) }}">
+                                <svg class="w-4 h-4 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                    @if (request('sort') == 'faculty' && request('direction') == 'asc')
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 15l4 4 4-4m0-6-4-4-4 4" />
+                                    @else
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                    @endif
+                                </svg>
+                            </a>
+                        </div>
+                    </th>
+
+                    <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
+                        <div class="flex items-center justify-center">
+                            สถานะ
+                            <a href="{{ sortableUrl('status', request('sort'), request('direction')) }}">
+                                <svg class="w-4 h-4 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                    @if (request('sort') == 'status' && request('direction') == 'asc')
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 15l4 4 4-4m0-6-4-4-4 4" />
+                                    @else
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                    @endif
+                                </svg>
+                            </a>
+                        </div>
+                    </th>
+
+                    <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
+                        <div class="flex items-center justify-center">
+                            สิทธิ์การใช้งาน
+                            <a href="{{ sortableUrl('role_id', request('sort'), request('direction')) }}">
+                                <svg class="w-4 h-4 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                    @if (request('sort') == 'role_id' && request('direction') == 'asc')
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 15l4 4 4-4m0-6-4-4-4 4" />
+                                    @else
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                    @endif
+                                </svg>
+                            </a>
+                        </div>
+                    </th>
+
+                    <th scope="col" class="px-4 py-3 font-medium text-heading text-center w-32">
+                        จัดการ
+                    </th>
                 </tr>
             </thead>
+            
             <tbody>
                 @forelse($users as $index => $user)
                 <tr class="bg-white border-b hover:bg-gray-50">
@@ -84,7 +199,8 @@
                     </td>
                     <td class="px-4 py-4 text-center">
                         <div class="flex items-center justify-center gap-3 text-sm whitespace-nowrap">
-                            <a href="{{ route('user.edit', ['username' => $user->username]) }}" class="text-blue-600 ...">
+                            <a href="{{ route('user.edit', ['username' => $user->username]) }}" class="text-blue-600 hover:underline flex items-center gap-1">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
                                 แก้ไข
                             </a>
                             <span class="text-gray-300">|</span>
@@ -115,22 +231,16 @@
 
 <script>
     function openDeleteModal(actionUrl) {
-        // 1. เปลี่ยนชื่อ ID ให้ตรงกับ Modal ของคุณ (deleteUserModal)
         const modal = document.getElementById('deleteUserModal'); 
-        
-        // 2. หา Form ข้างใน
         const form = modal.querySelector('form');
         
         if (form) {
-            form.action = actionUrl; // ใส่ URL ลบเข้าไป
-            
-            // 3. สั่งเปิด Modal
+            form.action = actionUrl; 
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         }
     }
 
-    // สั่งปิด Modal (สำหรับปุ่มที่มี data-modal-hide="deleteUserModal")
     document.querySelectorAll('[data-modal-hide="deleteUserModal"]').forEach(button => {
         button.addEventListener('click', () => {
             const modal = document.getElementById('deleteUserModal');

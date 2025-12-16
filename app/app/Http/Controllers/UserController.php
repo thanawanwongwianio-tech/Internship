@@ -10,9 +10,60 @@ use Illuminate\Support\Facades\DB;
 
 class UserController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $users = User::with('information')->orderBy('created_at', 'desc')->paginate(10);
+        // 1. รับค่า Sort & Direction (และตรวจสอบความถูกต้องทันที)
+        $sortColumn = $request->get('sort', 'created_at'); 
+        
+        // ตรวจสอบ direction: ถ้าไม่ใช่ 'asc' ให้บังคับเป็น 'desc' เสมอ (กัน Error InvalidArgumentException)
+        $rawDirection = $request->get('direction', 'desc');
+        $sortDirection = strtolower($rawDirection) === 'asc' ? 'asc' : 'desc';
+
+        // 2. เริ่ม Query
+        $query = User::with('information');
+
+        // 3. Search Logic (แก้ Ambiguous โดยใส่ชื่อตารางนำหน้า)
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                // *** แก้ตรงนี้: ใส่ User. นำหน้า ***
+                $q->where('User.username', 'like', "%{$search}%")
+                  ->orWhere('User.email', 'like', "%{$search}%")
+                  ->orWhereHas('information', function($subQ) use ($search) {
+                      // ส่วนนี้ค้นหาในตาราง UserInformation (ไม่ต้องใส่ User. เพราะอยู่ใน Scope ของ Relation)
+                      $subQ->where('firstname', 'like', "%{$search}%")
+                           ->orWhere('lastname', 'like', "%{$search}%");
+                  });
+            });
+        }
+
+        // 4. Sort Logic
+        if ($sortColumn === 'name') {
+            // เรียงตามชื่อ (ต้อง Join)
+            $query->leftJoin('UserInformation', 'User.username', '=', 'UserInformation.username')
+                  ->orderBy('UserInformation.firstname', $sortDirection)
+                  ->select('User.*'); // เลือกเฉพาะข้อมูล User เพื่อไม่ให้ ID ตีกัน
+        } elseif ($sortColumn === 'faculty') {
+            // เรียงตามคณะ
+            $query->leftJoin('UserInformation', 'User.username', '=', 'UserInformation.username')
+                  ->orderBy('UserInformation.faculty_id', $sortDirection)
+                  ->select('User.*');
+        } else {
+            // เรียงตามคอลัมน์ปกติของ User
+            // ตรวจสอบว่าคอลัมน์มีอยู่จริงไหม เพื่อป้องกัน Error
+            $validColumns = ['username', 'email', 'status', 'role_id', 'created_at'];
+            
+            if (in_array($sortColumn, $validColumns)) {
+                // *** ใส่ User. นำหน้าเพื่อกัน Ambiguous ***
+                $query->orderBy('User.' . $sortColumn, $sortDirection);
+            } else {
+                // Default Case
+                $query->orderBy('User.created_at', 'desc');
+            }
+        }
+
+        // 5. Pagination
+        $users = $query->paginate(10)->appends($request->all());
 
         return view('pages.User_Management.user_manage', compact('users'));
     }
