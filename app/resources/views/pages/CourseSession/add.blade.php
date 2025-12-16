@@ -179,8 +179,8 @@
                         </div>
                     </div>
 
-                    <div class="flex flex-col bg-white">
-                        <div class="p-4 flex flex-col gap-2">
+                    <div class="flex flex-row bg-white">
+                        <div class="p-4 flex flex-row gap-2">
                              <label class="inline-flex items-center cursor-pointer">
                                 <input type="checkbox" name="auto_close" class="sr-only peer" checked>
                                 <div class="relative w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>

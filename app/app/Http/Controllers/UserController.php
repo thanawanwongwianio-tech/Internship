@@ -126,7 +126,7 @@ class UserController extends Controller
                 'lastname' => $request->lastname,   
                 'phone_number' => $request->phone,
                 'contact_address' => $request->address,
-                'institute' => $request->organization, 
+                'institute' => $request->institute, 
                 'faculty_id' => $request->faculty,   
                 'department_id' => $request->department, 
             ]);

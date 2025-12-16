@@ -13,6 +13,7 @@ class UserInformation extends Model
     protected $table = 'UserInformation';
     protected $primaryKey = 'user_information_id';
     public $timestamps = false;
+    const CREATED_AT = 'created_at';
 
 
     protected $fillable = [
