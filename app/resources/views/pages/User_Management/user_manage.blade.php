@@ -188,7 +188,7 @@
                     </td>
                     <td class="px-4 py-4 text-gray-600">{{ $user->email }}</td>
                     <td class="px-4 py-4 text-center">
-                        {{ $user->information ? ($user->information->institute ?? $user->information->faculty_id ?? '-') : '-' }}
+                        {{ $user->information->faculty->faculty_name ?? '-' }}
                     </td>
                     <td class="px-4 py-4 text-center">{{ $user->status }}</td>
                     <td class="px-4 py-4 text-center">

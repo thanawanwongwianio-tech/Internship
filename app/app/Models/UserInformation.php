@@ -38,4 +38,15 @@ class UserInformation extends Model
     {
         return $this->belongsTo(User::class, 'username', 'username');
     }
+
+    public function faculty()
+    {
+                                    //(Model, Foreign Key, Owner Key)
+        return $this->belongsTo(Faculty::class, 'faculty_id', 'faculty_id');
+    }
+
+    public function department()
+    {
+        return $this->belongsTo(Department::class, 'department_id', 'department_id');
+    }
 }
