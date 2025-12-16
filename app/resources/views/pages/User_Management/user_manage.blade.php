@@ -233,9 +233,6 @@
             {{ $users->links('pagination::tailwind') }}
         </nav>
     </div>
-    <div class="mt-4">
-        {{ $users->links() }}
-    </div>
 </div>
 
 @include('components.User_Management.delete_user_modal')
