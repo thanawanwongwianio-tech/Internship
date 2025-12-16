@@ -65,12 +65,12 @@
     </div>
 </div>
 <!-- ตาราง -->
-<div class="px-4 pb-8">
-    <div class="relative bg-neutral-primary-soft shadow-xs rounded-lg border border-gray-200">
+<div class="px-4 mb-6">
+    <div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
         <table class="w-full text-sm text-left rtl:text-right text-body">
             <thead class="text-sm text-body bg-yellow-300 border-b border-default-medium">
                 <tr>
-                    <th scope="col" class="px-4 py-3 font-medium text-heading text-center w-12">
+                    <th scope="col" class="px-4 py-3 font-medium text-heading text-center">
                         <div class="flex items-center justify-center">
                             ลำดับ
                             <a href="#">
@@ -149,7 +149,7 @@
                 @forelse ($courseSessions as $courseSession)
                 <tr class="bg-neutral-primary-soft border-b border-default hover:bg-gray-50">
                     <th scope="row" class="px-4 py-4 font-medium text-heading whitespace-nowrap text-center">
-                        {{ $courseSession->course_session_id }}
+                        {{ $courseSessions->firstItem() + $loop->index }}
                     </th>
                     <td class="px-4 py-4 font-medium text-heading text-center">
                         {{ $courseSession->course->course_name_th }}<br>
@@ -218,6 +218,17 @@
                 @endforelse
             </tbody>
         </table>
+        <nav class="flex items-center flex-column flex-wrap md:flex-row justify-between p-4" aria-label="Table navigation">
+            <span class="text-sm font-normal text-body mb-4 md:mb-0 block w-full md:inline md:w-auto">
+                กำลังแสดงผล
+                <span class="font-semibold text-heading">{{ $courseSessions->firstItem() }}</span>
+                -
+                <span class="font-semibold text-heading">{{ $courseSessions->lastItem() }}</span>
+                จาก
+                <span class="font-semibold text-heading">{{ $courseSessions->total() }}</span>
+            </span>
+            {{ $courseSessions->links('pagination::tailwind') }}
+        </nav>
     </div>
 </div>
 @endsection
