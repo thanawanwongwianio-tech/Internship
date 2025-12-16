@@ -27,6 +27,29 @@ class CourseSession extends Model
         'auto_approve_registration',
         'created_at',
         'deleted_at',
-        'course_id',
     ];
+
+    /**
+     * กำหนดความสัมพันธ์: CourseSession belongs to a Course
+     */
+    public function course()
+    {
+        // 'course_id' คือชื่อ Foreign Key ในตาราง CourseSession (ตารางปัจจุบัน)
+        // 'course_id' คือชื่อ Primary Key ในตาราง Course ที่อ้างอิงถึง (ไม่จำเป็นต้องระบุถ้าใช้ convention)
+        return $this->belongsTo(Course::class, 'course_id', 'course_id');
+    }
+
+    public function locations()
+    {
+        // 1. Location::class คือ Model ที่เกี่ยวข้อง
+        // 2. 'CourseSessionLocation' คือชื่อตารางตัวกลาง (Pivot Table)
+        // 3. 'course_session_id' คือ Foreign Key ของตาราง CourseSession ในตาราง Pivot
+        // 4. 'location_id' คือ Foreign Key ของตาราง Location ในตาราง Pivot
+        return $this->belongsToMany(
+            Location::class,
+            'CourseSessionLocation', // สมมติชื่อตารางตัวกลาง
+            'course_session_id',
+            'location_id'
+        );
+    }
 }

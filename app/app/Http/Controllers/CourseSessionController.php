@@ -18,7 +18,7 @@ class CourseSessionController extends Controller
         $filter = $request->get('filter', 'all');
 
         // ตรวจสอบ $sortColumn และ $sortDirection
-        $allowedColumns = ['course_session_id', 'session_start_datetime', 'session_end_datetime'];
+        $allowedColumns = ['course_session_id', 'course_name_th', 'session_start_datetime', 'session_end_datetime'];
         if (!in_array($sortColumn, $allowedColumns)) {
             $sortColumn = 'course_session_id';
         }
@@ -28,15 +28,14 @@ class CourseSessionController extends Controller
         }
 
         // 2. เริ่มต้น Query Builder
-        $query = CourseSession::where('deleted_at', null);
+        $query = CourseSession::with(['course','locations'])->where('deleted_at', null);
         
         // 3. เงื่อนไข Search (ถ้ามีคำค้นหา)
         if ($search) {
             // ใช้ where() และ orWhere() เพื่อค้นหาใน 2 คอลัมน์พร้อมกัน
             $query->where(function ($q) use ($search) {
                 $searchTerm = '%' . $search . '%';
-                $q->where('course_name_th', 'LIKE', $searchTerm)
-                ->orWhere('course_name_en', 'LIKE', $searchTerm);
+                $q->where('course_name_th', 'LIKE', $searchTerm);
             });
         }
 

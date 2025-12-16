@@ -122,7 +122,7 @@
                     </th>
                     <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
                         <div class="flex items-center justify-center">
-                            จำนวนที่นั่ง/เหลือ
+                            ที่นั่ง/เหลือ
                             <a href="#">
                                 <svg class="w-4 h-4 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
@@ -152,10 +152,18 @@
                         {{ $courseSession->course_session_id }}
                     </th>
                     <td class="px-4 py-4 font-medium text-heading text-center">
-                        
+                        {{ $courseSession->course->course_name_th }}<br>
+                        <span class="text-xs text-gray-500">{{ $courseSession->course->course_name_en }}</span>
                     </td>
                     <td class="px-4 py-4 whitespace-nowrap text-center">
-
+                        {{-- วนลูปผ่าน Locations ที่เกี่ยวข้อง --}}
+                        @forelse ($courseSession->locations as $location)
+                            <span class="block text-sm">
+                                {{ $location->room_name }}
+                            </span>
+                        @empty
+                            <span class="text-xs text-gray-500">ไม่ระบุ</span>
+                        @endforelse
                     </td>
                     <td class="px-4 py-4 whitespace-nowrap text-center">
                         {{ $courseSession->session_start_datetime }}<br>
@@ -164,18 +172,13 @@
                         {{ $courseSession->session_end_datetime }}<br>
                     </td>
                     <td class="px-4 py-4 text-center">
-                        {{ $courseSession->seat_total }}
+                        {{ $courseSession->seats_total }}
                     </td>
                     <td class="text-center">
                         <span class="text-green-600 font-medium"> {{ $courseSession->session_status }}</span>
                     </td>
                     <td class="text-right px-6 py-4">
                         <div class="flex items-center justify-end gap-2">
-                            <label class="inline-flex items-center cursor-pointer">
-                                <input type="checkbox" value="" class="sr-only peer" checked>
-                                <div class="relative w-9 h-5 bg-neutral-quaternary rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>
-                            </label>
-                            
                             <button type="button" class="text-blue-600 hover:bg-yellow-400 font-medium rounded-lg text-sm p-2 text-center inline-flex items-center">
                                 <svg class="w-6 h-6 text-blue-600" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m14.304 4.844 2.852 2.852M7 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4.5m2.409-9.91a2.017 2.017 0 0 1 0 2.853l-6.844 6.844L8 14l.713-3.565 6.844-6.844a2.015 2.015 0 0 1 2.852 0Z" />
