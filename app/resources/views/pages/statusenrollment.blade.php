@@ -131,15 +131,6 @@
                                     </svg>
                                     ยกเลิก
                                 </button>
-                                <button data-modal-target="detailcourse-dg" data-modal-toggle="detailcourse-dg"
-                                    class="flex items-center text-blue-600 hover:text-blue-800 font-medium text-xs">
-                                    <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7">
-                                        </path>
-                                    </svg>
-                                    ดูเพิ่มเติม
-                                </button>
                             </div>
                         </td>
                     </tr>
@@ -173,15 +164,7 @@
                                     </svg>
                                     ยกเลิก
                                 </button>
-                                <button data-modal-target="detailcourse-dg" data-modal-toggle="detailcourse-dg"
-                                    class="flex items-center text-blue-600 hover:text-blue-800 font-medium text-xs">
-                                    <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7">
-                                        </path>
-                                    </svg>
-                                    ดูเพิ่มเติม
-                                </button>
+
                             </div>
                         </td>
                     </tr>
@@ -191,57 +174,6 @@
         </div>
     </div>
 
-    {{-- ส่วนของdilog detailcourse --}}
-    <div id="detailcourse-dg" tabindex="-1" aria-hidden="true"
-        class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
-        <div class="relative p-4 w-full max-w-xl max-h-full">
-            <div class="relative bg-white border border-gray-200 rounded-lg shadow-xl p-4 md:p-6">
-                <div class="flex items-center justify-between pb-2">
-                    <h3 class="text-xl font-bold text-gray-900 text-center w-full">
-                        ศาสตร์แห่งการนำเสนอและพูดในที่สาธารณะ
-                    </h3>
-                    <button type="button"
-                        class="text-body bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-base text-sm w-9 h-9 ms-auto inline-flex justify-center items-center"
-                        data-modal-hide="detailcourse-dg">
-                        <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
-                            height="24" fill="none" viewBox="0 0 24 24">
-                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M6 18 17.94 6M18 18 6.06 6" />
-                        </svg>
-                        <span class="sr-only">Close modal</span>
-                    </button>
-                </div>
-
-                <div class="py-4 space-y-2 text-base">
-                    <div class="flex">
-                        <p class="w-1/3 font-medium text-gray-700">รายละเอียด :</p>
-                        <p class="w-2/3 text-gray-900">ศาสตร์แห่งการนำเสนอและพูดในที่สาธารณะ...</p>
-                    </div>
-                    <div class="flex">
-                        <p class="w-1/3 font-medium text-gray-700">สถานที่ :</p>
-                        <p class="w-2/3 text-gray-900">ออนไลน์ (BUU LMS)</p>
-                    </div>
-                    <div class="flex">
-                        <p class="w-1/3 font-medium text-gray-700">วันที่เริ่มต้น :</p>
-                        <p class="w-2/3 text-gray-900">20 พฤศจิกายน 2568 13.00 น.</p>
-                    </div>
-                    <div class="flex">
-                        <p class="w-1/3 font-medium text-gray-700">วันที่สิ้นสุด :</p>
-                        <p class="w-2/3 text-gray-900">20 พฤศจิกายน 2568 15.00 น.</p>
-                    </div>
-                    <div class="flex">
-                        <p class="w-1/3 font-medium text-gray-700">จำนวนที่นั่ง/เหลือ :</p>
-                        <p class="w-2/3 text-gray-900">100/35</p>
-                    </div>
-                    <div class="flex pt-2">
-                        <p class="w-1/3 font-medium text-gray-700">สถานะการลงทะเบียน :</p>
-                        <p class="w-2/3 text-green-600 font-bold">สำเร็จ</p>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </div>
     {{-- ส่วนของ cancel-dg  --}}
     <div id="cancelcourse-dg" tabindex="-1" aria-hidden="true"
         class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
