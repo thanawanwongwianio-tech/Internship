@@ -99,24 +99,18 @@ class UserController extends Controller
         return view('pages.User_Management.edit_user', compact('user'));
     }
 
-    /**
-     * อัปเดตข้อมูลผู้ใช้งาน (Update)
-     * URI: PUT /user_manage/{username}
-     */
+    // update ข้อมูลผู้ใช้งาน
     public function update(Request $request, $username)
     {
         $user = User::findOrFail($username);
 
-        // 1. Validation
         $request->validate([
-            // เช็ค username ซ้ำ (ยกเว้นตัวเอง)
             'username' => 'required|string|unique:User,username,'.$user->username.',username', 
-            // เช็ค email ซ้ำ (ยกเว้นตัวเอง)
             'email' => 'required|email|unique:User,email,'.$user->username.',username', 
             'role' => 'required',
         ]);
 
-        // 2. ถ้ามีการเปลี่ยน Password ต้องเช็ค Password เดิมก่อน
+        // ต้องเช็ค Password เดิมก่อน
         if ($request->filled('current_password') || $request->filled('password')) {
             $request->validate([
                 'current_password' => 'required',
@@ -132,18 +126,56 @@ class UserController extends Controller
             $user->password = Hash::make($request->password);
         }
 
-        // 3. อัปเดตข้อมูลทั่วไป
-        // กรณีแก้ Username (ซึ่งเป็น PK) อาจมีปัญหากับ Foreign Key ถ้า DB ไม่ได้ทำ ON UPDATE CASCADE
-        // แต่ในโค้ดนี้เราจะลองอัปเดตดูครับ
         $user->username = $request->username;
         $user->email = $request->email;
         $user->role_id = $request->role;
         $user->save();
 
-        // 4. ส่งกลับไปหน้าเดิม (Edit) พร้อมข้อความ Success 
-        // หน้าจะรีโหลดกลับมาเป็นสถานะ Disabled ตาม Logic ใน View
-        // ถ้ามีการแก้ username ต้อง Redirect ไป route ใหม่ที่มี username ใหม่
         return redirect()->route('user.edit', ['username' => $user->username])
                          ->with('success', 'อัปเดตข้อมูลผู้ใช้งานเรียบร้อยแล้ว');
+    }
+
+    public function editInfo($username)
+    {
+        $user = User::with('information')->findOrFail($username);
+        return view('pages.User_Management.edit_info_user', compact('user'));
+    }
+
+    // update ข้อมูลผูส่วนตัว
+    public function updateInfo(Request $request, $username)
+    {
+        $user = User::findOrFail($username);
+
+        $request->validate([
+            'title' => 'required',
+            'firstname' => 'required',
+            'lastname' => 'required',
+            'status' => 'required',
+            'phone' => 'nullable',
+            'address' => 'nullable',
+        ]);
+
+        DB::transaction(function () use ($request, $user) {
+            
+            $user->update(['status' => $request->status]);
+
+            // ใช้ updateOrCreate เพื่อรองรับกรณีที่ User เก่าอาจยังไม่มีข้อมูลส่วนตัว
+            UserInformation::updateOrCreate(
+                ['username' => $user->username], 
+                [
+                    'title' => $request->title,
+                    'firstname' => $request->firstname,
+                    'lastname' => $request->lastname,
+                    'phone_number' => $request->phone,
+                    'contact_address' => $request->address,
+                    'institute' => $request->institute,
+                    'faculty_id' => $request->faculty,
+                    'department_id' => $request->department,
+                ]
+            );
+        });
+
+        return redirect()->route('user.edit_info', ['username' => $user->username])
+                         ->with('success', 'บันทึกข้อมูลส่วนตัวเรียบร้อยแล้ว');
     }
 }

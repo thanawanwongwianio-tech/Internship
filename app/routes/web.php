@@ -68,6 +68,10 @@ Route::prefix('user_manage')->group(function () {
     Route::get('/{username}/info', [UserController::class, 'createInfo'])->name('user.create_info');
     Route::post('/{username}/info', [UserController::class, 'storeInfo'])->name('user.store_info');
     Route::delete('/{username}', [UserController::class, 'destroy'])->name('user.destroy');
+    // edit ข้อมูลผู้ใช้
     Route::get('/{username}/edit', [UserController::class, 'edit'])->name('user.edit');
     Route::put('/{username}', [UserController::class, 'update'])->name('user.update');
+    // edit ข้อมูลส่วนตัว 
+    Route::get('/{username}/edit_info', [UserController::class, 'editInfo'])->name('user.edit_info');
+    Route::put('/{username}/info', [UserController::class, 'updateInfo'])->name('user.update_info');
 });
