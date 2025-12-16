@@ -10,7 +10,7 @@
     </div>
 </div>
 
-<div class="mt-20 px-4 lg:px-6 pb-2 h-[calc(100vh-120px)] flex flex-col">
+<div class="mt-20 px-4 lg:px-6 space-y-0.5">
 
     <div class="flex items-end pl-1 relative z-10 space-x-1 shrink-0">
         <a href="{{ route('user.edit', ['username' => $user->username]) }}" class="flex items-center gap-2 bg-gray-300 hover:bg-gray-200 text-gray-600 text-sm font-medium px-6 py-2 rounded-t-lg shadow-inner border-t border-l border-r border-gray-300 transition-colors">
@@ -24,9 +24,8 @@
         </div>
     </div>
 
-    <div class="bg-gray-200 p-4 rounded-b-lg rounded-tr-lg shadow-md relative z-0 flex-1 flex flex-col overflow-hidden">
-        
-        <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-200 h-full overflow-y-auto">
+   
+        <div class="bg-white shadow-sm p-8 border border-gray-200 relative">
             <form id="editInfoForm" action="{{ route('user.update_info', ['username' => $user->username]) }}" method="POST" class="h-full flex flex-col">
                 @csrf
                 @method('PUT')
@@ -213,7 +212,6 @@
 
             </form>
         </div>
-    </div>
 </div>
 
 <script>
