@@ -94,4 +94,13 @@ class CourseSessionController extends Controller
     {
         
     }
+
+    public function show(int $id)
+    {
+        // ดึงข้อมูล CourseSession พร้อมกับ Course, Locations และ Enrollments
+        $courseSession = CourseSession::with(['course', 'locations', 'enrollments'])
+            ->findOrFail($id);
+
+        return view('pages.Course_Session.info_course_session', compact('courseSession'));
+    }
 }
