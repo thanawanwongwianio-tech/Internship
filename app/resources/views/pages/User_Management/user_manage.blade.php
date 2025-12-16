@@ -76,7 +76,7 @@
 </div>
 
 <div class="px-4 pb-8">
-    <div class="relative bg-white shadow-md rounded-lg border border-gray-200">
+    <div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
         <table class="w-full text-sm text-left rtl:text-right text-gray-700">
             
             <thead class="text-sm text-gray-800 bg-yellow-300 border-b border-default-medium">
@@ -221,6 +221,17 @@
                 @endforelse
             </tbody>
         </table>
+        <nav class="flex items-center flex-column flex-wrap md:flex-row justify-between p-4" aria-label="Table navigation">
+            <span class="text-sm font-normal text-body mb-4 md:mb-0 block w-full md:inline md:w-auto">
+                กำลังแสดงผล
+                <span class="font-semibold text-heading">{{ $users->firstItem() }}</span>
+                -
+                <span class="font-semibold text-heading">{{ $users->lastItem() }}</span>
+                จาก
+                <span class="font-semibold text-heading">{{ $users->total() }}</span>
+            </span>
+            {{ $users->links('pagination::tailwind') }}
+        </nav>
     </div>
     <div class="mt-4">
         {{ $users->links() }}
