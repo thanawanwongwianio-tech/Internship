@@ -2,7 +2,7 @@
 
 @section('content')
 <div id="content-header"
-    class="fixed top-16 left-4 lg:left-64 right-0 z-30 bg-gray-900 px-4 py-2 shadow-md transition-all duration-300 mt-4">
+    class="fixed top-16 left-4 lg:left-64 right-0 z-30 bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 mt-4">
     <div class="text-md font-medium text-white">
         <span class="text-gray-400">การจัดการ / </span>
         <a href="{{ route('user_manage') }}" class="text-gray-400 hover:text-white transition">ข้อมูลผู้ใช้งานและสิทธิ์การใช้งาน / </a>
@@ -12,13 +12,13 @@
 
 <div class="mt-20 px-4 lg:px-6 space-y-0.5">
 
-    <div class="flex items-end pl-1 relative z-10 space-x-1 shrink-0">
-        <a href="{{ route('user.edit', ['username' => $user->username]) }}" class="flex items-center gap-2 bg-gray-300 hover:bg-gray-200 text-gray-600 text-sm font-medium px-6 py-2 rounded-t-lg shadow-inner border-t border-l border-r border-gray-300 transition-colors">
+    <div class="flex items-end relative z-10 space-x-1">
+        <a href="{{ route('user.edit', ['username' => $user->username]) }}" class="flex items-center gap-2 bg-gray-300 hover:bg-gray-200 text-gray-600 text-sm font-medium px-6 py-3 rounded-t-lg shadow-inner border-t border-l border-r border-gray-300 transition-colors">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
             ข้อมูลผู้ใช้งาน
         </a>
 
-        <div class="flex items-center gap-2 bg-white text-yellow-600 text-sm font-bold px-6 py-2 rounded-t-lg shadow-sm border-t border-l border-r border-gray-200 relative -mb-px z-20 cursor-default">
+        <div class="flex items-center gap-2 bg-white text-yellow-600 text-sm font-bold px-6 py-3 rounded-t-lg shadow-sm border-t border-l border-r border-gray-200 relative -mb-px z-20 cursor-default">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"></path></svg>
             ข้อมูลส่วนตัว
         </div>
@@ -50,7 +50,7 @@
                     
                     <div class="flex flex-col w-full space-y-4">
                         <div class="w-full">
-                            <h3 class="text-base font-bold text-gray-800 mb-2 pl-2 border-l-4 border-yellow-400 w-full text-left">ข้อมูลส่วนตัว ({{ $user->username }})</h3>
+                            <h3 class="text-base font-bold text-gray-800 mb-2 w-full text-left">ข้อมูลส่วนตัว ({{ $user->username }})</h3>
                             
                             <div class="mb-4">
                                 <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row w-full md:w-1/2">
@@ -122,7 +122,7 @@
 
                     <div class="flex flex-col w-full space-y-4 mt-6">
                         <div class="w-full">
-                            <h3 class="text-base font-bold text-gray-800 mb-2 pl-2 border-l-4 border-yellow-400 w-full text-left">ข้อมูลสังกัด</h3>
+                            <h3 class="text-base font-bold text-gray-800 mb-2 w-full text-left">ข้อมูลสังกัด</h3>
                             
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
                                 <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row">
