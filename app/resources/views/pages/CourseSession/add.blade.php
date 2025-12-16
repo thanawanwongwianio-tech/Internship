@@ -5,7 +5,7 @@
     class="fixed top-16 left-4 lg:left-64 right-0 z-30 bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 mt-4">
     <div class="text-md font-medium text-white">
         <span class="text-gray-400">การจัดการ / </span>
-        <a href="{{ route('course_session') }}" class="text-gray-400 hover:text-white transition">รอบการอบรม / </a>
+        <a href="{{ route('course-session.index') }}" class="text-gray-400 hover:text-white transition">รอบการอบรม / </a>
         <span class="text-white">เพิ่มรอบการอบรม</span>
     </div>
 </div>
@@ -164,10 +164,10 @@
                     <!-- <button type="submit" class="text-gray-900 bg-blue-400 focus:ring-4 focus:outline-none font-bold rounded-lg text-lg px-8 py-2.5 text-center shadow-md transition-all">
                         ยืนยัน
                     </button> -->
-                    <a href="{{ route('course_session') }}" class="text-gray-900 bg-blue-400 focus:ring-4 focus:outline-none font-bold rounded-lg text-lg px-8 py-2.5 text-center shadow-md transition-all">
+                    <a href="{{ route('course-session.index') }}" class="text-gray-900 bg-blue-400 focus:ring-4 focus:outline-none font-bold rounded-lg text-lg px-8 py-2.5 text-center shadow-md transition-all">
                         ยืนยัน
                     </a>
-                    <a href="{{ route('course_session') }}" class="text-gray-900 bg-red-400 focus:ring-4 focus:outline-none font-bold rounded-lg text-lg px-8 py-2.5 text-center shadow-md transition-all">
+                    <a href="{{ route('course-session.index') }}" class="text-gray-900 bg-red-400 focus:ring-4 focus:outline-none font-bold rounded-lg text-lg px-8 py-2.5 text-center shadow-md transition-all">
                         ยกเลิก
                     </a>
                 </div>

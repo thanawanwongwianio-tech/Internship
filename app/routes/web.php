@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\CourseSessionController;
 
 Route::get('/', function () {
     return view('pages.Homepage.home');
@@ -38,13 +39,14 @@ Route::prefix('course')->group(function () {
     Route::delete('/destroy/{id}', [CourseController::class, 'destroy'])->name('course.destroy');
 });
 
-Route::get('/course_session', function () {
-    return view('pages.Course_Session.course_session');
-})->name('course_session');
-
-Route::get('/course_session/add', function () {
-    return view('pages.Course_Session.add');
-})->name('add_course_session');
+Route::prefix('course-session')->group(function () {
+    Route::get('/', [CourseSessionController::class, 'index'])->name('course-session.index');
+    Route::get('/create', [CourseSessionController::class, 'create'])->name('course-session.create');
+    Route::post('/store', [CourseSessionController::class, 'store'])->name('course-session.store');
+    Route::get('/edit/{id}', [CourseSessionController::class, 'edit'])->name('course-session.edit');
+    Route::put('/update/{id}', [CourseSessionController::class, 'update'])->name('course-session.update');
+    Route::delete('/destroy/{id}', [CourseSessionController::class, 'destroy'])->name('course-session.destroy');
+});
 
 Route::get('/historyenrollment', function () {
     return view('pages.historyenrollment');

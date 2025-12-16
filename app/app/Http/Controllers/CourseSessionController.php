@@ -1,0 +1,96 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\CourseSession;
+
+class CourseSessionController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index(Request $request)
+    {
+        $sortColumn = $request->get('sort', 'course_session_id');
+        $sortDirection = $request->get('direction', 'asc');
+        $search = $request->get('search');
+        $filter = $request->get('filter', 'all');
+
+        // ตรวจสอบ $sortColumn และ $sortDirection
+        $allowedColumns = ['course_session_id', 'session_start_datetime', 'session_end_datetime'];
+        if (!in_array($sortColumn, $allowedColumns)) {
+            $sortColumn = 'course_session_id';
+        }
+
+        if (!in_array($sortDirection, ['asc', 'desc'])) {
+            $sortDirection = 'asc';
+        }
+
+        // 2. เริ่มต้น Query Builder
+        $query = CourseSession::where('deleted_at', null);
+        
+        // 3. เงื่อนไข Search (ถ้ามีคำค้นหา)
+        if ($search) {
+            // ใช้ where() และ orWhere() เพื่อค้นหาใน 2 คอลัมน์พร้อมกัน
+            $query->where(function ($q) use ($search) {
+                $searchTerm = '%' . $search . '%';
+                $q->where('course_name_th', 'LIKE', $searchTerm)
+                ->orWhere('course_name_en', 'LIKE', $searchTerm);
+            });
+        }
+
+        // *** 4. เงื่อนไข Filter สถานะ ***
+        if ($filter === 'open') {
+            $query->where('status', 1);
+        } elseif ($filter === 'close') {
+            $query->where('status', 0);
+        }
+
+        // 5. ดึงข้อมูลพร้อม Sort และ Pagination
+        // ใช้ $query แทน Course::
+        $courseSessions = $query->orderBy($sortColumn, $sortDirection)->paginate(10);
+
+        return view('pages.CourseSession.index', compact('courseSessions', 'sortColumn', 'sortDirection', 'search', 'filter'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(int $id)
+    {
+        
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, int $id)
+    {
+        
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(int $id)
+    {
+        
+    }
+}
