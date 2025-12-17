@@ -81,7 +81,7 @@ class CourseSessionController extends Controller
      */
     public function create()
     {
-        return view('pages.CourseSession.add');
+        return view('pages.CourseSession.add', ['courseSession' => null]);
     }
 
     /**
@@ -89,7 +89,22 @@ class CourseSessionController extends Controller
      */
     public function store(Request $request)
     {
-        
+        $validated = $request->validate([
+            'lecturer_name' => 'nullable|string|max:255',
+            'online_link' => 'nullable|url|max:500',
+            'session_start_datetime' => 'required|date',
+            'session_end_datetime' => 'required|date|after:session_start_datetime',
+            'registration_start_datetime' => 'required|date',
+            'registration_end_datetime' => 'required|date|after:registration_start_datetime',
+            'cancellation_deadline_days' => 'nullable|integer|min:0',
+            'seats_total' => 'required|integer|min:1',
+            'attendance_check' => 'required|boolean',
+        ]);
+        $validated['session_status'] = 'open';
+        $validated['created_at'] = now();
+
+        $courseSession = CourseSession::create($validated);
+        return redirect()->route('course-session.index')->with('success', 'Course Session created successfully');
     }
 
     /**
@@ -97,7 +112,11 @@ class CourseSessionController extends Controller
      */
     public function edit(int $id)
     {
-        
+        $courseSession = CourseSession::findOrFail($id);
+        echo "<script>";
+        echo "console.log(" . json_encode($courseSession) . ");";
+        echo "</script>";
+        return view('pages.CourseSession.edit_course_session', ['courseSession' => $courseSession]);
     }
 
     /**
@@ -105,7 +124,21 @@ class CourseSessionController extends Controller
      */
     public function update(Request $request, int $id)
     {
-        
+        $validated = $request->validate([
+            'lecturer_name' => 'nullable|string|max:255',
+            'online_link' => 'nullable|url|max:500',
+            'session_start_datetime' => 'required|date',
+            'session_end_datetime' => 'required|date|after:session_start_datetime',
+            'registration_start_datetime' => 'required|date',
+            'registration_end_datetime' => 'required|date|after:registration_start_datetime',
+            'cancellation_deadline_days' => 'nullable|integer|min:0',
+            'seats_total' => 'required|integer|min:1',
+            'attendance_check' => 'required|boolean',
+        ]);
+
+        $courseSession = CourseSession::findOrFail($id);
+        $courseSession->update($validated);
+        return redirect()->route('course-session.index')->with('success', 'Course Session updated successfully');
     }
 
     /**
@@ -113,9 +146,15 @@ class CourseSessionController extends Controller
      */
     public function destroy(int $id)
     {
-        
+        $courseSession = CourseSession::findOrFail($id);
+        $courseSession['deleted_at'] = now();
+        $courseSession->save();
+        return redirect()->route('course-session.index')->with('success', 'Course Session deleted successfully');
     }
 
+    /**
+     * แสดงรายละเอียดของ Course Session ที่เลือก
+     */
     public function show(int $id)
     {
         // ดึงข้อมูล CourseSession พร้อม Course, Locations และ Enrollments
