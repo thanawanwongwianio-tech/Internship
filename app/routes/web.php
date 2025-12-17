@@ -46,6 +46,9 @@ Route::prefix('course-session')->group(function () {
     Route::get('/edit/{id}', [CourseSessionController::class, 'edit'])->name('course-session.edit');
     Route::put('/update/{id}', [CourseSessionController::class, 'update'])->name('course-session.update');
     Route::delete('/destroy/{id}', [CourseSessionController::class, 'destroy'])->name('course-session.destroy');
+    Route::get('/info/{id}', [CourseSessionController::class, 'show'])->name('course-session.show');
+    //switch เปิด-ปิดลงทะเบียน ในห้นารายละเอียดรอบ
+    Route::post('/toggle-status/{id}', [CourseSessionController::class, 'toggleStatus'])->name('course-session.toggle-status');
 });
 
 Route::get('/historyenrollment', function () {
@@ -60,9 +63,6 @@ Route::prefix('location')->group(function () {
     Route::put('/update/{id}', [LocationController::class, 'update'])->name('location.update');
     Route::delete('/destroy/{id}', [LocationController::class, 'destroy'])->whereNumber('id')->name('location.destroy');
     Route::post('/toggle/{id}', [LocationController::class, 'toggle'])->name('location.toggle');
-    Route::get('/info/{id}', [CourseSessionController::class, 'show'])->name('course-session.show');
-    //switch เปิด-ปิดลงทะเบียน ในห้นารายละเอียดรอบ
-    Route::post('/toggle-status/{id}', [CourseSessionController::class, 'toggleStatus'])->name('course-session.toggle-status');
 });
 
 Route::prefix('user_manage')->group(function () {
@@ -79,7 +79,3 @@ Route::prefix('user_manage')->group(function () {
     Route::get('/{username}/edit_info', [UserController::class, 'editInfo'])->name('user.edit_info');
     Route::put('/{username}/info', [UserController::class, 'updateInfo'])->name('user.update_info');
 });
-
-Route::get('/course_session/add', function () {
-    return view('pages.CourseSession.add');
-})->name('add_course_session');
