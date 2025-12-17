@@ -135,12 +135,22 @@
                                 {{ $seatsDisplay }}
                             </td>
                             <td class="px-6 py-4 text-center">
-                                @if (isset($enrollment->registration_status) && $enrollment->registration_status == 'success')
+                                @php
+                                    $status = $enrollment->registration_status ?? '';
+                                @endphp
+
+                                @if ($status == 'สำเร็จ')
                                     <span
-                                        class="bg-[#FFEBD2] text-[#B35A00] text-xs font-bold px-4 py-1.5 rounded-full min-w-[80px] inline-block">สำเร็จ</span>
+                                        class="bg-[#CFFFD6] text-[#00A84D] text-xs font-bold px-4 py-1.5 rounded-full min-w-[80px] inline-block">สำเร็จ</span>
+                                @elseif ($status == 'รอยืนยัน')
+                                    <span
+                                        class="bg-[#FFEBD2] text-[#B35A00] text-xs font-bold px-4 py-1.5 rounded-full min-w-[80px] inline-block">รอยืนยัน</span>
+                                @elseif ($status == 'ยกเลิก')
+                                    <span
+                                        class="bg-red-100 text-red-600 text-xs font-bold px-4 py-1.5 rounded-full min-w-[80px] inline-block">ยกเลิก</span>
                                 @else
                                     <span
-                                        class="bg-[#CFFFD6] text-[#00A84D] text-xs font-bold px-4 py-1.5 rounded-full min-w-[80px] inline-block">{{ $enrollment->registration_status ?? 'รอดำเนินการ' }}</span>
+                                        class="bg-gray-100 text-gray-600 text-xs font-bold px-4 py-1.5 rounded-full min-w-[80px] inline-block">{{ $status ?: '-' }}</span>
                                 @endif
                             </td>
                             <td class="px-6 py-4">

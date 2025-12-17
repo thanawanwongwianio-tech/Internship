@@ -53,6 +53,14 @@ class EnrollmentController extends Controller
             $query->where('completion_status', 0);
         }
 
+    if ($filter === 'success') {
+        $query->where('registration_status', 'สำเร็จ');
+    } elseif ($filter === 'pending') {
+        $query->where('registration_status', 'รอยืนยัน');
+    } elseif ($filter === 'cancelled') {
+        $query->where('registration_status', 'ยกเลิก');
+        }
+
         // 5. ดึงข้อมูลพร้อม Sort และ Pagination
         // ใช้ $query แทน Enrollment::
         $enrollments = $query->orderBy($sortColumn, $sortDirection)->paginate(10);
