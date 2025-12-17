@@ -60,7 +60,7 @@ Route::prefix('location')->group(function () {
     Route::put('/update/{id}', [LocationController::class, 'update'])->name('location.update');
     Route::delete('/destroy/{id}', [LocationController::class, 'destroy'])->whereNumber('id')->name('location.destroy');
     Route::post('/toggle/{id}', [LocationController::class, 'toggle'])->name('location.toggle');
-
+    Route::get('/info/{id}', [CourseSessionController::class, 'show'])->name('course-session.show');
 });
 
 Route::prefix('user_manage')->group(function () {
