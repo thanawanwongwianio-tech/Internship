@@ -119,13 +119,20 @@
                             <td class="px-6 py-4 text-center">
                                 {{-- seats_total / booked should come from related session/course, placeholder if missing --}}
                                 @php
-                                    $session = $enrollment->courseSession;
-                                    $booked =
-                                        $session->enrollments_count ??
-                                        ($session->enrollments ? $session->enrollments->count() : 0);
-                                    $seatsTotal = $session->seats_total ?? '-';
+                                    $courseSession = $enrollment->courseSession;
+                                    // prefer enrollments_count when available (use withCount in controller for efficiency)
+                                    $enrolledCount =
+                                        $courseSession->enrollments_count ??
+                                        ($courseSession->enrollments ? $courseSession->enrollments->count() : 0);
+                                    $seatsTotal = $courseSession->seats_total ?? null;
+                                    if (is_numeric($seatsTotal)) {
+                                        $seatsLeft = max(0, (int) $seatsTotal - (int) $enrolledCount);
+                                        $seatsDisplay = $seatsTotal . '/' . $seatsLeft;
+                                    } else {
+                                        $seatsDisplay = '-';
+                                    }
                                 @endphp
-                                {{ $booked }} / {{ $seatsTotal }}
+                                {{ $seatsDisplay }}
                             </td>
                             <td class="px-6 py-4 text-center">
                                 @if (isset($enrollment->registration_status) && $enrollment->registration_status == 'success')
