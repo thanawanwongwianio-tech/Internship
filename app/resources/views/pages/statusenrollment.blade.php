@@ -135,40 +135,6 @@
                         </td>
                     </tr>
 
-                    <tr class="bg-white hover:bg-gray-50">
-                        <td class="px-6 py-4 text-center font-medium">2</td>
-                        <td class="px-6 py-4">
-                            การจัดการทางการเงินสำหรับวัยเริ่มต้น (Financial Literacy)
-                        </td>
-                        <td class="px-6 py-4 text-center">
-                            15 พฤศจิกายน 2568<br>
-                            <span class="text-gray-500">13.58 น.</span>
-                        </td>
-                        <td class="px-6 py-4 text-center">
-                            100/56
-                        </td>
-                        <td class="px-6 py-4 text-center">
-                            <span
-                                class="bg-[#FFF8C5] text-[#B08D00] text-xs font-bold px-4 py-1.5 rounded-full min-w-[80px] inline-block">
-                                รอยืนยัน
-                            </span>
-                        </td>
-                        <td class="px-6 py-4">
-                            <div class="flex items-center justify-end gap-4">
-                                <button data-modal-target="cancelcourse-dg" data-modal-toggle="cancelcourse-dg"
-                                    class="flex items-center text-red-500 hover:text-red-700 font-medium text-xs">
-                                    <svg class="w-4 h-4 mr-1 border border-red-500 rounded-sm p-[1px]" fill="none"
-                                        stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
-                                            d="M6 18L18 6M6 6l12 12"></path>
-                                    </svg>
-                                    ยกเลิก
-                                </button>
-
-                            </div>
-                        </td>
-                    </tr>
-
                 </tbody>
             </table>
         </div>
