@@ -6,8 +6,16 @@ use App\Http\Controllers\LocationController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\CourseSessionController;
 
+use App\Models\CourseSession;
+
 Route::get('/', function () {
-    return view('pages.Homepage.home');
+    $sessions = CourseSession::with(['course','locations'])
+        ->withCount('enrollments')
+        ->where('session_status', 'open')
+        ->orderBy('session_start_datetime', 'asc')
+        ->get();
+
+    return view('pages.Homepage.home', compact('sessions'));
 })->name('home');
 
 Route::get('/calendar', function () {
