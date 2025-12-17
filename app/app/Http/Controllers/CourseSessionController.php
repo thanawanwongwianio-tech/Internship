@@ -101,6 +101,6 @@ class CourseSessionController extends Controller
         $courseSession = CourseSession::with(['course', 'locations', 'enrollments'])
             ->findOrFail($id);
 
-        return view('pages.Course_Session.info_course_session', compact('courseSession'));
+        return view('pages.CourseSession.info_course_session', compact('courseSession'));
     }
 }
