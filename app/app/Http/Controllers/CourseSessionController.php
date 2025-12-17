@@ -18,7 +18,7 @@ class CourseSessionController extends Controller
         $filter = $request->get('filter', 'all');
 
         // ตรวจสอบ $sortColumn และ $sortDirection
-        $allowedColumns = ['course_session_id', 'course_name_th', 'session_start_datetime', 'session_end_datetime'];
+        $allowedColumns = ['course_session_id', 'course_name_th', 'room_name', 'session_start_datetime', 'session_end_datetime'];
         if (!in_array($sortColumn, $allowedColumns)) {
             $sortColumn = 'course_session_id';
         }
@@ -27,8 +27,21 @@ class CourseSessionController extends Controller
             $sortDirection = 'asc';
         }
 
-        // 2. เริ่มต้น Query Builder
-        $query = CourseSession::with(['course','locations'])->withCount('enrollments')->where('deleted_at', null);
+        // 1. เริ่มต้น Query
+        $query = CourseSession::query()
+            ->select('CourseSession.*') 
+            // Join ตาราง Course (One-to-Many)
+            ->join('Course', 'CourseSession.course_id', '=', 'Course.course_id')
+            // Join ตารางตัวกลาง (Many-to-Many) - ใช้ leftJoin เพื่อให้ Session ที่ไม่มีสถานที่ยังคงแสดงผล
+            ->leftJoin('CourseSessionLocation', 'CourseSession.course_session_id', '=', 'CourseSessionLocation.course_session_id')
+            // Join ไปที่ตาราง Location จริงๆ
+            ->leftJoin('Location', 'CourseSessionLocation.location_id', '=', 'Location.location_id')
+            
+            ->with(['course', 'locations']) // Eager load เพื่อใช้ใน Blade
+            ->withCount('enrollments')
+            ->where('CourseSession.deleted_at', null)
+            // ใช้ groupBy เพื่อป้องกันกรณี 1 Session มีหลายสถานที่แล้วทำให้แถวในตารางเบิ้ล
+            ->groupBy('CourseSession.course_session_id');
         
         // 3. เงื่อนไข Search (ถ้ามีคำค้นหา)
         if ($search) {
@@ -48,9 +61,17 @@ class CourseSessionController extends Controller
             $query->where('session_status', 'closed');
         }
 
-        // 5. ดึงข้อมูลพร้อม Sort และ Pagination
-        // ใช้ $query แทน Course::
-        $courseSessions = $query->orderBy($sortColumn, $sortDirection)->paginate(10);
+        // 2. ตรวจสอบการ Sort
+        if ($sortColumn == 'course_name_th') {
+            // ใช้ MIN หรือ MAX เพื่อหลบเลี่ยง only_full_group_by
+            $query->orderByRaw("MIN(Course.course_name_th) {$sortDirection}");
+        } elseif ($sortColumn == 'room_name') {
+            $query->orderByRaw("MIN(Location.room_name) {$sortDirection}");
+        } elseif (in_array($sortColumn, ['session_start_datetime', 'session_end_datetime', 'course_session_id'])) {
+            $query->orderBy('CourseSession.' . $sortColumn, $sortDirection);
+        }
+
+        $courseSessions = $query->paginate(10);
 
         return view('pages.CourseSession.index', compact('courseSessions', 'sortColumn', 'sortDirection', 'search', 'filter'));
     }
