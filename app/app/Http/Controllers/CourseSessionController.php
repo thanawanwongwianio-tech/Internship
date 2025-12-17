@@ -128,8 +128,7 @@ class CourseSessionController extends Controller
     public function toggleStatus(Request $request, $id)
     {
         $session = CourseSession::findOrFail($id);
-        // รับค่า status ที่ส่งมา (true/false) แล้วแปลงเป็น string ตาม database ของคุณ
-        // ใน DB คุณใช้ 'open' กับ 'closed' (อ้างอิงจากไฟล์ SQL)
+        // รับค่า status ที่ส่งมา (true/false) แล้วแปลงเป็น string
         $session->session_status = $request->status == 'true' ? 'open' : 'closed';
         $session->save();
 
