@@ -26,9 +26,9 @@ Route::get('/register', function () {
     return view('pages.Auth.register');
 })->name('register');
 
-Route::get('/statusenrollment', function () {
-    return view('pages.statusenrollment');
-})->name('statusenrollment');
+use App\Http\Controllers\EnrollmentController;
+
+Route::get('/statusenrollment', [EnrollmentController::class, 'index'])->name('statusenrollment');
 
 Route::prefix('course')->group(function () {
     Route::get('/', [CourseController::class, 'index'])->name('course.index');
@@ -73,7 +73,7 @@ Route::prefix('user_manage')->group(function () {
     // edit ข้อมูลผู้ใช้
     Route::get('/{username}/edit', [UserController::class, 'edit'])->name('user.edit');
     Route::put('/{username}', [UserController::class, 'update'])->name('user.update');
-    // edit ข้อมูลส่วนตัว 
+    // edit ข้อมูลส่วนตัว
     Route::get('/{username}/edit_info', [UserController::class, 'editInfo'])->name('user.edit_info');
     Route::put('/{username}/info', [UserController::class, 'updateInfo'])->name('user.update_info');
 });

@@ -101,39 +101,63 @@
                 </thead>
                 {{-- ส่วนของตัว body ตาราง --}}
                 <tbody class="divide-y divide-gray-200">
+                    @forelse ($enrollments as $enrollment)
+                        <tr class="bg-white hover:bg-gray-50">
+                            <td class="px-6 py-4 text-center font-medium">
+                                {{ $enrollments->firstItem() + $loop->index }}
+                            </td>
+                            <td class="px-6 py-4">
+                                {{ optional($enrollment->courseSession->course)->course_name_th ?? '-' }}
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                {{-- registration_date: format with Carbon --}}
+                                {{ $enrollment->registration_date ? \Carbon\Carbon::parse($enrollment->registration_date)->format('j F Y') : '-' }}<br>
+                                <span
+                                    class="text-gray-500">{{ $enrollment->registration_date ? \Carbon\Carbon::parse($enrollment->registration_date)->format('H:i') : '-' }}
+                                    น.</span>
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                {{-- seats_total / booked should come from related session/course, placeholder if missing --}}
+                                @php
+                                    $session = $enrollment->courseSession;
+                                    $booked =
+                                        $session->enrollments_count ??
+                                        ($session->enrollments ? $session->enrollments->count() : 0);
+                                    $seatsTotal = $session->seats_total ?? '-';
+                                @endphp
+                                {{ $booked }} / {{ $seatsTotal }}
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                @if (isset($enrollment->registration_status) && $enrollment->registration_status == 'success')
+                                    <span
+                                        class="bg-[#FFEBD2] text-[#B35A00] text-xs font-bold px-4 py-1.5 rounded-full min-w-[80px] inline-block">สำเร็จ</span>
+                                @else
+                                    <span
+                                        class="bg-[#CFFFD6] text-[#00A84D] text-xs font-bold px-4 py-1.5 rounded-full min-w-[80px] inline-block">{{ $enrollment->registration_status ?? 'รอดำเนินการ' }}</span>
+                                @endif
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center justify-end gap-4">
+                                    <button data-modal-target="cancelcourse-dg" data-modal-toggle="cancelcourse-dg"
+                                        class="flex items-center text-red-500 hover:text-red-700 font-medium text-xs">
+                                        <svg class="w-4 h-4 mr-1 border border-red-500 rounded-sm p-[1px]" fill="none"
+                                            stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                                                d="M6 18L18 6M6 6l12 12"></path>
+                                        </svg>
+                                        ยกเลิก
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
 
-                    <tr class="bg-white hover:bg-gray-50">
-                        <td class="px-6 py-4 text-center font-medium">1</td>
-                        <td class="px-6 py-4">
-                            ศาสตร์แห่งการนำเสนอและพูดในที่สาธารณะ
-                        </td>
-                        <td class="px-6 py-4 text-center">
-                            13 พฤศจิกายน 2568<br>
-                            <span class="text-gray-500">11.56 น.</span>
-                        </td>
-                        <td class="px-6 py-4 text-center">
-                            100/35
-                        </td>
-                        <td class="px-6 py-4 text-center">
-                            <span
-                                class="bg-[#CFFFD6] text-[#00A84D] text-xs font-bold px-4 py-1.5 rounded-full min-w-[80px] inline-block">
-                                สำเร็จ
-                            </span>
-                        </td>
-                        <td class="px-6 py-4">
-                            <div class="flex items-center justify-end gap-4">
-                                <button data-modal-target="cancelcourse-dg" data-modal-toggle="cancelcourse-dg"
-                                    class="flex items-center text-red-500 hover:text-red-700 font-medium text-xs">
-                                    <svg class="w-4 h-4 mr-1 border border-red-500 rounded-sm p-[1px]" fill="none"
-                                        stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
-                                            d="M6 18L18 6M6 6l12 12"></path>
-                                    </svg>
-                                    ยกเลิก
-                                </button>
-                            </div>
-                        </td>
-                    </tr>
+                    @empty
+                        <tr>
+                            <td colspan="8" class="px-4 py-4 text-center text-body">
+                                ไม่มีรอบการอบรม
+                            </td>
+                        </tr>
+                    @endforelse
 
                 </tbody>
             </table>

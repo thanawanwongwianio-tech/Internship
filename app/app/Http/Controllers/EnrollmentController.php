@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Course;
+use App\Models\Enrollment;
+use App\Models\CourseSession;
+use Illuminate\Support\Facades\Schema;
 
 class EnrollmentController extends Controller
 {
@@ -28,7 +30,11 @@ class EnrollmentController extends Controller
         }
 
         // 2. เริ่มต้น Query Builder
-        $query = Enrollment::where('deleted_at', null);
+        $query = Enrollment::with(['courseSession.course']);
+        // Only filter by deleted_at if the column exists (table may not use soft deletes)
+        if (Schema::hasColumn((new Enrollment)->getTable(), 'deleted_at')) {
+            $query->whereNull('deleted_at');
+        }
 
         // 3. เงื่อนไข Search (ถ้ามีคำค้นหา)
         if ($search) {
@@ -51,6 +57,6 @@ class EnrollmentController extends Controller
         // ใช้ $query แทน Enrollment::
         $enrollments = $query->orderBy($sortColumn, $sortDirection)->paginate(10);
 
-        return view('pages.Enrollment.index', compact('enrollments', 'sortColumn', 'sortDirection', 'search', 'filter'));;      
+        return view('pages.statusenrollment', compact('enrollments', 'sortColumn', 'sortDirection', 'search', 'filter'));;
     }
 }
