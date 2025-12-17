@@ -28,7 +28,7 @@ class CourseSessionController extends Controller
         }
 
         // 2. เริ่มต้น Query Builder
-        $query = CourseSession::with(['course','locations'])->where('deleted_at', null);
+        $query = CourseSession::with(['course','locations'])->withCount('enrollments')->where('deleted_at', null);
         
         // 3. เงื่อนไข Search (ถ้ามีคำค้นหา)
         if ($search) {

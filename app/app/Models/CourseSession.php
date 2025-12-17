@@ -58,12 +58,12 @@ class CourseSession extends Model
     }
 
     public function enrollments()
-{
-    return $this->hasMany(
-        Enrollment::class,
-        'course_session_id',
-        'course_session_id'
-    );
-}
+    {
+        return $this->hasMany(
+            Enrollment::class,
+            'course_session_id',
+            'course_session_id'
+        );
+    }
 
 }

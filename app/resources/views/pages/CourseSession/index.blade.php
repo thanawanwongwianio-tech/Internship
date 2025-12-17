@@ -226,7 +226,11 @@
                         <p class="mt-1 text-sm text-gray-700">{{ $end_time }}</p>
                     </td>
                     <td class="px-4 py-4 text-center">
-                        {{ $courseSession->seats_total }}
+                        @php
+                            $enrolledCount = $courseSession->enrollments_count;
+                            $seatsLeft = $courseSession->seats_total - $enrolledCount;
+                        @endphp
+                        {{ $courseSession->seats_total }} / {{ $seatsLeft }}
                     </td>
                     <td class="text-center">
                         @if ($courseSession->session_status == 'open')
