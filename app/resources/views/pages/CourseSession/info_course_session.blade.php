@@ -1,5 +1,20 @@
 @extends('layouts.main')
 
+@php
+    function formatDateTimeThai($date) {
+        if (!$date) return ['date' => '-', 'time' => '-'];
+        
+        // แปลงเป็น Carbon object และตั้งค่าภาษาไทย
+        $carbonDate = \Carbon\Carbon::parse($date)->locale('th');
+        $carbonDate->addYears(543); 
+        
+        return [
+            'date' => $carbonDate->translatedFormat('d F Y'), // เช่น 17 ธันวาคม 2025
+            'time' => $carbonDate->translatedFormat('H:i น.')  // เช่น 09:00 น.
+        ];
+    }
+@endphp
+
 @section('content')
 <div id="content-header"
     class="fixed top-16 left-4 lg:left-64 right-0 z-30 bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 mt-4">
@@ -52,18 +67,10 @@
             <h2 class="text-xl font-medium text-gray-800">รายละเอียดรอบการอบรม</h2>
         </div>
         
-        <div class="bg-white rounded-lg shadow-sm border border-gray-200 text-sm text-gray-800">
-            
-            {{-- Helper Function แปลงวันที่ --}}
-            @php
-                function formatDateThai($date) {
-                    if (!$date) return '-';
-                    return \Carbon\Carbon::parse($date)->addYears(543)->translatedFormat('d-m-Y H:i');
-                }
-            @endphp
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 text-sm text-gray-800 overflow-hidden">
 
-            <div class="flex border-b border-gray-200 min-h-[50px]">
-                <div class="w-1/3 md:w-[180px] p-3 text-right font-bold text-gray-700 bg-white flex items-center justify-end">
+            <div class="flex border-b border-gray-200 min-h-[50px] bg-white">
+                <div class="w-1/3 md:w-[200px] p-3 text-right font-bold text-gray-700 border-r border-gray-200 flex items-center justify-end">
                     ชื่อหลักสูตร :
                 </div>
                 <div class="flex-1 p-3 flex items-center text-gray-900 font-medium">
@@ -74,8 +81,8 @@
                 </div>
             </div>
 
-            <div class="flex border-b border-gray-200 min-h-[50px]">
-                <div class="w-1/3 md:w-[180px] p-3 text-right font-bold text-gray-700 bg-white flex items-center justify-end">
+            <div class="flex border-b border-gray-200 min-h-[50px] bg-gray-50">
+                <div class="w-1/3 md:w-[200px] p-3 text-right font-bold text-gray-700 border-r border-gray-200 flex items-center justify-end">
                     ชื่อวิทยากร :
                 </div>
                 <div class="flex-1 p-3 flex items-center text-gray-900">
@@ -83,9 +90,9 @@
                 </div>
             </div>
 
-            <div class="flex flex-col md:flex-row border-b border-gray-200 min-h-[50px]">
+            <div class="flex flex-col md:flex-row border-b border-gray-200 min-h-[50px] bg-white">
                 <div class="flex-1 flex">
-                    <div class="w-1/3 md:w-[180px] p-3 text-right font-bold text-gray-700 flex items-center justify-end">
+                    <div class="w-1/3 md:w-[200px] p-3 text-right font-bold text-gray-700 border-r border-gray-200 flex items-center justify-end">
                         สถานที่ :
                     </div>
                     <div class="flex-1 p-3 flex items-center gap-1">
@@ -97,8 +104,8 @@
                         @endforelse
                     </div>
                 </div>
-                <div class="flex-1 flex md:border-l border-gray-200">
-                    <div class="w-1/3 md:w-[150px] p-3 text-right font-bold text-gray-700 flex items-center justify-end">
+                <div class="flex-1 flex">
+                    <div class="w-1/3 md:w-[150px] p-3 text-right font-bold text-gray-700 border-r border-gray-200 flex items-center justify-end">
                         ลิ้งค์อบรม :
                     </div>
                     <div class="flex-1 p-3 flex items-center">
@@ -111,50 +118,66 @@
                 </div>
             </div>
 
-            <div class="flex flex-col md:flex-row border-b border-gray-200 min-h-[50px]">
+            <div class="flex flex-col md:flex-row border-b border-gray-200 min-h-[50px] bg-gray-50">
                 <div class="flex-1 flex">
-                    <div class="w-1/3 md:w-[180px] p-3 text-right font-bold text-gray-700 flex items-center justify-end">
+                    <div class="w-1/3 md:w-[200px] p-3 text-right font-bold text-gray-700 border-r border-gray-200 flex items-center justify-end">
                         วันที่เริ่มต้น :
                     </div>
                     <div class="flex-1 p-3 flex items-center gap-2">
                         <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                        {{ formatDateThai($courseSession->session_start_datetime) }}
+                        @php
+                            $start = formatDateTimeThai($courseSession->session_start_datetime);
+                        @endphp
+                        {{ $start['date'] }} 
+                        <span class="ml-2">{{ $start['time'] }}</span>
                     </div>
                 </div>
-                <div class="flex-1 flex md:border-l border-gray-200">
-                    <div class="w-1/3 md:w-[150px] p-3 text-right font-bold text-gray-700 flex items-center justify-end">
+                <div class="flex-1 flex ">
+                    <div class="w-1/3 md:w-[150px] p-3 text-right font-bold text-gray-700 border-r border-gray-200 flex items-center justify-end">
                         วันที่สิ้นสุด :
                     </div>
                     <div class="flex-1 p-3 flex items-center gap-2">
                         <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                        {{ formatDateThai($courseSession->session_end_datetime) }}
+                        @php
+                            $end = formatDateTimeThai($courseSession->session_end_datetime);
+                        @endphp
+                        {{ $end['date'] }} 
+                        <span class="ml-2">{{ $end['time'] }}</span>
                     </div>
                 </div>
             </div>
 
-            <div class="flex flex-col md:flex-row border-b border-gray-200 min-h-[50px]">
+            <div class="flex flex-col md:flex-row border-b border-gray-200 min-h-[50px] bg-white">
                 <div class="flex-1 flex">
-                    <div class="w-1/3 md:w-[180px] p-3 text-right font-bold text-gray-700 flex items-center justify-end">
+                    <div class="w-1/3 md:w-[200px] p-3 text-right font-bold text-gray-700 border-r border-gray-200 flex items-center justify-end">
                         วันที่เปิดลงทะเบียน :
                     </div>
                     <div class="flex-1 p-3 flex items-center gap-2">
                         <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                        {{ formatDateThai($courseSession->registration_start_datetime) }}
+                        @php
+                            $regis_start = formatDateTimeThai($courseSession->registration_start_datetime);
+                        @endphp
+                        {{ $regis_start['date'] }} 
+                        <span class="ml-2">{{ $regis_start['time'] }}</span>
                     </div>
                 </div>
-                <div class="flex-1 flex md:border-l border-gray-200">
-                    <div class="w-1/3 md:w-[150px] p-3 text-right font-bold text-gray-700 flex items-center justify-end">
+                <div class="flex-1 flex">
+                    <div class="w-1/3 md:w-[150px] p-3 text-right font-bold text-gray-700 border-r border-gray-200 flex items-center justify-end">
                         วันที่ปิดลงทะเบียน :
                     </div>
                     <div class="flex-1 p-3 flex items-center gap-2">
                         <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                        {{ formatDateThai($courseSession->registration_end_datetime) }}
+                        @php
+                            $regis_end = formatDateTimeThai($courseSession->registration_end_datetime);
+                        @endphp
+                        {{ $regis_end['date'] }} 
+                        <span class="ml-2">{{ $regis_end['time'] }}</span>
                     </div>
                 </div>
             </div>
 
-            <div class="flex border-b border-gray-200 min-h-[50px]">
-                <div class="w-1/3 md:w-[180px] p-3 text-right font-bold text-gray-700 bg-white flex items-center justify-end">
+            <div class="flex border-b border-gray-200 min-h-[50px] bg-gray-50">
+                <div class="w-1/3 md:w-[200px] p-3 text-right font-bold text-gray-700 border-r border-gray-200 flex items-center justify-end">
                     จํานวนที่นั่ง/เหลือ :
                 </div>
                 <div class="flex-1 p-3 flex items-center">
@@ -166,9 +189,9 @@
                 </div>
             </div>
 
-            <div class="flex flex-col md:flex-row min-h-[50px]">
+            <div class="flex flex-col md:flex-row min-h-[50px] bg-white">
                 <div class="flex-1 flex">
-                    <div class="w-1/3 md:w-[180px] p-3 text-right font-bold text-gray-700 flex items-center justify-end">
+                    <div class="w-1/3 md:w-[200px] p-3 text-right font-bold text-gray-700 border-r border-gray-200 flex items-center justify-end">
                         การเช็คชื่อ :
                     </div>
                     <div class="flex-1 p-3 flex items-center">
@@ -179,8 +202,8 @@
                         @endif
                     </div>
                 </div>
-                <div class="flex-1 flex md:border-l border-gray-200">
-                    <div class="w-1/3 md:w-[150px] p-3 text-right font-bold text-gray-700 flex items-center justify-end">
+                <div class="flex-1 flex">
+                    <div class="w-1/3 md:w-[150px] p-3 text-right font-bold text-gray-700 border-r border-gray-200 flex items-center justify-end">
                         จํานวนครั้งที่เช็คชื่อ :
                     </div>
                     <div class="flex-1 p-3 flex items-center">
@@ -191,7 +214,7 @@
 
         </div>
 
-        {{-- AJAX --}}
+        {{-- Switch AJAX --}}
         <div class="mt-4 flex items-center">
             <label class="inline-flex items-center cursor-pointer">
                 <input type="checkbox" id="statusSwitch" class="sr-only peer" 
