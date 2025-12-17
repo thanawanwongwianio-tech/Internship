@@ -97,10 +97,21 @@ class CourseSessionController extends Controller
 
     public function show(int $id)
     {
-        // ดึงข้อมูล CourseSession พร้อมกับ Course, Locations และ Enrollments
+        // ดึงข้อมูล CourseSession พร้อม Course, Locations และ Enrollments
         $courseSession = CourseSession::with(['course', 'locations', 'enrollments'])
             ->findOrFail($id);
 
         return view('pages.CourseSession.info_course_session', compact('courseSession'));
+    }
+
+    public function toggleStatus(Request $request, $id)
+    {
+        $session = CourseSession::findOrFail($id);
+        // รับค่า status ที่ส่งมา (true/false) แล้วแปลงเป็น string ตาม database ของคุณ
+        // ใน DB คุณใช้ 'open' กับ 'closed' (อ้างอิงจากไฟล์ SQL)
+        $session->session_status = $request->status == 'true' ? 'open' : 'closed';
+        $session->save();
+
+        return response()->json(['success' => true, 'new_status' => $session->session_status]);
     }
 }

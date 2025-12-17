@@ -61,6 +61,8 @@ Route::prefix('location')->group(function () {
     Route::delete('/destroy/{id}', [LocationController::class, 'destroy'])->whereNumber('id')->name('location.destroy');
     Route::post('/toggle/{id}', [LocationController::class, 'toggle'])->name('location.toggle');
     Route::get('/info/{id}', [CourseSessionController::class, 'show'])->name('course-session.show');
+    //switch เปิด-ปิดลงทะเบียน ในห้นารายละเอียดรอบ
+    Route::post('/toggle-status/{id}', [CourseSessionController::class, 'toggleStatus'])->name('course-session.toggle-status');
 });
 
 Route::prefix('user_manage')->group(function () {

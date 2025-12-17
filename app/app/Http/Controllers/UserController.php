@@ -14,57 +14,45 @@ class UserController extends Controller
 {
     public function index(Request $request)
     {
-        // 1. รับค่า Sort & Direction (และตรวจสอบความถูกต้องทันที)
         $sortColumn = $request->get('sort', 'created_at'); 
         
-        // ตรวจสอบ direction: ถ้าไม่ใช่ 'asc' ให้บังคับเป็น 'desc' เสมอ (กัน Error InvalidArgumentException)
+        // ตรวจสอบ direction: ถ้าไม่ใช่ 'asc' ให้บังคับเป็น 'desc' เสมอ 
         $rawDirection = $request->get('direction', 'desc');
         $sortDirection = strtolower($rawDirection) === 'asc' ? 'asc' : 'desc';
 
-        // 2. เริ่ม Query
         $query = User::with('information');
 
-        // 3. Search Logic (แก้ Ambiguous โดยใส่ชื่อตารางนำหน้า)
         if ($request->filled('search')) {
             $search = $request->search;
             $query->where(function($q) use ($search) {
-                // *** แก้ตรงนี้: ใส่ User. นำหน้า ***
                 $q->where('User.username', 'like', "%{$search}%")
                   ->orWhere('User.email', 'like', "%{$search}%")
                   ->orWhereHas('information', function($subQ) use ($search) {
-                      // ส่วนนี้ค้นหาในตาราง UserInformation (ไม่ต้องใส่ User. เพราะอยู่ใน Scope ของ Relation)
                       $subQ->where('firstname', 'like', "%{$search}%")
                            ->orWhere('lastname', 'like', "%{$search}%");
                   });
             });
         }
 
-        // 4. Sort Logic
         if ($sortColumn === 'name') {
-            // เรียงตามชื่อ (ต้อง Join)
             $query->leftJoin('UserInformation', 'User.username', '=', 'UserInformation.username')
                   ->orderBy('UserInformation.firstname', $sortDirection)
-                  ->select('User.*'); // เลือกเฉพาะข้อมูล User เพื่อไม่ให้ ID ตีกัน
+                  ->select('User.*'); 
         } elseif ($sortColumn === 'faculty') {
-            // เรียงตามคณะ
             $query->leftJoin('UserInformation', 'User.username', '=', 'UserInformation.username')
                   ->orderBy('UserInformation.faculty_id', $sortDirection)
                   ->select('User.*');
         } else {
-            // เรียงตามคอลัมน์ปกติของ User
-            // ตรวจสอบว่าคอลัมน์มีอยู่จริงไหม เพื่อป้องกัน Error
             $validColumns = ['username', 'email', 'status', 'role_id', 'created_at'];
             
             if (in_array($sortColumn, $validColumns)) {
-                // *** ใส่ User. นำหน้าเพื่อกัน Ambiguous ***
                 $query->orderBy('User.' . $sortColumn, $sortDirection);
             } else {
-                // Default Case
                 $query->orderBy('User.created_at', 'desc');
             }
         }
 
-        // 5. Pagination
+
         $users = $query->paginate(10)->appends($request->all());
 
         return view('pages.User_Management.user_manage', compact('users'));
@@ -99,12 +87,9 @@ class UserController extends Controller
     public function createInfo($username)
     {
         $user = User::findOrFail($username);
-        
-        // ดึงข้อมูลคณะและแผนกทั้งหมด
         $faculties = Faculty::all(); 
         $departments = Department::all();
 
-        // ส่งตัวแปรไปที่ View
         return view('pages.User_Management.add_info_user', compact('user', 'faculties', 'departments'));
     }
 
@@ -116,7 +101,7 @@ class UserController extends Controller
             'title' => 'required',    
             'firstname' => 'required',  
             'lastname' => 'required',   
-            'status' => 'required',      // นิสิต/บุคคลภายใน/บุคคลภายนอก
+            'status' => 'required',      
             'phone' => 'nullable',   
         ]);
 
@@ -169,7 +154,7 @@ class UserController extends Controller
             'role' => 'required',
         ]);
 
-        // ต้องเช็ค Password เดิมก่อน
+        // เช็ค Password เดิม
         if ($request->filled('current_password') || $request->filled('password')) {
             $request->validate([
                 'current_password' => 'required',
@@ -197,8 +182,6 @@ class UserController extends Controller
     public function editInfo($username)
     {
         $user = User::with('information')->findOrFail($username);
-        
-        // ดึงข้อมูลคณะและแผนกทั้งหมด
         $faculties = Faculty::all();
         $departments = Department::all();
 
@@ -223,7 +206,7 @@ class UserController extends Controller
             
             $user->update(['status' => $request->status]);
 
-            // ใช้ updateOrCreate เพื่อรองรับกรณีที่ User เก่าอาจยังไม่มีข้อมูลส่วนตัว
+            // updateOrCreate , User เก่าอาจยังไม่มีข้อมูลส่วนตัว
             UserInformation::updateOrCreate(
                 ['username' => $user->username], 
                 [
