@@ -197,6 +197,18 @@ class CourseSessionController extends Controller
             ->whereNull('deleted_at');
         }])->findOrFail($id);
 
-        return response()->json($location->courseSessions);
+        // แปลง Format วันที่ใน Collection ก่อนส่งออก
+        $formattedSessions = $location->courseSessions->map(function ($session) {
+            return [
+                'start' => \Carbon\Carbon::parse($session->session_start_datetime)
+                            ->locale('th')
+                            ->translatedFormat('j F Y H:i น.'),
+                'end' => \Carbon\Carbon::parse($session->session_end_datetime)
+                            ->locale('th')
+                            ->translatedFormat('j F Y H:i น.'),
+            ];
+        });
+
+        return response()->json($formattedSessions);
     }
 }

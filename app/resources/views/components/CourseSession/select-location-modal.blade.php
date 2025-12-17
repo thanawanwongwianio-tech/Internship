@@ -60,11 +60,10 @@
 
             let html = '';
             sessions.forEach(ss => {
-                // ใช้ฟังก์ชัน format วันที่แบบง่ายๆ หรือเรียกจาก library
                 html += `
                     <tr class="border-b border-default">
-                        <td class="px-3 py-2 text-xs text-gray-700">${ss.session_start_datetime}</td>
-                        <td class="px-3 py-2 text-xs text-gray-700">${ss.session_end_datetime}</td>
+                        <td class="px-3 py-2 text-xs text-gray-700">${ss.start}</td>
+                        <td class="px-3 py-2 text-xs text-gray-700">${ss.end}</td>
                     </tr>
                 `;
             });
@@ -92,7 +91,7 @@
             </div>
             <!-- Modal body -->
             <div class="flex flex-col md:flex-row md:space-x-6 space-y-4 md:space-y-0 mt-4 md:mt-6">
-                <div class="flex-2 border border-default rounded-base p-4 md:p-6">
+                <div class="w-full md:w-[50%] shrink-0 border border-default rounded-base p-4 md:p-6">
                     <form action="#">
                         <div class="grid gap-4 grid-cols-2 py-4 md:py-6">
                             <div class="col-span-2">
@@ -146,12 +145,12 @@
                         </div>
                     </form>
                 </div>
-                <div class="flex-1 border border-default rounded-base p-4 md:p-6">
+                <div class="w-full md:w-[50%] shrink-0 border border-default rounded-base p-4 md:p-6">
                     <div class="mb-4">
                         <h4 class="text-base font-semibold text-heading">ตารางการใช้ห้อง</h4>
                         <p class="text-sm text-body">ห้อง: <span id="display_room_name" class="font-bold">-</span></p>
                     </div>
-                    <div>
+                    <div class="overflow-x-auto">
                     <table class="pt-2 w-full text-sm text-left border border-default">
                         <thead class="bg-neutral-secondary-soft">
                             <tr>
