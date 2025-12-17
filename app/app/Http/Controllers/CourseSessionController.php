@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\CourseSession;
+use App\Models\Course;
+use App\Models\Location;
 
 class CourseSessionController extends Controller
 {
@@ -81,7 +83,10 @@ class CourseSessionController extends Controller
      */
     public function create()
     {
-        return view('pages.CourseSession.add', ['courseSession' => null]);
+        $locations = Location::where('deleted_at', null)->get();
+        $courses = Course::where('deleted_at', null)->get();
+
+        return view('pages.CourseSession.add', ['courseSession' => null, 'locations' => $locations, 'courses' => $courses]);
     }
 
     /**
@@ -172,5 +177,26 @@ class CourseSessionController extends Controller
         $session->save();
 
         return response()->json(['success' => true, 'new_status' => $session->session_status]);
+    }
+
+    public function getLocationsByType($type)
+    {
+        // ดึงเฉพาะห้องที่ตรงกับประเภทที่เลือก (onsite/online)
+        $locations = Location::where('location_type', $type)
+            ->where('is_active', 1)
+            ->get();
+        return response()->json($locations);
+    }
+
+    public function getLocationSchedule($id)
+    {
+        // ดึงข้อมูลการใช้ห้องจากตาราง CourseSession ที่เชื่อมกับ Location นี้
+        // โดยดึงเฉพาะรอบที่ยังไม่จบ (End Date > Now)
+        $location = Location::with(['courseSessions' => function($q) {
+            $q->where('session_end_datetime', '>=', now())
+            ->whereNull('deleted_at');
+        }])->findOrFail($id);
+
+        return response()->json($location->courseSessions);
     }
 }
