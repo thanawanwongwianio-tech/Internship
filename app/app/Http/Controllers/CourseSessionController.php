@@ -107,38 +107,66 @@ class CourseSessionController extends Controller
         return redirect()->route('course-session.index')->with('success', 'Course Session created successfully');
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(int $id)
     {
-        $courseSession = CourseSession::findOrFail($id);
-        echo "<script>";
-        echo "console.log(" . json_encode($courseSession) . ");";
-        echo "</script>";
-        return view('pages.CourseSession.edit_course_session', ['courseSession' => $courseSession]);
+        // 1. ดึงข้อมูล Session ที่ต้องการแก้ไข พร้อมความสัมพันธ์
+        $courseSession = CourseSession::with(['course', 'locations'])->findOrFail($id);
+        
+        // 2. ดึงลิสต์หลักสูตรและสถานที่ทั้งหมด เพื่อให้ User เลือกเปลี่ยนได้
+        $courses = Course::where('status', 1)->get();
+        $locations = Location::where('is_active', 1)->get();
+
+        // 3. ส่งข้อมูลทั้งหมดไปที่หน้า View
+        return view('pages.CourseSession.edit_course_session', compact('courseSession', 'courses', 'locations'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, int $id)
     {
+        // 1. Validate ข้อมูล
         $validated = $request->validate([
+            'course_name' => 'required|exists:Course,course_id', // รับค่า course_id จาก input name="course_name"
             'lecturer_name' => 'nullable|string|max:255',
+            'location' => 'required|exists:Location,location_id', // รับค่า location_id
             'online_link' => 'nullable|url|max:500',
-            'session_start_datetime' => 'required|date',
-            'session_end_datetime' => 'required|date|after:session_start_datetime',
-            'registration_start_datetime' => 'required|date',
-            'registration_end_datetime' => 'required|date|after:registration_start_datetime',
-            'cancellation_deadline_days' => 'nullable|integer|min:0',
-            'seats_total' => 'required|integer|min:1',
-            'attendance_check' => 'required|boolean',
+            'start_date' => 'required|date', // ชื่อ input ใน form คือ start_date
+            'end_date' => 'required|date|after:start_date',
+            'reg_start_date' => 'required|date',
+            'reg_end_date' => 'required|date|after:reg_start_date',
+            'capacity' => 'required|integer|min:1',
         ]);
 
         $courseSession = CourseSession::findOrFail($id);
-        $courseSession->update($validated);
-        return redirect()->route('course-session.index')->with('success', 'Course Session updated successfully');
+
+        // 2. อัปเดตข้อมูลหลักในตาราง CourseSession
+        $courseSession->course_id = $request->course_name;
+        $courseSession->lecturer_name = $request->lecturer_name;
+        $courseSession->online_link = $request->online_link;
+        $courseSession->session_start_datetime = $request->start_date;
+        $courseSession->session_end_datetime = $request->end_date;
+        $courseSession->registration_start_datetime = $request->reg_start_date;
+        $courseSession->registration_end_datetime = $request->reg_end_date;
+        $courseSession->seats_total = $request->capacity;
+        
+        // Checkbox: ถ้ามีการส่งมาจะเป็น "on" หรือ "1" ถ้าไม่ติ๊กจะไม่ส่งมา
+        $courseSession->attendance_check = $request->has('is_check_name') ? 1 : 0;
+        $courseSession->auto_close_if_full = $request->has('auto_close') ? 1 : 0;
+        $courseSession->auto_approve_registration = $request->has('auto_approve') ? 1 : 0;
+        
+        // (Optional) ถ้ามี field จำนวนครั้งที่เช็คชื่อใน DB ให้บันทึกด้วย
+        // $courseSession->check_name_count = $request->check_name_count; 
+
+        $courseSession->save();
+
+        // 3. อัปเดตตาราง Pivot (CourseSessionLocation)
+        // sync จะลบข้อมูลเก่าของ session นี้ออกแล้วใส่ location ใหม่เข้าไป
+        $courseSession->locations()->sync([
+            $request->location => [
+                'start_datetime' => $request->start_date,
+                'end_datetime' => $request->end_date
+            ]
+        ]);
+
+        return redirect()->route('course-session.show', $id)->with('success', 'แก้ไขรอบการอบรมเรียบร้อยแล้ว');
     }
 
     /**
