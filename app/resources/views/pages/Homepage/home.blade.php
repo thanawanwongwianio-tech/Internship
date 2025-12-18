@@ -63,7 +63,7 @@
         </div>
     </div>
     <!-- ส่วนของ card -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 -mt-2">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 -mt-2 place-items-stretch">
         @forelse ($sessions as $session)
             @php
                 $course = $session->course;
@@ -80,7 +80,10 @@
             @endphp
 
             <div
-                class="bg-white rounded-xl border border-gray-200 drop-shadow p-5 w-full max-w-sm hover:shadow-md transition-shadow duration-300">
+                class="bg-white rounded-xl border border-gray-200 drop-shadow
+                   p-5 w-full max-w-sm mx-auto h-full
+                   flex flex-col
+                   hover:shadow-md transition-shadow duration-300">
                 <div class="space-y-4">
                     <div class="flex items-start gap-3">
                         <div class="flex-shrink-0 mt-0.5">
@@ -136,13 +139,16 @@
 
                 </div>
 
-                <div class="flex justify-end mt-4">
+                <div class="flex justify-end mt-auto">
                     <a href="{{ route('course-session.show', $session->course_session_id) }}"
-                        class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-blue-500 text-blue-600 text-sm font-medium hover:bg-blue-50 transition-colors">ดูเพิ่มเติม</a>
+                        class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full
+                           border border-blue-500 text-blue-600 text-sm font-medium
+                           hover:bg-blue-50 transition-colors">ดูเพิ่มเติม</a>
                 </div>
             </div>
         @empty
-            <div class="col-span-full text-center py-12 text-gray-500">ไม่มีรอบการอบรมที่เปิดอยู่ในขณะนี้</div>
+            <div class="col-span-full text-center py-12 text-gray-500">
+                ไม่มีรอบการอบรมที่เปิดอยู่ในขณะนี้</div>
         @endforelse
 
     </div>

@@ -59,6 +59,11 @@ Route::prefix('course-session')->group(function () {
     Route::post('/toggle-status/{id}', [CourseSessionController::class, 'toggleStatus'])->name('course-session.toggle-status');
 });
 
+// ดึงสถานที่ตามประเภท (onsite/online)
+Route::get('/course-session/location/type/{type}', [CourseSessionController::class, 'getLocationsByType']);
+// ดึงข้อมูลการใช้ห้อง
+Route::get('/course-session/location/schedule/{id}', [CourseSessionController::class, 'getLocationSchedule']);
+
 Route::get('/historyenrollment', function () {
     return view('pages.historyenrollment');
 })->name('historyenrollment');

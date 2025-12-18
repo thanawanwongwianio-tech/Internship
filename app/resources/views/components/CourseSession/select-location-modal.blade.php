@@ -2,6 +2,77 @@
 <!-- <button data-modal-target="location-modal" data-modal-toggle="location-modal" class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none" type="button">
   Toggle modal
 </button> -->
+<script>
+    // 1. กรองสถานที่ตามประเภท (Online/Onsite)
+    async function filterLocationsByType() {
+        const type = document.getElementById('location_type_select').value;
+        const locationSelect = document.getElementById('location_select');
+        
+        // ล้างค่าเดิม
+        locationSelect.innerHTML = '<option value="">กำลังโหลด...</option>';
+        document.getElementById('schedule_table_body').innerHTML = '<tr><td colspan="2" class="text-center py-4">กรุณาเลือกสถานที่</td></tr>';
+
+        if (!type) {
+            locationSelect.innerHTML = '<option value="">กรุณาเลือกประเภท</option>';
+            return;
+        }
+
+        try {
+            const response = await fetch(`/course-session/location/type/${type}`);
+            const locations = await response.json();
+
+            let html = '<option value="">เลือกสถานที่</option>';
+            locations.forEach(loc => {
+                if (type === 'online' || loc.floor === null) {
+                    html += `<option value="${loc.location_id}">${loc.room_name}</option>`;
+                    return;
+                } else {
+                    html += `<option value="${loc.location_id}">${loc.room_name} (ชั้น ${loc.floor})</option>`;
+                }
+            });
+            locationSelect.innerHTML = html;
+        } catch (error) {
+            console.error('Error fetching locations:', error);
+        }
+    }
+
+    // 2. ดึงตารางการใช้ห้องมาแสดง
+    async function loadRoomSchedule() {
+        const locationId = document.getElementById('location_select').value;
+        const tableBody = document.getElementById('schedule_table_body');
+        const displayRoom = document.getElementById('display_room_name');
+        
+        if (!locationId) return;
+
+        // แสดงชื่อห้องที่กำลังโหลด
+        const selectedText = document.getElementById('location_select').options[document.getElementById('location_select').selectedIndex].text;
+        displayRoom.innerText = selectedText;
+        tableBody.innerHTML = '<tr><td colspan="2" class="text-center py-4">กำลังดึงข้อมูลตาราง...</td></tr>';
+
+        try {
+            const response = await fetch(`/course-session/location/schedule/${locationId}`);
+            const sessions = await response.json();
+
+            if (sessions.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="2" class="text-center py-4 text-green-600 font-medium">ห้องว่าง (ไม่มีการใช้งานในช่วงนี้)</td></tr>';
+                return;
+            }
+
+            let html = '';
+            sessions.forEach(ss => {
+                html += `
+                    <tr class="border-b border-default">
+                        <td class="px-3 py-2 text-xs text-gray-700">${ss.start}</td>
+                        <td class="px-3 py-2 text-xs text-gray-700">${ss.end}</td>
+                    </tr>
+                `;
+            });
+            tableBody.innerHTML = html;
+        } catch (error) {
+            tableBody.innerHTML = '<tr><td colspan="2" class="text-center py-4 text-red-500">เกิดข้อผิดพลาดในการโหลดข้อมูล</td></tr>';
+        }
+    }
+</script>
 
 <!-- Main modal -->
 <div id="select-location-modal" tabindex="-1" aria-hidden="true" class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-start pt-16 w-full md:inset-0 h-full">
@@ -20,22 +91,27 @@
             </div>
             <!-- Modal body -->
             <div class="flex flex-col md:flex-row md:space-x-6 space-y-4 md:space-y-0 mt-4 md:mt-6">
-                <div class="flex-2 border border-default rounded-base p-4 md:p-6">
+                <div class="w-full md:w-[50%] shrink-0 border border-default rounded-base p-4 md:p-6">
                     <form action="#">
                         <div class="grid gap-4 grid-cols-2 py-4 md:py-6">
                             <div class="col-span-2">
-                                <label for="location_type" class="block mb-2.5 text-sm font-medium text-heading">ประเภท</label>
-                                <select id="location_type" class="block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand px-3 py-2.5 shadow-xs placeholder:text-body">
+                                <label for="location_type_select" class="block mb-2.5 text-sm font-medium text-heading">ประเภท</label>
+                                <select id="location_type_select" onchange="filterLocationsByType()" class="block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand px-3 py-2.5 shadow-xs placeholder:text-body">
                                     <option selected="">เลือกประเภท</option>
                                     <option value="online">ออนไลน์</option>
                                     <option value="onsite">ออนไซต์</option>
                                 </select>
                             </div>
                             <div class="col-span-2">
-                                <label for="category" class="block mb-2.5 text-sm font-medium text-heading">สถานที่</label>
-                                <select id="category" class="block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand px-3 py-2.5 shadow-xs placeholder:text-body">
+                                <label for="location_select" class="block mb-2.5 text-sm font-medium text-heading">สถานที่</label>
+                                <select id="location_select" onchange="loadRoomSchedule()" class="block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand px-3 py-2.5 shadow-xs placeholder:text-body">
                                     <option selected="">เลือกสถานที่</option>
-                                    <option value="">BUU LMS</option>
+                                    @foreach ($locations as $location)
+                                        {{-- ใช้ location_id เป็น value และ room_name เป็นข้อความที่แสดง --}}
+                                        <option value="{{ $location->location_id }}" data-room="{{ $location->room_name }}">
+                                            {{ $location->room_name }}
+                                        </option>
+                                    @endforeach
                                 </select>
                             </div>
                             <div class="col-span-2">
@@ -69,12 +145,12 @@
                         </div>
                     </form>
                 </div>
-                <div class="flex-1 border border-default rounded-base p-4 md:p-6">
+                <div class="w-full md:w-[50%] shrink-0 border border-default rounded-base p-4 md:p-6">
                     <div class="mb-4">
                         <h4 class="text-base font-semibold text-heading">ตารางการใช้ห้อง</h4>
-                        <p class="text-sm text-body">ห้อง:</p>
+                        <p class="text-sm text-body">ห้อง: <span id="display_room_name" class="font-bold">-</span></p>
                     </div>
-                    <div>
+                    <div class="overflow-x-auto">
                     <table class="pt-2 w-full text-sm text-left border border-default">
                         <thead class="bg-neutral-secondary-soft">
                             <tr>
@@ -82,13 +158,9 @@
                                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">ถึงวันที่</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <!-- <tr class="bg-white">
-                                <td class="px-6 py-4 whitespace-nowrap"></td>
-                                <td class="px-6 py-4 whitespace-nowrap"></td>
-                            </tr> -->
-                            <tr class="bg-white">
-                                <td colspan="2" class="px-6 py-4 whitespace-nowrap text-center text-body">ไม่มีข้อมูลการใช้ห้อง</td>
+                        <tbody id="schedule_table_body">
+                            <tr>
+                                <td colspan="2" class="px-6 py-4 text-center text-body">กรุณาเลือกสถานที่เพื่อดูตาราง</td>
                             </tr>
                         </tbody>
                     </table>
