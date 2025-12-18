@@ -132,8 +132,9 @@ class UserController extends Controller
     {
         $user = User::findOrFail($username);   
         // ลบ UserInformation ก่อน 
-        UserInformation::where('username', $username)->delete();
-        $user->delete();
+        $UserInformation = UserInformation::where('username', $user->username);
+        $UserInformation->deleted_at ;
+        $user->deleted_at = now();
         return redirect()->route('user_manage')->with('success', 'ลบผู้ใช้งานเรียบร้อยแล้ว');
     }
 
