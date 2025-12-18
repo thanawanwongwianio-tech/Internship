@@ -13,11 +13,10 @@ class User extends Authenticatable
     use HasFactory, Notifiable, SoftDeletes;
 
     protected $table = 'User';
-    protected $primaryKey = 'username';
-    public $incrementing = false;
+    protected $primaryKey = 'username'; 
+    public $incrementing = false;       // สำคัญ: username เป็น string ไม่ใช่ id ตัวเลข
     protected $keyType = 'string';
-    public $timestamps = false;
-    const CREATED_AT = 'created_at';
+    public $timestamps = false;         
 
     protected $fillable = [
         'username',
@@ -25,6 +24,7 @@ class User extends Authenticatable
         'password',
         'status',
         'role_id',
+        'created_at' 
     ];
 
     protected $hidden = [
@@ -52,4 +52,8 @@ class User extends Authenticatable
     );
 }
 
+    public function role()
+    {
+        return $this->belongsTo(Role::class, 'role_id', 'role_id');
+    }
 }

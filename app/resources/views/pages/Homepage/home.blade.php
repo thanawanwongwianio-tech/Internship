@@ -105,9 +105,21 @@
                                     d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                             </svg>
                         </div>
-                        <p class="text-gray-700 text-sm">{{ $start ? $start->format('j F Y') : '-' }} <span
-                                class="mx-1 text-gray-400">|</span> {{ $start ? $start->format('H:i') : '-' }} -
-                            {{ $end ? $end->format('H:i') : '-' }}</p>
+                        <p class="text-gray-700 text-sm">                        
+                            @php
+                            $start_datetime = \Carbon\Carbon::parse($session->session_start_datetime)->locale('th');
+                            $start_date = $start_datetime->copy()->addYears(543)->translatedFormat('j F Y');
+                            $start_time = $start_datetime->translatedFormat('H:i น.');
+                            @endphp
+                            @php
+                            $end_datetime = \Carbon\Carbon::parse($session->session_end_datetime)->locale('th');
+                            $end_date = $end_datetime->copy()->addYears(543)->translatedFormat('j F Y');
+                            $end_time = $end_datetime->translatedFormat('H:i น.');
+                            @endphp
+                            {{ $start_date }}
+                        <span
+                                class="mx-1 text-gray-400">|</span> {{ $start_time }} -
+                            {{ $end_time }}</p>
                     </div>
 
                     <div class="flex items-center gap-3">

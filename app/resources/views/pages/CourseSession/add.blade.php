@@ -19,7 +19,7 @@
         
         <div class="bg-white rounded-b-lg shadow overflow-hidden pb-6">
             
-            <form action="#" method="POST">
+            <form action="{{ route('course-session.store') }}" method="POST">
                 @csrf
                 <div class="flex flex-col text-sm text-gray-800 bg-white border border-gray-200 rounded-sm overflow-hidden shadow-sm">
                     
@@ -28,11 +28,13 @@
                             ชื่อหลักสูตร :
                         </div>
                         <div class="flex-1 p-2 flex items-center relative">
-                            <input type="hidden" name="course_name" id="course_name_input">
+                            <input type="hidden" name="course_id" id="course_name_input" value="{{ $courseSession->course->course_id ?? '' }}">
 
                             <button type="button" id="courseDropdownButton" onclick="toggleCourseDropdown()" 
                                 class="flex justify-between items-center w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 p-2.5 text-left">
-                                <span id="selected_course_text" class="text-gray-500">เลือกชื่อหลักสูตร</span>
+                                <span id="selected_course_text" class="text-gray-900">
+                                    {{ $courseSession->course->course_name_th ?? 'เลือกชื่อหลักสูตร' }}
+                                </span>
                                 <svg class="w-2.5 h-2.5 ms-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
                                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>
                                 </svg>
@@ -40,35 +42,19 @@
 
                             <div id="courseDropdown" class="hidden z-10 absolute top-full left-2 right-2 mt-1 bg-white rounded-lg shadow-lg border border-gray-200">
                                 <div class="p-3">
-                                    <label for="input-course-search" class="sr-only">Search</label>
-                                    <div class="relative">
-                                        <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
-                                            <svg class="w-4 h-4 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
-                                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
-                                            </svg>
-                                        </div>
-                                        <input type="text" id="input-course-search" onkeyup="filterCourses()" 
-                                            class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-yellow-400 focus:border-yellow-400" 
-                                            placeholder="พิมพ์เพื่อค้นหา...">
-                                    </div>
+                                    <input type="text" id="input-course-search" onkeyup="filterCourses()" 
+                                        class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-yellow-400 focus:border-yellow-400" 
+                                        placeholder="พิมพ์เพื่อค้นหา...">
                                 </div>
                                 <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700" id="course_list">
+                                    @foreach($courses as $c)
                                     <li>
-                                        <div class="flex items-center ps-2 rounded hover:bg-gray-100 cursor-pointer p-2" onclick="selectCourse('1', 'การใช้ CINAHL และ Sport Disscuss')">
-                                            <span class="w-full ms-2 text-sm font-medium text-gray-900">การใช้ CINAHL และ Sport Disscuss</span>
+                                        <div class="flex items-center ps-2 rounded hover:bg-gray-100 cursor-pointer p-2" 
+                                             onclick="selectCourse('{{ $c->course_id }}', '{{ $c->course_name_th }}')">
+                                            <span class="w-full ms-2 text-sm font-medium text-gray-900">{{ $c->course_name_th }}</span>
                                         </div>
                                     </li>
-                                    <li>
-                                        <div class="flex items-center ps-2 rounded hover:bg-gray-100 cursor-pointer p-2" onclick="selectCourse('2', 'การใช้ฐานข้อมูล Knovel')">
-                                            <span class="w-full ms-2 text-sm font-medium text-gray-900">การใช้ฐานข้อมูล Knovel</span>
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <div class="flex items-center ps-2 rounded hover:bg-gray-100 cursor-pointer p-2" onclick="selectCourse('3', 'Gale Empowering Research')">
-                                            <span class="w-full ms-2 text-sm font-medium text-gray-900">Gale Empowering Research</span>
-                                        </div>
-                                    </li>
-                                    {{-- เพิ่มรายการอื่นๆ ตรงนี้ --}}
+                                    @endforeach
                                 </ul>
                             </div>
                         </div>
@@ -90,13 +76,13 @@
                             </div>
                             <div class="flex-1 p-2 flex items-center font-medium">
                                 <button type="button" data-modal-target="select-location-modal" data-modal-toggle="select-location-modal" class="w-full">
-                                <div class="flex items-center w-full bg-gray-50 border border-gray-300 text-gray-500 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 p-2.5 hover:bg-gray-100 transition cursor-pointer">
+                                <div id="display_selected_location" class="flex items-center w-full bg-gray-50 border border-gray-300 text-gray-500 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 p-2.5 hover:bg-gray-100 transition cursor-pointer">
                                     <svg class="w-4 h-4 mr-2 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
                                         <path fill-rule="evenodd" d="M11.906 1.994a8.002 8.002 0 0 1 8.09 8.421 7.996 7.996 0 0 1-1.297 3.957.996.996 0 0 1-.133.204l-.108.129c-.178.243-.37.477-.573.699l-5.112 6.224a1 1 0 0 1-1.545 0L5.982 15.26l-.002-.002a18.146 18.146 0 0 1-.309-.38l-.133-.163a.999.999 0 0 1-.13-.202 7.995 7.995 0 0 1 6.498-12.518ZM15 9.997a3 3 0 1 1-5.999 0 3 3 0 0 1 5.999 0Z" clip-rule="evenodd"/>
                                     </svg>
                                     เลือกสถานที่
                                 </div>
-                                <input type="hidden" name="location" id="location_id">
+                                <input type="hidden" name="location_id" id="main_location_id">
                                 </button>
                             </div>
                         </div>
@@ -123,7 +109,7 @@
                                             <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v2h20V4ZM0 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z"/>
                                         </svg>
                                     </div>
-                                    <input type="datetime-local" name="start_date" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5" placeholder="เลือกวันที่">
+                                    <input type="datetime-local" name="start_date" id="main_start_date" readonly class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5" placeholder="เลือกวันที่">
                                 </div>
                             </div>
                         </div>
@@ -138,7 +124,7 @@
                                             <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v2h20V4ZM0 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z"/>
                                         </svg>
                                     </div>
-                                    <input type="datetime-local" name="end_date" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5" placeholder="เลือกวันที่">
+                                    <input type="datetime-local" name="end_date" id="main_end_date" readonly class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5" placeholder="เลือกวันที่">
                                 </div>
                             </div>
                         </div>
@@ -197,7 +183,10 @@
                             <div class="flex-1 p-2 flex items-center">
                                 <label class="inline-flex items-center cursor-pointer">
                                     <input type="checkbox" id="is_check_name" name="is_check_name" class="sr-only peer" onchange="toggleCheckName()">
-                                    <div class="relative w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>
+                                    <div class="relative w-9 h-5 bg-gray-200 rounded-full peer dark:bg-gray-700 
+                                                    peer-checked:after:translate-x-[100%] after:content-[''] after:absolute 
+                                                    after:top-[2px] after:left-[2px] after:bg-white after:rounded-full 
+                                                    after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>
                                     <span class="ms-3 text-sm font-medium text-gray-900">เช็คชื่อผู้เข้าอบรม</span>
                                 </label>
                             </div>
@@ -219,12 +208,18 @@
                         <div class="p-4 flex flex-col gap-2">
                              <label class="inline-flex items-center cursor-pointer">
                                 <input type="checkbox" name="auto_close" class="sr-only peer" checked>
-                                <div class="relative w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>
+                                <div class="relative w-9 h-5 bg-gray-200 rounded-full peer dark:bg-gray-700 
+                                                    peer-checked:after:translate-x-[100%] after:content-[''] after:absolute 
+                                                    after:top-[2px] after:left-[2px] after:bg-white after:rounded-full 
+                                                    after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>
                                 <span class="ms-3 text-sm font-medium text-gray-900">ปิดรับลงทะเบียนอัตโนมัติเมื่อที่นั่งเต็ม</span>
                             </label>
                             <label class="inline-flex items-center cursor-pointer">
                                 <input type="checkbox" name="auto_approve" class="sr-only peer">
-                                <div class="relative w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>
+                                <div class="relative w-9 h-5 bg-gray-200 rounded-full peer dark:bg-gray-700 
+                                                    peer-checked:after:translate-x-[100%] after:content-[''] after:absolute 
+                                                    after:top-[2px] after:left-[2px] after:bg-white after:rounded-full 
+                                                    after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>
                                 <span class="ms-3 text-sm font-medium text-gray-900">อนุมัติการลงทะเบียนอัตโนมัติ</span>
                             </label>
                         </div>
@@ -233,10 +228,10 @@
                 </div>
 
                 <div class="flex justify-center mt-6 pt-4 gap-4">
-                    <a href="#" class="text-gray-900 bg-blue-400 focus:ring-4 focus:outline-none font-bold rounded-lg text-lg px-8 py-2.5 text-center shadow-md transition-all">
+                    <button type="submit" class="text-gray-900 bg-blue-400 focus:ring-4 focus:outline-none font-bold rounded-lg text-lg px-8 py-2.5 text-center shadow-md transition-all">
                         ยืนยัน
-                    </a>
-                    <a href="#" class="text-gray-900 bg-red-400 focus:ring-4 focus:outline-none font-bold rounded-lg text-lg px-8 py-2.5 text-center shadow-md transition-all">
+                    </button>
+                    <a href="{{ route('course-session.index') }}" class="text-gray-900 bg-red-400 focus:ring-4 focus:outline-none font-bold rounded-lg text-lg px-8 py-2.5 text-center shadow-md transition-all">
                         ยกเลิก
                     </a>
                 </div>
@@ -256,7 +251,6 @@
         dropdown.classList.toggle('hidden');
     }
 
-    // ปิด Dropdown เมื่อคลิกที่อื่น
     document.addEventListener('click', function(e) {
         const button = document.getElementById('courseDropdownButton');
         const dropdown = document.getElementById('courseDropdown');
@@ -283,13 +277,10 @@
     }
 
     function selectCourse(id, name) {
-        // อัปเดต Input ซ่อน และ Text บนปุ่ม
         document.getElementById('course_name_input').value = id;
         document.getElementById('selected_course_text').textContent = name;
         document.getElementById('selected_course_text').classList.remove('text-gray-500');
         document.getElementById('selected_course_text').classList.add('text-gray-900');
-        
-        // ปิด Dropdown
         document.getElementById('courseDropdown').classList.add('hidden');
     }
 

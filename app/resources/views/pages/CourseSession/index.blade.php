@@ -75,7 +75,7 @@ function sortableUrl($column, $currentSortColumn, $currentSortDirection) {
                                 class="w-4 h-4 text-neutral-primary border border-default-medium rounded-full"
                                 {{ $filter === 'all' ? 'checked' : '' }}
                             >
-                            <label for="filter-all" class="w-full py-3 select-none ms-2 text-sm font-medium text-heading">รอบการอบรมทั้งหมด</label>
+                            <label for="filter-all" class="w-full py-3 select-none ms-2 text-sm font-medium text-heading">ทั้งหมด</label>
                         </div>
                     </li>
 
@@ -91,7 +91,7 @@ function sortableUrl($column, $currentSortColumn, $currentSortDirection) {
                                 class="w-4 h-4 text-neutral-primary border border-default-medium rounded-full"
                                 {{ $filter === 'open' ? 'checked' : '' }}
                             >
-                            <label for="filter-open" class="w-full py-3 select-none ms-2 text-sm font-medium text-heading">รอบการอบรมที่เปิด</label>
+                            <label for="filter-open" class="w-full py-3 select-none ms-2 text-sm font-medium text-heading">เปิดลงทะเบียน</label>
                         </div>
                     </li>
 
@@ -107,7 +107,7 @@ function sortableUrl($column, $currentSortColumn, $currentSortDirection) {
                                 class="w-4 h-4 text-neutral-primary border border-default-medium rounded-full"
                                 {{ $filter === 'close' ? 'checked' : '' }}
                             >
-                            <label for="filter-close" class="w-full py-3 select-none ms-2 text-sm font-medium text-heading">รอบการอบรมที่ปิด</label>
+                            <label for="filter-close" class="w-full py-3 select-none ms-2 text-sm font-medium text-heading">ปิดลงทะเบียน</label>
                         </div>
                     </li>
                 </form>

@@ -92,3 +92,5 @@ Route::prefix('user_manage')->group(function () {
     Route::get('/{username}/edit_info', [UserController::class, 'editInfo'])->name('user.edit_info');
     Route::put('/{username}/info', [UserController::class, 'updateInfo'])->name('user.update_info');
 });
+
+

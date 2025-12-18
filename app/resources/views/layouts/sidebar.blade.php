@@ -56,7 +56,7 @@
             <li>
                 <button type="button"
                     class="flex items-center w-full justify-between px-2 py-1.5 rounded-base group
-                    {{ request()->routeIs('user_manage', 'location', 'course.*', 'course-session.*')
+                    {{ request()->is('user_manage*', 'location*', 'course*', 'course-session*')
                         ? 'bg-yellow-100 text-yellow-800'
                         : 'text-body hover:bg-neutral-tertiary hover:text-fg-brand' }}"
                     aria-controls="dropdown-example" data-collapse-toggle="dropdown-example">
@@ -76,12 +76,12 @@
                     </svg>
                 </button>
                 <ul id="dropdown-example"
-                    class="py-2 space-y-2 {{ request()->routeIs('user_manage', 'location', 'course.*', 'course-session.*') ? '' : 'hidden' }}">
+                    class="py-2 space-y-2 {{ request()->is('user_manage*', 'location*', 'course*', 'course-session*') ? '' : 'hidden' }}">
 
                     <li>
                         <a href="{{ route('user_manage') }}"
                             class="pl-10 flex items-center px-2 py-1.5 rounded-base
-                           {{ request()->routeIs('user_manage')
+                           {{ request()->is('user_manage*')
                                ? 'bg-yellow-100 text-yellow-800'
                                : 'text-body hover:bg-neutral-tertiary hover:text-fg-brand' }}">
                             ข้อมูลผู้ใช้งานและสิทธิ์การใช้งาน

@@ -83,10 +83,10 @@ class CourseSessionController extends Controller
      */
     public function create()
     {
-        $locations = Location::where('deleted_at', null)->get();
-        $courses = Course::where('deleted_at', null)->get();
+        $locations = Location::where('deleted_at', null)->where('is_active', 1)->get();
+        $courses = Course::where('deleted_at', null)->where('status', 1)->get();
 
-        return view('pages.CourseSession.add', ['courseSession' => null, 'locations' => $locations, 'courses' => $courses]);
+        return view('pages.CourseSession.add', compact('locations', 'courses'));
     }
 
     /**
@@ -95,20 +95,29 @@ class CourseSessionController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
+            'course_id' => 'required|exists:Course,course_id', // ตรวจสอบว่ามีคอร์สนี้จริง
             'lecturer_name' => 'nullable|string|max:255',
             'online_link' => 'nullable|url|max:500',
             'session_start_datetime' => 'required|date',
             'session_end_datetime' => 'required|date|after:session_start_datetime',
             'registration_start_datetime' => 'required|date',
             'registration_end_datetime' => 'required|date|after:registration_start_datetime',
-            'cancellation_deadline_days' => 'nullable|integer|min:0',
             'seats_total' => 'required|integer|min:1',
-            'attendance_check' => 'required|boolean',
+            'attendance_check' => 'required|in:0,1',
+            'check_num' => 'nullable|integer|min:1',
+            'location_id' => 'required|exists:Location,location_id', // ตรวจสอบสถานที่
         ]);
+
         $validated['session_status'] = 'open';
         $validated['created_at'] = now();
 
+        echo '<script>console.log("Validated Data: ", ' . json_encode($validated) . ');</script>';
+
         $courseSession = CourseSession::create($validated);
+
+        // หากมีความสัมพันธ์ Many-to-Many กับ Location อย่าลืม sync
+        $courseSession->locations()->sync($request->location_id);
+
         return redirect()->route('course-session.index')->with('success', 'Course Session created successfully');
     }
 

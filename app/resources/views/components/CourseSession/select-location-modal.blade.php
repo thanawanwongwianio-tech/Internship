@@ -72,6 +72,57 @@
             tableBody.innerHTML = '<tr><td colspan="2" class="text-center py-4 text-red-500">เกิดข้อผิดพลาดในการโหลดข้อมูล</td></tr>';
         }
     }
+
+    // 3. ยืนยันการเลือกและส่งค่ากลับหน้าหลัก
+    function confirmLocation() {
+        // ดึงค่าจาก Modal
+        const locationId = document.getElementById('location_select').value;
+        const locationName = document.getElementById('location_select').options[document.getElementById('location_select').selectedIndex].text;
+        const startDate = document.getElementById('modal_start_date').value;
+        const endDate = document.getElementById('modal_end_date').value;
+
+        // // ตรวจสอบความถูกต้องเบื้องต้น
+        // if (!locationId || !startDate || !endDate) {
+        //     alert('กรุณากรอกข้อมูลให้ครบถ้วน (สถานที่ และวันที่)');
+        //     return;
+        // }
+
+        // ส่งค่าไปยัง Input ในฟอร์มหลัก (ต้องแน่ใจว่าฟอร์มหลักมี id เหล่านี้)
+        // สมมติว่าหน้าหลักมี input ชื่อ location_id, session_start, session_end
+        if (document.getElementById('main_location_id')) {
+            document.getElementById('main_location_id').value = locationId;
+            document.getElementById('display_selected_location').innerText = locationName; // แสดงชื่อที่เลือกในหน้าหลัก
+        }
+        
+        if (document.getElementById('main_start_date')) {
+            document.getElementById('main_start_date').value = startDate;
+        }
+        
+        if (document.getElementById('main_end_date')) {
+            document.getElementById('main_end_date').value = endDate;
+        }
+
+        // ปิด Modal (ใช้คำสั่งของ Flowbite)
+        const modal = document.getElementById('select-location-modal');
+        // ถ้าใช้ Flowbite data-modal-hide จะทำงานให้อยู่แล้ว แต่เราสั่งผ่าน JS ได้ถ้าจำเป็น
+        // alert('บันทึกข้อมูลสถานที่เรียบร้อย');
+        document.querySelector('[data-modal-hide="select-location-modal"]').click(); 
+    }
+
+    // ฟังก์ชันล้างค่า
+    function clearModal() {
+        // ล้างฟอร์มฝั่งซ้าย
+        document.getElementById('locationModalForm').reset();
+        document.getElementById('location_select').innerHTML = '<option value="">เลือกสถานที่</option>';
+        
+        // ล้างตารางฝั่งขวา
+        document.getElementById('display_room_name').innerText = "-";
+        document.getElementById('schedule_table_body').innerHTML = `
+            <tr>
+                <td colspan="2" class="px-4 py-8 text-center text-gray-500">กรุณาเลือกสถานที่เพื่อดูตาราง</td>
+            </tr>
+        `;
+    }
 </script>
 
 <!-- Main modal -->
@@ -90,9 +141,9 @@
                 </button>
             </div>
             <!-- Modal body -->
-            <div class="flex flex-col md:flex-row md:space-x-6 space-y-4 md:space-y-0 mt-4 md:mt-6">
-                <div class="w-full md:w-[50%] shrink-0 border border-default rounded-base p-4 md:p-6">
-                    <form action="#">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mt-4 md:mt-6">
+                <div class="col-span-1 border border-default rounded-base p-4 md:p-6 bg-white">
+                    <form id="locationModalForm">
                         <div class="grid gap-4 grid-cols-2 py-4 md:py-6">
                             <div class="col-span-2">
                                 <label for="location_type_select" class="block mb-2.5 text-sm font-medium text-heading">ประเภท</label>
@@ -122,7 +173,7 @@
                                                 <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v2h20V4ZM0 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z"/>
                                             </svg>
                                         </div>
-                                        <input type="datetime-local" name="start_date" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-base focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5" placeholder="เลือกวันที่">
+                                        <input type="datetime-local" name="start_date" id="modal_start_date" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-base focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5" placeholder="เลือกวันที่">
                                     </div>
                             </div>
                             <div class="col-span-2">
@@ -133,19 +184,19 @@
                                                 <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v2h20V4ZM0 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z"/>
                                             </svg>
                                         </div>
-                                        <input type="datetime-local" name="end_date" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-base focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5" placeholder="เลือกวันที่">
+                                        <input type="datetime-local" name="end_date" id="modal_end_date" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-base focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5" placeholder="เลือกวันที่">
                                     </div>
                             </div>
                         </div>
-                        <div class="flex items-center space-x-4 border-t border-default pt-4 md:pt-6">
-                            <button type="submit" class="inline-flex items-center text-white bg-blue-500 hover:bg-brand-strong box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
+                        <div class="flex justify-center space-x-4 border-t border-default pt-4 md:pt-6">
+                            <button type="button" onclick="confirmLocation()" class="inline-flex items-center text-white bg-blue-500 hover:bg-brand-strong box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
                                 ยืนยัน
                             </button>
-                            <button data-modal-hide="select-location-modal" type="button" class="text-white bg-red-500 box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">ยกเลิก</button>
+                            <button data-modal-hide="select-location-modal" onclick="clearModal()" type="button" class="text-white bg-red-500 box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">ยกเลิก</button>
                         </div>
                     </form>
                 </div>
-                <div class="w-full md:w-[50%] shrink-0 border border-default rounded-base p-4 md:p-6">
+                <div class="col-span-1 border border-default rounded-base p-4 md:p-6 bg-white flex flex-col">
                     <div class="mb-4">
                         <h4 class="text-base font-semibold text-heading">ตารางการใช้ห้อง</h4>
                         <p class="text-sm text-body">ห้อง: <span id="display_room_name" class="font-bold">-</span></p>

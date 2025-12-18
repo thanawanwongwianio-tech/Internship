@@ -220,7 +220,10 @@
                 <input type="checkbox" id="statusSwitch" class="sr-only peer" 
                     onchange="updateStatus(this)"
                     {{ $courseSession->session_status === 'open' ? 'checked' : '' }}>
-                <div class="relative w-11 h-6 bg-gray-400 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-500"></div>
+                <div class="relative w-9 h-5 bg-gray-200 rounded-full peer dark:bg-gray-700 
+                                                    peer-checked:after:translate-x-[100%] after:content-[''] after:absolute 
+                                                    after:top-[2px] after:left-[2px] after:bg-white after:rounded-full 
+                                                    after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>
                 <span id="statusLabel" class="ms-3 text-base font-medium text-gray-800">
                     {{ $courseSession->session_status === 'open' ? 'เปิดรับลงทะเบียน' : 'ปิดรับลงทะเบียน' }}
                 </span>

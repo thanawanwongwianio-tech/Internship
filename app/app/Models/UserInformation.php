@@ -13,19 +13,18 @@ class UserInformation extends Model
     protected $table = 'UserInformation';
     protected $primaryKey = 'user_information_id';
     public $timestamps = false;
-    const CREATED_AT = 'created_at';
-
 
     protected $fillable = [
-        'title',            
-        'firstname',        
-        'lastname',        
-        'phone_number',     
-        'institute',        
-        'contact_address',  
-        'username',         // FK  User
-        'faculty_id',       // ID คณะ/หน่วยงาน NULL ได้
-        'department_id',    // ID แผนก NULL ได้
+        'title',
+        'firstname',
+        'lastname',
+        'phone_number',
+        'institute',
+        'contact_address',
+        'username',
+        'faculty_id',
+        'department_id',
+        'created_at'
     ];
 
     protected $casts = [
