@@ -11,7 +11,10 @@
         <ul class="space-y-2 font-medium">
             <li>
                 <a href="{{ route('home') }}"
-                    class="flex items-center px-2 py-1.5 text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group">
+                    class="flex items-center px-2 py-1.5 rounded-base group
+          {{ request()->routeIs('home')
+              ? 'bg-yellow-100 text-yellow-800'
+              : 'text-body hover:bg-neutral-tertiary hover:text-fg-brand' }}">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
                         viewBox="0 0 24 24">
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -22,7 +25,10 @@
             </li>
             <li>
                 <a href="{{ route('statusenrollment') }}"
-                    class="flex items-center px-2 py-1.5 text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group">
+                    class="flex items-center px-2 py-1.5 rounded-base group
+          {{ request()->routeIs('statusenrollment')
+              ? 'bg-yellow-100 text-yellow-800'
+              : 'text-body hover:bg-neutral-tertiary hover:text-fg-brand' }}">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
                         viewBox="0 0 24 24">
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -34,7 +40,10 @@
             </li>
             <li>
                 <a href="{{ route('historyenrollment') }}"
-                    class="flex items-center px-2 py-1.5 text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group">
+                    class="flex items-center px-2 py-1.5 rounded-base group
+          {{ request()->routeIs('historyenrollment')
+              ? 'bg-yellow-100 text-yellow-800'
+              : 'text-body hover:bg-neutral-tertiary hover:text-fg-brand' }}">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
                         viewBox="0 0 24 24">
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -46,7 +55,10 @@
             </li>
             <li>
                 <button type="button"
-                    class="flex items-center w-full justify-between px-2 py-1.5 text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group"
+                    class="flex items-center w-full justify-between px-2 py-1.5 rounded-base group
+                    {{ request()->routeIs('user_manage', 'location', 'course.*', 'course-session.*')
+                        ? 'bg-yellow-100 text-yellow-800'
+                        : 'text-body hover:bg-neutral-tertiary hover:text-fg-brand' }}"
                     aria-controls="dropdown-example" data-collapse-toggle="dropdown-example">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
                         viewBox="0 0 24 24">
@@ -63,22 +75,44 @@
                             d="m19 9-7 7-7-7" />
                     </svg>
                 </button>
-                <ul id="dropdown-example" class="hidden py-2 space-y-2">
+                <ul id="dropdown-example"
+                    class="py-2 space-y-2 {{ request()->routeIs('user_manage', 'location', 'course.*', 'course-session.*') ? '' : 'hidden' }}">
+
                     <li>
                         <a href="{{ route('user_manage') }}"
-                            class="pl-10 flex items-center px-2 py-1.5 text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group">ข้อมูลผู้ใช้งานและสิทธิ์การใช้งาน</a>
+                            class="pl-10 flex items-center px-2 py-1.5 rounded-base
+                           {{ request()->routeIs('user_manage')
+                               ? 'bg-yellow-100 text-yellow-800'
+                               : 'text-body hover:bg-neutral-tertiary hover:text-fg-brand' }}">
+                            ข้อมูลผู้ใช้งานและสิทธิ์การใช้งาน
+                        </a>
                     </li>
                     <li>
                         <a href="{{ route('location') }}"
-                            class="pl-10 flex items-center px-2 py-1.5 text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group">สถานที่อบรม</a>
+                            class="pl-10 flex items-center px-2 py-1.5 rounded-base
+                           {{ request()->routeIs('location')
+                               ? 'bg-yellow-100 text-yellow-800'
+                               : 'text-body hover:bg-neutral-tertiary hover:text-fg-brand' }}">
+                            สถานที่อบรม
+                        </a>
                     </li>
                     <li>
                         <a href="{{ route('course.index') }}"
-                            class="pl-10 flex items-center px-2 py-1.5 text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group">หลักสูตรอบรม</a>
+                            class="pl-10 flex items-center px-2 py-1.5 rounded-base
+                           {{ request()->routeIs('course.*')
+                               ? 'bg-yellow-100 text-yellow-800'
+                               : 'text-body hover:bg-neutral-tertiary hover:text-fg-brand' }}">
+                            หลักสูตรอบรม
+                        </a>
                     </li>
                     <li>
                         <a href="{{ route('course-session.index') }}"
-                            class="pl-10 flex items-center px-2 py-1.5 text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group">รอบการอบรม</a>
+                            class="pl-10 flex items-center px-2 py-1.5 rounded-base
+                           {{ request()->routeIs('course-session.*')
+                               ? 'bg-yellow-100 text-yellow-800'
+                               : 'text-body hover:bg-neutral-tertiary hover:text-fg-brand' }}">
+                            รอบการอบรม
+                        </a>
                     </li>
                 </ul>
             </li>
