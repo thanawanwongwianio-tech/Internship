@@ -10,7 +10,6 @@
     </div>
 </div>
 
-{{-- ส่วนของการ์ด แก้ไขรอบการอบรม --}}
 <div class="mt-20 px-4 lg:px-6 pb-8">            
     <div class="bg-gray-200 p-8 rounded-lg mt-1"> 
         <div class="border-b px-1 -mt-3 mb-4 flex justify-between items-end">
@@ -19,20 +18,17 @@
         
         <div class="bg-white rounded-b-lg shadow overflow-hidden pb-6">
             
-            {{-- Form ส่งไปที่ Route Update --}}
             <form action="{{ route('course-session.update', $courseSession->course_session_id) }}" method="POST">
                 @csrf
-                @method('PUT') {{-- สำคัญ: บอก Laravel ว่านี่คือการ Update --}}
+                @method('PUT') {{--  Update --}}
 
                 <div class="flex flex-col text-sm text-gray-800 bg-white border border-gray-200 rounded-sm overflow-hidden shadow-sm">
                     
-                    {{-- ชื่อหลักสูตร --}}
                     <div class="flex flex-col md:flex-row bg-white border-b border-gray-200">
                         <div class="w-full md:w-[200px] p-3 md:text-right font-bold text-gray-600 flex items-center justify-start md:justify-end bg-gray-50">
                             ชื่อหลักสูตร :
                         </div>
                         <div class="flex-1 p-2 flex items-center relative">
-                            {{-- ใส่ค่าเดิม --}}
                             <input type="hidden" name="course_name" id="course_name_input" value="{{ $courseSession->course_id }}">
 
                             <button type="button" id="courseDropdownButton" onclick="toggleCourseDropdown()" 
@@ -52,7 +48,6 @@
                                         placeholder="พิมพ์เพื่อค้นหา...">
                                 </div>
                                 <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700" id="course_list">
-                                    {{-- วนลูปแสดงหลักสูตรทั้งหมด --}}
                                     @foreach($courses as $c)
                                     <li>
                                         <div class="flex items-center ps-2 rounded hover:bg-gray-100 cursor-pointer p-2" 
@@ -66,7 +61,6 @@
                         </div>
                     </div>
 
-                    {{-- ชื่อวิทยากร --}}
                     <div class="flex flex-col md:flex-row bg-white border-b border-gray-200">
                         <div class="w-full md:w-[200px] p-3 md:text-right font-bold text-gray-600 flex items-center justify-start md:justify-end bg-gray-50">
                             ชื่อวิทยากร :
@@ -77,7 +71,6 @@
                         </div>
                     </div>
 
-                    {{-- สถานที่ & ลิงก์ --}}
                     <div class="flex flex-col md:flex-row bg-white border-b border-gray-200">
                         <div class="flex-1 flex flex-col md:flex-row">
                             <div class="w-full md:w-[200px] p-3 md:text-right font-bold text-gray-600 flex items-center justify-start md:justify-end bg-gray-50">
@@ -89,7 +82,6 @@
                                     <svg class="w-4 h-4 mr-2 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
                                         <path fill-rule="evenodd" d="M11.906 1.994a8.002 8.002 0 0 1 8.09 8.421 7.996 7.996 0 0 1-1.297 3.957.996.996 0 0 1-.133.204l-.108.129c-.178.243-.37.477-.573.699l-5.112 6.224a1 1 0 0 1-1.545 0L5.982 15.26l-.002-.002a18.146 18.146 0 0 1-.309-.38l-.133-.163a.999.999 0 0 1-.13-.202 7.995 7.995 0 0 1 6.498-12.518ZM15 9.997a3 3 0 1 1-5.999 0 3 3 0 0 1 5.999 0Z" clip-rule="evenodd"/>
                                     </svg>
-                                    {{-- แสดงชื่อสถานที่เดิม --}}
                                     <span id="selected_location_name">
                                         @if($courseSession->locations->count() > 0)
                                             {{ $courseSession->locations->first()->room_name }}
@@ -98,7 +90,6 @@
                                         @endif
                                     </span>
                                 </div>
-                                {{-- ใส่ ID สถานที่เดิม --}}
                                 <input type="hidden" name="location" id="location_id" value="{{ $courseSession->locations->first()->location_id ?? '' }}">
                                 </button>
                             </div>
@@ -115,7 +106,6 @@
                         </div>
                     </div>
 
-                    {{-- วันที่เริ่มต้น - สิ้นสุด --}}
                     <div class="flex flex-col md:flex-row bg-white border-b border-gray-200">
                         <div class="flex-1 flex flex-col md:flex-row">
                             <div class="w-full md:w-[200px] p-3 md:text-right font-bold text-gray-600 flex items-center justify-start md:justify-end bg-gray-50">
@@ -139,7 +129,6 @@
                         </div>
                     </div>
 
-                    {{-- วันที่เปิด-ปิด รับลงทะเบียน --}}
                     <div class="flex flex-col md:flex-row bg-white border-b border-gray-200">
                         <div class="flex-1 flex flex-col md:flex-row">
                             <div class="w-full md:w-[200px] p-3 md:text-right font-bold text-gray-600 flex items-center justify-start md:justify-end bg-gray-50">
@@ -163,7 +152,6 @@
                         </div>
                     </div>
 
-                    {{-- จำนวนที่นั่ง --}}
                     <div class="flex flex-col md:flex-row bg-white border-b border-gray-200">
                         <div class="flex-1 flex flex-col md:flex-row">
                             <div class="w-full md:w-[200px] p-3 md:text-right font-bold text-gray-600 flex items-center justify-start md:justify-end bg-gray-50">
@@ -177,7 +165,6 @@
                         <div class="flex-1 hidden md:block border-l border-gray-100"></div>
                     </div>
 
-                    {{-- การเช็คชื่อ --}}
                     <div class="flex flex-col md:flex-row bg-white border-b border-gray-200">
                         <div class="flex-1 flex flex-col md:flex-row">
                             <div class="w-full md:w-[200px] p-3 md:text-right font-bold text-gray-600 flex items-center justify-start md:justify-end bg-gray-50">
@@ -205,7 +192,6 @@
                         </div>
                     </div>
 
-                    {{-- ตัวเลือกเพิ่มเติม --}}
                     <div class="flex flex-col bg-white">
                         <div class="p-4 flex flex-col gap-2">
                              <label class="inline-flex items-center cursor-pointer">
@@ -227,7 +213,6 @@
                     <button type="submit" class="text-gray-900 bg-blue-400 hover:bg-blue-500 focus:ring-4 focus:outline-none font-bold rounded-lg text-lg px-8 py-2.5 text-center shadow-md transition-all">
                         บันทึกการแก้ไข
                     </button>
-                    {{-- ปุ่มยกเลิก กลับไปหน้ารายละเอียด --}}
                     <a href="{{ route('course-session.show', $courseSession->course_session_id) }}" class="text-gray-900 bg-red-400 hover:bg-red-500 focus:ring-4 focus:outline-none font-bold rounded-lg text-lg px-8 py-2.5 text-center shadow-md transition-all">
                         ยกเลิก
                     </a>
@@ -239,7 +224,6 @@
     </div>
 </div>
 
-{{-- ใช้ Component เดิมสำหรับ Modal เลือกสถานที่ --}}
 @include('components.CourseSession.select-location-modal')
 
 <script>
