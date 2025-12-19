@@ -111,9 +111,10 @@
                             </td>
                             <td class="px-6 py-4 text-center">
                                 {{-- registration_date: format with Carbon --}}
-                                {{ $enrollment->registration_date ? \Carbon\Carbon::parse($enrollment->registration_date)->format('j F Y') : '-' }}<br>
+                                {{ \Carbon\Carbon::parse($enrollment->registration_date)->locale('th')->addYears(543)->translatedFormat('j F Y') }}
+<br>
                                 <span
-                                    class="text-gray-500">{{ $enrollment->registration_date ? \Carbon\Carbon::parse($enrollment->registration_date)->format('H:i') : '-' }}
+                                    class="text-gray-500">{{ $enrollment->registration_date ? \Carbon\Carbon::parse($enrollment->registration_date)->translatedFormat('H:i') : '-' }}
                                     น.</span>
                             </td>
                             <td class="px-6 py-4 text-center">

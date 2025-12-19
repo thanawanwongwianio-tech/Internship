@@ -94,8 +94,9 @@ class CourseSessionController extends Controller
      */
     public function store(Request $request)
     {
+        // 1. ตรวจสอบข้อมูล (เอา location_id แยกออกมาตรวจสอบต่างหาก)
         $validated = $request->validate([
-            'course_id' => 'required|exists:Course,course_id', // ตรวจสอบว่ามีคอร์สนี้จริง
+            'course_id' => 'required|exists:Course,course_id',
             'lecturer_name' => 'nullable|string|max:255',
             'online_link' => 'nullable|url|max:500',
             'session_start_datetime' => 'required|date',
@@ -103,13 +104,29 @@ class CourseSessionController extends Controller
             'registration_start_datetime' => 'required|date',
             'registration_end_datetime' => 'required|date|after:registration_start_datetime',
             'seats_total' => 'required|integer|min:1',
-            'attendance_check' => 'required|in:0,1',
             'check_num' => 'nullable|integer|min:1',
-            'location_id' => 'required|exists:Location,location_id', // ตรวจสอบสถานที่
-        ]);
+            // ตรวจสอบ location_id แค่ให้แน่ใจว่าส่งมา และมีอยู่ใน DB
+            'location_id' => 'required|exists:Location,location_id', 
+        ]); 
 
-        $validated['session_status'] = 'open';
-        $validated['created_at'] = now();
+        // 2. จัดเตรียมข้อมูลสำหรับตาราง CourseSession (ตารางหลัก)
+        // ดึงเฉพาะ field ที่มีอยู่ในตาราง CourseSession จริงๆ
+        $sessionData = [
+            'course_id' => $validated['course_id'],
+            'lecturer_name' => $validated['lecturer_name'],
+            'online_link' => $validated['online_link'],
+            'session_start_datetime' => $validated['session_start_datetime'],
+            'session_end_datetime' => $validated['session_end_datetime'],
+            'registration_start_datetime' => $validated['registration_start_datetime'],
+            'registration_end_datetime' => $validated['registration_end_datetime'],
+            'seats_total' => $validated['seats_total'],
+            'check_num' => $validated['check_num'],
+            'attendance_check' => $request->has('attendance_check') ? 1 : 0,
+            'auto_close_if_full' => $request->has('auto_close_if_full') ? 1 : 0,
+            'auto_approve_registration' => $request->has('auto_approve_registration') ? 1 : 0,
+            'session_status' => 'open',
+            'created_at' => now(),
+        ];
 
         echo '<script>console.log("Validated Data: ", ' . json_encode($validated) . ');</script>';
 

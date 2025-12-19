@@ -24,6 +24,7 @@ class CourseSession extends Model
         'session_status',
         'online_link',
         'attendance_check',
+        'check_num',
         'lecturer_name',
         'cancellation_deadline_days',
         'seats_total',
@@ -31,6 +32,8 @@ class CourseSession extends Model
         'auto_approve_registration',
         'created_at',
         'deleted_at',
+        'course_id',
+        'location_id',
     ];
 
     /**
