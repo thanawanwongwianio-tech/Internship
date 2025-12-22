@@ -15,7 +15,7 @@ class CourseSessionController extends Controller
     public function index(Request $request)
     {
         $sortColumn = $request->get('sort', 'course_session_id');
-        $sortDirection = $request->get('direction', 'asc');
+        $sortDirection = $request->get('direction', 'desc');
         $search = $request->get('search');
         $filter = $request->get('filter', 'all');
 
@@ -45,7 +45,7 @@ class CourseSessionController extends Controller
             // ใช้ groupBy เพื่อป้องกันกรณี 1 Session มีหลายสถานที่แล้วทำให้แถวในตารางเบิ้ล
             ->groupBy('CourseSession.course_session_id');
         
-        // 3. เงื่อนไข Search (ถ้ามีคำค้นหา)
+        // 2. เงื่อนไข Search (ถ้ามีคำค้นหา)
         if ($search) {
             $searchTerm = '%' . $search . '%';
             // ใช้ where() และ orWhere() เพื่อค้นหาใน 2 คอลัมน์พร้อมกัน
@@ -56,14 +56,14 @@ class CourseSessionController extends Controller
             });
         }
 
-        // *** 4. เงื่อนไข Filter สถานะ ***
+        // *** 3. เงื่อนไข Filter สถานะ ***
         if ($filter === 'open') {
             $query->where('session_status', 'open');
         } elseif ($filter === 'close') {
-            $query->where('session_status', 'closed');
+            $query->where('session_status', 'close');
         }
 
-        // 2. ตรวจสอบการ Sort
+        // 4. ตรวจสอบการ Sort
         if ($sortColumn == 'course_name_th') {
             // ใช้ MIN หรือ MAX เพื่อหลบเลี่ยง only_full_group_by
             $query->orderByRaw("MIN(Course.course_name_th) {$sortDirection}");
@@ -120,7 +120,7 @@ class CourseSessionController extends Controller
             'registration_start_datetime' => $validated['registration_start_datetime'],
             'registration_end_datetime' => $validated['registration_end_datetime'],
             'seats_total' => $validated['seats_total'],
-            'check_num' => $validated['check_num'],
+            'check_num' => $validated['check_num'] ?? null,
             'attendance_check' => $request->has('attendance_check') ? 1 : 0,
             'auto_close_if_full' => $request->has('auto_close_if_full') ? 1 : 0,
             'auto_approve_registration' => $request->has('auto_approve_registration') ? 1 : 0,
@@ -130,10 +130,23 @@ class CourseSessionController extends Controller
 
         echo '<script>console.log("Validated Data: ", ' . json_encode($validated) . ');</script>';
 
-        $courseSession = CourseSession::create($validated);
+        $courseSession = CourseSession::create($sessionData);
 
         // หากมีความสัมพันธ์ Many-to-Many กับ Location อย่าลืม sync
-        $courseSession->locations()->sync($request->location_id);
+        if ($courseSession && $request->has('location_id')) {
+            try {
+                $courseSession->locations()->attach($request->location_id, [
+                    'start_datetime' => $validated['session_start_datetime'],
+                    'end_datetime'   => $validated['session_end_datetime']
+                ]);
+            } catch (\Exception $e) {
+                // ถ้าพังตรงนี้ มันจะโชว์ Error ออกมาให้เห็นเลยว่าติดอะไร (เช่น ชื่อคอลัมน์ผิด)
+                dd("Pivot Error: " . $e->getMessage());
+            }
+        }
+
+        // ใส่ก่อน return ใน store()
+        dd($courseSession->locations()->get()->toArray());
 
         return redirect()->route('course-session.index')->with('success', 'Course Session created successfully');
     }
@@ -227,7 +240,7 @@ class CourseSessionController extends Controller
     {
         $session = CourseSession::findOrFail($id);
         // รับค่า status ที่ส่งมา (true/false) แล้วแปลงเป็น string
-        $session->session_status = $request->status == 'true' ? 'open' : 'closed';
+        $session->session_status = $request->status == 'true' ? 'open' : 'close';
         $session->save();
 
         return response()->json(['success' => true, 'new_status' => $session->session_status]);
@@ -266,3 +279,5 @@ class CourseSessionController extends Controller
         return response()->json($formattedSessions);
     }
 }
+
+

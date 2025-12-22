@@ -10,7 +10,7 @@ class LocationController extends Controller
     public function index(Request $request)
     {
         $sortColumn = $request->get('sort', 'location_id');
-        $sortDirection = $request->get('direction', 'asc');
+        $sortDirection = $request->get('direction', 'desc');
         $search = $request->get('search');
         $filter = $request->get('filter', 'all');
 

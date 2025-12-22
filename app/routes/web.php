@@ -5,8 +5,10 @@ use App\Http\Controllers\CourseController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\CourseSessionController;
-
+use App\Http\Controllers\TrainingController;
 use App\Models\CourseSession;
+use App\Http\Controllers\EnrollmentController;
+
 
 Route::get('/', function () {
     $sessions = CourseSession::with(['course','locations'])
@@ -26,15 +28,17 @@ Route::get('/login', function () {
     return view('pages.Auth.login');
 })->name('login');
 
-Route::get('/detailcourse', function () {
-    return view('pages.Homepage.detailcourse');
-})->name('detailcourse');
+Route::get('/training/{courseSession}',
+    [TrainingController::class, 'detail']
+)->name('training.detail');
+
+Route::post('/training/{courseSession}/register', 
+    [TrainingController::class, 'register']
+)->name('training.register');
 
 Route::get('/register', function () {
     return view('pages.Auth.register');
 })->name('register');
-
-use App\Http\Controllers\EnrollmentController;
 
 Route::get('/statusenrollment', [EnrollmentController::class, 'index'])->name('statusenrollment');
 

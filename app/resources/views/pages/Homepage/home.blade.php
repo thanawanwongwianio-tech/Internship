@@ -152,10 +152,13 @@
                 </div>
 
                 <div class="flex justify-end mt-auto">
-                    <a href="{{ route('course-session.show', $session->course_session_id) }}"
-                        class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full
-                           border border-blue-500 text-blue-600 text-sm font-medium
-                           hover:bg-blue-50 transition-colors">ดูเพิ่มเติม</a>
+                   <a href="{{ route('training.detail', $session->course_session_id) }}"
+   class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full
+          border border-blue-500 text-blue-600 text-sm font-medium
+          hover:bg-blue-50 transition-colors">
+    ดูเพิ่มเติม
+</a>
+
                 </div>
             </div>
         @empty

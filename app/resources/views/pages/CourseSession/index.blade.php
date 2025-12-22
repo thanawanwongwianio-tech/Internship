@@ -35,7 +35,8 @@ function sortableUrl($column, $currentSortColumn, $currentSortDirection) {
 
 <div class="px-4 mb-6 bg-gray-100 rounded-lg">
     <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
-        <div class="flex flex-col w-full gap-4 md:flex-row md:w-auto flex-1">
+        <div class="flex flex-col w-full gap-4 md:flex-row md:w-auto">
+            {{-- *** ช่องค้นหา *** --}}
             <form action="{{ route('course-session.index') }}" method="GET" class="w-full md:w-96">
             <div class="relative w-full">
                 <input type="text"
@@ -54,69 +55,38 @@ function sortableUrl($column, $currentSortColumn, $currentSortDirection) {
             </form>
         </div>
 
-        <div class="flex flex-col w-full gap-4 md:flex-row md:w-auto flex-1">
-            <ul class="items-center w-full text-sm font-medium text-heading bg-neutral-primary-soft border border-default rounded-lg sm:flex">
-        
-                {{-- *** Main Form สำหรับ Filter (ใช้ GET) *** --}}
-                <form id="filterForm" action="{{ route('course-session.index') }}" method="GET" style="display: contents;">
+        <div class="flex flex-col w-full gap-4 md:flex-row md:w-auto shrink-0 flex-1">
+            {{-- *** Dropdown Filter สำหรับสถานะ *** --}}
+            <div class="flex flex-col w-full md:w-48">
+                <form id="filterForm" action="{{ route('course-session.index') }}" method="GET">
+                    {{-- รักษาค่า Search และ Sort เดิมไว้ --}}
                     <input type="hidden" name="search" value="{{ request('search') }}">
                     <input type="hidden" name="sort" value="{{ request('sort') }}">
                     <input type="hidden" name="direction" value="{{ request('direction') }}">
 
-                    {{-- รอบการอบรมทั้งหมด (all) --}}
-                    <li class="w-full border-b border-default sm:border-b-0 sm:border-r">
-                        <div class="flex items-center ps-3">
-                            <input 
-                                id="filter-all" 
-                                type="radio" 
-                                value="all" 
-                                name="filter" 
-                                onchange="document.getElementById('filterForm').submit()"
-                                class="w-4 h-4 text-neutral-primary border border-default-medium rounded-full"
-                                {{ $filter === 'all' ? 'checked' : '' }}
-                            >
-                            <label for="filter-all" class="w-full py-3 select-none ms-2 text-sm font-medium text-heading">ทั้งหมด</label>
-                        </div>
-                    </li>
-
-                    {{-- รอบการอบรมที่เปิดเท่านั้น (open) --}}
-                    <li class="w-full border-b border-default sm:border-b-0 sm:border-r">
-                        <div class="flex items-center ps-3">
-                            <input 
-                                id="filter-open" 
-                                type="radio" 
-                                value="open" 
-                                name="filter" 
-                                onchange="document.getElementById('filterForm').submit()"
-                                class="w-4 h-4 text-neutral-primary border border-default-medium rounded-full"
-                                {{ $filter === 'open' ? 'checked' : '' }}
-                            >
-                            <label for="filter-open" class="w-full py-3 select-none ms-2 text-sm font-medium text-heading">เปิดลงทะเบียน</label>
-                        </div>
-                    </li>
-
-                    {{-- รอบการอบรมที่ปิดเท่านั้น (close) --}}
-                    <li class="w-full border-b border-default sm:border-b-0 sm:border-r">
-                        <div class="flex items-center ps-3">
-                            <input 
-                                id="filter-close" 
-                                type="radio" 
-                                value="close" 
-                                name="filter" 
-                                onchange="document.getElementById('filterForm').submit()"
-                                class="w-4 h-4 text-neutral-primary border border-default-medium rounded-full"
-                                {{ $filter === 'close' ? 'checked' : '' }}
-                            >
-                            <label for="filter-close" class="w-full py-3 select-none ms-2 text-sm font-medium text-heading">ปิดลงทะเบียน</label>
-                        </div>
-                    </li>
+                    <select 
+                        name="filter" 
+                        onchange="this.form.submit()" 
+                        class="bg-white border border-gray-400 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 shadow-sm"
+                    >
+                        <option value="all" {{ $filter === 'all' ? 'selected' : '' }}>
+                            แสดงทั้งหมด
+                        </option>
+                        <option value="open" {{ $filter === 'open' ? 'selected' : '' }}>
+                            เปิดลงทะเบียน
+                        </option>
+                        <option value="close" {{ $filter === 'close' ? 'selected' : '' }}>
+                            ปิดลงทะเบียน
+                        </option>
+                    </select>
                 </form>
-            </ul>
+            </div>  
         </div>
 
-        <div class="flex items-center justify-end gap-2">
+        <div class="flex flex-col items-center justify-end gap-2 shrink-0">
+            {{-- ปุ่มเพิ่มรอบการอบรม --}}
             <a href="{{ route('course-session.create') }}"
-                class="text-blue-600 bg-white border border-blue-600 hover:bg-blue-400 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center">
+                class="text-blue-600 bg-white border border-blue-600 hover:bg-blue-400 hover:text-white font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center transition-colors">
                 <svg class="w-6 h-6 text-blue-600 mr-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7 7V5" />
                 </svg>

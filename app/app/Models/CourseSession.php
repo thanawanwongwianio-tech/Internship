@@ -54,10 +54,10 @@ class CourseSession extends Model
         // 4. 'location_id' คือ Foreign Key ของตาราง Location ในตาราง Pivot
         return $this->belongsToMany(
             Location::class,
-            'CourseSessionLocation', // สมมติชื่อตารางตัวกลาง
+            'CourseSessionLocation', // ชื่อตารางตัวกลาง
             'course_session_id',
             'location_id'
-        );
+        )->withPivot('start_datetime', 'end_datetime'); // ถ้าตารางตัวกลางมีคอลัมน์อื่นที่ต้องการใช้งาน
     }
 
     public function enrollments()
