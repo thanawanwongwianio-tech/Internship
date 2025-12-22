@@ -2,17 +2,18 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Laravel\Socialite\Facades\Socialite;
 use App\Models\User;
 use App\Models\UserInformation;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
-use Carbon\Carbon;
+use Laravel\Socialite\Facades\Socialite;
+use Exception;
 
 class GoogleAuthController extends Controller
 {
-    public function redirect()
+    // รับ $type ไว้เหมือนเดิมเพื่อให้ตรงกับ Route แต่ไม่ได้ใช้งานแล้ว
+    public function redirect($type)
     {
         return Socialite::driver('google')->redirect();
     }
@@ -21,66 +22,70 @@ class GoogleAuthController extends Controller
     {
         try {
             $googleUser = Socialite::driver('google')->user();
-        } catch (\Exception $e) {
-            return redirect('/login')->with('error', 'การเชื่อมต่อ Google ล้มเหลว');
+        } catch (Exception $e) {
+            return redirect()->route('login')->with('error', 'Google Login Failed');
         }
 
         $email = $googleUser->getEmail();
-        
-        // 1. เช็คว่ามี User นี้อยู่แล้วหรือไม่ (ดูจาก email)
+        // กันเหนียว: ถ้า Google ไม่ส่งชื่อมา ให้ใช้ string ว่าง
+        $googleFirstname = $googleUser->user['given_name'] ?? '';
+        $googleLastname = $googleUser->user['family_name'] ?? '';
+
+        // --- 1. ค้นหา User จาก Email เป็นหลัก (เพื่อความปลอดภัยสูงสุด) ---
         $user = User::where('email', $email)->first();
 
         if ($user) {
-            // ถ้ามีแล้ว Login เลย
+            // กรณีเจอ Email นี้ในระบบแล้ว -> Login เลย
             Auth::login($user);
-            return redirect()->route('home'); // ไปหน้า Homepage
+            return redirect()->route('home');
         } else {
-            // --- ถ้ายังไม่มี -> สมัครใหม่ (Register Logic) ---
+            // กรณีไม่เจอ -> ต้องสมัครสมาชิกใหม่
 
-            // สร้าง Username จากคำหน้า @
-            $username = explode('@', $email)[0];
+            // --- 2. กำหนด Status และ Institute ---
+            $status = 'external'; 
+            $institute = null;
 
-            // เช็ค Domain
-            $isInternal = str_ends_with($email, '@go.buu.ac.th');
-            
-            // กำหนด Status และ Institute
-            if ($isInternal) {
-                $status = 'internal'; // หรือ '1' (บุคคลภายใน)
+            if (str_ends_with($email, '@go.buu.ac.th')) {
+                $status = 'internal'; 
                 $institute = 'มหาวิทยาลัยบูรพา';
-            } else {
-                $status = 'external'; // หรือ '0' (บุคคลภายนอก)
-                $institute = null;
             }
 
-            //  แยกชื่อ-นามสกุลจาก Google
-            $firstname = $googleUser->user['given_name'] ?? $googleUser->getName(); 
-            $lastname = $googleUser->user['family_name'] ?? '';
+            // --- 3. สร้าง Username และตรวจสอบไม่ให้ซ้ำ (Unique Check) ---
+            $baseUsername = explode('@', $email)[0];
+            $username = $baseUsername;
+            $counter = 1;
 
-            // สร้าง User หลัก
+            // วนลูปเช็คว่า Username นี้มีคนใช้ไปหรือยัง? ถ้ามีแล้วให้เติมเลขต่อท้าย
+            while (User::where('username', $username)->exists()) {
+                $username = $baseUsername . $counter; // เช่น somchai1, somchai2
+                $counter++;
+            }
+
+            // --- 4. สร้าง User ใหม่ (ลงตาราง User) ---
             $newUser = User::create([
-                'username'   => $username,
-                'email'      => $email,
-                'password'   => bcrypt(Str::random(16)), // รหัสสุ่ม
-                'status'     => $status,
-                'role_id'    => 3, // Role เริ่มต้นเป็น 3 (User)
-                'created_at' => Carbon::now(),
+                'username' => $username, // ได้ Username ที่ไม่ซ้ำแน่นอน
+                'email' => $email,
+                'password' => bcrypt(Str::random(16)), 
+                'status' => $status,
+                'role_id' => 3, // Default Role = User
+                'created_at' => now(),
             ]);
 
-            // สร้าง UserInformation
+            // --- 5. สร้าง UserInformation (กำหนดค่า NULL ตามที่ขอ) ---
             UserInformation::create([
-                'username'        => $username,
-                'firstname'       => $firstname,
-                'lastname'        => $lastname,
-                'institute'       => $institute,
-                'title'           => null, // ให้เป็น NULL ตามเงื่อนไข
-                'faculty_id'      => null,
-                'department_id'   => null,
-                'phone_number'    => null,
+                'username' => $username,
+                'firstname' => $googleFirstname,
+                'lastname' => $googleLastname,
+                'institute' => $institute,
+                'status' => $status,
+                'title' => null,
+                'phone_number' => null,
                 'contact_address' => null,
-                'created_at'      => Carbon::now(),
+                'faculty_id' => null,
+                'department_id' => null,
+                'created_at' => now(),
             ]);
 
-            // Login ทันที
             Auth::login($newUser);
             return redirect()->route('home');
         }

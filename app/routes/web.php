@@ -5,11 +5,13 @@ use App\Http\Controllers\CourseController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\CourseSessionController;
-use App\Http\Controllers\TrainingController;
 use App\Models\CourseSession;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\EnrollmentController;
+use App\Http\Controllers\TrainingController; 
 
-
+//Guest ก็เข้าได้
 Route::get('/', function () {
     $sessions = CourseSession::with(['course','locations'])
         ->withCount('enrollments')
@@ -24,77 +26,98 @@ Route::get('/calendar', function () {
     return view('pages.Homepage.calendar');
 })->name('calendar');
 
-Route::get('/login', function () {
-    return view('pages.Auth.login');
-})->name('login');
+Route::get('/detailcourse', function () {
+    return view('pages.Homepage.detailcourse');
+})->name('detailcourse');
 
-Route::get('/training/{courseSession}',
-    [TrainingController::class, 'detail']
-)->name('training.detail');
+// Login & Auth Routes
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.submit'); // เพิ่ม name ให้ตรงกับ form
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::get('/register', function () { return view('pages.Auth.register'); })->name('register');
 
-Route::post('/training/{courseSession}/register', 
-    [TrainingController::class, 'register']
-)->name('training.register');
+// Google Auth
+Route::get('/auth/google/redirect/{type}', [GoogleAuthController::class, 'redirect'])->name('auth.google.redirect');
+Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('auth.google.callback');
 
-Route::get('/register', function () {
-    return view('pages.Auth.register');
-})->name('register');
 
-Route::get('/statusenrollment', [EnrollmentController::class, 'index'])->name('statusenrollment');
+//Authen
+Route::middleware(['auth'])->group(function () {
 
-Route::prefix('course')->group(function () {
-    Route::get('/', [CourseController::class, 'index'])->name('course.index');
-    Route::get('/create', [CourseController::class, 'create'])->name('course.create');
-    Route::post('/store', [CourseController::class, 'store'])->name('course.store');
-    Route::get('/edit/{id}', [CourseController::class, 'edit'])->name('course.edit');
-    Route::put('/update/{id}', [CourseController::class, 'update'])->name('course.update');
-    Route::delete('/destroy/{id}', [CourseController::class, 'destroy'])->name('course.destroy');
+    // เข้าได้ทุก Role 1,2,3
+    Route::middleware(['role:1,2,3'])->group(function () {
+        Route::get('/statusenrollment', [EnrollmentController::class, 'index'])->name('statusenrollment');
+        Route::get('/historyenrollment', function () {
+            return view('pages.historyenrollment');
+        })->name('historyenrollment');
+
+        Route::prefix('user_manage')->group(function () {
+            Route::get('/{username}/edit', [UserController::class, 'edit'])->name('user.edit');
+            Route::put('/{username}', [UserController::class, 'update'])->name('user.update');
+            Route::get('/{username}/edit_info', [UserController::class, 'editInfo'])->name('user.edit_info');
+            Route::put('/{username}/info', [UserController::class, 'updateInfo'])->name('user.update_info');
+        });
+
+        Route::get('/training/{courseSession}',
+            [TrainingController::class, 'detail']
+        )->name('training.detail');
+
+        Route::post('/training/{courseSession}/register', 
+            [TrainingController::class, 'register']
+        )->name('training.register');
+    });
+
+    // Super และ Admin 1,2
+    Route::middleware(['role:1,2'])->group(function () {
+        
+        Route::prefix('course-session')->group(function () {
+            Route::get('/', [CourseSessionController::class, 'index'])->name('course-session.index');
+            Route::get('/create', [CourseSessionController::class, 'create'])->name('course-session.create');
+            Route::post('/store', [CourseSessionController::class, 'store'])->name('course-session.store');
+            Route::get('/edit/{id}', [CourseSessionController::class, 'edit'])->name('course-session.edit');
+            Route::put('/update/{id}', [CourseSessionController::class, 'update'])->name('course-session.update');
+            Route::delete('/destroy/{id}', [CourseSessionController::class, 'destroy'])->name('course-session.destroy');
+            Route::get('/info/{id}', [CourseSessionController::class, 'show'])->name('course-session.show');
+            Route::post('/toggle-status/{id}', [CourseSessionController::class, 'toggleStatus'])->name('course-session.toggle-status');
+            Route::get('/attendance-check/{id}', [CourseSessionController::class, 'attendanceCheck'])->name('course-session.attendance-check');
+        });
+
+        // AJAX/API Routes ที่ใช้ในหน้า Admin
+        Route::get('/course-session/location/type/{type}', [CourseSessionController::class, 'getLocationsByType']);
+        Route::get('/course-session/location/schedule/{id}', [CourseSessionController::class, 'getLocationSchedule']);
+    });
+
+    // Super Admin 1
+    Route::middleware(['role:1'])->group(function () {
+        
+        Route::prefix('course')->group(function () {
+            Route::get('/', [CourseController::class, 'index'])->name('course.index');
+            Route::get('/create', [CourseController::class, 'create'])->name('course.create');
+            Route::post('/store', [CourseController::class, 'store'])->name('course.store');
+            Route::get('/edit/{id}', [CourseController::class, 'edit'])->name('course.edit');
+            Route::put('/update/{id}', [CourseController::class, 'update'])->name('course.update');
+            Route::delete('/destroy/{id}', [CourseController::class, 'destroy'])->name('course.destroy');
+        });
+
+        Route::prefix('location')->group(function () {
+            Route::get('/', [LocationController::class, 'index'])->name('location');
+            Route::get('/create', [LocationController::class, 'create'])->name('location.create');
+            Route::post('/store', [LocationController::class, 'store'])->name('location.store');
+            Route::get('/edit/{id}', [LocationController::class, 'edit'])->name('location.edit');
+            Route::put('/update/{id}', [LocationController::class, 'update'])->name('location.update');
+            Route::delete('/destroy/{id}', [LocationController::class, 'destroy'])->whereNumber('id')->name('location.destroy');
+            Route::post('/toggle/{id}', [LocationController::class, 'toggle'])->name('location.toggle');
+        });
+
+        Route::prefix('user_manage')->group(function () {
+            Route::get('/', [UserController::class, 'index'])->name('user_manage');
+            Route::get('/add', [UserController::class, 'create'])->name('add_user');
+            Route::post('/add', [UserController::class, 'store'])->name('user.store');
+            Route::get('/{username}/info', [UserController::class, 'createInfo'])->name('user.create_info');
+            Route::post('/{username}/info', [UserController::class, 'storeInfo'])->name('user.store_info');
+            Route::delete('/{username}', [UserController::class, 'destroy'])->name('user.destroy');
+        });
+    });
+
 });
-
-Route::prefix('course-session')->group(function () {
-    Route::get('/', [CourseSessionController::class, 'index'])->name('course-session.index');
-    Route::get('/create', [CourseSessionController::class, 'create'])->name('course-session.create');
-    Route::post('/store', [CourseSessionController::class, 'store'])->name('course-session.store');
-    Route::get('/edit/{id}', [CourseSessionController::class, 'edit'])->name('course-session.edit');
-    Route::put('/update/{id}', [CourseSessionController::class, 'update'])->name('course-session.update');
-    Route::delete('/destroy/{id}', [CourseSessionController::class, 'destroy'])->name('course-session.destroy');
-    Route::get('/info/{id}', [CourseSessionController::class, 'show'])->name('course-session.show');
-    //switch เปิด-ปิดลงทะเบียน ในห้นารายละเอียดรอบ
-    Route::post('/toggle-status/{id}', [CourseSessionController::class, 'toggleStatus'])->name('course-session.toggle-status');
-});
-
-// ดึงสถานที่ตามประเภท (onsite/online)
-Route::get('/course-session/location/type/{type}', [CourseSessionController::class, 'getLocationsByType']);
-// ดึงข้อมูลการใช้ห้อง
-Route::get('/course-session/location/schedule/{id}', [CourseSessionController::class, 'getLocationSchedule']);
-
-Route::get('/historyenrollment', function () {
-    return view('pages.historyenrollment');
-})->name('historyenrollment');
-
-Route::prefix('location')->group(function () {
-    Route::get('/', [LocationController::class, 'index'])->name('location');
-    Route::get('/create', [LocationController::class, 'create'])->name('location.create');
-    Route::post('/store', [LocationController::class, 'store'])->name('location.store');
-    Route::get('/edit/{id}', [LocationController::class, 'edit'])->name('location.edit');
-    Route::put('/update/{id}', [LocationController::class, 'update'])->name('location.update');
-    Route::delete('/destroy/{id}', [LocationController::class, 'destroy'])->whereNumber('id')->name('location.destroy');
-    Route::post('/toggle/{id}', [LocationController::class, 'toggle'])->name('location.toggle');
-});
-
-Route::prefix('user_manage')->group(function () {
-    Route::get('/', [UserController::class, 'index'])->name('user_manage');
-    Route::get('/add', [UserController::class, 'create'])->name('add_user');
-    Route::post('/add', [UserController::class, 'store'])->name('user.store');
-    Route::get('/{username}/info', [UserController::class, 'createInfo'])->name('user.create_info');
-    Route::post('/{username}/info', [UserController::class, 'storeInfo'])->name('user.store_info');
-    Route::delete('/{username}', [UserController::class, 'destroy'])->name('user.destroy');
-    // edit ข้อมูลผู้ใช้
-    Route::get('/{username}/edit', [UserController::class, 'edit'])->name('user.edit');
-    Route::put('/{username}', [UserController::class, 'update'])->name('user.update');
-    // edit ข้อมูลส่วนตัว
-    Route::get('/{username}/edit_info', [UserController::class, 'editInfo'])->name('user.edit_info');
-    Route::put('/{username}/info', [UserController::class, 'updateInfo'])->name('user.update_info');
-});
-
 

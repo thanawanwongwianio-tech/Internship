@@ -28,7 +28,6 @@ class UserInformation extends Model
     ];
 
     protected $casts = [
-        'password' => 'hashed',
         'created_at' => 'datetime',
         'deleted_at' => 'datetime',
     ];
@@ -40,7 +39,6 @@ class UserInformation extends Model
 
     public function faculty()
     {
-                                    //(Model, Foreign Key, Owner Key)
         return $this->belongsTo(Faculty::class, 'faculty_id', 'faculty_id');
     }
 

@@ -60,16 +60,20 @@
                         </div>
                     </div>
 
-                    <div class="border border-gray-200 rounded-sm flex flex-col md:flex-row">
-                        <div class="w-full md:w-[150px] p-3 flex items-center justify-start border-r border-gray-200 bg-gray-50">
-                            <label for="username" class="font-bold text-gray-600 text-sm">ชื่อผู้ใช้ :</label>
+                    @if(Auth::user()->status !== 'external') 
+                        <div class="border border-gray-200 rounded-sm flex flex-col md:flex-row">
+                            <div class="w-full md:w-[150px] p-3 flex items-center justify-start border-r border-gray-200 bg-gray-50">
+                                <label for="username" class="font-bold text-gray-600 text-sm">ชื่อผู้ใช้ :</label>
+                            </div>
+                            <div class="p-2 bg-white flex items-center justify-start"> 
+                                <input type="text" id="username" name="username" value="{{ old('username', $user->username) }}"
+                                    class="editable-input bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg w-80 p-2 cursor-not-allowed" 
+                                    placeholder="กรอกชื่อผู้ใช้" required disabled>
+                            </div>
                         </div>
-                        <div class="p-2 bg-white flex items-center justify-start"> 
-                            <input type="text" id="username" name="username" value="{{ old('username', $user->username) }}"
-                                class="editable-input bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg w-80 p-2 cursor-not-allowed" 
-                                placeholder="กรอกชื่อผู้ใช้" required disabled>
-                        </div>
-                    </div>
+                    @else
+                        <input type="hidden" name="username" value="{{ $user->username }}">
+                    @endif
                 </div>
 
                 <div>
@@ -110,20 +114,24 @@
                     </div>
                 </div>
 
-                <div>
-                    <div class="rounded-sm flex flex-col md:flex-row">
-                        <div class="w-full md:w-[150px] p-3 flex justify-end"> <label for="role" class="font-bold text-gray-600 text-sm">สิทธิ์การใช้งาน :</label>
-                        </div>
-                        <div class="bg-white flex"> 
-                            <select id="role" name="role" 
-                                class="editable-input bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg w-64 p-2 cursor-not-allowed" disabled>
-                                <option value="1" {{ $user->role_id == 1 ? 'selected' : '' }}>SuperAdmin</option>
-                                <option value="2" {{ $user->role_id == 2 ? 'selected' : '' }}>Admin</option>
-                                <option value="3" {{ $user->role_id == 3 ? 'selected' : '' }}>User</option>
-                            </select>
+                @if(Auth::user()->status !== 'external')
+                    <div>
+                        <div class="rounded-sm flex flex-col md:flex-row">
+                            <div class="w-full md:w-[150px] p-3 flex justify-end"> <label for="role" class="font-bold text-gray-600 text-sm">สิทธิ์การใช้งาน :</label>
+                            </div>
+                            <div class="bg-white flex"> 
+                                <select id="role" name="role" 
+                                    class="editable-input bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg w-64 p-2 cursor-not-allowed" disabled>
+                                    <option value="1" {{ $user->role_id == 1 ? 'selected' : '' }}>SuperAdmin</option>
+                                    <option value="2" {{ $user->role_id == 2 ? 'selected' : '' }}>Admin</option>
+                                    <option value="3" {{ $user->role_id == 3 ? 'selected' : '' }}>User</option>
+                                </select>
+                            </div>
                         </div>
                     </div>
-                </div>
+                @else
+                    <input type="hidden" name="role" value="{{ $user->role_id }}">
+                @endif
 
                 <div class="flex justify-center gap-4 pt-4 w-full">
                     <button type="button" id="editBtn" onclick="enableEditMode()"

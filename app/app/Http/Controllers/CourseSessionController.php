@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\CourseSession;
 use App\Models\Course;
 use App\Models\Location;
+use App\Models\Enrollment;
 
 class CourseSessionController extends Controller
 {
@@ -277,6 +278,19 @@ class CourseSessionController extends Controller
         });
 
         return response()->json($formattedSessions);
+    }
+
+    public function attendanceCheck($course_session_id)
+    {
+        // ดึงข้อมูล CourseSession พร้อมกับ Enrollment ที่เชื่อมต่อไปยัง User และ UserInformation
+        $courseSession = CourseSession::with([
+            'enrollments' => function($query) {
+                $query->where('registration_status', 'success'); // กรองเฉพาะคนที่อนุมัติแล้ว (ถ้ามี logic นี้)
+            },
+            'enrollments.user.information' // ดึงข้อมูลชื่อ-นามสกุล
+        ])->findOrFail($course_session_id);
+
+        return view('pages.CourseSession.attendance-check', compact('courseSession'));
     }
 }
 

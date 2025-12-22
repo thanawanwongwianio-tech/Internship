@@ -266,6 +266,7 @@ function sortableUrl($column, $currentSortColumn, $currentSortDirection) {
                     <td colspan="8" class="px-4 py-4 text-center text-body">
                         ไม่มีรอบการอบรม
                     </td>
+                </tr>
                 @endforelse
             </tbody>
         </table>

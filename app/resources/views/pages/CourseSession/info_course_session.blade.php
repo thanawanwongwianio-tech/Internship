@@ -19,8 +19,9 @@
 <div id="content-header"
     class="fixed top-16 left-4 lg:left-64 right-0 z-30 bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 mt-4">
     <div class="text-md font-medium text-white">
-        <span class="text-gray-400">การจัดการ / รอบการอบรม / </span>
-        <span class="text-white">รายละเอียดรอบการอบรม</span>
+        <span class="text-gray-400">การจัดการ / </span>
+        <a href="{{ route('course-session.index') }}" class="text-gray-400 hover:text-white transition">รอบการอบรม / </a>
+        <a href="{{ route('course-session.show', $courseSession->course_session_id) }}" class="text-white hover:text-white transition">รายละเอียดรอบการอบรม</a>
     </div>
 </div>
 
@@ -43,7 +44,7 @@
                 จัดการรายชื่อผู้เข้าร่วม
             </a>
 
-            <a href="#" class="flex items-center gap-2 bg-white border border-blue-500 text-blue-500 hover:bg-blue-50 font-medium rounded-lg text-sm px-4 py-2 transition shadow-sm">
+            <a href="{{ route('course-session.attendance-check', $courseSession->course_session_id) }}" class="flex items-center gap-2 bg-white border border-blue-500 text-blue-500 hover:bg-blue-50 font-medium rounded-lg text-sm px-4 py-2 transition shadow-sm">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <rect x="3" y="3" width="18" height="18" rx="2" ry="2" stroke-width="2"></rect>
                     <path d="M9 12l2 2 4-4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>

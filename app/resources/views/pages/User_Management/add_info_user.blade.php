@@ -46,8 +46,6 @@
                                     <div class="p-2 bg-white flex items-center justify-start flex-1">
                                         <select id="title" name="title" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 w-full p-2" required>
                                             <option selected disabled>เลือกคำนำหน้า</option>
-                                            <option value="เด็กชาย">เด็กชาย</option>
-                                            <option value="เด็กหญิง">เด็กหญิง</option>
                                             <option value="นาย">นาย</option>
                                             <option value="นางสาว">นางสาว</option>
                                             <option value="นาง">นาง</option>
