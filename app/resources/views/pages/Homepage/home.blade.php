@@ -64,20 +64,28 @@
     </div>
     <!-- ส่วนของ card -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 -mt-2 place-items-stretch">
-        @forelse ($sessions as $session)
-            @php
-                $course = $session->course;
-                $start = $session->session_start_datetime
-                    ? \Carbon\Carbon::parse($session->session_start_datetime)
-                    : null;
-                $end = $session->session_end_datetime ? \Carbon\Carbon::parse($session->session_end_datetime) : null;
-                $booked = $session->enrollments_count ?? ($session->enrollments ? $session->enrollments->count() : 0);
-                $total = $session->seats_total ?? null;
-                $remaining = is_numeric($total) ? max(0, (int) $total - (int) $booked) : null;
-                $location = $session->locations->pluck('room_name')->join(', ');
-                $statusLabel = is_numeric($total) && $booked >= $total ? 'เต็ม' : 'ว่าง';
-                $statusClass = is_numeric($total) && $booked >= $total ? 'text-red-500' : 'text-green-500';
-            @endphp
+@forelse ($sessions as $session)
+    @php
+        $course = $session->course;
+
+        $start = $session->session_start_datetime
+            ? \Carbon\Carbon::parse($session->session_start_datetime)
+            : null;
+
+        $end = $session->session_end_datetime
+            ? \Carbon\Carbon::parse($session->session_end_datetime)
+            : null;
+
+        // ✅ นับเฉพาะสถานะ "สำเร็จ"
+        $booked = $session->approved_enrollments_count ?? 0; // คนที่ยืนยันแล้ว
+    $total = $session->seats_total ?? 0;
+    $remaining = max(0, $total - $booked);
+
+        $location = $session->locations->pluck('room_name')->join(', ');
+
+        $statusLabel = $remaining <= 0 ? 'เต็ม' : 'ว่าง';
+    $statusClass = $remaining <= 0 ? 'text-red-500' : 'text-green-500';
+    @endphp
 
             <div
                 class="bg-white rounded-xl border border-gray-200 drop-shadow
@@ -132,7 +140,7 @@
                         </div>
                         <p class="text-sm">
                             <span class="{{ $statusClass }} font-medium">{{ $statusLabel }}</span>
-                            <span class="text-gray-600 ml-1">({{ $booked }} / {{ $total ?? '-' }})</span>
+                            <span class="text-gray-600 ml-1">{{ $total }} / {{ $remaining }}</span>
                         </p>
                     </div>
 

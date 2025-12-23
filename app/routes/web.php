@@ -10,17 +10,32 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\TrainingController; 
+use App\Http\Controllers\AttendanceController;
 
 //Guest ก็เข้าได้
+// Route::get('/', function () {
+//     $sessions = CourseSession::with(['course','locations'])
+//         ->withCount('enrollments')
+//         ->where('session_status', 'open')
+//         ->orderBy('session_start_datetime', 'asc')
+//         ->get();
+
+//     return view('pages.Homepage.home', compact('sessions'));
+// })->name('home');
 Route::get('/', function () {
     $sessions = CourseSession::with(['course','locations'])
-        ->withCount('enrollments')
+        ->withCount([
+            'enrollments as approved_enrollments_count' => function ($q) {
+                $q->where('registration_status', 'สำเร็จ');
+            }
+        ])
         ->where('session_status', 'open')
         ->orderBy('session_start_datetime', 'asc')
         ->get();
 
     return view('pages.Homepage.home', compact('sessions'));
 })->name('home');
+
 
 Route::get('/calendar', function () {
     return view('pages.Homepage.calendar');
@@ -65,6 +80,7 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/training/{courseSession}/register', 
             [TrainingController::class, 'register']
         )->name('training.register');
+
     });
 
     // Super และ Admin 1,2
@@ -79,7 +95,14 @@ Route::middleware(['auth'])->group(function () {
             Route::delete('/destroy/{id}', [CourseSessionController::class, 'destroy'])->name('course-session.destroy');
             Route::get('/info/{id}', [CourseSessionController::class, 'show'])->name('course-session.show');
             Route::post('/toggle-status/{id}', [CourseSessionController::class, 'toggleStatus'])->name('course-session.toggle-status');
-            Route::get('/attendance-check/{id}', [CourseSessionController::class, 'attendanceCheck'])->name('course-session.attendance-check');
+            Route::get('/attendance/{id}', [AttendanceController::class, 'showAttendanceSheet'])->name('course-session.attendance-check');
+            Route::post('/attendance/mark', [AttendanceController::class, 'markAttendance'])->name('attendance.mark');
+
+            Route::get('/{id}/participants', [CourseSessionController::class, 'participants'])->name('course-session.participants');
+            // ปุ่มยืนยัน / ยกเลิก รายบุคคล
+            Route::post('/enrollment/{enrollment_id}/update-status', [CourseSessionController::class, 'updateEnrollmentStatus'])->name('enrollment.update-status');
+            // ปุ่มยืนยันทั้งหมด
+            Route::post('/{id}/participants/confirm-all', [CourseSessionController::class, 'confirmAllParticipants'])->name('course-session.participants.confirm-all');
         });
 
         // AJAX/API Routes ที่ใช้ในหน้า Admin

@@ -12,7 +12,6 @@ use Exception;
 
 class GoogleAuthController extends Controller
 {
-    // รับ $type ไว้เหมือนเดิมเพื่อให้ตรงกับ Route แต่ไม่ได้ใช้งานแล้ว
     public function redirect($type)
     {
         return Socialite::driver('google')->redirect();
@@ -27,11 +26,10 @@ class GoogleAuthController extends Controller
         }
 
         $email = $googleUser->getEmail();
-        // กันเหนียว: ถ้า Google ไม่ส่งชื่อมา ให้ใช้ string ว่าง
         $googleFirstname = $googleUser->user['given_name'] ?? '';
         $googleLastname = $googleUser->user['family_name'] ?? '';
 
-        // --- 1. ค้นหา User จาก Email เป็นหลัก (เพื่อความปลอดภัยสูงสุด) ---
+        // ค้นหา User จาก Email เป็นหลัก 
         $user = User::where('email', $email)->first();
 
         if ($user) {
@@ -39,9 +37,8 @@ class GoogleAuthController extends Controller
             Auth::login($user);
             return redirect()->route('home');
         } else {
-            // กรณีไม่เจอ -> ต้องสมัครสมาชิกใหม่
+            // กรณีไม่เจอ ต้องสมัครสมาชิกใหม่
 
-            // --- 2. กำหนด Status และ Institute ---
             $status = 'external'; 
             $institute = null;
 
@@ -50,18 +47,15 @@ class GoogleAuthController extends Controller
                 $institute = 'มหาวิทยาลัยบูรพา';
             }
 
-            // --- 3. สร้าง Username และตรวจสอบไม่ให้ซ้ำ (Unique Check) ---
             $baseUsername = explode('@', $email)[0];
             $username = $baseUsername;
             $counter = 1;
 
-            // วนลูปเช็คว่า Username นี้มีคนใช้ไปหรือยัง? ถ้ามีแล้วให้เติมเลขต่อท้าย
             while (User::where('username', $username)->exists()) {
                 $username = $baseUsername . $counter; // เช่น somchai1, somchai2
                 $counter++;
             }
 
-            // --- 4. สร้าง User ใหม่ (ลงตาราง User) ---
             $newUser = User::create([
                 'username' => $username, // ได้ Username ที่ไม่ซ้ำแน่นอน
                 'email' => $email,
@@ -71,7 +65,6 @@ class GoogleAuthController extends Controller
                 'created_at' => now(),
             ]);
 
-            // --- 5. สร้าง UserInformation (กำหนดค่า NULL ตามที่ขอ) ---
             UserInformation::create([
                 'username' => $username,
                 'firstname' => $googleFirstname,

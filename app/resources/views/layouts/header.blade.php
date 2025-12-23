@@ -32,8 +32,14 @@
         <div class="flex items-center gap-3 relative">
             
             <button id="dropdownUserAvatarButton" data-dropdown-toggle="dropdownAvatar" 
-                class="flex items-center gap-3 rounded-full hover:bg-yellow-500/10 p-1 pr-2 transition-colors focus:ring-4 focus:ring-gray-100" 
+                class="flex items-center gap-3 rounded-full hover:bg-yellow-500/10 p-1 pr-2 transition-colors" 
                 type="button">
+                
+                <div class="w-9 h-9 rounded-full bg-white border border-gray-200 flex items-center justify-center overflow-hidden shadow-sm">
+                    <svg class="w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                    </svg>
+                </div>
                 
                 <div class="hidden md:flex flex-col items-end text-right">
                     <span class="text-sm font-semibold text-gray-900">
@@ -48,11 +54,7 @@
                     </span>
                 </div>
 
-                <div class="w-9 h-9 rounded-full bg-white border border-gray-200 flex items-center justify-center overflow-hidden shadow-sm">
-                    <svg class="w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
-                    </svg>
-                </div>
+                
 
                 <svg class="w-2.5 h-2.5 text-gray-600" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>

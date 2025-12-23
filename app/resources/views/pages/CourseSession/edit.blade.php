@@ -174,7 +174,10 @@
                                 <label class="inline-flex items-center cursor-pointer">
                                     <input type="checkbox" id="is_check_name" name="is_check_name" class="sr-only peer" 
                                         onchange="toggleCheckName()" {{ $courseSession->attendance_check ? 'checked' : '' }}>
-                                    <div class="relative w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>
+                                    <div class="relative w-9 h-5 bg-gray-200 rounded-full peer dark:bg-gray-700 
+                                                    peer-checked:after:translate-x-[100%] after:content-[''] after:absolute 
+                                                    after:top-[2px] after:left-[2px] after:bg-white after:rounded-full 
+                                                    after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>
                                     <span class="ms-3 text-sm font-medium text-gray-900">เช็คชื่อผู้เข้าอบรม</span>
                                 </label>
                             </div>
@@ -185,9 +188,9 @@
                                 จำนวนครั้งที่เช็คชื่อ :
                             </div>
                             <div class="flex-1 p-2 flex items-center">
-                                <input type="number" id="check_name_count" name="check_name_count" 
+                                <input type="number" id="check_name_count" name="check_num" min="1" max="3"
                                     class="bg-gray-200 border border-gray-300 text-gray-500 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 block w-full p-2.5 cursor-not-allowed" 
-                                    placeholder="ระบุจำนวนครั้ง" disabled value="3"> {{-- ใส่ค่าสมมติ หรือค่าจาก DB ถ้ามี --}}
+                                    placeholder="ระบุจำนวนครั้ง" disabled value="{{ $courseSession->check_num ?? '' }}"> {{-- ใส่ค่าสมมติ หรือค่าจาก DB ถ้ามี --}}
                             </div>
                         </div>
                     </div>
@@ -196,12 +199,18 @@
                         <div class="p-4 flex flex-col gap-2">
                              <label class="inline-flex items-center cursor-pointer">
                                 <input type="checkbox" name="auto_close" class="sr-only peer" {{ $courseSession->auto_close_if_full ? 'checked' : '' }}>
-                                <div class="relative w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>
+                                <div class="relative w-9 h-5 bg-gray-200 rounded-full peer dark:bg-gray-700 
+                                                    peer-checked:after:translate-x-[100%] after:content-[''] after:absolute 
+                                                    after:top-[2px] after:left-[2px] after:bg-white after:rounded-full 
+                                                    after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>
                                 <span class="ms-3 text-sm font-medium text-gray-900">ปิดรับลงทะเบียนอัตโนมัติเมื่อที่นั่งเต็ม</span>
                             </label>
                             <label class="inline-flex items-center cursor-pointer">
                                 <input type="checkbox" name="auto_approve" class="sr-only peer" {{ $courseSession->auto_approve_registration ? 'checked' : '' }}>
-                                <div class="relative w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>
+                                <div class="relative w-9 h-5 bg-gray-200 rounded-full peer dark:bg-gray-700 
+                                                    peer-checked:after:translate-x-[100%] after:content-[''] after:absolute 
+                                                    after:top-[2px] after:left-[2px] after:bg-white after:rounded-full 
+                                                    after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>
                                 <span class="ms-3 text-sm font-medium text-gray-900">อนุมัติการลงทะเบียนอัตโนมัติ</span>
                             </label>
                         </div>

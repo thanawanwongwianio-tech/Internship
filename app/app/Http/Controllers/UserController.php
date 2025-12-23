@@ -68,9 +68,12 @@ class UserController extends Controller
         $request->validate([
             'username' => 'required|string|unique:User,username', 
             'email' => 'required|email|unique:User,email',      
-            'password' => 'required|min:8|confirmed',   
-            'role' => 'required',                     
-        ]);
+            'password' => 'required|min:1|confirmed',   
+            'role' => 'required'
+        ], [
+        'email.unique' => 'อีเมลนี้ถูกใช้งานไปแล้ว กรุณาใช้อีเมลอื่น',
+        'username.unique' => 'ชื่อผู้ใช้5นี้ถูกใช้งานไปแล้ว กรุณาใช้ชื่อผู้ใช้อื่น',
+    ]);
 
         $user = User::create([
             'username' => $request->username,
@@ -158,18 +161,50 @@ class UserController extends Controller
         ]);
 
         // เช็ค Password เดิม
-        if ($request->filled('current_password') || $request->filled('password')) {
-            $request->validate([
-                'current_password' => 'required',
-                'password' => 'required|min:8|confirmed',
-            ]);
+        //if ($request->filled('current_password') || $request->filled('password')) {
+           // $request->validate([
+               // 'current_password' => 'required',
+                //'password' => 'required|min:1|confirmed',
+            //]);
 
             // เช็ครหัสเดิมว่าถูกไหม
-            if (!Hash::check($request->current_password, $user->password)) {
-                return back()->withErrors(['current_password' => 'รหัสผ่านเดิมไม่ถูกต้อง']);
-            }
+           // if (!Hash::check($request->current_password, $user->password)) {
+                //return back()->withErrors(['current_password' => 'รหัสผ่านเดิมไม่ถูกต้อง']);
+            //}
 
             // ถ้าถูก ให้อัปเดตรหัสผ่านใหม่
+           // $user->password = Hash::make($request->password);
+        //}
+        // ตรวจสอบว่า user ต้องการเปลี่ยนรหัสผ่านหรือไม่ (ดูว่ามีการกรอกช่อง password มาไหม)
+        if ($request->filled('password')) {
+            
+            // ถ้าจะเปลี่ยนรหัสใหม่ ต้องกรอกรหัสเดิม และรหัสใหม่ต้องยืนยันถูกต้อง
+            $request->validate([
+                'current_password' => 'required',
+                'password' => 'min:1|confirmed',
+            ]);
+
+            $isCorrect = false;
+
+            // เช็ครหัสเดิม (รองรับทั้ง Hash และ Plain Text)
+            try {
+                // 1. ลองเช็คแบบ Hash (มาตรฐาน) ก่อน
+                if (\Illuminate\Support\Facades\Hash::check($request->current_password, $user->password)) {
+                    $isCorrect = true;
+                }
+            } catch (\Exception $e) {
+                // 2. ถ้าเจอ Error แปลว่าเป็น Plain text ให้ลองเช็คตรงๆ
+                if ($request->current_password === $user->password) {
+                    $isCorrect = true;
+                }
+            }
+
+            // ถ้าเช็คทั้ง 2 วิธีแล้วยังไม่ถูก ให้แจ้งเตือน
+            if (!$isCorrect) {
+                 return back()->withErrors(['current_password' => 'รหัสผ่านเดิมไม่ถูกต้อง']);
+            }
+
+            // **สำคัญ: ถ้าผ่านแล้ว ให้บันทึกรหัสผ่านใหม่ (เข้ารหัสด้วย)**
             $user->password = Hash::make($request->password);
         }
 

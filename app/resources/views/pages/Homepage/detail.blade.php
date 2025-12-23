@@ -9,6 +9,31 @@
 
     </div>
 </div>
+@if(session('success'))
+<div class="mb-4 p-4 rounded-lg bg-green-100 text-green-700">
+    {{ session('success') }}
+</div>
+@endif
+
+@if(session('warning'))
+<div class="mb-4 p-4 rounded-lg bg-yellow-100 text-yellow-800">
+    ⚠️ {{ session('warning') }}
+</div>
+@endif
+
+@if(session('error'))
+<div class="mb-4 p-4 rounded-lg bg-red-100 text-red-700">
+    {{ session('error') }}
+</div>
+@endif
+@php
+    $alreadyRegistered = auth()->check() &&
+    $courseSession->enrollments
+        ->where('username', auth()->user()->username)
+        ->where('registration_status', '!=', 'ยกเลิก')
+        ->count() > 0;
+
+@endphp
 
 @php
     $course = $courseSession->course;
@@ -17,9 +42,25 @@
     $regStart = \Carbon\Carbon::parse($courseSession->registration_start)->locale('th');
     $regEnd = \Carbon\Carbon::parse($courseSession->registration_end)->locale('th');
 
-    $booked = $courseSession->enrollments->count();
-    $total = $courseSession->seats_total;
+$booked = $courseSession->enrollments
+    ->where('registration_status', 'สำเร็จ')
+    ->count();
+
+$total = $courseSession->seats_total;
+
 @endphp
+@if(session('success'))
+    <div class="mb-4 p-3 bg-green-100 text-green-700 rounded">
+        {{ session('success') }}
+    </div>
+@endif
+
+@if(session('error'))
+    <div class="mb-4 p-3 bg-red-100 text-red-700 rounded">
+        {{ session('error') }}
+    </div>
+@endif
+
 
 <div class="mt-20 px-4 lg:px-6 pb-8"> 
     <div class="inline-block bg-gray-200 text-sm font-medium px-4 py-2 rounded-t-lg shadow-sm">
@@ -155,10 +196,26 @@
               <form method="POST"
       action="{{ route('training.register', $courseSession->course_session_id) }}">
     @csrf
+    @if($alreadyRegistered)
+<button disabled
+    class="bg-gray-400 cursor-not-allowed text-white font-bold py-2.5 px-10 rounded-lg">
+    ลงทะเบียนแล้ว
+</button>
+@else
+<form method="POST"
+      action="{{ route('training.register', $courseSession->course_session_id) }}">
+    @csrf
     <button
-        class="bg-green-500 hover:bg-green-600 text-white font-bold py-2.5 px-10 rounded-lg shadow-lg">
+        class="bg-green-500 hover:bg-green-600 text-white font-bold py-2.5 px-10 rounded-lg">
         ลงทะเบียน
     </button>
+</form>
+@endif
+
+    <!-- <button
+        class="bg-green-500 hover:bg-green-600 text-white font-bold py-2.5 px-10 rounded-lg shadow-lg">
+        ลงทะเบียน
+    </button> -->
 </form>
 
             </div>

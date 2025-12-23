@@ -122,16 +122,14 @@
                                 @php
                                     $courseSession = $enrollment->courseSession;
                                     // prefer enrollments_count when available (use withCount in controller for efficiency)
-                                    $enrolledCount =
-                                        $courseSession->enrollments_count ??
-                                        ($courseSession->enrollments ? $courseSession->enrollments->count() : 0);
-                                    $seatsTotal = $courseSession->seats_total ?? null;
-                                    if (is_numeric($seatsTotal)) {
-                                        $seatsLeft = max(0, (int) $seatsTotal - (int) $enrolledCount);
-                                        $seatsDisplay = $seatsTotal . '/' . $seatsLeft;
-                                    } else {
-                                        $seatsDisplay = '-';
-                                    }
+                                    $enrolledCount = $courseSession->enrollments
+    ->where('registration_status', 'สำเร็จ')
+    ->count();
+
+$seatsTotal = $courseSession->seats_total ?? 0;
+$seatsLeft = max(0, $seatsTotal - $enrolledCount);
+$seatsDisplay = $seatsTotal . '/' . $seatsLeft;
+
                                 @endphp
                                 {{ $seatsDisplay }}
                             </td>

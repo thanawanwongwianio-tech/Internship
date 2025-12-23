@@ -232,10 +232,12 @@ function sortableUrl($column, $currentSortColumn, $currentSortDirection) {
                     </td>
                     <td class="px-4 py-4 text-center">
                         @php
-                            $enrolledCount = $courseSession->enrollments_count;
-                            $seatsLeft = $courseSession->seats_total - $enrolledCount;
-                        @endphp
-                        {{ $courseSession->seats_total }} / {{ $seatsLeft }}
+    $approved = $courseSession->approved_enrollments_count ?? 0;
+    $total = $courseSession->seats_total;
+    $seatsLeft = max(0, $total - $approved);
+@endphp
+
+{{ $total }} / {{ $seatsLeft }}
                     </td>
                     <td class="text-center">
                         @if ($courseSession->session_status == 'open')

@@ -64,9 +64,20 @@ class CourseSession extends Model
     {
         return $this->hasMany(
             Enrollment::class,
-            'course_session_id',
-            'course_session_id'
+            'course_session_id',   // FK ใน enrollment
+            'course_session_id'    // PK ของ course_sessions
         );
     }
 
+public function approvedEnrollments()
+{
+    return $this->hasMany(Enrollment::class, 'course_session_id')
+        ->where('registration_status', 'สำเร็จ');
+}
+
+    public function checkPoints() 
+    {
+        return $this->hasMany(SessionCheckPoint::class, 'course_session_id', 'course_session_id')
+                ->orderBy('sequence_number', 'asc');
+    }
 }

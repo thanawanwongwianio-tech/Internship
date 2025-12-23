@@ -13,6 +13,11 @@
             'time' => $carbonDate->translatedFormat('H:i น.')
         ];
     }
+    $booked = $courseSession->enrollments
+    ->where('registration_status', 'สำเร็จ')
+    ->count();
+
+$total = $courseSession->seats_total;
 @endphp
 
 @section('content')
@@ -39,7 +44,7 @@
                 แก้ไขรอบการอบรม
             </a>
 
-            <a href="#" class="flex items-center gap-2 bg-white border border-blue-500 text-blue-500 hover:bg-blue-50 font-medium rounded-lg text-sm px-4 py-2 transition shadow-sm">
+            <a href="{{ route('course-session.participants', $courseSession->course_session_id) }}" class="flex items-center gap-2 bg-white border border-blue-500 text-blue-500 hover:bg-blue-50 font-medium rounded-lg text-sm px-4 py-2 transition shadow-sm">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
                 จัดการรายชื่อผู้เข้าร่วม
             </a>
@@ -186,7 +191,7 @@
                         $usedSeats = $courseSession->enrollments->count(); 
                         $remaining = $courseSession->seats_total - $usedSeats;
                     @endphp
-                    {{ $courseSession->seats_total }}/{{ $remaining }}
+                    {{ $total }} / {{ max(0, $total - $booked) }}
                 </div>
             </div>
 
@@ -208,7 +213,7 @@
                         จํานวนครั้งที่เช็คชื่อ :
                     </div>
                     <div class="flex-1 p-3 flex items-center">
-                        3 {{-- Placeholder --}}
+                        {{ $courseSession->check_num ?? '-' }}
                     </div>
                 </div>
             </div>

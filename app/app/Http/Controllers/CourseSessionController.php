@@ -41,7 +41,8 @@ class CourseSessionController extends Controller
             ->leftJoin('Location', 'CourseSessionLocation.location_id', '=', 'Location.location_id')
             
             ->with(['course', 'locations']) // Eager load เพื่อใช้ใน Blade
-            ->withCount('enrollments')
+            ->withCount(['enrollments as approved_enrollments_count' => function ($q) 
+            {$q->where('registration_status', 'สำเร็จ');}])
             ->where('CourseSession.deleted_at', null)
             // ใช้ groupBy เพื่อป้องกันกรณี 1 Session มีหลายสถานที่แล้วทำให้แถวในตารางเบิ้ล
             ->groupBy('CourseSession.course_session_id');
@@ -162,7 +163,7 @@ class CourseSessionController extends Controller
         $locations = Location::where('is_active', 1)->get();
 
         // 3. ส่งข้อมูลทั้งหมดไปที่หน้า View
-        return view('pages.CourseSession.edit_course_session', compact('courseSession', 'courses', 'locations'));
+        return view('pages.CourseSession.edit', compact('courseSession', 'courses', 'locations'));
     }
 
     public function update(Request $request, int $id)
@@ -178,6 +179,7 @@ class CourseSessionController extends Controller
             'reg_start_date' => 'required|date',
             'reg_end_date' => 'required|date|after:reg_start_date',
             'capacity' => 'required|integer|min:1',
+            'check_num' => 'nullable|integer|min:1',
         ]);
 
         $courseSession = CourseSession::findOrFail($id);
@@ -191,7 +193,8 @@ class CourseSessionController extends Controller
         $courseSession->registration_start_datetime = $request->reg_start_date;
         $courseSession->registration_end_datetime = $request->reg_end_date;
         $courseSession->seats_total = $request->capacity;
-        
+        $courseSession->check_num = $request->check_num ?? null;
+
         // Checkbox: ถ้ามีการส่งมาจะเป็น "on" หรือ "1" ถ้าไม่ติ๊กจะไม่ส่งมา
         $courseSession->attendance_check = $request->has('is_check_name') ? 1 : 0;
         $courseSession->auto_close_if_full = $request->has('auto_close') ? 1 : 0;
@@ -280,17 +283,73 @@ class CourseSessionController extends Controller
         return response()->json($formattedSessions);
     }
 
-    public function attendanceCheck($course_session_id)
+    public function showAttendanceSheet($course_session_id)
     {
-        // ดึงข้อมูล CourseSession พร้อมกับ Enrollment ที่เชื่อมต่อไปยัง User และ UserInformation
-        $courseSession = CourseSession::with([
-            'enrollments' => function($query) {
-                $query->where('registration_status', 'success'); // กรองเฉพาะคนที่อนุมัติแล้ว (ถ้ามี logic นี้)
-            },
-            'enrollments.user.information' // ดึงข้อมูลชื่อ-นามสกุล
+        $session = CourseSession::with([
+            'checkPoints', // ดึงรอบการเช็คชื่อ (1, 2, 3...)
+            'enrollments.user.information', // ดึงรายชื่อผู้เข้าร่วม
+            'enrollments.attendances' // ดึงข้อมูลว่าใครเช็คชื่อรอบไหนไปแล้วบ้าง
         ])->findOrFail($course_session_id);
 
-        return view('pages.CourseSession.attendance-check', compact('courseSession'));
+        return view('pages.CourseSession.attendance-check', compact('session'));
+    }
+
+    // หน้าจัดการรายชื่อผู้เข้าร่วม
+    public function participants(Request $request, $id)
+    {
+        $search = $request->get('search');
+
+        // 1. ดึงข้อมูล Session
+        $courseSession = CourseSession::with('course')->findOrFail($id);
+
+        // 2. ดึงข้อมูล Enrollment + UserInformation + Faculty
+        $query = Enrollment::with(['user.information.faculty', 'user.information.department'])
+            ->where('course_session_id', $id);
+
+        // 3. ระบบค้นหา (ชื่อ, นามสกุล, หรือ Username)
+        if ($search) {
+            $query->whereHas('user.information', function($q) use ($search) {
+                $q->where('firstname', 'LIKE', "%{$search}%")
+                  ->orWhere('lastname', 'LIKE', "%{$search}%")
+                  ->orWhere('username', 'LIKE', "%{$search}%");
+            });
+        }
+        
+        // เรียงลำดับ (ล่าสุดขึ้นก่อน หรือตามต้องการ)
+        $enrollments = $query->orderBy('registration_date', 'asc')->paginate(10);
+
+        return view('pages.CourseSession.participants', compact('courseSession', 'enrollments', 'search'));
+    }
+
+    /**
+     * อัปเดตสถานะรายบุคคล (ยืนยัน / ยกเลิก)
+     */
+    public function updateEnrollmentStatus(Request $request, $enrollment_id)
+    {
+        $enrollment = Enrollment::findOrFail($enrollment_id);
+        
+        // รับค่า status ที่ส่งมา ('สำเร็จ' หรือ 'ยกเลิก')
+        $newStatus = $request->input('status');
+        
+        if (in_array($newStatus, ['สำเร็จ', 'ยกเลิก', 'รอยืนยัน'])) {
+            $enrollment->registration_status = $newStatus;
+            $enrollment->save();
+            return redirect()->back()->with('success', 'อัปเดตสถานะเรียบร้อยแล้ว');
+        }
+
+        return redirect()->back()->with('error', 'สถานะไม่ถูกต้อง');
+    }
+
+    /**
+     * ยืนยันผู้สมัครทั้งหมด (ที่สถานะเป็น 'รอยืนยัน')
+     */
+    public function confirmAllParticipants($id)
+    {
+        Enrollment::where('course_session_id', $id)
+            ->where('registration_status', 'รอยืนยัน')
+            ->update(['registration_status' => 'สำเร็จ']);
+
+        return redirect()->back()->with('success', 'ยืนยันผู้เข้าร่วมทั้งหมดเรียบร้อยแล้ว');
     }
 }
 

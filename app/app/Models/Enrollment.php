@@ -48,4 +48,12 @@ public function courseSession()
         );
     }
 
+    public function attendances()
+    {
+        return $this->hasMany(
+            CourseAttendance::class,
+            'enrollment_id',
+            'enrollment_id'
+        );
+    }
 }
