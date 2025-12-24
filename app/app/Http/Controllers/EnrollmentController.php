@@ -131,12 +131,36 @@ class EnrollmentController extends Controller
         // 5. Pagination
         $enrollments = $query
             ->orderBy($sortColumn, $sortDirection)
-            ->paginate(10);
+            ->paginate(10)
+            ->withQueryString();
 
         return view(
             'pages.statusenrollment',
             compact('enrollments', 'sortColumn', 'sortDirection', 'search', 'filter')
         );
     }
-    
+
+ public function cancel(Enrollment $enrollment)
+{
+    $user = Auth::user();
+
+    // user ธรรมดา ยกเลิกได้เฉพาะของตัวเอง
+    if ($user->role_id == 3 && $enrollment->username !== $user->username) {
+        abort(403);
+    }
+
+    // ถ้าเคยยกเลิกแล้ว
+    if ($enrollment->registration_status === 'ยกเลิก') {
+        return back()->with('error', 'รายการนี้ถูกยกเลิกไปแล้ว');
+    }
+
+    $enrollment->update([
+        'registration_status' => 'ยกเลิก',
+    ]);
+
+    return back()->with('success', 'ยกเลิกการลงทะเบียนเรียบร้อยแล้ว');
+}
+
+
+
 }

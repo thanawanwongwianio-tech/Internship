@@ -11,9 +11,11 @@
         <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
             <div class="flex flex-col w-full gap-4 md:flex-row md:w-auto flex-1">
                 <div class="relative w-full md:w-64">
-                    <input type="text"
-                        class="bg-white border border-gray-400 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-4 p-2.5"
-                        placeholder="ค้นหาคอร์ส">
+                    <form method="GET" action="{{ route('home') }}" class="relative w-full md:w-64">
+                        <input type="text" id="search" name="search" value="{{ request('search') }}"
+                                class="bg-white border border-gray-400 text-sm rounded-lg block w-full pl-4 p-2.5"
+                                placeholder="ค้นหาคอร์ส">
+                    </form>
                     <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
                         <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                             xmlns="http://www.w3.org/2000/svg">
@@ -33,9 +35,9 @@
                                     d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
                             </svg>
                         </div>
-                        <input type="text"
-                            class="w-full bg-white border border-gray-400 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2.5 text-center"
-                            placeholder="-">
+                        <input type="date" id="date_start"
+    class="w-full bg-white border border-gray-400 text-sm rounded-lg pl-10 p-2.5">
+
                     </div>
                 </div>
 
@@ -49,9 +51,9 @@
                                     d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
                             </svg>
                         </div>
-                        <input type="text"
-                            class="w-full bg-white border border-gray-400 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2.5 text-center"
-                            placeholder="-">
+                        <input type="date" id="date_end"
+    class="w-full bg-white border border-gray-400 text-sm rounded-lg pl-10 p-2.5">
+
                     </div>
                 </div>
             </div>
@@ -63,7 +65,8 @@
         </div>
     </div>
     <!-- ส่วนของ card -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 -mt-2 place-items-stretch">
+     <div id="session-list"
+     class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 -mt-2 place-items-stretch">
 @forelse ($sessions as $session)
     @php
         $course = $session->course;
@@ -175,6 +178,58 @@
         @endforelse
 
     </div>
+  
+    <!-- <script>
+document.getElementById('search').addEventListener('keyup', function () {
+    let search = this.value;
+
+    fetch(`/?search=${encodeURIComponent(search)}`, {
+        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+    })
+    .then(res => res.text())
+    .then(html => {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, 'text/html');
+
+        document.getElementById('session-list').innerHTML =
+            doc.getElementById('session-list').innerHTML;
+    });
+});
+</script> -->
+<script>
+const searchInput = document.getElementById('search');
+const startInput  = document.getElementById('date_start');
+const endInput    = document.getElementById('date_end');
+
+function fetchSessions() {
+    const search = searchInput.value;
+    const start  = startInput.value;
+    const end    = endInput.value;
+
+    const params = new URLSearchParams({
+        search: search,
+        start_date: start,
+        end_date: end
+    });
+
+    fetch(`/?${params.toString()}`, {
+        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+    })
+    .then(res => res.text())
+    .then(html => {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, 'text/html');
+        document.getElementById('session-list').innerHTML =
+            doc.getElementById('session-list').innerHTML;
+    });
+}
+
+searchInput.addEventListener('keyup', fetchSessions);
+startInput.addEventListener('change', fetchSessions);
+endInput.addEventListener('change', fetchSessions);
+</script>
+
+
     {{-- ส่วนของ next page --}}
     <div>
         <div class="flex justify-center items-center mt-6 mb-8 gap-3 text-lg font-medium">

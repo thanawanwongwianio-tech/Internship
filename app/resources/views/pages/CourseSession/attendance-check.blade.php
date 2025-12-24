@@ -18,6 +18,27 @@
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
             ย้อนกลับ
         </a>
+
+        <div class="flex flex-wrap items-center gap-2">
+            <a href="#" class="flex items-center gap-2 bg-white border border-blue-500 text-blue-500 hover:bg-blue-50 font-medium rounded-lg text-sm px-4 py-2 transition shadow-sm">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                สร้างจุดเช็คชื่อ
+            </a>
+
+            <a href="#" class="flex items-center gap-2 bg-white border border-blue-500 text-blue-500 hover:bg-blue-50 font-medium rounded-lg text-sm px-4 py-2 transition shadow-sm">
+                <svg class="w-6 h-6 text-blue-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 17h6m-3 3v-6M4.857 4h4.286c.473 0 .857.384.857.857v4.286a.857.857 0 0 1-.857.857H4.857A.857.857 0 0 1 4 9.143V4.857C4 4.384 4.384 4 4.857 4Zm10 0h4.286c.473 0 .857.384.857.857v4.286a.857.857 0 0 1-.857.857h-4.286A.857.857 0 0 1 14 9.143V4.857c0-.473.384-.857.857-.857Zm-10 10h4.286c.473 0 .857.384.857.857v4.286a.857.857 0 0 1-.857.857H4.857A.857.857 0 0 1 4 19.143v-4.286c0-.473.384-.857.857-.857Z"/>
+                </svg>
+                สร้าง QR โค้ดเช็คชื่อ
+            </a>
+            <a href="#" class="flex items-center gap-2 bg-white border border-blue-500 text-blue-500 hover:bg-blue-50 font-medium rounded-lg text-sm px-4 py-2 transition shadow-sm">
+                <svg class="w-6 h-6 text-blue-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linejoin="round" stroke-width="2" d="M4 4h6v6H4V4Zm10 10h6v6h-6v-6Zm0-10h6v6h-6V4Zm-4 10h.01v.01H10V14Zm0 4h.01v.01H10V18Zm-3 2h.01v.01H7V20Zm0-4h.01v.01H7V16Zm-3 2h.01v.01H4V18Zm0-4h.01v.01H4V14Z"/>
+                    <path stroke="currentColor" stroke-linejoin="round" stroke-width="2" d="M7 7h.01v.01H7V7Zm10 10h.01v.01H17V17Z"/>
+                </svg>
+                ดู QR โค้ดเช็คชื่อ
+            </a>
+        </div>
     </div>
 
     <div class="px-4 py-3 mb-4 bg-white rounded-lg shadow-md flex items-center justify-between">
@@ -71,7 +92,7 @@
                         <tr x-show="expanded" x-cloak x-transition class="bg-gray-50 border-t border-gray-100">
                             <td colspan="4" class="p-4">
                                 <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-                                    @foreach($session->checkPoints as $cp)
+                                    @forelse($session->checkPoints as $cp)
                                         @php
                                             $attendance = $enrollment->attendances->where('check_point_id', $cp->check_point_id)->first();
                                         @endphp
@@ -99,7 +120,11 @@
                                                 </button>
                                             @endif
                                         </div>
-                                    @endforeach
+                                    @empty
+                                        <div class="col-span-4 text-center text-gray-500">
+                                            ยังไม่มีจุดเช็คชื่อในรอบการอบรมนี้
+                                        </div>
+                                    @endforelse
                                 </div>
                             </td>
                         </tr>

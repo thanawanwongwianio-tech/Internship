@@ -10,7 +10,6 @@
 </div>
 
 <div class="p-4">
-    {{-- 🟡 แก้ไข Layout: แยกปุ่มย้อนกลับ กับ หัวข้อ ให้อยู่คนละบรรทัด --}}
     <div class="flex flex-col items-start gap-4 mb-4">
         <a href="{{ route('course-session.show', $courseSession->course_session_id) }}" 
            class="flex items-center gap-2 bg-white border border-red-500 text-red-500 hover:bg-red-50 font-medium rounded-lg text-sm px-4 py-2 transition shadow-sm">
@@ -51,10 +50,10 @@
             </form>
 
             {{-- ปุ่มเพิ่มผู้เข้าอบรม --}}
-            <a href="#" class="w-full md:w-auto text-white bg-blue-600 hover:bg-blue-700 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center justify-center gap-2 shadow-sm transition-colors">
+            <button type="button" data-modal-target="add-participant-modal" data-modal-toggle="add-participant-modal" class="w-full md:w-auto text-white bg-blue-600 hover:bg-blue-700 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center justify-center gap-2 shadow-sm transition-colors">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
                 เพิ่มผู้เข้าอบรม
-            </a>
+            </button>
         </div>
     </div>
 </div>
@@ -68,6 +67,7 @@
                     <th scope="col" class="px-6 py-3 font-bold">ชื่อ-นามสกุล</th>
                     <th scope="col" class="px-6 py-3 font-bold text-center">สถานะผู้เข้าร่วม</th>
                     <th scope="col" class="px-6 py-3 font-bold">คณะ/หน่วยงาน</th>
+                    <th scope="col" class="px-6 py-3 font-bold text-center">วันที่ลงทะเบียน</th>
                     <th scope="col" class="px-6 py-3 font-bold text-center">สถานะการลงทะเบียน</th>
                     <th scope="col" class="px-6 py-3 font-bold text-center">จัดการ</th>
                 </tr>
@@ -86,7 +86,6 @@
                         @endif
                     </td>
                     <td class="px-6 py-4 text-center">
-                        {{-- 🟢 แก้ไข: แสดงเป็นตัวหนังสือสีดำ ไม่มีพื้นหลัง --}}
                         @php
                             $userStatus = $enrollment->user->status ?? '-';
                             $statusLabel = '';
@@ -114,6 +113,15 @@
                             -
                         @endif
                     </td>
+                    
+                    <td class="px-6 py-4 text-center">
+                        @if($enrollment->registration_date)
+                            {{ \Carbon\Carbon::parse($enrollment->registration_date)->locale('th')->addYears(543)->translatedFormat('d F Y H:i') }}
+                        @else
+                            -
+                        @endif
+                    </td>
+
                     <td class="px-6 py-4 text-center">
                         @if ($enrollment->registration_status == 'สำเร็จ')
                             <span class="text-green-600 font-bold flex items-center justify-center gap-1">
@@ -134,14 +142,11 @@
                     <td class="px-6 py-4 text-center">
                         <div class="flex items-center justify-center gap-2">
                             
-                            {{-- 🟢 ปุ่มยืนยัน (Confirm) --}}
                             @if ($enrollment->registration_status == 'สำเร็จ')
-                                {{-- ถ้าสำเร็จแล้ว ให้เป็นปุ่มสีเทา (Disabled) --}}
                                 <button type="button" class="text-white bg-gray-400 cursor-not-allowed font-medium rounded-lg text-xs px-3 py-1.5 text-center" disabled>
                                     ยืนยัน
                                 </button>
                             @else
-                                {{-- ถ้ายังไม่สำเร็จ ให้เป็นปุ่มสีเขียว กดได้ --}}
                                 <form action="{{ route('enrollment.update-status', $enrollment->enrollment_id) }}" method="POST">
                                     @csrf
                                     <input type="hidden" name="status" value="สำเร็จ">
@@ -151,14 +156,11 @@
                                 </form>
                             @endif
 
-                            {{-- 🔴 ปุ่มยกเลิก (Cancel) --}}
                             @if ($enrollment->registration_status == 'ยกเลิก')
-                                {{-- ถ้ายกเลิกแล้ว ให้เป็นปุ่มสีเทา (Disabled) --}}
                                 <button type="button" class="text-white bg-gray-400 cursor-not-allowed font-medium rounded-lg text-xs px-3 py-1.5 text-center" disabled>
                                     ยกเลิก
                                 </button>
                             @else
-                                {{-- ถ้ายังไม่ยกเลิก ให้เป็นปุ่มสีแดง กดได้ --}}
                                 <form action="{{ route('enrollment.update-status', $enrollment->enrollment_id) }}" method="POST" onsubmit="return confirm('ต้องการยกเลิกการลงทะเบียนใช่หรือไม่?');">
                                     @csrf
                                     <input type="hidden" name="status" value="ยกเลิก">
@@ -173,7 +175,7 @@
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="6" class="px-6 py-8 text-center text-gray-500">
+                    <td colspan="7" class="px-6 py-8 text-center text-gray-500">
                         ไม่พบข้อมูลผู้เข้าอบรม
                     </td>
                 </tr>
@@ -182,9 +184,11 @@
         </table>
     </div>
 
-    {{-- Pagination --}}
     <div class="mt-4">
         {{ $enrollments->links('pagination::tailwind') }}
     </div>
 </div>
+
+@include('components.CourseSession.add_participants_modal')
+
 @endsection

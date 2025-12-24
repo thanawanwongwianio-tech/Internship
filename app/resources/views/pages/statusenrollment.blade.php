@@ -154,6 +154,7 @@ $seatsDisplay = $seatsTotal . '/' . $seatsLeft;
                             </td>
                             <td class="px-6 py-4">
                                 <div class="flex items-center justify-end gap-4">
+                                    @if($enrollment->registration_status !== 'ยกเลิก')
                                     <button data-modal-target="cancelcourse-dg" data-modal-toggle="cancelcourse-dg"
                                         class="flex items-center text-red-500 hover:text-red-700 font-medium text-xs">
                                         <svg class="w-4 h-4 mr-1 border border-red-500 rounded-sm p-[1px]" fill="none"
@@ -163,6 +164,7 @@ $seatsDisplay = $seatsTotal . '/' . $seatsLeft;
                                         </svg>
                                         ยกเลิก
                                     </button>
+                                    @endif
                                 </div>
                             </td>
                         </tr>

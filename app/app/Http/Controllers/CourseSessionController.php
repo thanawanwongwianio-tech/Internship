@@ -7,6 +7,7 @@ use App\Models\CourseSession;
 use App\Models\Course;
 use App\Models\Location;
 use App\Models\Enrollment;
+use App\Models\User;
 
 class CourseSessionController extends Controller
 {
@@ -130,7 +131,7 @@ class CourseSessionController extends Controller
             'created_at' => now(),
         ];
 
-        echo '<script>console.log("Validated Data: ", ' . json_encode($validated) . ');</script>';
+        // echo '<script>console.log("Validated Data: ", ' . json_encode($validated) . ');</script>';
 
         $courseSession = CourseSession::create($sessionData);
 
@@ -299,14 +300,11 @@ class CourseSessionController extends Controller
     {
         $search = $request->get('search');
 
-        // 1. ดึงข้อมูล Session
         $courseSession = CourseSession::with('course')->findOrFail($id);
-
-        // 2. ดึงข้อมูล Enrollment + UserInformation + Faculty
+        
         $query = Enrollment::with(['user.information.faculty', 'user.information.department'])
             ->where('course_session_id', $id);
 
-        // 3. ระบบค้นหา (ชื่อ, นามสกุล, หรือ Username)
         if ($search) {
             $query->whereHas('user.information', function($q) use ($search) {
                 $q->where('firstname', 'LIKE', "%{$search}%")
@@ -315,15 +313,29 @@ class CourseSessionController extends Controller
             });
         }
         
-        // เรียงลำดับ (ล่าสุดขึ้นก่อน หรือตามต้องการ)
-        $enrollments = $query->orderBy('registration_date', 'asc')->paginate(10);
+        $enrollments = $query
+            ->orderBy('registration_date', 'asc')
+            ->paginate(10)
+            ->withQueryString();
 
-        return view('pages.CourseSession.participants', compact('courseSession', 'enrollments', 'search'));
+        // 1.1 ดึง username ของ "ทุกคน" ที่เคยลงทะเบียนในรอบนี้แล้ว (ไม่ว่าจะสถานะอะไรก็ตาม)
+        // เพื่อเอาไปตัดออกจากรายชื่อที่จะให้เลือกเพิ่ม
+        $enrolledUsernames = Enrollment::where('course_session_id', $id)
+            ->pluck('username'); // ได้ array ของ username ที่มีอยู่ในคอร์สนี้แล้ว
+
+        // 1.2 ดึง User ที่เหลือทั้งหมด (ที่ยังไม่มีชื่อในคอร์สนี้)
+        // - ไม่จำกัด role_id (แสดงทุก Role)
+        // - ตัดคนที่มีชื่อใน $enrolledUsernames ออก
+        $candidates = User::whereNotIn('username', $enrolledUsernames)
+            ->with(['information.faculty']) // ดึงข้อมูลคณะมาด้วยเพื่อแสดงใน Modal
+            ->get();
+
+        return view('pages.CourseSession.participants', compact('courseSession', 'enrollments', 'search', 'candidates'));
     }
 
-    /**
-     * อัปเดตสถานะรายบุคคล (ยืนยัน / ยกเลิก)
-     */
+    
+    //อัปเดตสถานะรายบุคคล (ยืนยัน / ยกเลิก)
+
     public function updateEnrollmentStatus(Request $request, $enrollment_id)
     {
         $enrollment = Enrollment::findOrFail($enrollment_id);
@@ -340,16 +352,47 @@ class CourseSessionController extends Controller
         return redirect()->back()->with('error', 'สถานะไม่ถูกต้อง');
     }
 
-    /**
-     * ยืนยันผู้สมัครทั้งหมด (ที่สถานะเป็น 'รอยืนยัน')
-     */
+
+     //ยืนยันผู้สมัครทั้งหมด (ที่สถานะเป็น 'รอยืนยัน')
+
     public function confirmAllParticipants($id)
     {
         Enrollment::where('course_session_id', $id)
-            ->where('registration_status', 'รอยืนยัน')
+            ->whereNotIn('registration_status', ['สำเร็จ']) // ยกเว้นคนที่สถานะเป็น'สำเร็จ' อยู่แล้ว
             ->update(['registration_status' => 'สำเร็จ']);
 
         return redirect()->back()->with('success', 'ยืนยันผู้เข้าร่วมทั้งหมดเรียบร้อยแล้ว');
+    }
+
+    // เพิ่มผู้เข้าอบรมคนใหม่
+    public function storeParticipant(Request $request, $id)
+    {
+        $request->validate([
+            'username' => 'required|exists:User,username',
+            'registration_status' => 'required|in:สำเร็จ,รอยืนยัน',
+        ]);
+
+        // ตรวจสอบซ้ำกันเหนียว
+        $exists = Enrollment::where('course_session_id', $id)
+            ->where('username', $request->username)
+            ->exists();
+
+        if($exists) {
+            return redirect()->back()->with('error', 'ผู้ใช้นี้มีรายชื่อในการลงทะเบียนแล้ว');
+        }
+
+        // 🟢 แก้ไขข้อ 4: กำหนดค่าสถานะต่างๆ เป็น NULL
+        Enrollment::create([
+            'course_session_id' => $id,
+            'username' => $request->username,
+            'registration_status' => $request->registration_status,
+            'registration_date' => now(), 
+            'completion_status' => null,  // แก้เป็น NULL
+            'evaluation_status' => null,  // แก้เป็น NULL
+            'final_score' => null         // แก้เป็น NULL
+        ]);
+
+        return redirect()->back()->with('success', 'เพิ่มผู้เข้าอบรมเรียบร้อยแล้ว');
     }
 }
 

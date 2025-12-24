@@ -16,11 +16,18 @@ class AttendanceController extends Controller
      */
     public function showAttendanceSheet($courseSessionId)
     {
-        // 1. ดึงข้อมูลรอบการอบรมพร้อมกับ enrollments และ check points
-        $session = CourseSession::with(['enrollments.user', 'checkPoints'])
-                    ->findOrFail($courseSessionId);
+        // 1. ดึงข้อมูลรอบการอบรมพร้อมกรอง enrollments เฉพาะที่มีสถานะสำเร็จ หรือ approved
+        $session = CourseSession::with([
+            'enrollments' => function($query) {
+                $query->whereIn('registration_status', ['สำเร็จ', 'approved'])
+                    ->with(['user.information', 'attendances']); // ดึงข้อมูลชื่อและประวัติเช็คชื่อมาพร้อมกัน
+            },
+            'checkPoints' => function($query) {
+                $query->orderBy('sequence_number', 'asc'); // เรียงลำดับครั้งที่เช็คชื่อ
+            }
+        ])->findOrFail($courseSessionId);
 
-        // 2. ดึงข้อมูล check points ของรอบการอบรมนี้
+        // 2. ดึงข้อมูล check points (สามารถเรียกผ่าน $session->checkPoints ได้เลยใน view)
         $checkPoints = $session->checkPoints;
 
         // 3. ส่งข้อมูลไปยัง view
