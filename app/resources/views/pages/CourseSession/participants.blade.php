@@ -40,8 +40,8 @@
         </div>
 
         <div class="flex flex-col md:flex-row gap-2 w-full md:w-auto justify-end">
-            {{-- ปุ่มยืนยันทั้งหมด --}}
-            <form action="{{ route('course-session.participants.confirm-all', $courseSession->course_session_id) }}" method="POST" onsubmit="return confirm('ยืนยันผู้เข้าร่วมที่รอการตรวจสอบทั้งหมดหรือไม่?');">
+            {{-- ปุ่มยืนยันทั้งหมด (แก้ onsubmit message ให้สอดคล้องกับ Logic ใหม่) --}}
+            <form action="{{ route('course-session.participants.confirm-all', $courseSession->course_session_id) }}" method="POST" onsubmit="return confirm('ยืนยันผู้เข้าร่วมที่มีสถานะ \'รอยืนยัน\' ทั้งหมดหรือไม่?');">
                 @csrf
                 <button type="submit" class="text-green-600 bg-white border border-green-600 hover:bg-green-400 hover:text-white font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center transition-colors">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
@@ -80,7 +80,8 @@
                     </td>
                     <td class="px-6 py-4 font-medium text-gray-900">
                         @if($enrollment->user && $enrollment->user->information)
-                            {{ $enrollment->user->information->title }} {{ $enrollment->user->information->firstname }} {{ $enrollment->user->information->lastname }}
+                            {{-- 🟢 แก้ไขตรงนี้ --}}
+                            {{ $enrollment->user->information->title->title_name ?? '' }} {{ $enrollment->user->information->firstname }} {{ $enrollment->user->information->lastname }}
                         @else
                             {{ $enrollment->username }}
                         @endif
@@ -142,29 +143,47 @@
                     <td class="px-6 py-4 text-center">
                         <div class="flex items-center justify-center gap-2">
                             
-                            @if ($enrollment->registration_status == 'สำเร็จ')
-                                <button type="button" class="text-white bg-gray-400 cursor-not-allowed font-medium rounded-lg text-xs px-3 py-1.5 text-center" disabled>
-                                    ยืนยัน
-                                </button>
-                            @else
-                                <form action="{{ route('enrollment.update-status', $enrollment->enrollment_id) }}" method="POST">
-                                    @csrf
-                                    <input type="hidden" name="status" value="สำเร็จ">
-                                    <button type="submit" class="text-white bg-green-500 hover:bg-green-600 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-xs px-3 py-1.5 text-center transition-colors">
+                            @if ($enrollment->registration_status != 'ยกเลิก')
+                                {{-- ถ้าสถานะไม่ใช่ 'ยกเลิก' ถึงจะแสดงปุ่มนี้ --}}
+                                
+                                @if ($enrollment->registration_status == 'สำเร็จ')
+                                    {{-- ถ้าสำเร็จแล้ว ให้เป็นปุ่มสีเทา (Disabled) --}}
+                                    <button type="button" class="text-white bg-gray-400 cursor-not-allowed font-medium rounded-lg text-xs px-3 py-1.5 text-center" disabled>
                                         ยืนยัน
                                     </button>
-                                </form>
+                                @else
+                                    {{-- ถ้ายังไม่สำเร็จ (เช่น รอยืนยัน) ให้เป็นปุ่มสีเขียว กดได้ --}}
+                                    <form action="{{ route('enrollment.update-status', $enrollment->enrollment_id) }}" method="POST">
+                                        @csrf
+                                        <input type="hidden" name="status" value="สำเร็จ">
+                                        <button type="submit" class="text-white bg-green-500 hover:bg-green-600 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-xs px-3 py-1.5 text-center transition-colors">
+                                            ยืนยัน
+                                        </button>
+                                    </form>
+                                @endif
+
+                            @else
+                                {{-- ถ้าสถานะเป็น 'ยกเลิก' ปุ่มยืนยันจะหายไปเลย (ว่างเปล่า) ตามที่คุณต้องการ --}}
                             @endif
 
+
                             @if ($enrollment->registration_status == 'ยกเลิก')
+                                {{-- ถ้ายกเลิกแล้ว ให้เป็นปุ่มสีเทา (Disabled) --}}
                                 <button type="button" class="text-white bg-gray-400 cursor-not-allowed font-medium rounded-lg text-xs px-3 py-1.5 text-center" disabled>
                                     ยกเลิก
                                 </button>
                             @else
-                                <form action="{{ route('enrollment.update-status', $enrollment->enrollment_id) }}" method="POST" onsubmit="return confirm('ต้องการยกเลิกการลงทะเบียนใช่หรือไม่?');">
+                                {{-- ถ้ายังไม่ยกเลิก ให้เป็นปุ่มสีแดง กดแล้ว Pop-up Modal --}}
+                                <form id="cancel-form-{{ $enrollment->enrollment_id }}" 
+                                      action="{{ route('enrollment.update-status', $enrollment->enrollment_id) }}" 
+                                      method="POST">
                                     @csrf
                                     <input type="hidden" name="status" value="ยกเลิก">
-                                    <button type="submit" class="text-white bg-red-500 hover:bg-red-600 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-xs px-3 py-1.5 text-center transition-colors">
+                                    <button type="button" 
+                                            onclick="setCancelId({{ $enrollment->enrollment_id }})"
+                                            data-modal-target="confirm-delete-modal" 
+                                            data-modal-toggle="confirm-delete-modal"
+                                            class="text-white bg-red-500 hover:bg-red-600 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-xs px-3 py-1.5 text-center transition-colors">
                                         ยกเลิก
                                     </button>
                                 </form>
@@ -190,5 +209,25 @@
 </div>
 
 @include('components.CourseSession.add_participants_modal')
+
+@include('components.CourseSession.confirm_delete_modal')
+
+<script>
+    // ตัวแปรเก็บ ID ของคนที่เรากำลังจะกดยกเลิก
+    let enrollmentIdToCancel = null;
+
+    // ฟังก์ชันนี้จะทำงานเมื่อกดปุ่ม "ยกเลิก" สีแดงในตาราง
+    function setCancelId(id) {
+        enrollmentIdToCancel = id; // จำ ID ไว้
+    }
+
+    // ดักจับเหตุการณ์เมื่อกดปุ่ม "ใช่" (สีฟ้า) ใน Modal
+    document.getElementById('confirm-cancel-btn').addEventListener('click', function() {
+        if (enrollmentIdToCancel) {
+            // สั่ง Submit Form ของคนที่มี ID นั้นๆ
+            document.getElementById('cancel-form-' + enrollmentIdToCancel).submit();
+        }
+    });
+</script>
 
 @endsection

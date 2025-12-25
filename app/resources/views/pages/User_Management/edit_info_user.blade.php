@@ -60,12 +60,15 @@
                                         <label for="title" class="font-bold text-gray-600 text-sm pl-2">คำนำหน้า :</label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center justify-start flex-1">
-                                        <select id="title" name="title" class="editable-input bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg w-full p-2 cursor-not-allowed" required disabled>
+                                        <select id="title_id" name="title_id" class="editable-input bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg w-full p-2 cursor-not-allowed" required disabled>
                                             <option selected disabled>เลือกคำนำหน้า</option>
-                                            @php $currentTitle = old('title', $user->information->title ?? ''); @endphp
-                                            <option value="นาย" {{ $currentTitle == 'นาย' ? 'selected' : '' }}>นาย</option>
-                                            <option value="นางสาว" {{ $currentTitle == 'นางสาว' ? 'selected' : '' }}>นางสาว</option>
-                                            <option value="นาง" {{ $currentTitle == 'นาง' ? 'selected' : '' }}>นาง</option>
+                                            {{-- 🟢 วนลูปและเช็คค่าเดิม (Selected) --}}
+                                            @foreach($titles as $title)
+                                                <option value="{{ $title->title_id }}" 
+                                                    {{ (old('title_id', $user->information->title_id ?? '') == $title->title_id) ? 'selected' : '' }}>
+                                                    {{ $title->title_name }}
+                                                </option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </div>

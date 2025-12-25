@@ -97,7 +97,7 @@ class EnrollmentController extends Controller
         }
 
         // 1. เริ่ม Query
-        $query = Enrollment::with(['courseSession.course']);
+        $query = Enrollment::with(['courseSession.course','courseSession.locations']);
 
         // 2. จำกัดการเห็นข้อมูลตาม role
         // role_id = 3 คือ user → เห็นเฉพาะของตัวเอง
@@ -107,13 +107,16 @@ class EnrollmentController extends Controller
         // admin / superadmin ไม่ต้อง where เพิ่ม
 
         // 3. Search
-        if ($search) {
-            $query->where(function ($q) use ($search) {
-                $searchTerm = '%' . $search . '%';
-                $q->where('registration_status', 'LIKE', $searchTerm)
-                  ->orWhere('completion_status', 'LIKE', $searchTerm);
-            });
-        }
+    if ($search) {
+        $query->where(function ($q) use ($search) {
+            $searchTerm = '%' . $search . '%';
+            $q->where('registration_status', 'LIKE', $searchTerm)
+              ->orWhereHas('courseSession.course', function ($q2) use ($searchTerm) {
+                  $q2->where('course_name_th', 'LIKE', $searchTerm)
+                     ->orWhere('course_name_en', 'LIKE', $searchTerm);
+              });
+        });
+    }
 
         // 4. Filter
         if ($filter === 'completed') {
@@ -133,6 +136,15 @@ class EnrollmentController extends Controller
             ->orderBy($sortColumn, $sortDirection)
             ->paginate(10)
             ->withQueryString();
+        // $enrollments = $query->paginate(10)->appends($request->all());
+
+            // ✅ ถ้าเป็น AJAX → ส่งเฉพาะ table
+    if ($request->ajax()) {
+    return view('pages.statusenrollment', [
+        'enrollments' => $enrollments
+    ])->render();
+}
+
 
         return view(
             'pages.statusenrollment',

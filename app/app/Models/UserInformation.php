@@ -15,7 +15,7 @@ class UserInformation extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'title',
+        'title_id', 
         'firstname',
         'lastname',
         'phone_number',
@@ -45,5 +45,10 @@ class UserInformation extends Model
     public function department()
     {
         return $this->belongsTo(Department::class, 'department_id', 'department_id');
+    }
+    
+    public function title()
+    {
+        return $this->belongsTo(Title::class, 'title_id', 'title_id');
     }
 }

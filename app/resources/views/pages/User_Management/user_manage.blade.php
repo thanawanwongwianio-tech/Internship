@@ -184,7 +184,7 @@
                         {{ $users->firstItem() + $index }}
                     </td>
                     <td class="px-4 py-4 font-medium text-gray-900">
-                        {{ $user->information ? $user->information->title . ' ' . $user->information->firstname . ' ' . $user->information->lastname : '-' }}
+                        {{ $user->information ? ($user->information->title->title_name ?? '') . ' ' . $user->information->firstname . ' ' . $user->information->lastname : '-' }}
                     </td>
                     <td class="px-4 py-4 text-gray-600">{{ $user->email }}</td>
                     <td class="px-4 py-4 text-center">

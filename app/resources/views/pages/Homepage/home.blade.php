@@ -178,24 +178,12 @@
         @endforelse
 
     </div>
+    <div id="pagination" class="mt-8 flex justify-center">
+    {{ $sessions->links('pagination::tailwind') }}
+</div>
+<br>
+
   
-    <!-- <script>
-document.getElementById('search').addEventListener('keyup', function () {
-    let search = this.value;
-
-    fetch(`/?search=${encodeURIComponent(search)}`, {
-        headers: { 'X-Requested-With': 'XMLHttpRequest' }
-    })
-    .then(res => res.text())
-    .then(html => {
-        const parser = new DOMParser();
-        const doc = parser.parseFromString(html, 'text/html');
-
-        document.getElementById('session-list').innerHTML =
-            doc.getElementById('session-list').innerHTML;
-    });
-});
-</script> -->
 <script>
 const searchInput = document.getElementById('search');
 const startInput  = document.getElementById('date_start');
@@ -217,11 +205,16 @@ function fetchSessions() {
     })
     .then(res => res.text())
     .then(html => {
-        const parser = new DOMParser();
-        const doc = parser.parseFromString(html, 'text/html');
-        document.getElementById('session-list').innerHTML =
-            doc.getElementById('session-list').innerHTML;
-    });
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(html, 'text/html');
+
+    document.getElementById('session-list').innerHTML =
+        doc.getElementById('session-list').innerHTML;
+
+    document.getElementById('pagination').innerHTML =
+        doc.getElementById('pagination').innerHTML;
+});
+
 }
 
 searchInput.addEventListener('keyup', fetchSessions);
@@ -229,24 +222,4 @@ startInput.addEventListener('change', fetchSessions);
 endInput.addEventListener('change', fetchSessions);
 </script>
 
-
-    {{-- ส่วนของ next page --}}
-    <div>
-        <div class="flex justify-center items-center mt-6 mb-8 gap-3 text-lg font-medium">
-
-            <a href="#" class="text-yellow-500 hover:text-yellow-600 transition-colors">
-                &lt;&lt;
-            </a>
-
-            <div class="flex gap-2">
-                <span class="text-gray-900">หน้า</span>
-                <span class="text-yellow-500">1</span>
-            </div>
-
-            <a href="#" class="text-yellow-500 hover:text-yellow-600 transition-colors">
-                &gt;&gt;
-            </a>
-
-        </div>
-    </div>
 @endsection

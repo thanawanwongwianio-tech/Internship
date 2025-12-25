@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Models\UserInformation;
 use App\Models\Faculty;
 use App\Models\Department;
+use App\Models\Title;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
@@ -20,7 +21,7 @@ class UserController extends Controller
         $rawDirection = $request->get('direction', 'desc');
         $sortDirection = strtolower($rawDirection) === 'asc' ? 'asc' : 'desc';
 
-        $query = User::with('information');
+        $query = User::with('information.title');
 
         if ($request->filled('search')) {
             $search = $request->search;
@@ -92,8 +93,9 @@ class UserController extends Controller
         $user = User::findOrFail($username);
         $faculties = Faculty::all(); 
         $departments = Department::all();
+        $titles = Title::all();
 
-        return view('pages.User_Management.add_info_user', compact('user', 'faculties', 'departments'));
+        return view('pages.User_Management.add_info_user', compact('user', 'faculties', 'departments', 'titles'));
     }
 
     public function storeInfo(Request $request, $username)
@@ -101,7 +103,7 @@ class UserController extends Controller
         $user = User::findOrFail($username);
 
         $request->validate([
-            'title' => 'required',    
+            'title_id' => 'required',    
             'firstname' => 'required',  
             'lastname' => 'required',   
             'status' => 'required',      
@@ -117,7 +119,7 @@ class UserController extends Controller
 
             UserInformation::create([
                 'username' => $user->username,      // FK User
-                'title' => $request->title,        
+                'title_id' => $request->title_id,        
                 'firstname' => $request->firstname,
                 'lastname' => $request->lastname,   
                 'phone_number' => $request->phone,
@@ -219,11 +221,12 @@ class UserController extends Controller
 
     public function editInfo($username)
     {
-        $user = User::with('information')->findOrFail($username);
+        $user = User::with('information.title')->findOrFail($username);
         $faculties = Faculty::all();
         $departments = Department::all();
+        $titles = Title::all();
 
-        return view('pages.User_Management.edit_info_user', compact('user', 'faculties', 'departments'));
+        return view('pages.User_Management.edit_info_user', compact('user', 'faculties', 'departments', 'titles'));
     }
 
     // update ข้อมูลผูส่วนตัว
@@ -232,7 +235,7 @@ class UserController extends Controller
         $user = User::findOrFail($username);
 
         $request->validate([
-            'title' => 'required',
+            'title_id' => 'required',
             'firstname' => 'required',
             'lastname' => 'required',
             'status' => 'required',
@@ -248,7 +251,7 @@ class UserController extends Controller
             UserInformation::updateOrCreate(
                 ['username' => $user->username], 
                 [
-                    'title' => $request->title,
+                    'title_id' => $request->title_id,
                     'firstname' => $request->firstname,
                     'lastname' => $request->lastname,
                     'phone_number' => $request->phone,

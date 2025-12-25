@@ -302,8 +302,8 @@ class CourseSessionController extends Controller
 
         $courseSession = CourseSession::with('course')->findOrFail($id);
         
-        $query = Enrollment::with(['user.information.faculty', 'user.information.department'])
-            ->where('course_session_id', $id);
+        $query = Enrollment::with(['user.information.faculty', 'user.information.department', 'user.information.title']) 
+            ->where('course_session_id', $id); 
 
         if ($search) {
             $query->whereHas('user.information', function($q) use ($search) {
@@ -314,6 +314,7 @@ class CourseSessionController extends Controller
         }
         
         $enrollments = $query
+            ->orderByRaw("CASE WHEN registration_status = 'ยกเลิก' THEN 1 ELSE 0 END ASC")
             ->orderBy('registration_date', 'asc')
             ->paginate(10)
             ->withQueryString();
@@ -327,9 +328,9 @@ class CourseSessionController extends Controller
         // - ไม่จำกัด role_id (แสดงทุก Role)
         // - ตัดคนที่มีชื่อใน $enrolledUsernames ออก
         $candidates = User::whereNotIn('username', $enrolledUsernames)
-            ->with(['information.faculty']) // ดึงข้อมูลคณะมาด้วยเพื่อแสดงใน Modal
+            ->with(['information.faculty', 'information.title']) // 🟢 เพิ่ม information.title
             ->get();
-
+            
         return view('pages.CourseSession.participants', compact('courseSession', 'enrollments', 'search', 'candidates'));
     }
 
@@ -358,7 +359,7 @@ class CourseSessionController extends Controller
     public function confirmAllParticipants($id)
     {
         Enrollment::where('course_session_id', $id)
-            ->whereNotIn('registration_status', ['สำเร็จ']) // ยกเว้นคนที่สถานะเป็น'สำเร็จ' อยู่แล้ว
+            ->where('registration_status', 'รอยืนยัน') 
             ->update(['registration_status' => 'สำเร็จ']);
 
         return redirect()->back()->with('success', 'ยืนยันผู้เข้าร่วมทั้งหมดเรียบร้อยแล้ว');

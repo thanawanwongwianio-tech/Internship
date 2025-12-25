@@ -58,7 +58,7 @@
                 </thead>
 
                 @forelse($session->enrollments as $enrollment)
-                    <tbody x-data="{ expanded: false }" class="border-b border-gray-200">
+                    <tbody x-data="{ expanded: false, checkedCount: {{ $enrollment->attendances->count() }} }" class="border-b border-gray-200">
                         {{-- 1. แถวข้อมูลหลัก --}}
                         <tr class="hover:bg-gray-50 transition-colors bg-white">
                             <td class="p-4 text-center">
@@ -72,13 +72,13 @@
                             </td>
                             <td class="px-6 py-4 font-medium text-gray-900">
                                 <div class="flex flex-col">
-                                    <span class="text-sm">{{ $enrollment->user->information->firstname }} {{ $enrollment->user->information->lastname }}</span>
+                                    <span class="text-sm">{{ $enrollment->user->information->title->title_name ?? '' }} {{ $enrollment->user->information->firstname }} {{ $enrollment->user->information->lastname }}</span>
                                     <span class="text-[10px] text-gray-500">{{ $enrollment->username }}</span>
                                 </div>
                             </td>
                             <td class="px-6 py-4 text-center">
                                 <span class="bg-blue-100 text-blue-800 text-[14px] font-semibold px-2 py-0.5 rounded-full">
-                                    เช็คแล้ว {{ $enrollment->attendances->count() }} / {{ $session->checkPoints->count() }} ครั้ง
+                                    เช็คแล้ว <span x-text="checkedCount"></span> / {{ $session->checkPoints->count() }} ครั้ง
                                 </span>
                             </td>
                             <td class="px-6 py-4 text-right">
@@ -144,12 +144,10 @@
 </div>
 <script>
 function submitAttendance(button, enrollmentId, checkPointId) {
-    // 1. แสดงสถานะว่ากำลังบันทึก
     const originalContent = button.innerHTML;
     button.disabled = true;
     button.innerHTML = '<span class="animate-pulse">กำลังบันทึก...</span>';
 
-    // 2. ส่งข้อมูลไปที่ Server
     fetch("{{ route('attendance.mark') }}", {
         method: "POST",
         headers: {
@@ -164,7 +162,7 @@ function submitAttendance(button, enrollmentId, checkPointId) {
     .then(response => response.json())
     .then(data => {
         if (data.success) {
-            // 3. เมื่อสำเร็จ: เปลี่ยนปุ่มเป็นเครื่องหมายถูก หรือแสดงเวลา
+            // 1. เปลี่ยนปุ่มเป็นสถานะเช็คแล้ว
             const container = button.parentElement;
             container.innerHTML = `
                 <div class="flex flex-col items-center text-green-600 animate-bounce">
@@ -172,6 +170,16 @@ function submitAttendance(button, enrollmentId, checkPointId) {
                     <span class="text-[10px] font-bold">${data.attendance.timestamp}</span>
                 </div>
             `;
+
+            // 2. อัปเดต Progress ใน Alpine.js ทันที
+            // หา element ที่มี x-data (คือ tbody) แล้วเข้าถึงตัวแปร checkedCount
+            const alpineRoot = container.closest('[x-data]');
+            if (alpineRoot && alpineRoot.__x) {
+                alpineRoot.__x.$data.checkedCount = data.current_count;
+            } else if (window.Alpine) {
+                // สำหรับ Alpine v3
+                Alpine.$data(alpineRoot).checkedCount = data.current_count;
+            }
         } else {
             alert(data.message);
             button.disabled = false;

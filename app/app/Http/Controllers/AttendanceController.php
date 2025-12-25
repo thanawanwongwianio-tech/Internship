@@ -36,22 +36,32 @@ class AttendanceController extends Controller
 
     public function markAttendance(Request $request)
     {
-        DB::table('CourseAttendance')->updateOrInsert(
-            [
-                'enrollment_id' => $request->enrollment_id,
-                'check_point_id' => $request->check_point_id,
-            ],
-            [
-                'timestamp' => now(),
-                'check_status' => 'present',
-            ]
-        );
+        try {
+            $now = now(); // เก็บเวลาไว้ใช้ทั้งตอนบันทึกและตอนตอบกลับ
+            DB::table('CourseAttendance')->updateOrInsert(
+                [
+                    'enrollment_id' => $request->enrollment_id,
+                    'check_point_id' => $request->check_point_id,
+                ],
+                [
+                    'timestamp' => $now,
+                    'check_status' => 'present',
+                ]
+            );
 
-        return response()->json([
-            'success' => true,
-            'attendance' => [
-                'timestamp' => now()->format('H:i')
-            ]
-        ]);
+            // นับจำนวนครั้งที่เช็คชื่อล่าสุดของคนนี้
+            $currentCount = CourseAttendance::where('enrollment_id', $request->enrollment_id)->count();
+
+            return response()->json([
+                'success' => true,
+                'attendance' => [
+                    'timestamp' => $now->format('H:i:s'),
+                    'check_status' => 'present'
+                ],
+                'current_count' => $currentCount // ส่งจำนวนครั้งที่เช็คแล้วกลับไป
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => 'เกิดข้อผิดพลาดในการบันทึกข้อมูล'], 500);
+        }
     }
 }

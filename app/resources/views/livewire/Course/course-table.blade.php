@@ -1,0 +1,145 @@
+<div>
+    <div class="px-4 mb-6 bg-gray-100 rounded-lg">
+        <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
+            <div class="flex flex-col w-full gap-4 md:flex-row md:w-auto">
+                <div class="relative w-full md:w-64">
+                    <input type="text" wire:model.live.debounce.300ms="search" name="search"
+                            class="bg-white border border-gray-400 text-sm rounded-lg block w-full pl-4 p-2.5"
+                            placeholder="ค้นหาหลักสูตรอบรม">
+                    <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                        <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col w-full gap-4 md:flex-row md:w-auto flex-1">
+                {{-- *** Dropdown Filter สำหรับสถานะ *** --}}
+                <div class="flex flex-col w-full md:w-48">
+                        <select 
+                            name="filter" 
+                            wire:model.live="filter"
+                            class="bg-white border border-gray-400 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 shadow-sm"
+                        >
+                            <option value="all">
+                                แสดงทั้งหมด
+                            </option>
+                            <option value="open">
+                                เปิดใช้งาน
+                            </option>
+                            <option value="close">
+                                ปิดใช้งาน
+                            </option>
+                        </select>
+                </div>  
+            </div>
+            <div class="flex items-center justify-end gap-2">
+                <a href="{{ route('course.create') }}"
+                    class="text-blue-600 bg-white border border-blue-600 hover:bg-blue-400 hover:text-white font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center transition-colors">
+                    <svg class="w-6 h-6 text-blue-600" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7 7V5" />
+                    </svg>
+                    เพิ่มหลักสูตรอบรม
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="px-4 mb-6">
+        <div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
+            <table class="w-full text-sm text-left rtl:text-right text-body">
+                <thead class="text-sm text-body bg-yellow-300 border-b border-default-medium">
+                    <tr>
+                        <th scope="col" class="px-6 py-3 font-medium text-heading">
+                            <div class="flex items-center cursor-pointer" wire:click="sortBy('course_id')">
+                                ลำดับ @if($sortColumn == 'course_id') {{ $sortDirection == 'asc' ? '↑' : '↓' }} @endif
+                        </th>
+                            </div>
+                        </th>
+                        <th scope="col" class="px-6 py-3 font-medium text-heading">
+                            <div class="flex items-center cursor-pointer" wire:click="sortBy('course_name_th')">
+                                ชื่อหลักสูตร (ภาษาไทย) @if($sortColumn == 'course_name_th') {{ $sortDirection == 'asc' ? '↑' : '↓' }} @endif
+                            </div>
+                        </th>
+                        <th scope="col" class="px-6 py-3 font-medium text-heading">
+                            <div class="flex items-center cursor-pointer" wire:click="sortBy('course_name_en')">
+                                ชื่อหลักสูตร (ภาษาอังกฤษ) @if($sortColumn == 'course_name_en') {{ $sortDirection == 'asc' ? '↑' : '↓' }} @endif
+                            </div>
+                        </th>
+                        <th scope="col" class="px-6 py-3 font-medium text-heading">
+                            สถานะ
+                        </th>
+                        <th scope="col" class="px-6 py-4 text-center w-[200px]">
+                            จัดการ
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($courses as $course)
+                    <tr class="bg-neutral-primary-soft border-b border-default hover:bg-gray-50">
+                        <th scope="row" class="px-6 py-4 font-medium text-heading whitespace-nowrap">
+                            {{ $courses->firstItem() + $loop->index }}
+                        </th>
+                        <td class="px-6 py-4">
+                            {{ $course->course_name_th }}
+                        </td>
+                        <td class="px-6 py-4">
+                            {{ $course->course_name_en }}
+                        </td>
+                        <td class="px-6 py-4">
+                            @if ($course->status == 1)
+                            <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-1.5 rounded-full">เปิดใช้งาน</span>
+                            @else
+                            <span class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-1.5 rounded-full">ปิดใช้งาน</span>
+                            @endif
+                        </td>
+                        <td class="px-6 text-center">
+                            <div class="flex items-right gap-4">
+                                <a href="{{ route('course.edit', $course->course_id) }}" type="button"
+                                    class="text-blue-600 hover:underline flex items-center gap-1">
+                                    <svg class="w-6 h-6 text-blue-600" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m14.304 4.844 2.852 2.852M7 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4.5m2.409-9.91a2.017 2.017 0 0 1 0 2.853l-6.844 6.844L8 14l.713-3.565 6.844-6.844a2.015 2.015 0 0 1 2.852 0Z" />
+                                    </svg>
+                                    แก้ไข
+                                </a>
+                                <span class="text-gray-300">|</span>
+                                <button 
+                                    data-modal-target="popup-modal" 
+                                    data-modal-toggle="popup-modal" 
+                                    type="button"
+                                    data-course-id="{{ $course->course_id }}" 
+                                    class="delete-btn text-red-600 hover:underline flex items-center gap-1">
+                                    <svg class="w-6 h-6 text-red-600" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z" />
+                                    </svg>
+                                    ลบ
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    @empty
+                            <tr class="bg-white">
+                                <td class="px-6 py-4 text-center" colspan="6">ไม่มีข้อมูลหลักสูตรอบรม</td>
+                            </tr>
+                    @endforelse
+                </tbody>
+            </table>
+            <nav class="flex items-center flex-column flex-wrap md:flex-row justify-between p-4" aria-label="Table navigation">
+                <span class="text-sm font-normal text-body mb-4 md:mb-0 block w-full md:inline md:w-auto">
+                    กำลังแสดงผล
+                    <span class="font-semibold text-heading">{{ $courses->firstItem() }}</span>
+                    -
+                    <span class="font-semibold text-heading">{{ $courses->lastItem() }}</span>
+                    จาก
+                    <span class="font-semibold text-heading">{{ $courses->total() }}</span>
+                </span>
+                <div>
+                    {{ $courses->links('vendor.pagination.tailwind') }}
+                </div>
+            </nav>
+        </div>
+    </div>
+</div>

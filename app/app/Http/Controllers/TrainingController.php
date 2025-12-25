@@ -10,13 +10,6 @@ class TrainingController extends Controller
 {
     public function index(Request $request)
     {
-        //        $sessions = CourseSession::with(['course', 'locations'])
-        // ->withCount([
-        //     'enrollments as approved_enrollments_count' => function ($q) {
-        //         $q->where('registration_status', 'สำเร็จ');
-        //     }
-        // ])
-        // ->get();
         $search = $request->get('search');
         $startDate = $request->get('start_date');
         $endDate   = $request->get('end_date');
@@ -42,8 +35,17 @@ class TrainingController extends Controller
                     $q->whereDate('session_start_datetime', '<=', $endDate)
                 )
 
+                    ->orderByRaw('
+        CASE 
+            WHEN approved_enrollments_count >= seats_total THEN 1
+            ELSE 0
+        END ASC
+    ')
+            
             ->orderBy('session_start_datetime', 'asc')
-            ->get();
+
+        ->paginate(9)               // ✅ ตรงนี้สำคัญ
+        ->withQueryString();        // ✅ จำค่า search / date
 
         return view('pages.Homepage.home', compact('sessions'));
     }

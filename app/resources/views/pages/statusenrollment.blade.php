@@ -11,16 +11,18 @@
     </div>
 
     <div class="relative w-full md:w-64 ml-4">
-        <input type="text"
-            class="bg-white border border-gray-400 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-4 p-2.5"
-            placeholder="ค้นหาชื่อหลักสูตร">
-        <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
-            <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-            </svg>
-        </div>
+                    <form method="GET" action="{{ route('statusenrollment') }}" class="relative w-full md:w-64">
+                        <input type="text" id="search" name="search" value="{{ request('search') }}"
+                                class="bg-white border border-gray-400 text-sm rounded-lg block w-full pl-4 p-2.5"
+                                placeholder="ค้นหาหลักสูตรอบรม" />
+                    </form>
+                    <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                        <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
     </div>
 
     <div class="px-4 py-4">
@@ -28,7 +30,7 @@
         <script src="https://cdn.tailwindcss.com"></script>
         <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-
+<div id="enrollment-table">
         <div class="relative overflow-x-auto shadow-sm rounded-lg border border-gray-200">
             <table class="w-full text-sm text-left text-gray-800">
                 {{-- ส่วนหัวตาราง --}}
@@ -49,6 +51,18 @@
                         <th scope="col" class="px-4 py-3 font-medium text-heading text-center min-w-[200px]">
                             <div class="flex items-center justify-center">
                                 ชื่อหลักสูตรอบรม
+                                <a href="#">
+                                    <svg class="w-4 h-4 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                        width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </th>
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center min-w-[200px]">
+                            <div class="flex items-center justify-center">
+                                สถานที่อบรม
                                 <a href="#">
                                     <svg class="w-4 h-4 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
                                         width="24" height="24" fill="none" viewBox="0 0 24 24">
@@ -109,6 +123,15 @@
                             <td class="px-6 py-4">
                                 {{ optional($enrollment->courseSession->course)->course_name_th ?? '-' }}
                             </td>
+                            <td class="px-6 py-4">
+                                    @php
+        $locations = $enrollment->courseSession->locations
+            ->pluck('room_name')
+            ->join(', ');
+    @endphp
+        {{ $locations ?: '-' }}
+    
+                            </td>
                             <td class="px-6 py-4 text-center">
                                 {{-- registration_date: format with Carbon --}}
                                 {{ \Carbon\Carbon::parse($enrollment->registration_date)->locale('th')->addYears(543)->translatedFormat('j F Y') }}
@@ -152,26 +175,25 @@ $seatsDisplay = $seatsTotal . '/' . $seatsLeft;
                                         class="bg-gray-100 text-gray-600 text-xs font-bold px-4 py-1.5 rounded-full min-w-[80px] inline-block">{{ $status ?: '-' }}</span>
                                 @endif
                             </td>
-                            <td class="px-6 py-4">
-                                <div class="flex items-center justify-end gap-4">
-                                    @if($enrollment->registration_status !== 'ยกเลิก')
-                                    <button
-    data-modal-target="cancelcourse-dg"
-    data-modal-toggle="cancelcourse-dg"
-    data-enrollment-id="{{ $enrollment->enrollment_id }}"
-    class="open-cancel-modal flex items-center text-red-500 hover:text-red-700 font-medium text-xs">
-    <svg class="w-4 h-4 mr-1 border border-red-500 rounded-sm p-[1px]" fill="none"
-        stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
-            d="M6 18L18 6M6 6l12 12"></path>
-    </svg>
-    ยกเลิก
-</button>
+                           <td class="px-6 py-4">
+    <div class="flex items-center justify-center gap-4">
+        @if($enrollment->registration_status !== 'ยกเลิก')
+        <button
+            data-modal-target="cancelcourse-dg"
+            data-modal-toggle="cancelcourse-dg"
+            data-enrollment-id="{{ $enrollment->enrollment_id }}"
+            class="open-cancel-modal flex items-center text-red-500 hover:text-red-700 font-medium text-xs">
+            <svg class="w-4 h-4 mr-1 border border-red-500 rounded-sm p-[1px]" fill="none"
+                stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                    d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+            ยกเลิก
+        </button>
+        @endif
+    </div>
+</td>
 
-
-                                    @endif
-                                </div>
-                            </td>
                         </tr>
 
                     @empty
@@ -184,30 +206,54 @@ $seatsDisplay = $seatsTotal . '/' . $seatsLeft;
 
                 </tbody>
             </table>
+<nav class="flex items-center flex-wrap justify-between p-4 bg-white border-t border-gray-200">
+            <span class="text-sm font-normal text-body mb-4 md:mb-0 block w-full md:inline md:w-auto">
+                กำลังแสดงผล
+                <span class="font-semibold text-heading">{{ $enrollments->firstItem() }}</span>
+                -
+                <span class="font-semibold text-heading">{{ $enrollments->lastItem() }}</span>
+                จาก
+                <span class="font-semibold text-heading">{{ $enrollments->total() }}</span>
+            </span>
+            {{ $enrollments->links('pagination::tailwind') }}
+        </nav>
         </div>
     </div>
 
     {{-- ส่วนของ cancel-dg  --}}
-<div id="cancelcourse-dg" tabindex="-1" class="hidden fixed inset-0 z-50">
-    <div class="relative p-4 w-full max-w-md mx-auto mt-24">
-        <div class="bg-white border rounded-lg shadow-xl p-6 text-center">
+<div id="cancelcourse-dg" tabindex="-1" class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full bg-gray-900 bg-opacity-50 backdrop-blur-sm">
+    <div class="relative p-4 w-full max-w-md max-h-full">
+        <div class="relative bg-white border border-gray-200 rounded-lg shadow-sm p-4 md:p-6">
+                        {{-- ปุ่มกากบาท (X) มุมขวาบน --}}
+            {{-- data-modal-hide="confirm-delete-modal": กดแล้วสั่งปิด Modal ตัวนี้ --}}
+            <button type="button" class="absolute top-3 end-2.5 text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center" data-modal-hide="cancelcourse-dg">
+                <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
+                </svg>
+                <span class="sr-only">Close modal</span>
+            </button>
+            <div class="p-4 md:p-5 text-center">
+                {{-- ไอคอนตกใจตรงกลาง --}}
+                <svg class="mx-auto mb-4 text-gray-400 w-12 h-12" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 11V6m0 8h.01M19 10a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+                </svg>
+                    <h3 class="mb-5 text-lg font-normal text-gray-500">ต้องการยกเลิกการลงทะเบียนใช่หรือไม่?</h3>
 
-            <h3 class="text-lg font-medium mb-4">ยืนยันการยกเลิก</h3>
 
             <form id="cancel-form" method="POST">
                 @csrf
                 @method('PATCH')
 
-                <div class="flex justify-end gap-3">
-                    <button type="submit" class="text-red-600 font-bold">
-                        ยืนยันยกเลิก
+                <div class="flex items-center justify-center gap-4">
+                    <button type="submit" class="text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-300 font-bold rounded-lg text-sm px-8 py-2.5 text-center shadow-md">
+                        ใช่
                     </button>
-                    <button type="button" data-modal-hide="cancelcourse-dg">
-                        ย้อนกลับ
+                    <button type="button" data-modal-hide="cancelcourse-dg" class="text-white bg-red-500 hover:bg-red-600 focus:ring-4 focus:outline-none focus:ring-red-300 font-bold rounded-lg text-sm px-8 py-2.5 text-center shadow-md">
+                        ไม่
                     </button>
                 </div>
             </form>
-
+</div>
         </div>
     </div>
 </div>
@@ -222,6 +268,31 @@ document.querySelectorAll('.open-cancel-modal').forEach(button => {
     });
 });
 </script>
+<script>
+const searchInput = document.getElementById('search');
+let timer = null;
+
+searchInput.addEventListener('keyup', function () {
+    clearTimeout(timer);
+
+    timer = setTimeout(() => {
+        const search = this.value;
+
+        fetch(`{{ route('statusenrollment') }}?search=${encodeURIComponent(search)}`, {
+            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        })
+        .then(res => res.text())
+        .then(html => {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
+
+            document.getElementById('enrollment-table').innerHTML =
+                doc.getElementById('enrollment-table').innerHTML;
+        });
+    }, 300); // debounce
+});
+</script>
+
 
 
 @endsection

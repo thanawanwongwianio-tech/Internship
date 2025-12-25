@@ -50,7 +50,9 @@
                                         // ชื่อที่จะแสดง
                                         $fullName = $candidate->username; 
                                         if($candidate->information) {
-                                            $fullName = $candidate->information->firstname . ' ' . $candidate->information->lastname;
+                                            // 🟢 แก้ไขตรงนี้ ดึง title_name
+                                            $titleName = $candidate->information->title->title_name ?? '';
+                                            $fullName = $titleName . ' ' . $candidate->information->firstname . ' ' . $candidate->information->lastname;
                                         }
 
                                         // ดึงเฉพาะชื่อคณะเท่านั้น
