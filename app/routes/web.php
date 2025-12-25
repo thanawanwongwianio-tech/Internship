@@ -55,9 +55,10 @@ Route::middleware(['auth'])->group(function () {
     Route::middleware(['role:1,2,3'])->group(function () {
         Route::get('/statusenrollment', [EnrollmentController::class, 'index'])->name('statusenrollment');
         Route::patch(
-    '/enrollment/{id}/cancel',
+    '/enrollment/{enrollment}/cancel',
     [EnrollmentController::class, 'cancel']
 )->name('enrollment.cancel');
+
 
         Route::get('/historyenrollment', function () {
             return view('pages.historyenrollment');

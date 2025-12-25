@@ -199,7 +199,7 @@
                                 <label class="inline-flex items-center cursor-pointer">
                                     <input type="checkbox" id="is_check_name" name="attendance_check" value="1" class="sr-only peer" onchange="toggleCheckName()">
                                     <div class="relative w-9 h-5 bg-gray-200 rounded-full peer dark:bg-gray-700 
-                                                    peer-checked:after:translate-x-[100%] after:content-[''] after:absolute 
+                                                    peer-checked:after:translate-x-[99%] after:content-[''] after:absolute 
                                                     after:top-[2px] after:left-[2px] after:bg-white after:rounded-full 
                                                     after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>
                                     <span class="ms-3 text-sm font-medium text-gray-900">เช็คชื่อผู้เข้าอบรม</span>
@@ -224,7 +224,7 @@
                              <label class="inline-flex items-center cursor-pointer">
                                 <input type="checkbox" id="auto_close_check" name="auto_close_if_full" value="1" class="sr-only peer" checked>
                                 <div class="relative w-9 h-5 bg-gray-200 rounded-full peer dark:bg-gray-700 
-                                                    peer-checked:after:translate-x-[100%] after:content-[''] after:absolute 
+                                                    peer-checked:after:translate-x-[99%] after:content-[''] after:absolute 
                                                     after:top-[2px] after:left-[2px] after:bg-white after:rounded-full 
                                                     after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>
                                 <span class="ms-3 text-sm font-medium text-gray-900">ปิดรับลงทะเบียนอัตโนมัติเมื่อที่นั่งเต็ม</span>
@@ -232,7 +232,7 @@
                             <label class="inline-flex items-center cursor-pointer">
                                 <input type="checkbox" id="auto_approve_check" name="auto_approve_registration" value="1" class="sr-only peer">
                                 <div class="relative w-9 h-5 bg-gray-200 rounded-full peer dark:bg-gray-700 
-                                                    peer-checked:after:translate-x-[100%] after:content-[''] after:absolute 
+                                                    peer-checked:after:translate-x-[99%] after:content-[''] after:absolute 
                                                     after:top-[2px] after:left-[2px] after:bg-white after:rounded-full 
                                                     after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>
                                 <span class="ms-3 text-sm font-medium text-gray-900">อนุมัติการลงทะเบียนอัตโนมัติ</span>

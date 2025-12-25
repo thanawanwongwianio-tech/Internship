@@ -78,19 +78,17 @@
                             </div>
                             <div class="flex-1 p-2 flex items-center font-medium">
                                 <button type="button" data-modal-target="select-location-modal" data-modal-toggle="select-location-modal" class="w-full">
-                                <div id="location_display_box" class="flex items-center w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 p-2.5 hover:bg-gray-100 transition cursor-pointer">
+                                <div id="display_selected_location" class="flex items-center w-full bg-gray-50 border border-gray-300 text-gray-500 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 p-2.5 hover:bg-gray-100 transition cursor-pointer">
                                     <svg class="w-4 h-4 mr-2 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
                                         <path fill-rule="evenodd" d="M11.906 1.994a8.002 8.002 0 0 1 8.09 8.421 7.996 7.996 0 0 1-1.297 3.957.996.996 0 0 1-.133.204l-.108.129c-.178.243-.37.477-.573.699l-5.112 6.224a1 1 0 0 1-1.545 0L5.982 15.26l-.002-.002a18.146 18.146 0 0 1-.309-.38l-.133-.163a.999.999 0 0 1-.13-.202 7.995 7.995 0 0 1 6.498-12.518ZM15 9.997a3 3 0 1 1-5.999 0 3 3 0 0 1 5.999 0Z" clip-rule="evenodd"/>
                                     </svg>
-                                    <span id="selected_location_name">
-                                        @if($courseSession->locations->count() > 0)
-                                            {{ $courseSession->locations->first()->room_name }}
-                                        @else
-                                            เลือกสถานที่
-                                        @endif
-                                    </span>
+                                    @forelse($courseSession->locations as $location)
+                                        <span>{{ $location->room_name }}</span>
+                                    @empty
+                                        <span>เลือกสถานที่อบรม</span>
+                                    @endforelse      
                                 </div>
-                                <input type="hidden" name="location" id="location_id" value="{{ $courseSession->locations->first()->location_id ?? '' }}">
+                                <input type="hidden" name="location_id" id="main_location_id" value="{{ old('location_id', $courseSession->location_id) }}">
                                 </button>
                             </div>
                         </div>
@@ -112,9 +110,14 @@
                                 วันที่เริ่มต้น :
                             </div>
                             <div class="flex-1 p-2 flex items-center">
-                                <input type="datetime-local" name="start_date" 
-                                    value="{{ \Carbon\Carbon::parse($courseSession->session_start_datetime)->format('Y-m-d\TH:i') }}"
-                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                                <div class="relative w-full">
+                                    <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                                        <svg class="w-4 h-4 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v2h20V4ZM0 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z"/>
+                                        </svg>
+                                    </div>
+                                    <input type="datetime-local" name="session_start_datetime" id="main_start_date" value="{{ old('session_start_datetime', $courseSession->session_start_datetime ?? '') }}" readonly class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5" placeholder="เลือกวันที่">
+                                </div>
                             </div>
                         </div>
                         <div class="flex-1 flex flex-col md:flex-row border-t md:border-t-0 md:border-l border-gray-100">
@@ -122,9 +125,14 @@
                                 วันที่สิ้นสุด :
                             </div>
                             <div class="flex-1 p-2 flex items-center">
-                                <input type="datetime-local" name="end_date" 
-                                    value="{{ \Carbon\Carbon::parse($courseSession->session_end_datetime)->format('Y-m-d\TH:i') }}"
-                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                                <div class="relative w-full">
+                                    <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                                        <svg class="w-4 h-4 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v2h20V4ZM0 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z"/>
+                                        </svg>
+                                    </div>
+                                    <input type="datetime-local" name="session_end_datetime" id="main_end_date" value="{{ old('session_end_datetime', $courseSession->session_end_datetime ?? '') }}" readonly class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5" placeholder="เลือกวันที่">
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -175,7 +183,7 @@
                                     <input type="checkbox" id="is_check_name" name="is_check_name" class="sr-only peer" 
                                         onchange="toggleCheckName()" {{ $courseSession->attendance_check ? 'checked' : '' }}>
                                     <div class="relative w-9 h-5 bg-gray-200 rounded-full peer dark:bg-gray-700 
-                                                    peer-checked:after:translate-x-[100%] after:content-[''] after:absolute 
+                                                    peer-checked:after:translate-x-[99%] after:content-[''] after:absolute 
                                                     after:top-[2px] after:left-[2px] after:bg-white after:rounded-full 
                                                     after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>
                                     <span class="ms-3 text-sm font-medium text-gray-900">เช็คชื่อผู้เข้าอบรม</span>
@@ -200,7 +208,7 @@
                              <label class="inline-flex items-center cursor-pointer">
                                 <input type="checkbox" name="auto_close" class="sr-only peer" {{ $courseSession->auto_close_if_full ? 'checked' : '' }}>
                                 <div class="relative w-9 h-5 bg-gray-200 rounded-full peer dark:bg-gray-700 
-                                                    peer-checked:after:translate-x-[100%] after:content-[''] after:absolute 
+                                                    peer-checked:after:translate-x-[99%] after:content-[''] after:absolute 
                                                     after:top-[2px] after:left-[2px] after:bg-white after:rounded-full 
                                                     after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>
                                 <span class="ms-3 text-sm font-medium text-gray-900">ปิดรับลงทะเบียนอัตโนมัติเมื่อที่นั่งเต็ม</span>
@@ -208,7 +216,7 @@
                             <label class="inline-flex items-center cursor-pointer">
                                 <input type="checkbox" name="auto_approve" class="sr-only peer" {{ $courseSession->auto_approve_registration ? 'checked' : '' }}>
                                 <div class="relative w-9 h-5 bg-gray-200 rounded-full peer dark:bg-gray-700 
-                                                    peer-checked:after:translate-x-[100%] after:content-[''] after:absolute 
+                                                    peer-checked:after:translate-x-[99%] after:content-[''] after:absolute 
                                                     after:top-[2px] after:left-[2px] after:bg-white after:rounded-full 
                                                     after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>
                                 <span class="ms-3 text-sm font-medium text-gray-900">อนุมัติการลงทะเบียนอัตโนมัติ</span>

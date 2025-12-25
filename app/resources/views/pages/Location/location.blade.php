@@ -199,14 +199,15 @@
                                 {{-- ตารางการใช้ห้อง (ยังไม่มีข้อมูล) --}}
                                 -
                             </td>
-
+                                
                             <td class="items-center px-6 py-4">
                                 <div class="flex items-center justify-center gap-2">
+                                    <!-- Toggle สถานะ เปิด/ปิด -->
                                     <label class="inline-flex items-center cursor-pointer">
                                         <input type="checkbox" class="sr-only peer toggle-switch"
                                             data-id="{{ $loc->location_id }}" {{ $loc->is_active ? 'checked' : '' }}>
                                         <div class="relative w-9 h-5 bg-gray-200 rounded-full peer dark:bg-gray-700 
-                                                    peer-checked:after:translate-x-[100%] after:content-[''] after:absolute 
+                                                    peer-checked:after:translate-x-[99%] after:content-[''] after:absolute 
                                                     after:top-[2px] after:left-[2px] after:bg-white after:rounded-full 
                                                     after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600">
                                         </div>

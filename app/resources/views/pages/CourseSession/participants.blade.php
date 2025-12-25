@@ -10,19 +10,19 @@
 </div>
 
 <div class="p-4">
-    <div class="flex flex-col items-start gap-4 mb-4">
+    <div class="flex flex-col items-start gap-4">
         <a href="{{ route('course-session.show', $courseSession->course_session_id) }}" 
            class="flex items-center gap-2 bg-white border border-red-500 text-red-500 hover:bg-red-50 font-medium rounded-lg text-sm px-4 py-2 transition shadow-sm">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
             ย้อนกลับ
         </a>
-        <h2 class="text-gray-800 text-lg font-bold">
+        <h2 class="text-gray-800 text-lg font-bold hidden md:block">
             จัดการรายชื่อผู้เข้าอบรม หลักสูตร {{ $courseSession->course->course_name_th }}
         </h2>
     </div>
 </div>
 
-<div class="px-4 mb-6 bg-gray-100 rounded-lg py-4">
+<div class="px-4 mb-6 bg-gray-100 rounded-lg">
     <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
         
         {{-- ช่องค้นหา --}}
@@ -43,14 +43,14 @@
             {{-- ปุ่มยืนยันทั้งหมด --}}
             <form action="{{ route('course-session.participants.confirm-all', $courseSession->course_session_id) }}" method="POST" onsubmit="return confirm('ยืนยันผู้เข้าร่วมที่รอการตรวจสอบทั้งหมดหรือไม่?');">
                 @csrf
-                <button type="submit" class="w-full md:w-auto text-white bg-green-500 hover:bg-green-600 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center justify-center gap-2 shadow-sm transition-colors">
+                <button type="submit" class="text-green-600 bg-white border border-green-600 hover:bg-green-400 hover:text-white font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center transition-colors">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
                     ยืนยันทั้งหมด
                 </button>
             </form>
 
             {{-- ปุ่มเพิ่มผู้เข้าอบรม --}}
-            <button type="button" data-modal-target="add-participant-modal" data-modal-toggle="add-participant-modal" class="w-full md:w-auto text-white bg-blue-600 hover:bg-blue-700 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center justify-center gap-2 shadow-sm transition-colors">
+            <button type="button" data-modal-target="add-participant-modal" data-modal-toggle="add-participant-modal" class="text-blue-600 bg-white border border-blue-600 hover:bg-blue-400 hover:text-white font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center transition-colors">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
                 เพิ่มผู้เข้าอบรม
             </button>

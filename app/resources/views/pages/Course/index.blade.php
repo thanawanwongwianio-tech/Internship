@@ -36,22 +36,20 @@ function sortableUrl($column, $currentSortColumn, $currentSortDirection) {
 <div class="px-4 mb-6 bg-gray-100 rounded-lg">
     <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
         <div class="flex flex-col w-full gap-4 md:flex-row md:w-auto">
-            <form action="{{ route('course.index') }}" method="GET" class="w-full md:w-96">
-            <div class="relative w-full">
-                <input type="text"
-                    name="search"
-                    value="{{ request('search') }}"
-                    class="bg-white border border-gray-400 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-4 p-2.5"
-                    placeholder="ค้นหาหลักสูตรอบรม">
-                <button type="submit" class="absolute inset-y-0 right-0 flex items-center pr-3">
-                    <svg class="w-5 h-5 text-gray-500 hover:text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+            <div class="relative w-full md:w-64">
+                <form method="GET" action="{{ route('home') }}" class="relative w-full md:w-64">
+                    <input type="text" id="search" name="search" value="{{ request('search') }}"
+                            class="bg-white border border-gray-400 text-sm rounded-lg block w-full pl-4 p-2.5"
+                            placeholder="ค้นหาหลักสูตรอบรม">
+                </form>
+                <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                    <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                         xmlns="http://www.w3.org/2000/svg">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                     </svg>
-                </button>
+                </div>
             </div>
-            </form>
         </div>
 
         <div class="flex flex-col w-full gap-4 md:flex-row md:w-auto flex-1">

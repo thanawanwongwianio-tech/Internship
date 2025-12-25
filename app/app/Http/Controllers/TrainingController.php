@@ -10,42 +10,42 @@ class TrainingController extends Controller
 {
     public function index(Request $request)
     {
-    //        $sessions = CourseSession::with(['course', 'locations'])
-    // ->withCount([
-    //     'enrollments as approved_enrollments_count' => function ($q) {
-    //         $q->where('registration_status', 'สำเร็จ');
-    //     }
-    // ])
-    // ->get();
-    $search = $request->get('search');
-            $startDate = $request->get('start_date');
+        //        $sessions = CourseSession::with(['course', 'locations'])
+        // ->withCount([
+        //     'enrollments as approved_enrollments_count' => function ($q) {
+        //         $q->where('registration_status', 'สำเร็จ');
+        //     }
+        // ])
+        // ->get();
+        $search = $request->get('search');
+        $startDate = $request->get('start_date');
         $endDate   = $request->get('end_date');
 
-    $sessions = CourseSession::with(['course', 'locations'])
-        ->withCount([
-            'enrollments as approved_enrollments_count' => function ($q) {
-                $q->where('registration_status', 'สำเร็จ');
-            }
-        ])
-        ->where('session_status', 'open')
-        ->when($search, function ($q) use ($search) {
-            $q->whereHas('course', function ($qc) use ($search) {
-                $qc->where('course_name_th', 'like', "%{$search}%")
-                   ->orWhere('course_name_en', 'like', "%{$search}%");
-            });
-        })
+        $sessions = CourseSession::with(['course', 'locations'])
+            ->withCount([
+                'enrollments as approved_enrollments_count' => function ($q) {
+                    $q->where('registration_status', 'สำเร็จ');
+                }
+            ])
+            ->where('session_status', 'open')
+            ->when($search, function ($q) use ($search) {
+                $q->whereHas('course', function ($qc) use ($search) {
+                    $qc->where('course_name_th', 'like', "%{$search}%")
+                    ->orWhere('course_name_en', 'like', "%{$search}%");
+                });
+            })
 
-                    ->when($startDate, fn ($q) =>
-                $q->whereDate('session_start_datetime', '>=', $startDate)
-            )
-            ->when($endDate, fn ($q) =>
-                $q->whereDate('session_start_datetime', '<=', $endDate)
-            )
+                        ->when($startDate, fn ($q) =>
+                    $q->whereDate('session_start_datetime', '>=', $startDate)
+                )
+                ->when($endDate, fn ($q) =>
+                    $q->whereDate('session_start_datetime', '<=', $endDate)
+                )
 
-        ->orderBy('session_start_datetime', 'asc')
-        ->get();
+            ->orderBy('session_start_datetime', 'asc')
+            ->get();
 
-    return view('pages.Homepage.home', compact('sessions'));
+        return view('pages.Homepage.home', compact('sessions'));
     }
 
     public function detail(CourseSession $courseSession)

@@ -1,8 +1,3 @@
-{{-- 
-    Class ของ div หลัก:
-    - justify-center items-start pt-10 : จัด Modal ให้อยู่ด้านบนกึ่งกลาง
-    - bg-opacity-30 : พื้นหลังจางลง
---}}
 <div id="add-participant-modal" tabindex="-1" aria-hidden="true" 
      data-modal-backdrop="static" 
      class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-start pt-10 w-full md:inset-0 h-[calc(100%-1rem)] max-h-full bg-gray-900 bg-opacity-30 backdrop-blur-sm">
@@ -89,10 +84,8 @@
                     {{-- 3. ช่องแสดงคณะ (Readonly) --}}
                     <div class="col-span-2">
                         <label for="faculty_display" class="block mb-2 text-sm font-medium text-gray-900">คณะ/หน่วยงาน</label>
-                        {{-- 🟢 ใส่ onkeydown ซ้ำอีกรอบเพื่อความชัวร์ หรือพึ่งตัวแม่ที่ form ก็ได้ --}}
                         <input type="text" id="faculty_display" class="bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 cursor-not-allowed" placeholder="แสดงข้อมูลอัตโนมัติ" readonly>
                     </div>
-
                 </div>
                 
                 {{-- ปุ่มยืนยัน (สีฟ้า) และ ปุ่มยกเลิก (สีแดง) อยู่ตรงกลาง --}}
