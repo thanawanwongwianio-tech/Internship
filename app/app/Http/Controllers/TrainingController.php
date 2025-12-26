@@ -76,29 +76,33 @@ class TrainingController extends Controller
             ->with('error', 'คุณได้ลงทะเบียนรอบนี้แล้ว');
     }
 
-// เช็คที่นั่ง (นับเฉพาะ สำเร็จ)
-$approvedCount = Enrollment::where('course_session_id', $courseSession->course_session_id)
-    ->where('registration_status', 'สำเร็จ')
-    ->count();
+    // เช็คที่นั่ง (นับเฉพาะ สำเร็จ)
+    $approvedCount = Enrollment::where('course_session_id', $courseSession->course_session_id)
+        ->where('registration_status', 'สำเร็จ')
+        ->count();
 
-if ($approvedCount >= $courseSession->seats_total) {
-    return back()->with('error', 'ที่นั่งเต็มแล้ว');
+    if ($approvedCount >= $courseSession->seats_total) {
+        return back()->with('error', 'ที่นั่งเต็มแล้ว');
+    }
+
+    // กำหนดสถานะการลงทะเบียนตามการตั้งค่า auto_approve_registration
+    $registrationStatus = 'รอตรวจสอบ'; // ค่าเริ่มต้น
+    if($courseSession->auto_approve_registration == 1){
+        $registrationStatus = 'สำเร็จ';
+    }
+
+    Enrollment::create([
+        'course_session_id'   => $courseSession->course_session_id,
+        'username'            => $username,
+        'registration_date'   => now(),
+        'registration_status' => $registrationStatus, // ✅ ยังไม่หักที่นั่ง
+        'completion_status'   => 0,
+        'evaluation_status'   => 0,
+        'final_score'         => null,
+    ]);
+
+
+        return redirect()->route('statusenrollment')
+            ->with('success', 'ลงทะเบียนเรียบร้อย (รอการยืนยัน)');
+    }
 }
-
-Enrollment::create([
-    'course_session_id'   => $courseSession->course_session_id,
-    'username'            => $username,
-    'registration_date'   => now(),
-    'registration_status' => 'รอยืนยัน', // ✅ ยังไม่หักที่นั่ง
-    'completion_status'   => 0,
-    'evaluation_status'   => 0,
-    'final_score'         => null,
-]);
-
-
-    return redirect()->route('statusenrollment')
-        ->with('success', 'ลงทะเบียนเรียบร้อย (รอการยืนยัน)');
-}
-}
-
-

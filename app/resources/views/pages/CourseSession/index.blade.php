@@ -10,7 +10,9 @@
 </div>
 
 <div class="p-4">
-    <h2 class="text-gray-800 text-lg font-bold hidden md:block">จัดการรอบการอบรม</h2>
+    <div class="px-4 py-3 bg-white rounded-lg shadow-md flex items-center justify-between">
+        <h2 class="text-gray-800 text-base md:text-lg font-bold truncate">จัดการการอบรม</h2>
+    </div>
 </div>
 
 <!-- Livewire Component สำหรับตารางรอบการอบรม -->

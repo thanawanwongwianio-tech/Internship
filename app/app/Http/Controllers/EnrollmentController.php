@@ -75,6 +75,7 @@ use Illuminate\Http\Request;
 use App\Models\Enrollment;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Auth;
+use Carbon\Carbon;
 
 class EnrollmentController extends Controller
 {
@@ -101,7 +102,7 @@ class EnrollmentController extends Controller
 
         // 2. จำกัดการเห็นข้อมูลตาม role
         // role_id = 3 คือ user → เห็นเฉพาะของตัวเอง
-        if ($user->role_id == 3) {
+        if (in_array($user->role_id, [3,2,1])) {
             $query->where('username', $user->username);
         }
         // admin / superadmin ไม่ต้อง where เพิ่ม
@@ -126,7 +127,7 @@ class EnrollmentController extends Controller
         } elseif ($filter === 'success') {
             $query->where('registration_status', 'สำเร็จ');
         } elseif ($filter === 'pending') {
-            $query->where('registration_status', 'รอยืนยัน');
+            $query->where('registration_status', 'รอยืนยันรอตรวจสอบ');
         } elseif ($filter === 'cancelled') {
             $query->where('registration_status', 'ยกเลิก');
         }
@@ -173,6 +174,4 @@ class EnrollmentController extends Controller
     return back()->with('success', 'ยกเลิกการลงทะเบียนเรียบร้อยแล้ว');
 }
 
-
-
-}
+    }

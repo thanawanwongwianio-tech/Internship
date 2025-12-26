@@ -9,7 +9,6 @@
     <div class="p-4">
         <h2 class="text-gray-800 text-lg font-bold hidden md:block">ผลการลงทะเบียนเข้าร่วมอบรม</h2>
     </div>
-
     <div class="relative w-full md:w-64 ml-4">
                     <form method="GET" action="{{ route('statusenrollment') }}" class="relative w-full md:w-64">
                         <input type="text" id="search" name="search" value="{{ request('search') }}"
@@ -86,7 +85,7 @@
                         </th>
                         <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
                             <div class="flex items-center justify-center">
-                                จำนวนที่นั่ง/เหลือ
+                                ที่นั่ง/เหลือ
                                 <a href="#">
                                     <svg class="w-4 h-4 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
                                         width="24" height="24" fill="none" viewBox="0 0 24 24">
@@ -164,9 +163,9 @@ $seatsDisplay = $seatsTotal . '/' . $seatsLeft;
                                 @if ($status == 'สำเร็จ')
                                     <span
                                         class="bg-[#CFFFD6] text-[#00A84D] text-xs font-bold px-4 py-1.5 rounded-full min-w-[80px] inline-block">สำเร็จ</span>
-                                @elseif ($status == 'รอยืนยัน')
+                                @elseif ($status == 'รอตรวจสอบ')
                                     <span
-                                        class="bg-[#FFEBD2] text-[#B35A00] text-xs font-bold px-4 py-1.5 rounded-full min-w-[80px] inline-block">รอยืนยัน</span>
+                                        class="bg-[#FFEBD2] text-[#B35A00] text-xs font-bold px-4 py-1.5 rounded-full min-w-[80px] inline-block">รอตรวจสอบ</span>
                                 @elseif ($status == 'ยกเลิก')
                                     <span
                                         class="bg-red-100 text-red-600 text-xs font-bold px-4 py-1.5 rounded-full min-w-[80px] inline-block">ยกเลิก</span>
@@ -177,6 +176,37 @@ $seatsDisplay = $seatsTotal . '/' . $seatsLeft;
                             </td>
                            <td class="px-6 py-4">
     <div class="flex items-center justify-center gap-4">
+                {{-- ปุ่มดูรายละเอียด --}}
+                @php
+    $course = $courseSession->course;
+    $start = \Carbon\Carbon::parse($courseSession->session_start_datetime)->locale('th');
+    $end = \Carbon\Carbon::parse($courseSession->session_end_datetime)->locale('th');
+    $regStart = \Carbon\Carbon::parse($courseSession->registration_start)->locale('th');
+    $regEnd = \Carbon\Carbon::parse($courseSession->registration_end)->locale('th');
+@endphp
+        <button
+            data-modal-target="detailcourse-dg"
+            data-modal-toggle="detailcourse-dg"
+            data-course-name="{{ $enrollment->courseSession->course->course_name_th ?? '-' }}"
+            data-course-desc="{{ $course->description ?? '-' }}"
+            data-course-instructor="{{ $courseSession->lecturer_name ?? '-' }}"
+            data-location=" @php
+        $locations = $enrollment->courseSession->locations
+            ->pluck('room_name')
+            ->join(', ');
+    @endphp
+        {{ $locations ?: '-' }}"
+            data-link="{{ $courseSession->online_link }}"
+            data-start="{{ $start->copy()->addYears(543)->translatedFormat('j F Y H:i') }} น."
+            data-end="{{ $end->copy()->addYears(543)->translatedFormat('j F Y H:i') }} น."
+            class="open-detail-modal flex items-center text-blue-600 hover:text-blue-800 font-medium text-xs"
+        >
+            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M15 12H9m12 0A9 9 0 11 3 12a9 9 0 0121 0z"/>
+            </svg>
+            ดูรายละเอียด
+        </button>
         @if($enrollment->registration_status !== 'ยกเลิก')
         <button
             data-modal-target="cancelcourse-dg"
@@ -290,6 +320,79 @@ searchInput.addEventListener('keyup', function () {
                 doc.getElementById('enrollment-table').innerHTML;
         });
     }, 300); // debounce
+});
+</script>
+
+<div id="detailcourse-dg" tabindex="-1"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+    <div class="relative bg-white rounded-lg shadow-lg w-full max-w-2xl p-6">
+
+        {{-- ปุ่มปิด --}}
+        <button type="button"
+            class="absolute top-3 right-3 text-gray-400 hover:text-gray-700"
+            data-modal-hide="detailcourse-dg">
+            ✕
+        </button>
+
+        <h3 id="dc-title" class="text-xl font-semibold text-center mb-6">
+            ชื่อหลักสูตร
+        </h3>
+
+        <div class="space-y-3 text-sm">
+            <div class="flex">
+                <span class="w-28 font-medium">รายละเอียด :</span>
+                <span id="dc-desc">-</span>
+            </div>
+
+            <div class="flex">
+                <span class="w-28 font-medium">ชื่อวิทยากร :</span>
+                <span id="dc-instructor">-</span>
+            </div>
+
+            <div class="flex">
+                <span class="w-28 font-medium">สถานที่ :</span>
+                <span id="dc-location">-</span>
+            </div>
+
+            <div class="flex">
+                <span class="w-28 font-medium">ลิงก์อบรม :</span>
+                <a id="dc-link" href="#" target="_blank"
+                   class="text-blue-600 hover:underline">-</a>
+            </div>
+
+            <div class="flex">
+                <span class="w-28 font-medium">วันที่เริ่ม :</span>
+                <span id="dc-start">-</span>
+            </div>
+
+            <div class="flex">
+                <span class="w-28 font-medium">วันที่สิ้นสุด :</span>
+                <span id="dc-end">-</span>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+document.addEventListener('click', function (e) {
+    const btn = e.target.closest('.open-detail-modal');
+    if (!btn) return;
+
+    document.getElementById('dc-title').textContent = btn.dataset.courseName;
+    document.getElementById('dc-desc').textContent = btn.dataset.courseDesc;
+    document.getElementById('dc-instructor').textContent = btn.dataset.courseInstructor;
+    document.getElementById('dc-location').textContent = btn.dataset.location;
+
+    const linkEl = document.getElementById('dc-link');
+    if (btn.dataset.link && btn.dataset.link !== '-') {
+        linkEl.href = btn.dataset.link;
+        linkEl.textContent = btn.dataset.link;
+    } else {
+        linkEl.textContent = '-';
+        linkEl.removeAttribute('href');
+    }
+
+    document.getElementById('dc-start').textContent = btn.dataset.start;
+    document.getElementById('dc-end').textContent = btn.dataset.end;
 });
 </script>
 

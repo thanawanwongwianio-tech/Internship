@@ -39,9 +39,10 @@ Route::get('/detailcourse', function () {
 
 // Login & Auth Routes
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.submit'); // เพิ่ม name ให้ตรงกับ form
+Route::post('/login', [AuthController::class, 'login'])->name('login.submit'); 
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-Route::get('/register', function () { return view('pages.Auth.register'); })->name('register');
+Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+Route::post('/register', [AuthController::class, 'register'])->name('register.post');
 
 // Google Auth
 Route::get('/auth/google/redirect/{type}', [GoogleAuthController::class, 'redirect'])->name('auth.google.redirect');
@@ -60,9 +61,13 @@ Route::middleware(['auth'])->group(function () {
 )->name('enrollment.cancel');
 
 
+        // Route::get('/historyenrollment', function () {
+        //     return view('pages.historyenrollment');
+        // })->name('historyenrollment');
         Route::get('/historyenrollment', function () {
             return view('pages.historyenrollment');
         })->name('historyenrollment');
+
 
         Route::prefix('user_manage')->group(function () {
             Route::get('/{username}/edit', [UserController::class, 'edit'])->name('user.edit');
@@ -103,6 +108,8 @@ Route::middleware(['auth'])->group(function () {
             Route::post('/{id}/participants/confirm-all', [CourseSessionController::class, 'confirmAllParticipants'])->name('course-session.participants.confirm-all');
             
             Route::post('/{id}/participants/store', [CourseSessionController::class, 'storeParticipant'])->name('course-session.participants.store');
+
+            Route::post('/{id}/certificate_approval', [CourseSessionController::class, 'certificateApproval'])->name('course-session.certificate_approval');
         });
 
         // AJAX/API Routes ที่ใช้ในหน้า Admin
@@ -143,4 +150,3 @@ Route::middleware(['auth'])->group(function () {
     });
 
 });
-

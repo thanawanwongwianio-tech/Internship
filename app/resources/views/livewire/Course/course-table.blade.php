@@ -1,5 +1,5 @@
 <div>
-    <div class="px-4 mb-6 bg-gray-100 rounded-lg">
+    <div class="px-4 mb-4 bg-gray-100 rounded-lg">
         <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
             <div class="flex flex-col w-full gap-4 md:flex-row md:w-auto">
                 <div class="relative w-full md:w-64">
@@ -69,7 +69,7 @@
                                 ชื่อหลักสูตร (ภาษาอังกฤษ) @if($sortColumn == 'course_name_en') {{ $sortDirection == 'asc' ? '↑' : '↓' }} @endif
                             </div>
                         </th>
-                        <th scope="col" class="px-6 py-3 font-medium text-heading">
+                        <th scope="col" class="px-6 py-3 font-medium text-heading text-center">
                             สถานะ
                         </th>
                         <th scope="col" class="px-6 py-4 text-center w-[200px]">
@@ -89,7 +89,7 @@
                         <td class="px-6 py-4">
                             {{ $course->course_name_en }}
                         </td>
-                        <td class="px-6 py-4">
+                        <td class="px-6 py-4 text-center">
                             @if ($course->status == 1)
                             <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-1.5 rounded-full">เปิดใช้งาน</span>
                             @else

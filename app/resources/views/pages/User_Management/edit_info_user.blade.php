@@ -62,7 +62,6 @@
                                     <div class="p-2 bg-white flex items-center justify-start flex-1">
                                         <select id="title_id" name="title_id" class="editable-input bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg w-full p-2 cursor-not-allowed" required disabled>
                                             <option selected disabled>เลือกคำนำหน้า</option>
-                                            {{-- 🟢 วนลูปและเช็คค่าเดิม (Selected) --}}
                                             @foreach($titles as $title)
                                                 <option value="{{ $title->title_id }}" 
                                                     {{ (old('title_id', $user->information->title_id ?? '') == $title->title_id) ? 'selected' : '' }}>
@@ -105,7 +104,7 @@
                                     <div class="p-2 bg-white flex items-center flex-1">
                                         <input type="tel" id="phone_number" name="phone" value="{{ old('phone', $user->information->phone_number ?? '') }}"
                                             class="editable-input bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg w-full p-2 cursor-not-allowed" 
-                                            placeholder="08xxxxxxxx" disabled>
+                                            placeholder="08xxxxxxxx" required disabled>
                                     </div>
                                 </div>
                                 <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row">

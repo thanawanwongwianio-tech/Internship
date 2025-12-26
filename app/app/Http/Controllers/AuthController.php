@@ -3,9 +3,12 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
 use App\Models\User;
+use App\Models\UserInformation;
+use App\Models\Title;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class AuthController extends Controller
 {
@@ -75,5 +78,60 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
         return redirect()->route('login');
+    }
+
+    // สมัครสมาชิก
+    public function showRegister()
+    {
+        $titles = Title::all(); // ดึงคำนำหน้าทั้งหมด
+        return view('pages.Auth.register', compact('titles'));
+    }
+
+    // 🟢 2. เพิ่มฟังก์ชันบันทึกข้อมูลสมาชิกใหม่
+    public function register(Request $request)
+    {
+        // Validate ข้อมูล
+        $request->validate([
+            'username' => 'required|string|max:255|unique:User,username', // เช็ค Username ซ้ำ
+            'password' => 'required|string|min:1|confirmed', // เช็ค Password ตรงกัน (ต้องมี input name="password_confirmation")
+            'email'    => 'required|email|max:255|unique:User,email',
+            'title_id' => 'required|exists:Title,title_id', // ต้องเลือกคำนำหน้าที่มีอยู่จริง
+            'firstname'=> 'required|string|max:255',
+            'lastname' => 'required|string|max:255',
+            'phone_number' => 'nullable|string|max:15',
+            // เพิ่ม field อื่นๆ ตามต้องการ เช่น institute
+        ], [
+            'username.unique' => 'ชื่อผู้ใช้งานนี้ถูกใช้ไปแล้ว',
+            'email.unique' => 'อีเมลนี้ถูกใช้ไปแล้ว',
+            'password.confirmed' => 'รหัสผ่านยืนยันไม่ตรงกัน',
+            'title_id.required' => 'กรุณาเลือกคำนำหน้าชื่อ',
+        ]);
+
+        // ใช้ Transaction เพื่อความปลอดภัย (ถ้าตารางไหนพัง ให้ rollback ทั้งหมด)
+        DB::transaction(function () use ($request) {
+            
+            // 1. สร้าง User (Login Data)
+            User::create([
+                'username' => $request->username,
+                'password' => Hash::make($request->password), // เข้ารหัสรหัสผ่าน
+                'email'    => $request->email,
+                'role_id'  => 3, // กำหนด Default Role = 3 (User ทั่วไป)
+                'status' => $request->status,
+            ]);
+
+            // 2. สร้าง UserInformation (Personal Data)
+            UserInformation::create([
+                'username'  => $request->username, // FK เชื่อมกับ User
+                'title_id'  => $request->title_id,
+                'firstname' => $request->firstname,
+                'lastname'  => $request->lastname,
+                'phone_number' => $request->phone_number,
+                'institute' => $request->institute, // รับค่าจากฟอร์ม (ถ้ามี)
+                'contact_address' => $request->contact_address, // รับค่าจากฟอร์ม (ถ้ามี)
+                // faculty_id, department_id ปล่อย null ไปก่อน หรือรับค่าถ้ามี dropdrown
+            ]);
+        });
+
+        return redirect()->route('login')->with('success', 'สมัครสมาชิกเรียบร้อยแล้ว กรุณาเข้าสู่ระบบ');
     }
 }

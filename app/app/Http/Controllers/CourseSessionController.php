@@ -8,6 +8,7 @@ use App\Models\Course;
 use App\Models\Location;
 use App\Models\Enrollment;
 use App\Models\User;
+use App\Models\SessionCheckPoint;
 
 class CourseSessionController extends Controller
 {
@@ -148,8 +149,17 @@ class CourseSessionController extends Controller
             }
         }
 
-        // ใส่ก่อน return ใน store()
-        dd($courseSession->locations()->get()->toArray());
+        // 3. จัดเตรียมข้อมูลสำหรับตาราง SessionCheckPoint (ถ้ามีการเช็คชื่อ)
+        if ($sessionData['attendance_check']) {
+            for ($i = 1; $i <= ($sessionData['check_num'] ?? 1); $i++) {
+                SessionCheckPoint::create([
+                    'course_session_id' => $courseSession->course_session_id,
+                    'sequence_number' => $i,
+                    'qr_secret_key' => bin2hex(random_bytes(16)), // สร้างคีย์สุ่ม
+                    'qr_duration_minutes' => 10, // ค่าเริ่มต้น 10 นาที
+                ]);
+            }
+        }
 
         return redirect()->route('course-session.index')->with('success', 'Course Session created successfully');
     }
@@ -395,6 +405,9 @@ class CourseSessionController extends Controller
 
         return redirect()->back()->with('success', 'เพิ่มผู้เข้าอบรมเรียบร้อยแล้ว');
     }
+
+    public function certificateApproval($id)
+    {
+        return view('pages.CourseSession.certificate_approval');
+    }
 }
-
-

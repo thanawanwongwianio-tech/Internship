@@ -10,19 +10,19 @@
 </div>
 
 <div class="p-4">
-    <div class="flex flex-col items-start gap-4">
+    <div class="mb-4 flex flex-col items-start gap-4">
         <a href="{{ route('course-session.show', $courseSession->course_session_id) }}" 
            class="flex items-center gap-2 bg-white border border-red-500 text-red-500 hover:bg-red-50 font-medium rounded-lg text-sm px-4 py-2 transition shadow-sm">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
             ย้อนกลับ
         </a>
-        <h2 class="text-gray-800 text-lg font-bold hidden md:block">
-            จัดการรายชื่อผู้เข้าอบรม หลักสูตร {{ $courseSession->course->course_name_th }}
-        </h2>
+    </div>
+    <div class="px-4 py-3 bg-white rounded-lg shadow-md flex items-center justify-between">
+        <h2 class="text-gray-800 text-base md:text-lg font-bold truncate">จัดการรายชื่อผู้เข้าอบรม หลักสูตร {{ $courseSession->course->course_name_th }}</h2>
     </div>
 </div>
 
-<div class="px-4 mb-6 bg-gray-100 rounded-lg">
+<div class="px-4 mb-4 bg-gray-100 rounded-lg">
     <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
         
         {{-- ช่องค้นหา --}}

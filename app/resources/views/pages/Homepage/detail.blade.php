@@ -1,226 +1,293 @@
 @extends('layouts.main')
 
 @section('content')
-<div id="content-header"
-    class="fixed top-16 left-4 lg:left-64 right-0 z-30 bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 mt-4">
-    <div class="text-md font-medium text-white">
-        <a href="{{ route('home') }}" class="text-gray-400">หน้าแรก / </a>
-<span class="text-white">รายละเอียดการอบรม</span>
+    <div id="content-header"
+        class="fixed top-16 left-4 lg:left-64 right-0 z-30 bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 mt-4">
+        <div class="text-md font-medium text-white">
+            <a href="{{ route('home') }}" class="text-gray-400">หน้าแรก / </a>
+            <span class="text-white">รายละเอียดการอบรม</span>
 
+        </div>
     </div>
-</div>
-@if(session('success'))
-<div class="mb-4 p-4 rounded-lg bg-green-100 text-green-700">
-    {{ session('success') }}
-</div>
-@endif
+    @if(session('success'))
+        <div class="mb-4 p-4 rounded-lg bg-green-100 text-green-700">
+            {{ session('success') }}
+        </div>
+    @endif
 
-@if(session('warning'))
-<div class="mb-4 p-4 rounded-lg bg-yellow-100 text-yellow-800">
-    ⚠️ {{ session('warning') }}
-</div>
-@endif
+    @if(session('warning'))
+        <div class="mb-4 p-4 rounded-lg bg-yellow-100 text-yellow-800">
+            ⚠️ {{ session('warning') }}
+        </div>
+    @endif
 
-@if(session('error'))
-<div class="mb-4 p-4 rounded-lg bg-red-100 text-red-700">
-    {{ session('error') }}
-</div>
-@endif
-@php
-    $alreadyRegistered = auth()->check() &&
-    $courseSession->enrollments
-        ->where('username', auth()->user()->username)
-        ->where('registration_status', '!=', 'ยกเลิก')
-        ->count() > 0;
+    @if(session('error'))
+        <div class="mb-4 p-4 rounded-lg bg-red-100 text-red-700">
+            {{ session('error') }}
+        </div>
+    @endif
+    @php
+        $alreadyRegistered = auth()->check() &&
+            $courseSession->enrollments
+                ->where('username', auth()->user()->username)
+                ->where('registration_status', '!=', 'ยกเลิก')
+                ->count() > 0;
 
-@endphp
+    @endphp
 
-@php
-    $course = $courseSession->course;
-    $start = \Carbon\Carbon::parse($courseSession->session_start_datetime)->locale('th');
-    $end = \Carbon\Carbon::parse($courseSession->session_end_datetime)->locale('th');
-    $regStart = \Carbon\Carbon::parse($courseSession->registration_start)->locale('th');
-    $regEnd = \Carbon\Carbon::parse($courseSession->registration_end)->locale('th');
+    @php
+        $course = $courseSession->course;
+        $start = \Carbon\Carbon::parse($courseSession->session_start_datetime)->locale('th');
+        $end = \Carbon\Carbon::parse($courseSession->session_end_datetime)->locale('th');
+        $regStart = \Carbon\Carbon::parse($courseSession->registration_start)->locale('th');
+        $regEnd = \Carbon\Carbon::parse($courseSession->registration_end)->locale('th');
 
-$booked = $courseSession->enrollments
-    ->where('registration_status', 'สำเร็จ')
-    ->count();
+        $booked = $courseSession->enrollments
+            ->where('registration_status', 'สำเร็จ')
+            ->count();
 
-$total = $courseSession->seats_total;
+        $total = $courseSession->seats_total;
 
-@endphp
-@if(session('success'))
-    <div class="mb-4 p-3 bg-green-100 text-green-700 rounded">
-        {{ session('success') }}
-    </div>
-@endif
+    @endphp
+    @if(session('success'))
+        <div class="mb-4 p-3 bg-green-100 text-green-700 rounded">
+            {{ session('success') }}
+        </div>
+    @endif
 
-@if(session('error'))
-    <div class="mb-4 p-3 bg-red-100 text-red-700 rounded">
-        {{ session('error') }}
-    </div>
-@endif
+    @if(session('error'))
+        <div class="mb-4 p-3 bg-red-100 text-red-700 rounded">
+            {{ session('error') }}
+        </div>
+    @endif
 
 
-<div class="mt-20 px-4 lg:px-6 pb-8"> 
-    <div class="inline-block bg-gray-200 text-sm font-medium px-4 py-2 rounded-t-lg shadow-sm">
-        ข้อมูลการอบรม
-    </div>
-
-    <div class="bg-gray-200 p-8 rounded-lg mt-1">
-        <div class="border-b px-1 -mt-3 mb-4">
-            <div class="text-xl font-semibold text-gray-800">รายละเอียดการอบรม</div>
+    <div class="mt-20 px-4 lg:px-6 pb-8">
+        <div class="inline-block bg-gray-200 text-sm font-medium px-4 py-2 rounded-t-lg shadow-sm">
+            ข้อมูลการอบรม
         </div>
 
-        <div class="bg-white rounded-b-lg shadow overflow-hidden pb-6">
-            <div class="flex flex-col text-sm text-gray-800 border border-gray-200 shadow-sm">
+        <div class="bg-gray-200 p-8 rounded-lg mt-1">
+            <div class="border-b px-1 -mt-3 mb-4">
+                <div class="text-xl font-semibold text-gray-800">รายละเอียดการอบรม</div>
+            </div>
 
-                {{-- ชื่อหลักสูตร --}}
-                <div class="flex md:flex-row flex-col border-b">
-                    <div class="md:w-[200px] p-3 md:text-right font-bold text-gray-600">
-                        ชื่อหลักสูตร :
-                    </div>
-                    <div class="flex-1 p-3 flex items-center font-medium">
-                        {{ $course->course_name_th }}
-                        @if($course->course_name_en)
-                            <span class="text-gray-500 ml-1">({{ $course->course_name_en }})</span>
-                        @endif
-                    </div>
-                </div>
+            <div class="bg-white rounded-b-lg shadow overflow-hidden pb-6">
+                <div class="flex flex-col text-sm text-gray-800 border border-gray-200 shadow-sm">
 
-                {{-- รายละเอียด --}}
-                <div class="flex md:flex-row flex-col bg-gray-50 border-b">
-                    <div class="md:w-[200px] p-3 md:text-right font-bold text-gray-600">
-                        รายละเอียด :
-                    </div>
-                    <div class="flex-1 p-3 flex items-start font-medium">
-                        {{ $course->description ?? '-' }}
-                    </div>
-                </div>
-
-                {{-- สถานที่ --}}
-                          <div class="flex flex-col md:flex-row bg-white border-b border-gray-200">
-                    <div class="flex-1 flex flex-col md:flex-row">
-                        <div class="w-full md:w-[200px] p-3 md:text-right font-bold text-gray-600 flex items-center justify-start md:justify-end">
-                            สถานที่ :
-                        </div>
-                    <div class="flex-1 p-3 flex items-center font-medium">
-                        <svg class="w-4 h-4 text-gray-800 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                        {{ $courseSession->locations->pluck('room_name')->join(', ') ?: 'ไม่ระบุสถานที่' }}
-                    </div>
-                    </div>
-                    <div class="flex-1 flex flex-col md:flex-row border-t md:border-t-0 md:border-l border-gray-200">
-                        <div class="w-full md:w-[150px] p-3 md:text-right font-bold text-gray-600 flex items-center justify-start md:justify-end">
-                            ลิงค์อบรม :
-                        </div>
-                        <div class="flex-1 p-3 flex items-center text-gray-400 font-medium">
-                        @if(!empty($courseSession->online_link))
-    <a href="{{ $courseSession->online_link }}" target="_blank"
-       class="text-blue-600 hover:underline truncate">
-        {{ $courseSession->online_link }}
-    </a>
-@else
-    -
-@endif
-
-                        </div>
-                    </div>
-                </div>
-
-
-                {{-- วันที่อบรม --}}
-                <div class="flex flex-col md:flex-row bg-gray-50 border-b border-gray-200">
-                    <div class="flex-1 flex flex-col md:flex-row">
-                        <div class="w-full md:w-[200px] p-3 md:text-right font-bold text-gray-600 flex items-center justify-start md:justify-end">
-                            วันที่เริ่มต้น :
+                    {{-- ชื่อหลักสูตร --}}
+                    <div class="flex md:flex-row flex-col border-b">
+                        <div
+                            class="md:w-[200px] p-3 md:text-right font-bold text-gray-600 border-r border-gray-200 flex items-center justify-end">
+                            ชื่อหลักสูตร :
                         </div>
                         <div class="flex-1 p-3 flex items-center font-medium">
-                            <svg class="w-4 h-4 text-gray-700 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                            {{ $start->copy()->addYears(543)->translatedFormat('j F Y H:i') }} น.
+                            {{ $course->course_name_th }}
+                            @if($course->course_name_en)
+                                <span class="text-gray-500 ml-1">({{ $course->course_name_en }})</span>
+                            @endif
                         </div>
                     </div>
-                    <div class="flex-1 flex flex-col md:flex-row border-t md:border-t-0 md:border-l border-gray-200">
-                        <div class="w-full md:w-[150px] p-3 md:text-right font-bold text-gray-600 flex items-center justify-start md:justify-end">
-                            วันที่สิ้นสุด :
+
+                    {{-- รายละเอียด --}}
+                    <div class="flex md:flex-row flex-col bg-gray-50 border-b">
+                        <div
+                            class="md:w-[200px] p-3 md:text-right font-bold text-gray-600 border-r border-gray-200 flex items-center justify-end">
+                            รายละเอียด :
                         </div>
-                        <div class="flex-1 p-3 flex items-center font-medium">
-                            <svg class="w-4 h-4 text-gray-700 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                            {{ $end->copy()->addYears(543)->translatedFormat('j F Y H:i') }} น.
+                        <div class="flex-1 p-3 flex items-start font-medium">
+                            {{ $course->description ?? '-' }}
                         </div>
                     </div>
-                </div>
+                    {{-- ชื่อผู้สอน --}}
+                    <div class="flex flex-col md:flex-row bg-white border-b border-gray-200">
+                        <div
+                            class="md:w-[200px] p-3 md:text-right font-bold text-gray-600 border-r border-gray-200 flex items-center justify-end">
+                            ชื่อวิทยากร :
+                        </div>
+                        <div class="flex-1 p-3 flex items-start font-medium">
+                            {{ $courseSession->lecturer_name ?? '-' }}
+                        </div>
+                    </div>
+
+                    {{-- สถานที่ --}}
+                    <div class="flex md:flex-row flex-col bg-gray-50 border-b">
+                        <div class="flex-1 flex flex-col md:flex-row">
+                            <div
+                                class="md:w-[200px] p-3 md:text-right font-bold text-gray-600 border-r border-gray-200 flex items-center justify-end">
+                                สถานที่ :
+                            </div>
+                            <div class="flex-1 p-3 flex items-center font-medium">
+                                <svg class="w-4 h-4 text-gray-800 mr-2" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                                    </path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                {{ $courseSession->locations->pluck('room_name')->join(', ') ?: 'ไม่ระบุสถานที่' }}
+                            </div>
+                        </div>
+                        <div class="flex-1 flex">
+                            <div
+                                class="md:w-[200px] p-3 md:text-right font-bold text-gray-600 border-r border-gray-200 flex items-center justify-end">
+                                ลิงค์อบรม :
+                            </div>
+                            <div class="flex-1 p-3 flex items-center text-gray-400 font-medium">
+                                @if(!empty($courseSession->online_link))
+                                    <a href="{{ $courseSession->online_link }}" target="_blank"
+                                        class="text-blue-600 hover:underline truncate">
+                                        {{ $courseSession->online_link }}
+                                    </a>
+                                @else
+                                    -
+                                @endif
+
+                            </div>
+                        </div>
+                    </div>
 
 
-                {{-- เปิด/ปิดลงทะเบียน --}}
-                                <div class="flex flex-col md:flex-row bg-white border-b border-gray-200">
-                    <div class="flex-1 flex flex-col md:flex-row">
-                        <div class="w-full md:w-[200px] p-3 md:text-right font-bold text-gray-600 flex items-center justify-start md:justify-end">
-                            วันที่เปิดลงทะเบียน :
+                    {{-- วันที่อบรม --}}
+                    <div class="flex flex-col md:flex-row bg-white border-b border-gray-200">
+                        <div class="flex-1 flex flex-col md:flex-row">
+                            <div
+                                class="md:w-[200px] p-3 md:text-right font-bold text-gray-600 border-r border-gray-200 flex items-center justify-end">
+                                วันที่เริ่มต้น :
+                            </div>
+                            <div class="flex-1 p-3 flex items-center font-medium">
+                                <svg class="w-4 h-4 text-gray-700 mr-2" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z">
+                                    </path>
+                                </svg>
+                                {{ $start->copy()->addYears(543)->translatedFormat('j F Y H:i') }} น.
+                            </div>
                         </div>
-                        <div class="flex-1 p-3 flex items-center">
-                            <svg class="w-4 h-4 text-gray-700 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                            @php
-                            $regisStart = \Carbon\Carbon::parse($courseSession->registration_start_datetime)->locale('th');
-                            @endphp
-                            {{ $regisStart->copy()->addYears(543)->translatedFormat('j F Y H:i น.') }}
+                        <div class="flex-1 flex">
+                            <div
+                                class="md:w-[200px] p-3 md:text-right font-bold text-gray-600 border-r border-gray-200 flex items-center justify-end">
+                                วันที่สิ้นสุด :
+                            </div>
+                            <div class="flex-1 p-3 flex items-center font-medium">
+                                <svg class="w-4 h-4 text-gray-700 mr-2" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z">
+                                    </path>
+                                </svg>
+                                {{ $end->copy()->addYears(543)->translatedFormat('j F Y H:i') }} น.
+                            </div>
                         </div>
                     </div>
-                    <div class="flex-1 flex flex-col md:flex-row border-t md:border-t-0 md:border-l border-gray-100">
-                        <div class="w-full md:w-[150px] p-3 md:text-right font-bold text-gray-600 flex items-center justify-start md:justify-end">
-                            วันที่ปิดลงทะเบียน :
+
+
+                    {{-- เปิด/ปิดลงทะเบียน --}}
+                    <div class="flex md:flex-row flex-col bg-gray-50 border-b">
+                        <div class="flex-1 flex flex-col md:flex-row">
+                            <div
+                                class="md:w-[200px] p-3 md:text-right font-bold text-gray-600 border-r border-gray-200 flex items-center justify-end">
+                                วันที่เปิดลงทะเบียน :
+                            </div>
+                            <div class="flex-1 p-3 flex items-center">
+                                <svg class="w-4 h-4 text-gray-700 mr-2" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z">
+                                    </path>
+                                </svg>
+                                @php
+                                    $regisStart =
+                                        \Carbon\Carbon::parse($courseSession->registration_start_datetime)->locale('th');
+                                @endphp
+                                {{ $regisStart->copy()->addYears(543)->translatedFormat('j F Y H:i น.') }}
+                            </div>
                         </div>
-                        <div class="flex-1 p-3 flex items-center">
-                            <svg class="w-4 h-4 text-gray-700 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                            @php
-                                $regisEnd   = \Carbon\Carbon::parse($courseSession->registration_end_datetime)->locale('th');
-                            @endphp
+                        <div class="flex-1 flex flex-col md:flex-row border-t md:border-t-0 md:border-l border-gray-100">
+                            <div
+                                class="md:w-[200px] p-3 md:text-right font-bold text-gray-600 border-r border-gray-200 flex items-center justify-end">
+                                วันที่ปิดลงทะเบียน :
+                            </div>
+                            <div class="flex-1 p-3 flex items-center">
+                                <svg class="w-4 h-4 text-gray-700 mr-2" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z">
+                                    </path>
+                                </svg>
+                                @php
+                                    $regisEnd = \Carbon\Carbon::parse($courseSession->registration_end_datetime)->locale('th');
+                                @endphp
                                 {{ $regisEnd->copy()->addYears(543)->translatedFormat('j F Y H:i น.') }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row min-h-[50px] bg-white">
+                        <div class="flex-1 flex">
+                            <div
+                                class="w-1/3 md:w-[200px] p-3 text-right font-bold text-gray-700 border-r border-gray-200 flex items-center justify-end">
+                                การเช็คชื่อ :
+                            </div>
+                            <div class="flex-1 p-3 flex items-center">
+                                @if($courseSession->attendance_check)
+                                    <span class="text-gray-900">เช็คชื่อ</span>
+                                @else
+                                    <span class="text-gray-500">ไม่เช็คชื่อ</span>
+                                @endif
+                            </div>
+                        </div>
+                        <div class="flex-1 flex">
+                            <div
+                                class="md:w-[200px] p-3 md:text-right font-bold text-gray-600 border-r border-gray-200 flex items-center justify-end">
+                                จํานวนครั้งที่เช็คชื่อ :
+                            </div>
+                            <div class="flex-1 p-3 flex items-center">
+                                {{ $courseSession->check_num ?? '-' }}
+                            </div>
+                        </div>
+                    </div>
+                    {{-- จำนวนที่นั่ง --}}
+                    <div class="flex md:flex-row flex-col bg-gray-50 border-b">
+                        <div
+                            class="md:w-[200px] p-3 md:text-right font-bold text-gray-600 border-r border-gray-200 flex items-center justify-end">
+                            จำนวนที่นั่ง/เหลือ :
+                        </div>
+                        <div class="flex-1 p-3">
+                            {{ $total }} / {{ max(0, $total - $booked) }}
                         </div>
                     </div>
                 </div>
 
+                {{-- ปุ่มลงทะเบียน --}}
+                <div class="flex justify-center mt-6">
+                    <form method="POST" action="{{ route('training.register', $courseSession->course_session_id) }}">
+                        @csrf
+                        @if($alreadyRegistered)
+                            <button disabled
+                                class="bg-gray-400 cursor-not-allowed text-white font-bold py-2.5 px-10 rounded-lg">
+                                ลงทะเบียนแล้ว
+                            </button>
+                        @else
+                            <form method="POST" action="{{ route('training.register', $courseSession->course_session_id) }}">
+                                @csrf
+                                <button class="bg-green-500 hover:bg-green-600 text-white font-bold py-2.5 px-10 rounded-lg">
+                                    ลงทะเบียน
+                                </button>
+                            </form>
+                        @endif
 
-                {{-- จำนวนที่นั่ง --}}
-                <div class="flex md:flex-row flex-col bg-gray-50">
-                    <div class="md:w-[200px] p-3 md:text-right font-bold text-gray-600">
-                        จำนวนที่นั่ง/เหลือ :
-                    </div>
-                    <div class="flex-1 p-3">
-                        {{ $total }} / {{ max(0, $total - $booked) }}
-                    </div>
+                        <!-- <button
+                                                                                                                                                                                            class="bg-green-500 hover:bg-green-600 text-white font-bold py-2.5 px-10 rounded-lg shadow-lg">
+                                                                                                                                                                                            ลงทะเบียน
+                                                                                                                                                                                        </button> -->
+                    </form>
+
                 </div>
-            </div>
-
-            {{-- ปุ่มลงทะเบียน --}}
-            <div class="flex justify-center mt-6">
-              <form method="POST"
-      action="{{ route('training.register', $courseSession->course_session_id) }}">
-    @csrf
-    @if($alreadyRegistered)
-<button disabled
-    class="bg-gray-400 cursor-not-allowed text-white font-bold py-2.5 px-10 rounded-lg">
-    ลงทะเบียนแล้ว
-</button>
-@else
-<form method="POST"
-      action="{{ route('training.register', $courseSession->course_session_id) }}">
-    @csrf
-    <button
-        class="bg-green-500 hover:bg-green-600 text-white font-bold py-2.5 px-10 rounded-lg">
-        ลงทะเบียน
-    </button>
-</form>
-@endif
-
-    <!-- <button
-        class="bg-green-500 hover:bg-green-600 text-white font-bold py-2.5 px-10 rounded-lg shadow-lg">
-        ลงทะเบียน
-    </button> -->
-</form>
 
             </div>
-
         </div>
     </div>
-</div>
 @endsection

@@ -1,5 +1,5 @@
 <div>
-    <div class="px-4 mb-6 bg-gray-100 rounded-lg">
+    <div class="px-4 mb-4 bg-gray-100 rounded-lg">
         <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
             <div class="flex flex-col w-full gap-4 md:flex-row md:w-auto">
                 {{-- *** ช่องค้นหา *** --}}
@@ -67,7 +67,7 @@
                             </div>
                         </th>
                         <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
-                            <div class="flex items-center justify-center cursor-pointer" wire:click="sortBy('room_name')">
+                            <div class="flex items-center cursor-pointer" wire:click="sortBy('room_name')">
                                 ชื่อห้อง @if($sortColumn == 'room_name') {{ $sortDirection == 'asc' ? '↑' : '↓' }} @endif
                             </div>
                         </th>
@@ -95,7 +95,7 @@
                             <td class="px-6 py-4 text-center">
                                 {{ $loc->location_type ?? '-' }}
                             </td>
-                            <td class="px-6 py-4 text-center">
+                            <td class="px-6 py-4 text-left">
                                 {{ $loc->room_name ?? '-' }}
                             </td>
                             <td class="px-6 py-4 text-center">

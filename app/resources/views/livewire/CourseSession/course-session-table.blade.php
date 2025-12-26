@@ -1,5 +1,5 @@
 <div>
-    <div class="px-4 mb-6 bg-gray-100 rounded-lg">
+    <div class="px-4 mb-4 bg-gray-100 rounded-lg">
         <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
             <div class="flex flex-col w-full gap-4 md:flex-row md:w-auto">
                 <div class="relative w-full md:w-64">
@@ -62,12 +62,12 @@
                             </div>
                         </th>
                         <th scope="col" class="px-4 py-3 font-medium text-heading text-center min-w-[200px]">
-                            <div class="flex items-center justify-center cursor-pointer" wire:click="sortBy('course_name_th')">
+                            <div class="flex cursor-pointer" wire:click="sortBy('course_name_th')">
                                 ชื่อหลักสูตรอบรม @if($sortColumn == 'course_name_th') {{ $sortDirection == 'asc' ? '↑' : '↓' }} @endif
                             </div>
                         </th>
                         <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
-                            <div class="flex items-center justify-center cursor-pointer" wire:click="sortBy('room_name')">
+                            <div class="flex cursor-pointer" wire:click="sortBy('room_name')">
                                 สถานที่ @if($sortColumn == 'room_name') {{ $sortDirection == 'asc' ? '↑' : '↓' }} @endif
                             </div>
                         </th>
@@ -102,11 +102,11 @@
                         <th scope="row" class="px-4 py-4 font-medium text-heading whitespace-nowrap text-center">
                             {{ $courseSessions->firstItem() + $loop->index }}
                         </th>
-                        <td class="px-4 py-4 font-medium text-heading text-center">
+                        <td class="px-4 py-4 font-medium text-heading text-left">
                             {{ $courseSession->course->course_name_th }}<br>
                             <span class="text-xs text-gray-500">{{ $courseSession->course->course_name_en }}</span>
                         </td>
-                        <td class="px-4 py-4 whitespace-nowrap text-center">
+                        <td class="px-4 py-4 whitespace-nowrap text-left">
                             {{-- วนลูปผ่าน Locations ที่เกี่ยวข้อง --}}
                             @forelse ($courseSession->locations as $location)
                                 <span class="block text-sm">
@@ -151,19 +151,21 @@
                             <span class="text-red-600 font-medium">ปิดลงทะเบียน</span>
                             @endif
                         </td>
-                        <td class="text-right px-6 py-4">
-                            <div class="flex items-center justify-end gap-2">
+                        <td class="text-left px-4 py-2">
+                            <div class="flex flex-col items-left gap-2 shrink-0">
                                 <a href="{{ route('course-session.show', $courseSession->course_session_id) }}" 
-                                class="text-blue-600 font-medium rounded-lg text-sm p-2 text-center inline-flex items-center transition-colors">
+                                class="text-blue-600 font-medium  hover:underline text-sm p-2 inline-flex transition-colors whitespace-nowrap">
                                     <svg class="w-6 h-6 text-blue-600" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m14.304 4.844 2.852 2.852M7 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4.5m2.409-9.91a2.017 2.017 0 0 1 0 2.853l-6.844 6.844L8 14l.713-3.565 6.844-6.844a2.015 2.015 0 0 1 2.852 0Z" />
                                     </svg>
+                                    เรียกดู
                                 </a>
-                                
-                                <button type="button" class="text-red-600 hover:bg-yellow-400 font-medium rounded-lg text-sm p-2 text-center inline-flex items-center">
-                                    <svg class="w-6 h-6 text-red-600" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+
+                                <button type="button" class="text-red-600 hover:underline font-medium rounded-lg text-sm p-2 inline-flex whitespace-nowrap">
+                                    <svg class="w-6 h-6 text-red-600" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24">
                                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z" />
                                     </svg>
+                                    ลบ
                                 </button>
                             </div>
                         </td>
