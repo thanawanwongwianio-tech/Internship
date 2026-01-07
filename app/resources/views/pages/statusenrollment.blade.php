@@ -20,7 +20,6 @@
         <livewire:status-enrollment-table />
         <div class="relative overflow-x-auto shadow-sm rounded-lg border border-gray-200">
         </div>
-    </div>
 
 
 
