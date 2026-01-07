@@ -7,7 +7,9 @@
     </div>
 
     <div class="p-4">
-        <h2 class="text-gray-800 text-lg font-bold hidden md:block">ผลการลงทะเบียนเข้าร่วมอบรม</h2>
+        <div class="px-4 py-3 bg-white rounded-lg shadow-md flex items-center justify-between">
+            <h2 class="text-gray-800 text-base md:text-lg font-bold truncate">ผลการลงทะเบียนเข้าร่วมอบรม</h2>
+        </div>
     </div>
     <div class="relative w-full md:w-64 ml-4">
                     <form method="GET" action="{{ route('statusenrollment') }}" class="relative w-full md:w-64">
@@ -124,17 +126,17 @@
                             </td>
                             <td class="px-6 py-4">
                                     @php
-        $locations = $enrollment->courseSession->locations
-            ->pluck('room_name')
-            ->join(', ');
-    @endphp
-        {{ $locations ?: '-' }}
+                                        $locations = $enrollment->courseSession->locations
+                                            ->pluck('room_name')
+                                            ->join(', ');
+                                    @endphp
+                                        {{ $locations ?: '-' }}
     
                             </td>
                             <td class="px-6 py-4 text-center">
                                 {{-- registration_date: format with Carbon --}}
                                 {{ \Carbon\Carbon::parse($enrollment->registration_date)->locale('th')->addYears(543)->translatedFormat('j F Y') }}
-<br>
+                                <br>
                                 <span
                                     class="text-gray-500">{{ $enrollment->registration_date ? \Carbon\Carbon::parse($enrollment->registration_date)->translatedFormat('H:i') : '-' }}
                                     น.</span>
@@ -145,12 +147,12 @@
                                     $courseSession = $enrollment->courseSession;
                                     // prefer enrollments_count when available (use withCount in controller for efficiency)
                                     $enrolledCount = $courseSession->enrollments
-    ->where('registration_status', 'สำเร็จ')
-    ->count();
+                                        ->where('registration_status', 'สำเร็จ')
+                                        ->count();
 
-$seatsTotal = $courseSession->seats_total ?? 0;
-$seatsLeft = max(0, $seatsTotal - $enrolledCount);
-$seatsDisplay = $seatsTotal . '/' . $seatsLeft;
+                                    $seatsTotal = $courseSession->seats_total ?? 0;
+                                    $seatsLeft = max(0, $seatsTotal - $enrolledCount);
+                                    $seatsDisplay = $seatsTotal . '/' . $seatsLeft;
 
                                 @endphp
                                 {{ $seatsDisplay }}
@@ -160,19 +162,30 @@ $seatsDisplay = $seatsTotal . '/' . $seatsLeft;
                                     $status = $enrollment->registration_status ?? '';
                                 @endphp
 
-                                @if ($status == 'สำเร็จ')
+                                @if ($status == 1)
                                     <span
                                         class="bg-[#CFFFD6] text-[#00A84D] text-xs font-bold px-4 py-1.5 rounded-full min-w-[80px] inline-block">สำเร็จ</span>
-                                @elseif ($status == 'รอตรวจสอบ')
+                                @elseif ($status == 2)
                                     <span
-                                        class="bg-[#FFEBD2] text-[#B35A00] text-xs font-bold px-4 py-1.5 rounded-full min-w-[80px] inline-block">รอตรวจสอบ</span>
-                                @elseif ($status == 'ยกเลิก')
+                                        class="bg-[#FFEBD2] text-[#B35A00] text-xs font-bold px-15 py-1.5 rounded-full min-w-[80px] inline-block">รอตรวจสอบ</span>
+                                @elseif ($status == 3)
                                     <span
                                         class="bg-red-100 text-red-600 text-xs font-bold px-4 py-1.5 rounded-full min-w-[80px] inline-block">ยกเลิก</span>
                                 @else
                                     <span
                                         class="bg-gray-100 text-gray-600 text-xs font-bold px-4 py-1.5 rounded-full min-w-[80px] inline-block">{{ $status ?: '-' }}</span>
                                 @endif
+                                
+                                {{-- <span class="
+    px-2 py-1 rounded text-xs font-semibold
+    @if($enrollment->registration_status == 1) bg-green-100 text-green-700
+    @elseif($enrollment->registration_status == 2) bg-yellow-100 text-yellow-700
+    @elseif($enrollment->registration_status == 3) bg-red-100 text-red-700
+    @endif
+">
+    {{ $enrollment->registration_status_text }}
+</span> --}}
+
                             </td>
                            <td class="px-6 py-4">
     <div class="flex items-center justify-center gap-4">

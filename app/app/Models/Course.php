@@ -19,4 +19,9 @@ class Course extends Model
         'created_at',
         'deleted_at',
     ];
+        // Course -> Sessions
+    public function sessions()
+    {
+        return $this->hasMany(CourseSession::class, 'course_id');
+    }
 }

@@ -125,11 +125,11 @@ class EnrollmentController extends Controller
         } elseif ($filter === 'incomplete') {
             $query->where('completion_status', 0);
         } elseif ($filter === 'success') {
-            $query->where('registration_status', 'สำเร็จ');
+            $query->where('registration_status', 1);
         } elseif ($filter === 'pending') {
-            $query->where('registration_status', 'รอยืนยันรอตรวจสอบ');
+            $query->where('registration_status', 2);
         } elseif ($filter === 'cancelled') {
-            $query->where('registration_status', 'ยกเลิก');
+            $query->where('registration_status', 3);
         }
 
         // 5. Pagination
@@ -163,15 +163,35 @@ class EnrollmentController extends Controller
     }
 
     // ถ้าเคยยกเลิกแล้ว
-    if ($enrollment->registration_status === 'ยกเลิก') {
+    if ($enrollment->registration_status === 3) {
         return back()->with('error', 'รายการนี้ถูกยกเลิกไปแล้ว');
     }
 
     $enrollment->update([
-        'registration_status' => 'ยกเลิก',
+        'registration_status' => 3,
     ]);
 
     return back()->with('success', 'ยกเลิกการลงทะเบียนเรียบร้อยแล้ว');
 }
+    public function historyenrollment(Request $request)
+    {
+        $userId = Auth::id();
+        $now = Carbon::now();
 
+        $enrollments = Enrollment::with([
+                'course',
+                'course.sessions' => function ($q) use ($now) {
+                    $q->where('session_end_datetime', '<', $now);
+                }
+            ])
+            ->where('username', $username)   
+            ->where('completion_status', 'completed') // หรือ approved
+            ->whereHas('course.sessions', function ($q) use ($now) {
+                $q->where('session_end_datetime', '<', $now);
+            })
+            ->orderByDesc('enrollment_id')
+            ->get();
+
+        return view('enrollment.history', compact('enrollments'));
+    }
     }

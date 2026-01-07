@@ -7,7 +7,9 @@
     </div>
 
     <div class="p-4">
-        <h2 class="text-gray-800 text-lg font-bold hidden md:block">การอบรมที่เคยเข้าร่วม</h2>
+        <div class="px-4 py-3 bg-white rounded-lg shadow-md flex items-center justify-between">
+            <h2 class="text-gray-800 text-base md:text-lg font-bold truncate">การอบรมที่เคยเข้าร่วม</h2>
+        </div>
     </div>
 
     <div class="relative w-full md:w-64 ml-4">
@@ -102,17 +104,21 @@
                 {{-- ส่วนเนื้อหาตาราง --}}
                 <tbody>
                     <tr class="bg-white hover:bg-gray-50">
-                        <td class="px-6 py-4 text-center font-medium">1</td>
+                        <td class="px-6 py-4 text-center font-medium">{{ $index + 1 }}</td>
                         <td class="px-6 py-4">
-                            เจาะลึก 5 ทักษะสำคัญในยุค AI
+                            {{ $enrollment->course->course_name }}
                         </td>
                         <td class="px-6 py-4 text-center">
-                            13 ตุลาคม 2568<br>
-                            <span class="text-gray-500">13.00 น.</span>
+                            {{ \Carbon\Carbon::parse($session->session_start_datetime)->translatedFormat('d F Y') }}<br>
+            <span class="text-gray-500">
+                {{ \Carbon\Carbon::parse($session->session_start_datetime)->format('H:i') }} น.
+            </span>
                         </td>
                         <td class="px-6 py-4 text-center">
-                            13 ตุลาคม 2568<br>
-                            <span class="text-gray-500">16.00 น.</span>
+                            {{ \Carbon\Carbon::parse($session->session_end_datetime)->translatedFormat('d F Y') }}<br>
+            <span class="text-gray-500">
+                {{ \Carbon\Carbon::parse($session->session_end_datetime)->format('H:i') }} น.
+            </span>
                         </td>
                         <td class="px-6 py-4 text-center">
                             ผ่าน
@@ -120,8 +126,8 @@
                         <td class="px-6 py-4 text-center">
                             <div class="flex items-center justify-center gap-6">
                                 <!-- ประเมิน -->
-                                <button data-modal-target="ratecourse-dg" data-modal-toggle="ratecourse-dg"
-                                    title="ประเมิน" aria-label="ประเมิน"
+                                <button data-modal-target="ratecourse-dg" data-modal-toggle="ratecourse-dg" title="ประเมิน"
+                                    aria-label="ประเมิน"
                                     class="flex flex-col items-center text-gray-600 hover:text-gray-900">
                                     <span
                                         class="w-9 h-9 rounded-full bg-white hover:bg-gray-100 flex items-center justify-center shadow-sm">
@@ -168,5 +174,18 @@
                 </tbody>
             </table>
         </div>
+        @php
+            $query = http_build_query([
+                'enrollment_id' => 103,
+                'course_uuid' => 23,
+            ]);
+        @endphp
+
+        <a href="{{ config('services.ams.url') . '?' . $query }}"
+            class="mt-8 bg-yellow-300 flex flex-col items-center text-gray-600 hover:text-gray-900">
+            <button>ลิงค์ test ทำแบบประเมิน</button>
+        </a>
+        <br>
+        <a href="{{ route('testSigned') }}" class="bg-gray-100">ลิงค์ test </a>
     </div>
 @endsection

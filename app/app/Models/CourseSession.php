@@ -12,6 +12,10 @@ class CourseSession extends Model
         'session_start_datetime' => 'datetime',
         'session_end_datetime' => 'datetime',
     ];
+        protected $dates = [
+        'session_start_datetime',
+        'session_end_datetime',
+    ];
 
     public $timestamps = false;
 

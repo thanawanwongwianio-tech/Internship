@@ -24,6 +24,18 @@ class Enrollment extends Model
         'registration_date' => 'datetime',
         'final_score' => 'decimal:2',
     ];
+        // map ตัวเลข → ข้อความ
+    public const REG_STATUS = [
+        1 => 'สำเร็จ',
+        2 => 'รอตรวจสอบ',
+        3 => 'ยกเลิก',
+    ];
+
+    // ใช้ใน Blade
+    public function getRegistrationStatusTextAttribute()
+    {
+        return self::REG_STATUS[$this->registration_status] ?? '-';
+    }
     /**
      * Enrollment belongs to CourseSession
      */
@@ -55,5 +67,10 @@ public function courseSession()
             'enrollment_id',
             'enrollment_id'
         );
+    }
+        // Enrollment -> Course
+    public function course()
+    {
+        return $this->belongsTo(Course::class, 'course_id');
     }
 }

@@ -46,9 +46,10 @@
                             </td>
                             <td class="px-6 py-4 font-medium text-gray-900">
                                 <div class="flex flex-col">
-                                    <span class="text-sm">{{ $enrollment->user->information->title->title_name ?? '' }}
-                                        {{ $enrollment->user->information->firstname }}
-                                        {{ $enrollment->user->information->lastname }}</span>
+                                    <span class="text-sm">
+                                        {{ $enrollment->user->information->title->title_name ?? '' }}
+                                        {{ $enrollment->user->information->firstname ?? $enrollment->user->username }}
+                                        {{ $enrollment->user->information->lastname ?? '' }}</span>
                                     <span class="text-[10px] text-gray-500">{{ $enrollment->username }}</span>
                                 </div>
                             </td>

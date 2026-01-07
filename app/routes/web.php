@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ValidateFormController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\LocationController;
@@ -48,6 +49,9 @@ Route::post('/register', [AuthController::class, 'register'])->name('register.po
 Route::get('/auth/google/redirect/{type}', [GoogleAuthController::class, 'redirect'])->name('auth.google.redirect');
 Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('auth.google.callback');
 
+// test ASM Validate form
+Route::get('/validate-enrollment', [ValidateFormController::class, 'checkAccess'])->name('validateEnrollment');
+Route::get('/test', [ValidateFormController::class, 'testSigned'])->name('testSigned');
 
 //Authen
 Route::middleware(['auth'])->group(function () {
@@ -61,12 +65,12 @@ Route::middleware(['auth'])->group(function () {
 )->name('enrollment.cancel');
 
 
+        Route::get('historyenrollment', [EnrollmentController::class, 'historyenrollment'])
+    ->name('historyenrollment');
         // Route::get('/historyenrollment', function () {
         //     return view('pages.historyenrollment');
         // })->name('historyenrollment');
-        Route::get('/historyenrollment', function () {
-            return view('pages.historyenrollment');
-        })->name('historyenrollment');
+        
 
 
         Route::prefix('user_manage')->group(function () {
@@ -109,7 +113,8 @@ Route::middleware(['auth'])->group(function () {
             
             Route::post('/{id}/participants/store', [CourseSessionController::class, 'storeParticipant'])->name('course-session.participants.store');
 
-            Route::post('/{id}/certificate_approval', [CourseSessionController::class, 'certificateApproval'])->name('course-session.certificate_approval');
+            Route::get('/{id}/approveCertificates', [CourseSessionController::class, 'approveCertificates'])->name('course-session.approveCertificates');
+
         });
 
         // AJAX/API Routes ที่ใช้ในหน้า Admin

@@ -1,11 +1,12 @@
-<div id="create-checkpoint-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center px-4 font-sarabun">
-    <div id="create-checkpoint-modal-backdrop" class="absolute inset-0 bg-black/40 backdrop-blur-sm"
-        data-modal-hide="create-checkpoint-modal"></div>
+<div id="create-qr-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center px-4 font-sarabun">
+    <div id="create-qr-modal-backdrop" class="absolute inset-0 bg-white/20 backdrop-blur-md border border-white/20"
+        data-modal-hide="create-qr-modal">
+    </div>
 
-    <div class="relative bg-white rounded-2xl shadow-xl w-full max-w-md z-50 overflow-hidden p-6">
+    <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-md z-50 overflow-hidden p-6">
 
         <div class="mb-6 text-center">
-            <h3 class="text-xl font-medium text-gray-800">สร้างจุดเช็คชื่อ (Checkpoint)</h3>
+            <h3 class="text-xl font-medium text-gray-800">สร้าง QR Code</h3>
         </div>
 
         <form action="#" method="POST">
@@ -15,17 +16,19 @@
 
                 <div class="grid grid-cols-12 gap-4">
                     <div class="col-span-4">
-                        <label class="text-right text-gray-700 text-base whitespace-nowrap">จํานวนครั้งที่เช็ค:</label>
+                        <label class="text-right text-gray-700 text-base whitespace-nowrap">เลือกครั้งที่เช็ค:</label>
                     </div>
                     <div class="col-span-8 items-center">
-                        <input name="#" type="text"
-                            class="rounded-md border-gray-300 shadow-sm text-sm focus:border-blue-500 focus:ring-blue-500 p-2">
-                        <span class="ml-2 text-gray-600">
-                            ครั้ง
-                        </span>
-                        <div>
-                            <span class="text-xs text-gray-500">* กรอกเป็นตัวเลข เช่น 1, 2, 3 เป็นต้น</span>
-                        </div>
+                        <select name="check_round" class="w-full rounded-md border-gray-300 shadow-sm text-sm focus:border-blue-500 focus:ring-blue-500 p-2">
+                            <option value="">เลือกครั้งที่เช็ค</option>
+                            @foreach($session->checkPoints as $cp)
+                                @if ($cp->s)
+                                <option value="{{ $cp->check_point_id }}">ครั้งที่ {{ $cp->sequence_number }}</option>
+                            @endforeach
+                        </select>
+                        {{-- <div>
+                            <span class="text-xs text-gray-500">* เลือกครั้งที่ยังไม่ได้เช็ค</span>
+                        </div> --}}
                     </div>
                 </div>
 
@@ -61,7 +64,7 @@
                     class="bg-blue-500 text-white px-8 py-2 rounded-lg hover:bg-blue-600 shadow-sm text-sm font-medium transition-colors">
                     ยืนยัน
                 </button>
-                <button type="button" data-modal-hide="addlocation-dg"
+                <button type="button" data-modal-hide="create-qr-modal"
                     class="bg-red-400 text-white px-8 py-2 rounded-lg hover:bg-red-500 shadow-sm text-sm font-medium transition-colors">
                     ยกเลิก
                 </button>
@@ -74,13 +77,13 @@
 {{-- Script เดิมของคุณ (ใช้งานได้อยู่แล้ว) --}}
 <script>
     document.addEventListener('click', function (e) {
-        const open = e.target.closest('[data-modal-toggle="create-checkpoint-modal"]');
+        const open = e.target.closest('[data-modal-toggle="create-qr-modal"]');
         if (open) {
-            document.getElementById('create-checkpoint-modal').classList.remove('hidden');
+            document.getElementById('create-qr-modal').classList.remove('hidden');
             document.body.style.overflow = 'hidden';
         }
-        if (e.target.closest('[data-modal-hide="create-checkpoint-modal"]')) {
-            document.getElementById('create-checkpoint-modal').classList.add('hidden');
+        if (e.target.closest('[data-modal-hide="create-qr-modal"]')) {
+            document.getElementById('create-qr-modal').classList.add('hidden');
             document.body.style.overflow = '';
         }
     });
@@ -88,7 +91,7 @@
 <script>
     document.addEventListener('keydown', function (e) {
         if (e.key === "Escape") {
-            const modal = document.getElementById('create-checkpoint-modal');
+            const modal = document.getElementById('create-qr-modal');
             if (!modal.classList.contains('hidden')) {
                 modal.classList.add('hidden');
                 document.body.style.overflow = '';

@@ -17,7 +17,7 @@ class TrainingController extends Controller
         $sessions = CourseSession::with(['course', 'locations'])
             ->withCount([
                 'enrollments as approved_enrollments_count' => function ($q) {
-                    $q->where('registration_status', 'สำเร็จ');
+                    $q->where('registration_status', 1);
                 }
             ])
             ->where('session_status', 'open')
@@ -44,8 +44,8 @@ class TrainingController extends Controller
             
             ->orderBy('session_start_datetime', 'asc')
 
-        ->paginate(9)               // ✅ ตรงนี้สำคัญ
-        ->withQueryString();        // ✅ จำค่า search / date
+        ->paginate(9)               
+        ->withQueryString();        
 
         return view('pages.Homepage.home', compact('sessions'));
     }
@@ -68,7 +68,7 @@ class TrainingController extends Controller
     // ❌ ห้ามลงทะเบียนซ้ำ (ยกเว้นเคยยกเลิก)
     $exists = Enrollment::where('course_session_id', $courseSession->course_session_id)
         ->where('username', $username)
-        ->where('registration_status', '!=', 'ยกเลิก')
+        ->where('registration_status', '!=', 3)
         ->exists();
 
     if ($exists) {
@@ -78,7 +78,7 @@ class TrainingController extends Controller
 
     // เช็คที่นั่ง (นับเฉพาะ สำเร็จ)
     $approvedCount = Enrollment::where('course_session_id', $courseSession->course_session_id)
-        ->where('registration_status', 'สำเร็จ')
+        ->where('registration_status', 1)
         ->count();
 
     if ($approvedCount >= $courseSession->seats_total) {
@@ -86,9 +86,9 @@ class TrainingController extends Controller
     }
 
     // กำหนดสถานะการลงทะเบียนตามการตั้งค่า auto_approve_registration
-    $registrationStatus = 'รอตรวจสอบ'; // ค่าเริ่มต้น
+    $registrationStatus = 2; // ค่าเริ่มต้น
     if($courseSession->auto_approve_registration == 1){
-        $registrationStatus = 'สำเร็จ';
+        $registrationStatus = 1;
     }
 
     Enrollment::create([

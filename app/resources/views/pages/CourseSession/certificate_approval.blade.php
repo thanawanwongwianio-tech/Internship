@@ -32,8 +32,8 @@
 
             {{-- ช่องค้นหา --}}
             <div class="flex flex-col w-full gap-4 md:flex-row md:w-auto">
-                <form action="{{ route('course-session.participants', $courseSession->course_session_id) }}" method="GET"
-                    class="w-full md:w-96">
+                <form action="{{ route('course-session.approveCertificates', $courseSession->course_session_id) }}"
+                    method="GET" class="w-full md:w-96">
                     <div class="relative w-full">
                         <input type="text" name="search" value="{{ $search }}"
                             class="bg-white border border-gray-400 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2.5"
@@ -63,7 +63,7 @@
                 </form>
 
                 {{-- ปุ่มเพิ่มผู้เข้าอบรม --}}
-                <button type="button" data-modal-target="add-participant-modal" data-modal-toggle="add-participant-modal"
+                <button type="button"
                     class="text-blue-600 bg-white border border-blue-600 hover:bg-blue-400 hover:text-white font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center transition-colors">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -236,9 +236,8 @@
         </div>
     </div>
 
-    @include('components.CourseSession.add_participants_modal')
 
-    @include('components.CourseSession.confirm_delete_modal')
+
 
     <script>
         // ตัวแปรเก็บ ID ของคนที่เรากำลังจะกดยกเลิก
