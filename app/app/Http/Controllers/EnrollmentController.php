@@ -184,7 +184,7 @@ class EnrollmentController extends Controller
                     $q->where('session_end_datetime', '<', $now);
                 }
             ])
-            ->where('username', $username)   
+            ->where('username', Auth::user()->username)   
             ->where('completion_status', 'completed') // หรือ approved
             ->whereHas('course.sessions', function ($q) use ($now) {
                 $q->where('session_end_datetime', '<', $now);
