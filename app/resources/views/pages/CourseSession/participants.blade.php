@@ -3,9 +3,8 @@
 @section('content')
     <div id="content-header" class="bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 flex-shrink-0 mt-4">
         <div class="text-md font-medium text-white">
-            <span class="text-gray-400">การจัดการ / หลักสูตรอบรม / รายละเอียดหลักสูตรอบรม / </span>
-            <a href="{{ route('course-session.show', $courseSession->course_session_id) }}"
-                class="text-white hover:underline">จัดการรายชื่อผู้เข้าอบรม</a>
+            <span class="text-gray-400">การจัดการ / รอบการอบรม / รายละเอียดหลักสูตรอบรม / </span>
+            <span class="text-white">จัดการรายชื่อผู้เข้าอบรม</span>
         </div>
     </div>
 
