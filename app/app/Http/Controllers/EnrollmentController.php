@@ -173,25 +173,35 @@ class EnrollmentController extends Controller
 
     return back()->with('success', 'ยกเลิกการลงทะเบียนเรียบร้อยแล้ว');
 }
-    public function historyenrollment(Request $request)
-    {
-        $userId = Auth::id();
-        $now = Carbon::now();
+public function historyenrollment(Request $request)
+{
+    $user = Auth::user();
+    $now = Carbon::now();
 
-        $enrollments = Enrollment::with([
-                'course',
-                'course.sessions' => function ($q) use ($now) {
-                    $q->where('session_end_datetime', '<', $now);
-                }
-            ])
-            ->where('username', Auth::user()->username)   
-            ->where('completion_status', 'completed') // หรือ approved
-            ->whereHas('course.sessions', function ($q) use ($now) {
-                $q->where('session_end_datetime', '<', $now);
-            })
-            ->orderByDesc('enrollment_id')
-            ->get();
+    $enrollments = Enrollment::with([
+            'courseSession.course'
+        ])
+        ->where('username', $user->username)
 
-        return view('enrollment.history', compact('enrollments'));
-    }
-    }
+        // ✅ ลงทะเบียนสำเร็จ
+        ->where('registration_status', 1)
+
+        // ✅ ผ่านการอบรม
+        ->where('completion_status', 0)
+
+        // ✅ session จบแล้ว
+        ->whereHas('courseSession', function ($q) use ($now) {
+            $q->whereNotNull('session_end_datetime')
+              ->where('session_end_datetime', '<', $now);
+        })
+
+        ->orderByDesc('enrollment_id')
+        ->paginate(10);
+
+    return view('pages.historyenrollment', compact('enrollments'));
+}
+
+
+
+
+}

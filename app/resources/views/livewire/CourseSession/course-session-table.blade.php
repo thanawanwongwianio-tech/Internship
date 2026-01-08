@@ -137,12 +137,14 @@
                         </td>
                         <td class="px-4 py-4 text-center">
                             @php
-                                $approved = $courseSession->approved_enrollments_count ?? 0;
-                                $total = $courseSession->seats_total;
-                                $seatsLeft = max(0, $total - $approved);
+                                $booked = $courseSession->enrollments
+            ->where('registration_status', 1)
+            ->count();
+
+        $total = $courseSession->seats_total;
                             @endphp
 
-                            {{ $total }} / {{ $seatsLeft }}
+                            {{ $total }} / {{ max(0, $total - $booked) }}
                         </td>
                         <td class="text-center">
                             @if ($courseSession->session_status == 'open')

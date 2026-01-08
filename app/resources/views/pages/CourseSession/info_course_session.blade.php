@@ -14,7 +14,7 @@
         ];
     }
     $booked = $courseSession->enrollments
-    ->where('registration_status', 'สำเร็จ')
+    ->where('registration_status', 1)
     ->count();
 
 $total = $courseSession->seats_total;
@@ -57,7 +57,7 @@ $total = $courseSession->seats_total;
                 เช็คชื่อผู้เข้าอบรม
             </a>
 
-            <a href="{{ route('course-session.approveCertificates', $courseSession->course_session_id) }}" class="flex items-center gap-2 bg-white border border-blue-500 text-blue-500 hover:bg-blue-50 font-medium rounded-lg text-sm px-4 py-2 transition shadow-sm">
+            <a href="{{ route('course-session.certificate-approval', $courseSession->course_session_id) }}" class="flex items-center gap-2 bg-white border border-blue-500 text-blue-500 hover:bg-blue-50 font-medium rounded-lg text-sm px-4 py-2 transition shadow-sm">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
                     <circle cx="8.5" cy="7" r="4" stroke-width="2" />
@@ -227,7 +227,7 @@ $total = $courseSession->seats_total;
                     onchange="updateStatus(this)"
                     {{ $courseSession->session_status === 'open' ? 'checked' : '' }}>
                 <div class="relative w-9 h-5 bg-gray-200 rounded-full peer dark:bg-gray-700 
-                                                    peer-checked:after:translate-x-[99%] after:content-[''] after:absolute 
+                                                    peer-checked:after:translate-x-[50%] after:content-[''] after:absolute 
                                                     after:top-[2px] after:left-[2px] after:bg-white after:rounded-full 
                                                     after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>
                 <span id="statusLabel" class="ms-3 text-base font-medium text-gray-800">

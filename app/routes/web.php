@@ -60,13 +60,13 @@ Route::middleware(['auth'])->group(function () {
     Route::middleware(['role:1,2,3'])->group(function () {
         Route::get('/statusenrollment', [EnrollmentController::class, 'index'])->name('statusenrollment');
         Route::patch(
-    '/enrollment/{enrollment}/cancel',
-    [EnrollmentController::class, 'cancel']
-)->name('enrollment.cancel');
+            '/enrollment/{enrollment}/cancel',
+            [EnrollmentController::class, 'cancel']
+        )->name('enrollment.cancel');
 
 
         Route::get('historyenrollment', [EnrollmentController::class, 'historyenrollment'])
-    ->name('historyenrollment');
+            ->name('historyenrollment');
         // Route::get('/historyenrollment', function () {
         //     return view('pages.historyenrollment');
         // })->name('historyenrollment');
@@ -102,9 +102,12 @@ Route::middleware(['auth'])->group(function () {
             Route::delete('/destroy/{id}', [CourseSessionController::class, 'destroy'])->name('course-session.destroy');
             Route::get('/info/{id}', [CourseSessionController::class, 'show'])->name('course-session.show');
             Route::post('/toggle-status/{id}', [CourseSessionController::class, 'toggleStatus'])->name('course-session.toggle-status');
+            
+            // เช็คชื่อ
             Route::get('/{id}/attendance', [AttendanceController::class, 'showAttendanceSheet'])->name('course-session.attendance-check');
             Route::post('/attendance/mark', [AttendanceController::class, 'markAttendance'])->name('attendance.mark');
 
+            // จัดการรายชื่อ
             Route::get('/{id}/participants', [CourseSessionController::class, 'participants'])->name('course-session.participants');
             // ปุ่มยืนยัน / ยกเลิก รายบุคคล
             Route::post('/enrollment/{enrollment_id}/update-status', [CourseSessionController::class, 'updateEnrollmentStatus'])->name('enrollment.update-status');
@@ -113,7 +116,12 @@ Route::middleware(['auth'])->group(function () {
             
             Route::post('/{id}/participants/store', [CourseSessionController::class, 'storeParticipant'])->name('course-session.participants.store');
 
-            Route::get('/{id}/approveCertificates', [CourseSessionController::class, 'approveCertificates'])->name('course-session.approveCertificates');
+            // 🟢 เพิ่ม: อนุมัติวุฒิบัตร (Certificate Approval)
+            Route::get('/{id}/certificate-approval', [CourseSessionController::class, 'certificateApproval'])->name('course-session.certificate-approval');
+            Route::post('/{id}/approve-all-certificates', [CourseSessionController::class, 'approveAllCertificates'])->name('course-session.approve-all-certificates');
+            
+            // 🟢 เพิ่ม: อนุมัติรายบุคคล (ใช้ method กลาง updateCertificateStatus)
+            Route::post('/enrollment/{id}/update-certificate', [CourseSessionController::class, 'updateCertificateStatus'])->name('enrollment.update-certificate');
 
         });
 

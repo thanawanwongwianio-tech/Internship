@@ -1,6 +1,13 @@
 @extends('layouts.main')
 
 @section('content')
+{{-- 1. ประกาศ x-data เพื่อคุม State ของ QR Code ทั้งหน้า --}}
+<div x-data="qrSystem({ 
+    sessionId: 'test-session', 
+    checkPoints: [], 
+    csrfToken: '' 
+})" class="relative">
+
     <div id="content-header" class="bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 flex-shrink-0 mt-4">
         <div class="text-md font-medium text-white">
             <span class="text-gray-400">การจัดการ / </span>
@@ -24,17 +31,8 @@
             </a>
 
             <div class="flex flex-wrap items-center gap-2">
-                {{-- <button data-modal-toggle="create-checkpoint-modal"
-                    class="flex items-center gap-2 bg-white border border-blue-500 text-blue-500 hover:bg-blue-50 font-medium rounded-lg text-sm px-4 py-2 transition shadow-sm">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z">
-                        </path>
-                    </svg>
-                    สร้างจุดเช็คชื่อ
-                </button> --}}
 
-                <button type="button" data-modal-target="create-qr-modal" data-modal-toggle="create-qr-modal"
+                <!-- <button type="button" data-modal-target="create-qr-modal" data-modal-toggle="create-qr-modal"
                     class="flex items-center gap-2 bg-white border border-blue-500 text-blue-500 hover:bg-blue-50 font-medium rounded-lg text-sm px-4 py-2 transition shadow-sm">
                     <svg class="w-6 h-6 text-blue-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
                         height="24" fill="none" viewBox="0 0 24 24">
@@ -42,8 +40,8 @@
                             d="M14 17h6m-3 3v-6M4.857 4h4.286c.473 0 .857.384.857.857v4.286a.857.857 0 0 1-.857.857H4.857A.857.857 0 0 1 4 9.143V4.857C4 4.384 4.384 4 4.857 4Zm10 0h4.286c.473 0 .857.384.857.857v4.286a.857.857 0 0 1-.857.857h-4.286A.857.857 0 0 1 14 9.143V4.857c0-.473.384-.857.857-.857Zm-10 10h4.286c.473 0 .857.384.857.857v4.286a.857.857 0 0 1-.857.857H4.857A.857.857 0 0 1 4 19.143v-4.286c0-.473.384-.857.857-.857Z" />
                     </svg>
                     สร้าง QR โค้ดเช็คชื่อ
-                </button>
-                <a href="#"
+                </button> -->
+                <button @click="openModal()" type="button"
                     class="flex items-center gap-2 bg-white border border-blue-500 text-blue-500 hover:bg-blue-50 font-medium rounded-lg text-sm px-4 py-2 transition shadow-sm">
                     <svg class="w-6 h-6 text-blue-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
                         height="24" fill="none" viewBox="0 0 24 24">
@@ -52,8 +50,8 @@
                         <path stroke="currentColor" stroke-linejoin="round" stroke-width="2"
                             d="M7 7h.01v.01H7V7Zm10 10h.01v.01H17V17Z" />
                     </svg>
-                    ดู QR โค้ดเช็คชื่อ
-                </a>
+                    จัดการ QR Code เช็คชื่อ
+                </button>
             </div>
         </div>
 
@@ -68,8 +66,13 @@
             <livewire:attendance-table :courseSessionId="$session->course_session_id" />
         </div>
 
-        @include('components.Attendance.create-qr-modal', ['courseSessionId' => $session->course_session_id])
     </div>
+
+    {{-- 3. แทรก Modal Component ไว้ท้ายสุด --}}
+    @include('components.Attendance.qr-manager-modal') 
+
+</div> 
+{{-- ปิด div x-data หลัก --}}
     <script>
         function submitAttendance(button, enrollmentId, checkPointId) {
             const originalContent = button.innerHTML;
@@ -122,4 +125,121 @@
                 });
         }
     </script>
+
+{{-- Script Logic ของ QR System --}}
+<script>
+    document.addEventListener('alpine:init', () => {
+        Alpine.data('qrSystem', (config) => ({
+            isOpen: false,
+            isLoading: false,
+            hasActiveQR: false,
+            
+            // --- [MOCK 1] จำลองข้อมูล Dropdown ---
+            // ของจริง: ใช้ config.checkPoints
+            checkPoints: [
+                { id: 1, name: 'เช็คชื่อช่วงเช้า (เข้าแถว)' },
+                { id: 2, name: 'เช็คชื่อก่อนเข้าเรียน' },
+                { id: 3, name: 'เช็คชื่อหลังเลิกเรียน' }
+            ], 
+            
+            form: {
+                minutes: 15,
+                check_point_id: '' 
+            },
+            
+            activeData: {
+                qrImage: '',
+                checkPointName: '',
+                expiryTime: null
+            },
+            
+            timerDisplay: '00:00',
+            timerInterval: null,
+
+            openModal() {
+                this.isOpen = true;
+                // this.checkActiveSession(); // <--- [COMMENT OUT] ปิดการเช็ค Server ชั่วคราว
+            },
+
+            closeModal() {
+                this.isOpen = false;
+            },
+
+            async checkActiveSession() {
+                // ข้ามไปก่อนตอน Test UI
+            },
+
+            // --- [MOCK 2] จำลองการสร้าง QR Code ---
+            async generateQR() {
+                if(!this.form.check_point_id) return alert('กรุณาเลือกครั้งที่เช็คชื่อ (Test Mode)');
+                
+                this.isLoading = true;
+
+                // จำลอง Delay เหมือนโหลดจาก Server 1 วินาที
+                setTimeout(() => {
+                    
+                    // สร้าง Mock Data ตอบกลับมา
+                    const mockResponse = {
+                        qr_image: `
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200" fill="currentColor">
+                                <path d="M10 10h30v30h-30zM50 10h30v30h-30zM10 50h30v30h-30z" fill="black"/>
+                                <rect x="15" y="15" width="20" height="20" fill="white"/>
+                                <rect x="55" y="15" width="20" height="20" fill="white"/>
+                                <rect x="15" y="55" width="20" height="20" fill="white"/>
+                                <rect x="20" y="20" width="10" height="10" fill="black"/>
+                                <rect x="60" y="20" width="10" height="10" fill="black"/>
+                                <rect x="20" y="60" width="10" height="10" fill="black"/>
+                                <path d="M50 50h10v10h-10zM70 50h10v10h-10zM50 70h10v10h-10zM70 70h10v10h-10z" fill="black"/>
+                            </svg>
+                        `, // รูป QR ปลอมๆ
+                        check_point_name: this.checkPoints.find(c => c.id == this.form.check_point_id).name,
+                        expires_at: new Date(new Date().getTime() + (this.form.minutes * 60000)) // หมดอายุในอีก X นาทีตามที่เลือก
+                    };
+
+                    this.setupActiveState(mockResponse);
+                    this.isLoading = false;
+
+                }, 800); 
+            },
+
+            // --- [MOCK 3] จำลองการกดจบ Session ---
+            async stopSession() {
+                if(!confirm('ต้องการจบการเช็คชื่อนี้ใช่หรือไม่? (Test Mode)')) return;
+                
+                // ไม่ต้องยิง API
+                this.hasActiveQR = false;
+                clearInterval(this.timerInterval);
+                this.timerDisplay = '00:00';
+            },
+
+            setupActiveState(data) {
+                this.hasActiveQR = true;
+                this.activeData.qrImage = data.qr_image;
+                this.activeData.checkPointName = data.check_point_name;
+                this.activeData.expiryTime = new Date(data.expires_at).getTime();
+                
+                this.startTimer();
+            },
+
+            startTimer() {
+                if (this.timerInterval) clearInterval(this.timerInterval);
+                
+                this.timerInterval = setInterval(() => {
+                    const now = new Date().getTime();
+                    const distance = this.activeData.expiryTime - now;
+
+                    if (distance < 0) {
+                        clearInterval(this.timerInterval);
+                        this.timerDisplay = "หมดเวลา";
+                        return;
+                    }
+
+                    const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                    const s = Math.floor((distance % (1000 * 60)) / 1000);
+                    this.timerDisplay = `${m}:${s < 10 ? '0' + s : s}`;
+                }, 1000);
+            }
+        }));
+    });
+</script>
 @endsection
