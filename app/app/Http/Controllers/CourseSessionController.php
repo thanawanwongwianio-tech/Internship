@@ -225,6 +225,8 @@ class CourseSessionController extends Controller
             ]
         ]);
 
+        echo '<script>console.log("Validated Data: ", ' . json_encode($validated) . ');</script>';
+
         return redirect()->route('course-session.show', $id)->with('success', 'แก้ไขรอบการอบรมเรียบร้อยแล้ว');
     }
 

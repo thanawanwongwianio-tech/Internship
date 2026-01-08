@@ -19,4 +19,26 @@
 <div>
     <livewire:course-session-table />
 </div>
+
+@include('components.CourseSession.delete-modal')
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const deleteForm = document.getElementById('deleteCourseSessionForm');
+
+        // *** กำหนด ID Placeholder ให้ง่ายและแน่นอน ***
+        const deleteUrl = '{{ route("course-session.destroy", ["id" => "__id__"]) }}'; 
+
+        document.querySelectorAll('.delete-btn').forEach(button => {
+            button.addEventListener('click', function () {
+                const courseId = this.getAttribute('data-course-id');
+                
+                // *** แทนที่ Placeholder ที่แน่นอนด้วย ID ***
+                const finalUrl = deleteUrl.replace('__id__', courseId);
+                
+                deleteForm.setAttribute('action', finalUrl);
+            });
+        });
+    });
+</script>
 @endsection

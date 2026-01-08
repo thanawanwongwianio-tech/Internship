@@ -24,7 +24,7 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        const deleteForm = document.getElementById('deleteForm');
+        const deleteForm = document.getElementById('deleteCourseForm');
 
         // *** กำหนด ID Placeholder ให้ง่ายและแน่นอน ***
         const deleteUrl = '{{ route("course.destroy", ["id" => "__id__"]) }}'; 
