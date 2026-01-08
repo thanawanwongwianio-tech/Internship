@@ -147,7 +147,7 @@
                                     $courseSession = $enrollment->courseSession;
                                     // prefer enrollments_count when available (use withCount in controller for efficiency)
                                     $enrolledCount = $courseSession->enrollments
-                                        ->where('registration_status', 'สำเร็จ')
+                                        ->where('registration_status', 1)
                                         ->count();
 
                                     $seatsTotal = $courseSession->seats_total ?? 0;
@@ -220,7 +220,7 @@
             </svg>
             ดูรายละเอียด
         </button>
-        @if($enrollment->registration_status !== 'ยกเลิก')
+        @if($enrollment->registration_status !== 3)
         <button
             data-modal-target="cancelcourse-dg"
             data-modal-toggle="cancelcourse-dg"

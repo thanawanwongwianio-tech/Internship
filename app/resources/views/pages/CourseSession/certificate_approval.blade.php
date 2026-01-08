@@ -142,7 +142,7 @@
                             </td>
 
                             <td class="px-6 py-4 text-center">
-                                @if ($enrollment->registration_status == 'สำเร็จ')
+                                @if ($enrollment->registration_status == 1)
                                     <span class="text-green-600 font-bold flex items-center justify-center gap-1">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -150,7 +150,7 @@
                                         </svg>
                                         ยืนยันแล้ว
                                     </span>
-                                @elseif ($enrollment->registration_status == 'รอยืนยัน')
+                                @elseif ($enrollment->registration_status == 2)
                                     <span class="text-yellow-600 font-bold flex items-center justify-center gap-1">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -158,7 +158,7 @@
                                         </svg>
                                         รอยืนยัน
                                     </span>
-                                @elseif ($enrollment->registration_status == 'ยกเลิก')
+                                @elseif ($enrollment->registration_status == 3)
                                     <span class="text-red-600 font-bold">ยกเลิก</span>
                                 @else
                                     {{ $enrollment->registration_status }}
@@ -167,10 +167,10 @@
                             <td class="px-6 py-4 text-center">
                                 <div class="flex items-center justify-center gap-2">
 
-                                    @if ($enrollment->registration_status != 'ยกเลิก')
+                                    @if ($enrollment->registration_status != 3)
                                         {{-- ถ้าสถานะไม่ใช่ 'ยกเลิก' ถึงจะแสดงปุ่มนี้ --}}
 
-                                        @if ($enrollment->registration_status == 'สำเร็จ')
+                                        @if ($enrollment->registration_status == 1)
                                             {{-- ถ้าสำเร็จแล้ว ให้เป็นปุ่มสีเทา (Disabled) --}}
                                             <button type="button"
                                                 class="text-white bg-gray-400 cursor-not-allowed font-medium rounded-lg text-xs px-3 py-1.5 text-center"
@@ -195,7 +195,7 @@
                                     @endif
 
 
-                                    @if ($enrollment->registration_status == 'ยกเลิก')
+                                    @if ($enrollment->registration_status == 3)
                                         {{-- ถ้ายกเลิกแล้ว ให้เป็นปุ่มสีเทา (Disabled) --}}
                                         <button type="button"
                                             class="text-white bg-gray-400 cursor-not-allowed font-medium rounded-lg text-xs px-3 py-1.5 text-center"

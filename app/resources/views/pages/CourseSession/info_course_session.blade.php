@@ -14,7 +14,7 @@
         ];
     }
     $booked = $courseSession->enrollments
-    ->where('registration_status', 'สำเร็จ')
+    ->where('registration_status', 1)
     ->count();
 
 $total = $courseSession->seats_total;

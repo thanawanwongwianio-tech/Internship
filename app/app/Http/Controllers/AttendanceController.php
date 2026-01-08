@@ -19,7 +19,7 @@ class AttendanceController extends Controller
         // 1. ดึงข้อมูลรอบการอบรมพร้อมกรอง enrollments เฉพาะที่มีสถานะสำเร็จ หรือ approved
         $session = CourseSession::with([
             'enrollments' => function($query) {
-                $query->whereIn('registration_status', ['สำเร็จ', 'approved']) // เพิ่ม 1 สำหรับกรณีที่ใช้ boolean
+                $query->whereIn('registration_status', [1, 'approved']) // เพิ่ม 1 สำหรับกรณีที่ใช้ boolean
                     ->with(['user.information', 'attendances']); // ดึงข้อมูลชื่อและประวัติเช็คชื่อมาพร้อมกัน
             },
             'checkPoints' => function($query) {
