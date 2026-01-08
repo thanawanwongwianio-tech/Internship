@@ -227,7 +227,7 @@ $total = $courseSession->seats_total;
                     onchange="updateStatus(this)"
                     {{ $courseSession->session_status === 'open' ? 'checked' : '' }}>
                 <div class="relative w-9 h-5 bg-gray-200 rounded-full peer dark:bg-gray-700 
-                                                    peer-checked:after:translate-x-[99%] after:content-[''] after:absolute 
+                                                    peer-checked:after:translate-x-[50%] after:content-[''] after:absolute 
                                                     after:top-[2px] after:left-[2px] after:bg-white after:rounded-full 
                                                     after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>
                 <span id="statusLabel" class="ms-3 text-base font-medium text-gray-800">
