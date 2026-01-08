@@ -408,23 +408,18 @@ class CourseSessionController extends Controller
         return redirect()->back()->with('success', 'เพิ่มผู้เข้าอบรมเรียบร้อยแล้ว');
     }
 
-    public function certificateApproval($id)
+    // แสดงหน้าอนุมัติวุฒิบัตร
+    public function certificateApproval(Request $request, $id)
     {
-        return view('pages.CourseSession.certificate_approval');
-    }
-
-    // หน้า อนุมัติวุฒิบัตร
-
-    public function approveCertificates(Request $request, $course_session_id)
-    {
+        $courseSession = CourseSession::with('course')->findOrFail($id);
         $search = $request->get('search');
 
-        $courseSession = CourseSession::with('course')->findOrFail($course_session_id);
-        
-        $query = Enrollment::with(['user.information.faculty', 'user.information.department', 'user.information.title']) 
-            ->where('course_session_id', $course_session_id)
-            ->where('registration_status', 1) 
-            ->where('completion_status', 1);
+        // ดึงข้อมูล Enrollment ของ CourseSession นี้ทั้งหมด
+        // เงื่อนไขข้อ 1: ไม่กรอง completion หรือ evaluation (ดึงมาหมด)
+        // แต่ควรเอาเฉพาะคนที่ registration_status ไม่ใช่ 'ยกเลิก' เพื่อความถูกต้องของข้อมูล
+        $query = Enrollment::with(['user.information.title'])
+            ->where('course_session_id', $id)
+            ->where('registration_status', '!=', 'ยกเลิก'); 
 
         if ($search) {
             $query->whereHas('user.information', function($q) use ($search) {
@@ -433,51 +428,33 @@ class CourseSessionController extends Controller
                   ->orWhere('username', 'LIKE', "%{$search}%");
             });
         }
-        
-        $enrollments = $query
-            ->orderBy('registration_date', 'asc')
-            ->paginate(10)
-            ->withQueryString();
+
+        $enrollments = $query->paginate(20)->withQueryString();
 
         return view('pages.CourseSession.certificate_approval', compact('courseSession', 'enrollments', 'search'));
     }
 
-    // อันเก่า copy participants มา
-    /* public function approveCertificatesOLD(Request $request, $id)
+    // อนุมัติ/ยกเลิก รายบุคคล
+    public function updateCertificateStatus(Request $request, $enrollmentId)
     {
-        $search = $request->get('search');
-
-        $courseSession = CourseSession::with('course')->findOrFail($id);
+        $enrollment = Enrollment::findOrFail($enrollmentId);
+        $status = $request->input('certificate_status'); // 1=อนุมัติ, 0=ไม่อนุมัติ
         
-        $query = Enrollment::with(['user.information.faculty', 'user.information.department', 'user.information.title']) 
-            ->where('course_session_id', $id); 
+        $enrollment->update([
+            'certificate_status' => $status
+        ]);
 
-        if ($search) {
-            $query->whereHas('user.information', function($q) use ($search) {
-                $q->where('firstname', 'LIKE', "%{$search}%")
-                  ->orWhere('lastname', 'LIKE', "%{$search}%")
-                  ->orWhere('username', 'LIKE', "%{$search}%");
-            });
-        }
-        
-        $enrollments = $query
-            ->orderByRaw("CASE WHEN registration_status = 'ยกเลิก' THEN 1 ELSE 0 END ASC")
-            ->orderBy('registration_date', 'asc')
-            ->paginate(10)
-            ->withQueryString();
+        $msg = $status == '1' ? 'อนุมัติเรียบร้อยแล้ว' : 'ยกเลิกการอนุมัติเรียบร้อยแล้ว';
+        return redirect()->back()->with('success', $msg);
+    }
 
-        // 1.1 ดึง username ของ "ทุกคน" ที่เคยลงทะเบียนในรอบนี้แล้ว (ไม่ว่าจะสถานะอะไรก็ตาม)
-        // เพื่อเอาไปตัดออกจากรายชื่อที่จะให้เลือกเพิ่ม
-        $enrolledUsernames = Enrollment::where('course_session_id', $id)
-            ->pluck('username'); // ได้ array ของ username ที่มีอยู่ในคอร์สนี้แล้ว
+    // อนุมัติทั้งหมด 
+    public function approveAllCertificates($id)
+    {
+        Enrollment::where('course_session_id', $id)
+            ->where('registration_status', '!=', 'ยกเลิก')
+            ->update(['certificate_status' => '1']);
 
-        // 1.2 ดึง User ที่เหลือทั้งหมด (ที่ยังไม่มีชื่อในคอร์สนี้)
-        // - ไม่จำกัด role_id (แสดงทุก Role)
-        // - ตัดคนที่มีชื่อใน $enrolledUsernames ออก
-        $candidates = User::whereNotIn('username', $enrolledUsernames)
-            ->with(['information.faculty', 'information.title']) // 🟢 เพิ่ม information.title
-            ->get();
-            
-        return view('pages.CourseSession.participants', compact('courseSession', 'enrollments', 'search', 'candidates'));
-    } */
+        return redirect()->back()->with('success', 'อนุมัติทั้งหมดเรียบร้อยแล้ว');
+    }
 }
