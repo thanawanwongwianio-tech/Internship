@@ -103,25 +103,26 @@
                 </thead>
                 {{-- ส่วนเนื้อหาตาราง --}}
                 <tbody>
+                    @forelse ($enrollments as $enrollment)
                     <tr class="bg-white hover:bg-gray-50">
-                        <td class="px-6 py-4 text-center font-medium">{{ $index + 1 }}</td>
+                        <td class="px-6 py-4 text-center font-medium">{{ $enrollments->firstItem() + $loop->index }}</td>
                         <td class="px-6 py-4">
-                            {{ $enrollment->course->course_name }}
+                        {{ optional($enrollment->courseSession?->course)->course_name_th ?? '-' }}
                         </td>
                         <td class="px-6 py-4 text-center">
-                            {{ \Carbon\Carbon::parse($session->session_start_datetime)->translatedFormat('d F Y') }}<br>
+                            {{ \Carbon\Carbon::parse($enrollment->courseSession->session_start_datetime)->translatedFormat('d F Y') }}<br>
             <span class="text-gray-500">
-                {{ \Carbon\Carbon::parse($session->session_start_datetime)->format('H:i') }} น.
+                {{ \Carbon\Carbon::parse($enrollment->courseSession->session_start_datetime)->format('H:i') }} น.
             </span>
                         </td>
                         <td class="px-6 py-4 text-center">
-                            {{ \Carbon\Carbon::parse($session->session_end_datetime)->translatedFormat('d F Y') }}<br>
+                            {{ \Carbon\Carbon::parse($enrollment->courseSession->session_end_datetime)->translatedFormat('d F Y') }}<br>
             <span class="text-gray-500">
-                {{ \Carbon\Carbon::parse($session->session_end_datetime)->format('H:i') }} น.
+                {{ \Carbon\Carbon::parse($enrollment->courseSession->session_end_datetime)->format('H:i') }} น.
             </span>
                         </td>
                         <td class="px-6 py-4 text-center">
-                            ผ่าน
+                            {{ $enrollment->completion_status == 1 ? 'ผ่าน' : 'ไม่ผ่าน' }}
                         </td>
                         <td class="px-6 py-4 text-center">
                             <div class="flex items-center justify-center gap-6">
@@ -169,7 +170,13 @@
                             </div>
                         </td>
                     </tr>
-
+                    @empty
+                        <tr>
+                            <td colspan="8" class="px-4 py-4 text-center text-body">
+                                ไม่มีรอบการอบรมที่เคยเข้าร่วม
+                            </td>
+                        </tr>
+                    @endforelse
 
                 </tbody>
             </table>
