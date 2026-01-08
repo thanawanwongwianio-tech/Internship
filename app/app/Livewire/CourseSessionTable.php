@@ -47,7 +47,7 @@ class CourseSessionTable extends Component
             ->leftJoin('Location', 'CourseSessionLocation.location_id', '=', 'Location.location_id')
             ->with(['course', 'locations'])
             ->withCount(['enrollments as approved_enrollments_count' => function ($q) {
-                $q->where('registration_status', 'สำเร็จ');
+                $q->where('registration_status', 1);
             }])
             ->whereNull('CourseSession.deleted_at')
             ->groupBy('CourseSession.course_session_id');

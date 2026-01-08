@@ -140,7 +140,7 @@
                             </td>
 
                             <td class="px-6 py-4 text-center">
-                                @if ($enrollment->registration_status == 'สำเร็จ')
+                                @if ($enrollment->registration_status == 1)
                                     <span class="text-green-600 font-bold flex items-center justify-center gap-1">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -148,7 +148,7 @@
                                         </svg>
                                         ยืนยันแล้ว
                                     </span>
-                                @elseif ($enrollment->registration_status == 'รอยืนยัน')
+                                @elseif ($enrollment->registration_status == 2)
                                     <span class="text-yellow-600 font-bold flex items-center justify-center gap-1">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -156,7 +156,7 @@
                                         </svg>
                                         รอยืนยัน
                                     </span>
-                                @elseif ($enrollment->registration_status == 'ยกเลิก')
+                                @elseif ($enrollment->registration_status == 3)
                                     <span class="text-red-600 font-bold">ยกเลิก</span>
                                 @else
                                     {{ $enrollment->registration_status }}
@@ -165,10 +165,10 @@
                             <td class="px-6 py-4 text-center">
                                 <div class="flex items-center justify-center gap-2">
 
-                                    @if ($enrollment->registration_status != 'ยกเลิก')
+                                    @if ($enrollment->registration_status != 3)
                                         {{-- ถ้าสถานะไม่ใช่ 'ยกเลิก' ถึงจะแสดงปุ่มนี้ --}}
 
-                                        @if ($enrollment->registration_status == 'สำเร็จ')
+                                        @if ($enrollment->registration_status == 1)
                                             {{-- ถ้าสำเร็จแล้ว ให้เป็นปุ่มสีเทา (Disabled) --}}
                                             <button type="button"
                                                 class="text-white bg-gray-400 cursor-not-allowed font-medium rounded-lg text-xs px-3 py-1.5 text-center"
@@ -180,7 +180,7 @@
                                             <form action="{{ route('enrollment.update-status', $enrollment->enrollment_id) }}"
                                                 method="POST">
                                                 @csrf
-                                                <input type="hidden" name="status" value="สำเร็จ">
+                                                <input type="hidden" name="status" value="1">
                                                 <button type="submit"
                                                     class="text-white bg-green-500 hover:bg-green-600 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-xs px-3 py-1.5 text-center transition-colors">
                                                     ยืนยัน
@@ -193,7 +193,7 @@
                                     @endif
 
 
-                                    @if ($enrollment->registration_status == 'ยกเลิก')
+                                    @if ($enrollment->registration_status == 3)
                                         {{-- ถ้ายกเลิกแล้ว ให้เป็นปุ่มสีเทา (Disabled) --}}
                                         <button type="button"
                                             class="text-white bg-gray-400 cursor-not-allowed font-medium rounded-lg text-xs px-3 py-1.5 text-center"
@@ -206,7 +206,7 @@
                                             action="{{ route('enrollment.update-status', $enrollment->enrollment_id) }}"
                                             method="POST">
                                             @csrf
-                                            <input type="hidden" name="status" value="ยกเลิก">
+                                            <input type="hidden" name="status" value="3">
                                             <button type="button" onclick="setCancelId({{ $enrollment->enrollment_id }})"
                                                 data-modal-target="confirm-delete-modal" data-modal-toggle="confirm-delete-modal"
                                                 class="text-white bg-red-500 hover:bg-red-600 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-xs px-3 py-1.5 text-center transition-colors">

@@ -30,7 +30,7 @@
         $alreadyRegistered = auth()->check() &&
             $courseSession->enrollments
                 ->where('username', auth()->user()->username)
-                ->where('registration_status', '!=', 'ยกเลิก')
+                ->where('registration_status', '!=', 3)
                 ->count() > 0;
 
     @endphp
@@ -43,7 +43,7 @@
         $regEnd = \Carbon\Carbon::parse($courseSession->registration_end)->locale('th');
 
         $booked = $courseSession->enrollments
-            ->where('registration_status', 'สำเร็จ')
+            ->where('registration_status', 1)
             ->count();
 
         $total = $courseSession->seats_total;

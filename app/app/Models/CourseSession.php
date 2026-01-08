@@ -76,7 +76,7 @@ class CourseSession extends Model
 public function approvedEnrollments()
 {
     return $this->hasMany(Enrollment::class, 'course_session_id')
-        ->where('registration_status', 'สำเร็จ');
+        ->where('registration_status', 1);
 }
 
     public function checkPoints() 

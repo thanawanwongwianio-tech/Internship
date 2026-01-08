@@ -26,7 +26,7 @@ class AttendanceTable extends Component
         // ใช้ $this->courseSessionId ที่เก็บไว้มา Query
         $session = CourseSession::with([
             'enrollments' => function($query) {
-                $query->whereIn('registration_status', ['สำเร็จ', 'approved'])
+                $query->whereIn('registration_status', [1, 'approved'])
                     ->when($this->search, function($q) {
                         $q->whereHas('user.information', function($sub) {
                             $sub->where('firstname', 'like', '%' . $this->search . '%')

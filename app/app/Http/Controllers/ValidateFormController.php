@@ -28,7 +28,7 @@ public function checkAccess(Request $request)
         ->join('CourseSession', 'Enrollment.course_session_id', '=', 'CourseSession.course_session_id')
         ->where('Enrollment.enrollment_id', $enrollmentId)
         ->where('CourseSession.uuid', $course_uuid)
-        ->where('Enrollment.registration_status', 'สำเร็จ')
+        ->where('Enrollment.registration_status', 1)
         ->select(
             'Enrollment.enrollment_id',
             'Enrollment.username',

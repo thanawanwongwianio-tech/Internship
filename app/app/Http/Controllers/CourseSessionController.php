@@ -44,7 +44,7 @@ class CourseSessionController extends Controller
             
             ->with(['course', 'locations']) // Eager load เพื่อใช้ใน Blade
             ->withCount(['enrollments as approved_enrollments_count' => function ($q) 
-            {$q->where('registration_status', 'สำเร็จ');}])
+            {$q->where('registration_status', 1);}])
             ->where('CourseSession.deleted_at', null)
             // ใช้ groupBy เพื่อป้องกันกรณี 1 Session มีหลายสถานที่แล้วทำให้แถวในตารางเบิ้ล
             ->groupBy('CourseSession.course_session_id');
@@ -324,7 +324,7 @@ class CourseSessionController extends Controller
         }
         
         $enrollments = $query
-            ->orderByRaw("CASE WHEN registration_status = 'ยกเลิก' THEN 1 ELSE 0 END ASC")
+            ->orderByRaw("CASE WHEN registration_status = 3 THEN 1 ELSE 0 END ASC")
             ->orderBy('registration_date', 'asc')
             ->paginate(10)
             ->withQueryString();
@@ -354,7 +354,7 @@ class CourseSessionController extends Controller
         // รับค่า status ที่ส่งมา ('สำเร็จ' หรือ 'ยกเลิก')
         $newStatus = $request->input('status');
         
-        if (in_array($newStatus, ['สำเร็จ', 'ยกเลิก', 'รอยืนยัน'])) {
+        if (in_array($newStatus, [1, 3, 2])) {
             $enrollment->registration_status = $newStatus;
             $enrollment->save();
             return redirect()->back()->with('success', 'อัปเดตสถานะเรียบร้อยแล้ว');
@@ -369,8 +369,8 @@ class CourseSessionController extends Controller
     public function confirmAllParticipants($id)
     {
         Enrollment::where('course_session_id', $id)
-            ->where('registration_status', 'รอยืนยัน') 
-            ->update(['registration_status' => 'สำเร็จ']);
+            ->where('registration_status', 2) 
+            ->update(['registration_status' => 1]);
 
         return redirect()->back()->with('success', 'ยืนยันผู้เข้าร่วมทั้งหมดเรียบร้อยแล้ว');
     }
@@ -380,7 +380,7 @@ class CourseSessionController extends Controller
     {
         $request->validate([
             'username' => 'required|exists:User,username',
-            'registration_status' => 'required|in:สำเร็จ,รอยืนยัน',
+            'registration_status' => 'required|in:1,2,3', // 1=สำเร็จ, 2=รอยืนยัน, 3=ยกเลิก
         ]);
 
         // ตรวจสอบซ้ำกันเหนียว
