@@ -115,12 +115,10 @@ Route::middleware(['auth'])->group(function () {
             Route::post('/{id}/participants/confirm-all', [CourseSessionController::class, 'confirmAllParticipants'])->name('course-session.participants.confirm-all');
             
             Route::post('/{id}/participants/store', [CourseSessionController::class, 'storeParticipant'])->name('course-session.participants.store');
-
-            // 🟢 เพิ่ม: อนุมัติวุฒิบัตร (Certificate Approval)
+            // อนุมัติวุฒิบัตร 
             Route::get('/{id}/certificate-approval', [CourseSessionController::class, 'certificateApproval'])->name('course-session.certificate-approval');
             Route::post('/{id}/approve-all-certificates', [CourseSessionController::class, 'approveAllCertificates'])->name('course-session.approve-all-certificates');
-            
-            // 🟢 เพิ่ม: อนุมัติรายบุคคล (ใช้ method กลาง updateCertificateStatus)
+            // อนุมัติรายบุคคล 
             Route::post('/enrollment/{id}/update-certificate', [CourseSessionController::class, 'updateCertificateStatus'])->name('enrollment.update-certificate');
 
         });

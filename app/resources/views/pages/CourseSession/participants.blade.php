@@ -207,8 +207,8 @@
                                             method="POST">
                                             @csrf
                                             <input type="hidden" name="status" value="3">
-                                            <button type="button" onclick="setCancelId({{ $enrollment->enrollment_id }})"
-                                                data-modal-target="confirm-delete-modal" data-modal-toggle="confirm-delete-modal"
+                                            <button type="button" 
+                                                onclick="openCancelModal('{{ route('enrollment.update-status', $enrollment->enrollment_id) }}')"
                                                 class="text-white bg-red-500 hover:bg-red-600 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-xs px-3 py-1.5 text-center transition-colors">
                                                 ยกเลิก
                                             </button>
@@ -236,24 +236,30 @@
 
     @include('components.CourseSession.add_participants_modal')
 
-    @include('components.CourseSession.confirm_delete_modal')
+    @include('components.CourseSession.cancel_enrollment_modal')
 
     <script>
-        // ตัวแปรเก็บ ID ของคนที่เรากำลังจะกดยกเลิก
-        let enrollmentIdToCancel = null;
+        function openCancelModal(actionUrl) {
+            // 1. หา Modal Element
+            const modalElement = document.getElementById('cancelEnrollmentModal');
+            // 2. ใช้ Flowbite Modal Instance (ถ้ามี) หรือ Toggle class manual
+            // แต่เพื่อให้ง่ายที่สุดกับ Flowbite ที่ import มาแล้ว:
+            const modal = new Modal(modalElement);
+            modal.show();
 
-        // ฟังก์ชันนี้จะทำงานเมื่อกดปุ่ม "ยกเลิก" สีแดงในตาราง
-        function setCancelId(id) {
-            enrollmentIdToCancel = id; // จำ ID ไว้
+            // 3. ตั้งค่า Form Action
+            const form = document.getElementById('cancelEnrollmentForm');
+            form.action = actionUrl;
+            
+            // 4. Admin ใช้ POST ตาม Route เดิม
+            document.getElementById('formMethod').value = 'POST'; 
+
+            // 5. จัดการปุ่มปิด Modal (Optional ถ้าปุ่มกากบาทไม่ทำงาน)
+            const closeBtns = modalElement.querySelectorAll('[data-modal-toggle="cancelEnrollmentModal"]');
+            closeBtns.forEach(btn => {
+                btn.onclick = () => modal.hide();
+            });
         }
-
-        // ดักจับเหตุการณ์เมื่อกดปุ่ม "ใช่" (สีฟ้า) ใน Modal
-        document.getElementById('confirm-cancel-btn').addEventListener('click', function () {
-            if (enrollmentIdToCancel) {
-                // สั่ง Submit Form ของคนที่มี ID นั้นๆ
-                document.getElementById('cancel-form-' + enrollmentIdToCancel).submit();
-            }
-        });
     </script>
 
 @endsection
