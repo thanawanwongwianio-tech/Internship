@@ -31,10 +31,10 @@
 
         document.querySelectorAll('.delete-btn').forEach(button => {
             button.addEventListener('click', function () {
-                const courseId = this.getAttribute('data-course-id');
+                const courseSessionId = this.getAttribute('data-course-id');
                 
                 // *** แทนที่ Placeholder ที่แน่นอนด้วย ID ***
-                const finalUrl = deleteUrl.replace('__id__', courseId);
+                const finalUrl = deleteUrl.replace('__id__', courseSessionId);
                 
                 deleteForm.setAttribute('action', finalUrl);
             });
