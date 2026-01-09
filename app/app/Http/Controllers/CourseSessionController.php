@@ -183,10 +183,10 @@ class CourseSessionController extends Controller
         $validated = $request->validate([
             'course_name' => 'required|exists:Course,course_id', // รับค่า course_id จาก input name="course_name"
             'lecturer_name' => 'nullable|string|max:255',
-            'location' => 'required|exists:Location,location_id', // รับค่า location_id
+            'location_id' => 'required|exists:Location,location_id', // รับค่า location_id
             'online_link' => 'nullable|url|max:500',
-            'start_date' => 'required|date', // ชื่อ input ใน form คือ start_date
-            'end_date' => 'required|date|after:start_date',
+            'session_start_datetime' => 'required|date', // ชื่อ input ใน form คือ start_date
+            'session_end_datetime' => 'required|date|after:session_start_datetime',
             'reg_start_date' => 'required|date',
             'reg_end_date' => 'required|date|after:reg_start_date',
             'capacity' => 'required|integer|min:1',
@@ -199,8 +199,8 @@ class CourseSessionController extends Controller
         $courseSession->course_id = $request->course_name;
         $courseSession->lecturer_name = $request->lecturer_name;
         $courseSession->online_link = $request->online_link;
-        $courseSession->session_start_datetime = $request->start_date;
-        $courseSession->session_end_datetime = $request->end_date;
+        $courseSession->session_start_datetime = $request->session_start_datetime;
+        $courseSession->session_end_datetime = $request->session_end_datetime;
         $courseSession->registration_start_datetime = $request->reg_start_date;
         $courseSession->registration_end_datetime = $request->reg_end_date;
         $courseSession->seats_total = $request->capacity;
@@ -219,13 +219,11 @@ class CourseSessionController extends Controller
         // 3. อัปเดตตาราง Pivot (CourseSessionLocation)
         // sync จะลบข้อมูลเก่าของ session นี้ออกแล้วใส่ location ใหม่เข้าไป
         $courseSession->locations()->sync([
-            $request->location => [
-                'start_datetime' => $request->start_date,
-                'end_datetime' => $request->end_date
+            $request->location_id => [
+                'start_datetime' => $request->session_start_datetime,
+                'end_datetime' => $request->session_end_datetime
             ]
         ]);
-
-        echo '<script>console.log("Validated Data: ", ' . json_encode($validated) . ');</script>';
 
         return redirect()->route('course-session.show', $id)->with('success', 'แก้ไขรอบการอบรมเรียบร้อยแล้ว');
     }

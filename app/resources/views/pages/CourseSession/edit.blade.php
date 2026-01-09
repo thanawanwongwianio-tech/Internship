@@ -17,6 +17,15 @@
         </div>
         
         <div class="bg-white rounded-b-lg shadow overflow-hidden pb-6">
+            @if ($errors->any())
+                <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+                    <ul>
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
             
             <form action="{{ route('course-session.update', $courseSession->course_session_id) }}" method="POST">
                 @csrf
@@ -88,7 +97,7 @@
                                         <span>เลือกสถานที่อบรม</span>
                                     @endforelse      
                                 </div>
-                                <input type="hidden" name="location_id" id="main_location_id" value="{{ old('location_id', $courseSession->location_id) }}">
+                                <input type="hidden" name="location_id" id="main_location_id" value="{{ old('location_id', $courseSession->locations->first()->location_id ?? '') }}">
                                 </button>
                             </div>
                         </div>
