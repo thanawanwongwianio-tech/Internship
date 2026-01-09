@@ -180,6 +180,17 @@
 
                 </tbody>
             </table>
+            <nav class="flex items-center flex-wrap justify-between p-4 bg-white border-t border-gray-200">
+            <span class="text-sm font-normal text-body mb-4 md:mb-0 block w-full md:inline md:w-auto">
+                กำลังแสดงผล
+                <span class="font-semibold text-heading">{{ $enrollments->firstItem() }}</span>
+                -
+                <span class="font-semibold text-heading">{{ $enrollments->lastItem() }}</span>
+                จาก
+                <span class="font-semibold text-heading">{{ $enrollments->total() }}</span>
+            </span>
+            {{ $enrollments->links('pagination::tailwind') }}
+        </nav>
         </div>
         @php
             $query = http_build_query([

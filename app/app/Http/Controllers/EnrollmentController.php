@@ -187,7 +187,7 @@ public function historyenrollment(Request $request)
         ->where('registration_status', 1)
 
         // ✅ ผ่านการอบรม
-        ->where('completion_status', 0)
+        // ->where('completion_status', 0)
 
         // ✅ session จบแล้ว
         ->whereHas('courseSession', function ($q) use ($now) {
