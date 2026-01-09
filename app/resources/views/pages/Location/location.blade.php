@@ -91,6 +91,73 @@
         });
     });
 </script>
+<div id="scheduleModal" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center">
+    <div class="bg-white w-full max-w-3xl rounded-lg p-6">
+        <div class="flex justify-between mb-4">
+            <h3 class="text-lg font-semibold">
+                ตารางการใช้ห้อง: <span id="roomName"></span>
+            </h3>
+            <button onclick="closeScheduleModal()">✖</button>
+        </div>
+
+        <table class="w-full text-sm border">
+            <thead class="bg-gray-100">
+                <tr>
+                    <th class="px-4 py-2">วันที่</th>
+                    <th class="px-4 py-2">ถึงวันที่</th>
+                    <th class="px-4 py-2">หลักสูตร</th>
+                </tr>
+            </thead>
+            <tbody id="scheduleBody">
+                <tr>
+                    <td colspan="3" class="text-center py-6 text-gray-500">
+                        กรุณาเลือกห้อง
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<script>
+function openScheduleModal(locationId, roomName) {
+    document.getElementById('roomName').innerText = roomName;
+    document.getElementById('scheduleModal').classList.remove('hidden');
+
+    const body = document.getElementById('scheduleBody');
+    body.innerHTML = `<tr>
+        <td colspan="3" class="text-center py-6">กำลังโหลด...</td>
+    </tr>`;
+
+    fetch(`/locations/${locationId}/schedule`)
+        .then(res => res.json())
+        .then(data => {
+            if (data.length === 0) {
+                body.innerHTML = `
+                    <tr>
+                        <td colspan="3" class="text-center py-6 text-green-600">
+                            ไม่มีการใช้งาน
+                        </td>
+                    </tr>`;
+                return;
+            }
+
+            body.innerHTML = '';
+            data.forEach(row => {
+                body.innerHTML += `
+                    <tr class="border-t">
+                        <td class="px-4 py-2">${row.start}</td>
+                        <td class="px-4 py-2">${row.end}</td>
+                        <td class="px-4 py-2 font-medium">${row.course}</td>
+                    </tr>`;
+            });
+        });
+}
+
+function closeScheduleModal() {
+    document.getElementById('scheduleModal').classList.add('hidden');
+    document.getElementById('scheduleBody').innerHTML = '';
+}
+</script>
 
 @include('components.Location.delete-location-modal')
 @endsection

@@ -103,7 +103,12 @@
                             </td>
                             <td class="px-6 py-4 text-center">
                                 {{-- ตารางการใช้ห้อง (ยังไม่มีข้อมูล) --}}
-                                -
+                                <button
+    onclick="openScheduleModal({{ $loc->location_id }}, '{{ $loc->room_name }}')"
+    class="text-blue-600 hover:underline"
+>
+    📅 ตารางการใช้ห้อง
+</button>
                             </td>
                                 
                             <td class="items-center px-6 py-4">

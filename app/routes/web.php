@@ -126,6 +126,9 @@ Route::middleware(['auth'])->group(function () {
         // AJAX/API Routes ที่ใช้ในหน้า Admin
         Route::get('/course-session/location/type/{type}', [CourseSessionController::class, 'getLocationsByType']);
         Route::get('/course-session/location/schedule/{id}', [CourseSessionController::class, 'getLocationSchedule']);
+        Route::get('/locations/{id}/schedule', 
+    [CourseSessionController::class, 'getLocationSchedule']
+)->name('locations.schedule');
     });
 
     // Super Admin 1

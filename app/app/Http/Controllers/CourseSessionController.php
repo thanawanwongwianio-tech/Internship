@@ -270,29 +270,55 @@ class CourseSessionController extends Controller
         return response()->json($locations);
     }
 
+    // public function getLocationSchedule($id)
+    // {
+    //     // ดึงข้อมูลการใช้ห้องจากตาราง CourseSession ที่เชื่อมกับ Location นี้
+    //     // โดยดึงเฉพาะรอบที่ยังไม่จบ (End Date > Now)
+    //     $location = Location::with(['courseSessions' => function($q) {
+    //         // $q->where('session_end_datetime', '>=', now())
+    //         $q->whereNull('CourseSession.deleted_at');
+    //         // ->whereNull('deleted_at');
+    //         $q->with(['course']);
+    //     }])->findOrFail($id);
+
+    //     // แปลง Format วันที่ใน Collection ก่อนส่งออก
+    //     $formattedSessions = $location->courseSessions->map(function ($session) {
+    //         return [
+    //             'start' => \Carbon\Carbon::parse($session->session_start_datetime)
+    //                         ->locale('th')
+    //                         ->translatedFormat('j F Y H:i น.'),
+    //             'end' => \Carbon\Carbon::parse($session->session_end_datetime)
+    //                         ->locale('th')
+    //                         ->translatedFormat('j F Y H:i น.'),
+    //             'course' => $session->course->course_name_th ?? '-', // ⭐ ชื่อคอร์ส
+    //         ];
+    //     });
+
+    //     return response()->json($formattedSessions);
+    // }
     public function getLocationSchedule($id)
-    {
-        // ดึงข้อมูลการใช้ห้องจากตาราง CourseSession ที่เชื่อมกับ Location นี้
-        // โดยดึงเฉพาะรอบที่ยังไม่จบ (End Date > Now)
-        $location = Location::with(['courseSessions' => function($q) {
-            $q->where('session_end_datetime', '>=', now())
-            ->whereNull('deleted_at');
-        }])->findOrFail($id);
+{
+    $location = Location::with(['courseSessions' => function ($q) {
+        $q->whereNull('CourseSession.deleted_at')
+          ->with('course')
+          ->orderBy('session_start_datetime', 'asc');
+    }])->findOrFail($id);
 
-        // แปลง Format วันที่ใน Collection ก่อนส่งออก
-        $formattedSessions = $location->courseSessions->map(function ($session) {
-            return [
-                'start' => \Carbon\Carbon::parse($session->session_start_datetime)
-                            ->locale('th')
-                            ->translatedFormat('j F Y H:i น.'),
-                'end' => \Carbon\Carbon::parse($session->session_end_datetime)
-                            ->locale('th')
-                            ->translatedFormat('j F Y H:i น.'),
-            ];
-        });
+    $formattedSessions = $location->courseSessions->map(function ($session) {
+        return [
+            'start' => \Carbon\Carbon::parse($session->session_start_datetime)
+                        ->locale('th')
+                        ->translatedFormat('j F Y H:i น.'),
+            'end' => \Carbon\Carbon::parse($session->session_end_datetime)
+                        ->locale('th')
+                        ->translatedFormat('j F Y H:i น.'),
+            'course' => $session->course->course_name_th ?? '-',
+        ];
+    });
 
-        return response()->json($formattedSessions);
-    }
+    return response()->json($formattedSessions);
+}
+
 
     public function showAttendanceSheet($course_session_id)
     {
