@@ -82,7 +82,6 @@
                     <tr>
                         <th scope="col" class="px-6 py-3 font-bold text-center w-16">ลำดับที่</th>
                         <th scope="col" class="px-6 py-3 font-bold">ชื่อ-นามสกุล</th>
-                        <th scope="col" class="px-6 py-3 font-bold text-center">รหัสนิสิต</th>
                         <th scope="col" class="px-6 py-3 font-bold text-center">สถานะการอบรม</th>
                         <th scope="col" class="px-6 py-3 font-bold text-center">สถานะการประเมิน</th>
                         <th scope="col" class="px-6 py-3 font-bold text-center">คะแนน</th>
@@ -93,28 +92,17 @@
                 <tbody>
                     @forelse ($enrollments as $index => $enrollment)
                         <tr class="bg-white border-b hover:bg-gray-50 transition-colors">
-                            {{-- 1. ลำดับ --}}
+                            {{-- ลำดับ --}}
                             <td class="px-6 py-4 text-center font-medium">
                                 {{ $enrollments->firstItem() + $index }}
                             </td>
 
-                            {{-- 2. ชื่อ-นามสกุล --}}
-                            <td class="px-6 py-4 font-medium text-gray-900">
-                                @if($enrollment->user && $enrollment->user->information)
-                                    {{ $enrollment->user->information->title->title_name ?? '' }} 
-                                    {{ $enrollment->user->information->firstname }} 
-                                    {{ $enrollment->user->information->lastname }}
-                                @else
-                                    {{ $enrollment->username }}
-                                @endif
-                            </td>
-
-                            {{-- 3. รหัสนิสิต --}}
+                            {{-- รหัสนิสิต --}}
                             <td class="px-6 py-4 text-center font-mono text-gray-600">
                                 {{ $enrollment->username }}
                             </td>
 
-                            {{-- 4. สถานะการอบรม (completion_status) --}}
+                            {{-- สถานะการอบรม (completion_status) --}}
                             <td class="px-6 py-4 text-center">
                                 @if($enrollment->completion_status == '1')
                                     <span class="text-green-600 font-bold">ผ่านการอบรม</span>
@@ -125,7 +113,7 @@
                                 @endif
                             </td>
 
-                            {{-- 5. สถานะการประเมิน (evaluation_status) --}}
+                            {{--สถานะการประเมิน (evaluation_status) --}}
                             <td class="px-6 py-4 text-center">
                                 @if($enrollment->evaluation_status == '1')
                                     <span class="text-green-600 font-bold">ประเมินแล้ว</span>
@@ -136,12 +124,12 @@
                                 @endif
                             </td>
 
-                            {{-- 6. คะแนน (final_score) --}}
+                            {{-- คะแนน --}}
                             <td class="px-6 py-4 text-center font-bold">
                                 {{ $enrollment->final_score ?? '-' }}
                             </td>
 
-                            {{-- 7. สถานะการอนุมัติ (certificate_status) --}}
+                            {{-- สถานะการอนุมัติ (certificate_status) --}}
                             <td class="px-6 py-4 text-center">
                                 @if ($enrollment->certificate_status == '1')
                                     <span class="bg-green-100 text-green-800 text-xs font-bold px-2.5 py-0.5 rounded border border-green-400">
@@ -156,7 +144,6 @@
                                 @endif
                             </td>
 
-                            {{-- 8. จัดการ --}}
                             <td class="px-6 py-4 text-center">
                                 <div class="flex flex-col gap-2 items-center">
                                     {{-- ปุ่มอนุมัติ (ซ่อนถ้าอนุมัติแล้ว) --}}
