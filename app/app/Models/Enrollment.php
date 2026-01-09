@@ -17,6 +17,8 @@ class Enrollment extends Model
         'completion_status',
         'evaluation_status',
         'final_score',
+        'cancel_by',
+        'note',
         'course_session_id',
         'username',
         'certificate_status',

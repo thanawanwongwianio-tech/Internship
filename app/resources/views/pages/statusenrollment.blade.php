@@ -286,7 +286,21 @@
             <form id="cancel-form" method="POST">
                 @csrf
                 @method('PATCH')
+    {{-- เหตุผลการยกเลิก --}}
+    <div class="mb-4 text-left">
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+            เหตุผลในการยกเลิก <span class="text-red-500">*</span>
+        </label>
+        <textarea
+            name="note"
+            rows="3"
+            required
+            class="w-full rounded-lg border border-gray-300 text-sm p-2.5 focus:ring-blue-500 focus:border-blue-500"
+            placeholder="กรุณาระบุเหตุผลในการยกเลิก"></textarea>
+    </div>
 
+    {{-- ใครเป็นคนยกเลิก --}}
+    <input type="hidden" name="cancel_by" value="user">
                 <div class="flex items-center justify-center gap-4">
                     <button type="submit" class="text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-300 font-bold rounded-lg text-sm px-8 py-2.5 text-center shadow-md">
                         ใช่

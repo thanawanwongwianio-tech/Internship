@@ -153,8 +153,23 @@ class EnrollmentController extends Controller
         );
     }
 
- public function cancel(Enrollment $enrollment)
+public function cancel(Request $request, Enrollment $enrollment)
 {
+    // $user = Auth::user();
+
+    // // user ธรรมดา ยกเลิกได้เฉพาะของตัวเอง
+    // if ($user->role_id == 3 && $enrollment->username !== $user->username) {
+    //     abort(403);
+    // }
+
+    // // ถ้าเคยยกเลิกแล้ว
+    // if ($enrollment->registration_status === 3) {
+    //     return back()->with('error', 'รายการนี้ถูกยกเลิกไปแล้ว');
+    // }
+
+    // $enrollment->update([
+    //     'registration_status' => 3,
+    // ]);
     $user = Auth::user();
 
     // user ธรรมดา ยกเลิกได้เฉพาะของตัวเอง
@@ -163,14 +178,20 @@ class EnrollmentController extends Controller
     }
 
     // ถ้าเคยยกเลิกแล้ว
-    if ($enrollment->registration_status === 3) {
+    if ($enrollment->registration_status == 3) {
         return back()->with('error', 'รายการนี้ถูกยกเลิกไปแล้ว');
     }
 
-    $enrollment->update([
-        'registration_status' => 3,
+    // validate เหตุผลการยกเลิก
+    $request->validate([
+        'note' => 'required|string|max:255',
     ]);
 
+    $enrollment->update([
+        'registration_status' => 3,
+        'cancel_by' => $user->role_id == 3 ? 'user' : 'admin',
+        'note' => $request->note,
+    ]);
     return back()->with('success', 'ยกเลิกการลงทะเบียนเรียบร้อยแล้ว');
 }
 public function historyenrollment(Request $request)
