@@ -167,7 +167,7 @@
                                         class="bg-[#CFFFD6] text-[#00A84D] text-xs font-bold px-4 py-1.5 rounded-full min-w-[80px] inline-block">สำเร็จ</span>
                                 @elseif ($status == 2)
                                     <span
-                                        class="bg-[#FFEBD2] text-[#B35A00] text-xs font-bold px-15 py-1.5 rounded-full min-w-[80px] inline-block">รอตรวจสอบ</span>
+                                        class="bg-[#FFEBD2] text-[#B35A00] text-xs font-bold px-4 py-1.5 rounded-full min-w-[80px] inline-block">รอตรวจสอบ</span>
                                 @elseif ($status == 3)
                                     <span
                                         class="bg-red-100 text-red-600 text-xs font-bold px-4 py-1.5 rounded-full min-w-[80px] inline-block">ยกเลิก</span>

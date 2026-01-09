@@ -19,6 +19,7 @@ class Enrollment extends Model
         'final_score',
         'course_session_id',
         'username',
+        'certificate_status',
     ];
     protected $casts = [
         'registration_date' => 'datetime',
