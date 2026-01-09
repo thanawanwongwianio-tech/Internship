@@ -155,43 +155,34 @@ class EnrollmentController extends Controller
 
 public function cancel(Request $request, Enrollment $enrollment)
 {
-    // $user = Auth::user();
-
-    // // user ธรรมดา ยกเลิกได้เฉพาะของตัวเอง
-    // if ($user->role_id == 3 && $enrollment->username !== $user->username) {
-    //     abort(403);
-    // }
-
-    // // ถ้าเคยยกเลิกแล้ว
-    // if ($enrollment->registration_status === 3) {
-    //     return back()->with('error', 'รายการนี้ถูกยกเลิกไปแล้ว');
-    // }
-
-    // $enrollment->update([
-    //     'registration_status' => 3,
-    // ]);
     $user = Auth::user();
 
-    // user ธรรมดา ยกเลิกได้เฉพาะของตัวเอง
+    // user ธรรมดา ยกเลิกได้เฉพาะของตัวเอง (Logic เดิม)
     if ($user->role_id == 3 && $enrollment->username !== $user->username) {
         abort(403);
     }
 
-    // ถ้าเคยยกเลิกแล้ว
+    // ถ้าเคยยกเลิกแล้ว (Logic เดิม)
     if ($enrollment->registration_status == 3) {
         return back()->with('error', 'รายการนี้ถูกยกเลิกไปแล้ว');
     }
 
-    // validate เหตุผลการยกเลิก
+    // Validate: บังคับกรอก note ทั้ง User และ Admin
     $request->validate([
         'note' => 'required|string|max:255',
     ]);
 
+    // กำหนดค่า cancel_by
+    // ถ้าเป็น Role 3 ให้เป็น 'user' 
+    // ถ้าไม่ใช่ (เป็น Admin) ให้เป็น 'admin'
+    $cancelBy = $user->role_id == 3 ? 'user' : 'admin';
+
     $enrollment->update([
         'registration_status' => 3,
-        'cancel_by' => $user->role_id == 3 ? 'user' : 'admin',
+        'cancel_by' => $cancelBy,
         'note' => $request->note,
     ]);
+
     return back()->with('success', 'ยกเลิกการลงทะเบียนเรียบร้อยแล้ว');
 }
 public function historyenrollment(Request $request)
