@@ -451,10 +451,18 @@ class CourseSessionController extends Controller
     // อนุมัติทั้งหมด 
     public function approveAllCertificates($id)
     {
-        Enrollment::where('course_session_id', $id)
+        // ดึง ID ของ Enrollment ที่เข้าเงื่อนไขออกมาก่อน (คนที่ไม่ใช่สถานะ 'ยกเลิก')
+        // การทำแบบนี้ทำให้การเช็ค string 'ยกเลิก' เกิดขึ้นแค่ตอน Select ซึ่งจะไม่มีปัญหา Error
+        $enrollmentIds = Enrollment::where('course_session_id', $id)
             ->where('registration_status', '!=', 'ยกเลิก')
-            ->update(['certificate_status' => '1']);
+            ->pluck('enrollment_id'); // เอามาแค่ ID
 
-        return redirect()->back()->with('success', 'อนุมัติทั้งหมดเรียบร้อยแล้ว');
+        // สั่งอัปเดตโดยใช้ ID ที่ได้มา
+        if ($enrollmentIds->isNotEmpty()) {
+            Enrollment::whereIn('enrollment_id', $enrollmentIds)
+                ->update(['certificate_status' => 1]);
+        }
+
+        return redirect()->back()->with('success', 'อนุมัติวุฒิบัตรทั้งหมดเรียบร้อยแล้ว');
     }
 }
