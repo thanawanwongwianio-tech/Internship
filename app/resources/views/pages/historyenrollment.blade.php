@@ -60,6 +60,18 @@
                                 </a>
                             </div>
                         </th>
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center min-w-[200px]">
+                            <div class="flex items-center justify-center">
+                                สถานที่อบรม
+                                <a href="#">
+                                    <svg class="w-4 h-4 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                        width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2" d="m8 15 4 4 4-4m0-6-4-4-4 4" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </th>
                         <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
                             <div class="flex items-center justify-center">
                                 วันที่เริ่ม
@@ -108,6 +120,15 @@
                         <td class="px-6 py-4 text-center font-medium">{{ $enrollments->firstItem() + $loop->index }}</td>
                         <td class="px-6 py-4">
                         {{ optional($enrollment->courseSession?->course)->course_name_th ?? '-' }}
+                        </td>
+                        <td class="px-6 py-4">
+                            @php
+                                $locations = $enrollment->courseSession->locations
+                                            ->pluck('room_name')
+                                            ->join(', ');
+                                    @endphp
+                                        {{ $locations ?: '-' }}
+    
                         </td>
                         <td class="px-6 py-4 text-center">
                             {{ \Carbon\Carbon::parse($enrollment->courseSession->session_start_datetime)->translatedFormat('d F Y') }}<br>

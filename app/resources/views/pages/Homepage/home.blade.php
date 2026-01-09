@@ -98,7 +98,12 @@
                    p-5 w-full max-w-sm mx-auto h-full
                    flex flex-col
                    hover:shadow-md transition-shadow duration-300">
-                <div class="space-y-4">
+                       {{-- รูป --}}
+                       <div class="h-40 bg-gray-200">
+        <img src="{{ asset('images/course-mockup.png') }}"
+             class="w-full h-full object-cover">
+    </div>
+                <div class="space-y-4 mt-4">
                     <div class="flex items-start gap-3">
                         <p class="text-gray-900 font-semibold leading-snug">
                             {{ $course->course_name_th ?? ($course->course_name_en ?? '-') }}</p>
