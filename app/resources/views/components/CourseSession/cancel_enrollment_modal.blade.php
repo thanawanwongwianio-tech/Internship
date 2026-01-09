@@ -12,10 +12,10 @@
             </div>
 
             <p class="mb-4 text-lg font-semibold text-gray-900">ยืนยันการยกเลิกการลงทะเบียน</p>
-            
             <form id="cancelEnrollmentForm" action="" method="POST">
+                @csrf
                 <input type="hidden" name="_method" value="POST" id="formMethod"> 
-                <input type="hidden" name="status" value="ยกเลิก">
+                <input type="hidden" name="status" value="3">
 
                 <div class="mb-4 text-left">
                     <label for="note" class="block mb-2 text-sm font-medium text-gray-900">เหตุผลในการยกเลิก <span class="text-red-500">*</span> </label>

@@ -373,7 +373,7 @@ class CourseSessionController extends Controller
     
     //อัปเดตสถานะรายบุคคล (ยืนยัน / ยกเลิก)
 
-    public function updateEnrollmentStatus(Request $request, $enrollment_id)
+    /* public function updateEnrollmentStatus(Request $request, $enrollment_id)
     {
         $enrollment = Enrollment::findOrFail($enrollment_id);
         
@@ -387,7 +387,40 @@ class CourseSessionController extends Controller
         }
 
         return redirect()->back()->with('error', 'สถานะไม่ถูกต้อง');
+    } */
+   public function updateEnrollmentStatus(Request $request, $enrollment_id)
+{
+    $enrollment = Enrollment::findOrFail($enrollment_id);
+    $newStatus = $request->input('status');
+    
+    if (in_array($newStatus, [1, 3, 2, 'สำเร็จ', 'ยกเลิก'])) {
+
+        // Logic เมื่อกดยกเลิก
+        if ($newStatus == 'ยกเลิก' || $newStatus == 3) {              
+            // ตรวจสอบ note
+            $request->validate([
+                'note' => 'required|string|max:255',
+            ]);
+
+            $enrollment->note = $request->input('note');
+            $enrollment->cancel_by = 'admin';
+            
+            // --- [จุดที่ต้องแก้] ---
+            // บังคับเปลี่ยนค่าเป็นเลข 3 ทันที เพื่อไม่ให้ Error ตอน save
+            $newStatus = 3; 
+        }
+
+        // เพิ่มเติม: เผื่อกรณี 'สำเร็จ' ถ้า Database เก็บเป็นเลข 2 ก็ควรแปลงตรงนี้ด้วย
+        // if ($newStatus == 'สำเร็จ') { $newStatus = 2; }
+
+        $enrollment->registration_status = $newStatus; // ตอนนี้จะเป็นเลข 3 แล้ว ไม่ใช่คำว่า 'ยกเลิก'
+        $enrollment->save();
+        
+        return redirect()->back()->with('success', 'อัปเดตสถานะเรียบร้อยแล้ว');
     }
+
+    return redirect()->back()->with('error', 'สถานะไม่ถูกต้อง');
+}
 
 
      //ยืนยันผู้สมัครทั้งหมด (ที่สถานะเป็น 'รอยืนยัน')
