@@ -13,16 +13,18 @@
     </div>
 
     <div class="relative w-full md:w-64 ml-4">
-        <input type="text"
-            class="bg-white border border-gray-400 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-4 p-2.5"
-            placeholder="ค้นหาชื่อหลักสูตร">
-        <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
-            <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-            </svg>
-        </div>
+                    <form method="GET" action="{{ route('historyenrollment') }}" class="relative w-full md:w-64">
+                        <input type="text" id="search" name="search" value="{{ request('search') }}"
+                                class="bg-white border border-gray-400 text-sm rounded-lg block w-full pl-4 p-2.5"
+                                placeholder="ค้นหาหลักสูตรอบรม" />
+                    </form>
+                    <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                        <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
     </div>
 
     <div class="px-4 py-4">
@@ -30,7 +32,7 @@
         <script src="https://cdn.tailwindcss.com"></script>
         <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-
+    <div id="enrollment-table">
         <div class="relative overflow-x-auto shadow-sm rounded-lg border border-gray-200">
             <table class="w-full text-sm text-left text-gray-800">
                 {{-- ส่วนหัวตาราง --}}
@@ -201,6 +203,7 @@
 
                 </tbody>
             </table>
+        </div>
             <nav class="flex items-center flex-wrap justify-between p-4 bg-white border-t border-gray-200">
             <span class="text-sm font-normal text-body mb-4 md:mb-0 block w-full md:inline md:w-auto">
                 กำลังแสดงผล
@@ -227,4 +230,31 @@
         <br>
         <a href="{{ route('testSigned') }}" class="bg-gray-100">ลิงค์ test </a>
     </div>
+    <script>
+const searchInput = document.getElementById('search');
+let timer = null;
+
+searchInput.addEventListener('keyup', function () {
+    clearTimeout(timer);
+
+    timer = setTimeout(() => {
+        const search = this.value;
+
+        fetch(`{{ route('historyenrollment') }}?search=${encodeURIComponent(search)}`, {
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        })
+        .then(res => res.text())
+        .then(html => {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
+
+            document.getElementById('enrollment-table').innerHTML =
+                doc.getElementById('enrollment-table').innerHTML;
+        });
+    }, 300); // debounce
+});
+</script>
+
 @endsection

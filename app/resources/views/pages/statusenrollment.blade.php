@@ -404,11 +404,13 @@ searchInput.addEventListener('keyup', function () {
     <div class="mb-2">
         <span class="font-medium text-red-700">เหตุผลการยกเลิก :</span>
         <span id="cancel-note" class="text-gray-700"></span>
+        <span class="font-medium text-red-700">By : </span>
+        <span id="cancel-by"></span>
     </div>
 
-    <div class="text-xs text-gray-500">
+    {{-- <div class="text-xs text-gray-500">
         By <span id="cancel-by"></span>
-    </div>
+    </div> --}}
 </div>
 
             
