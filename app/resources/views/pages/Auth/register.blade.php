@@ -186,11 +186,22 @@
                     </div>
                 </div>
 
-                <div class="pt-2 text-center">
-                    <button type="submit"
+                <div class="pt-2 text-center space-y-3"> <button type="submit"
                         class="w-48 text-gray-900 bg-yellow-300 hover:bg-yellow-400 focus:ring-4 focus:ring-yellow-100 font-bold rounded-lg text-lg px-5 py-2.5 shadow-md transition-all cursor-pointer border-none">
                         สมัครสมาชิก
                     </button>
+                    
+                    <div class="flex items-center justify-center w-full">
+                        <div class="border-t border-gray-300 flex-grow mr-3"></div>
+                        <span class="text-gray-500 text-sm">หรือ</span>
+                        <div class="border-t border-gray-300 flex-grow ml-3"></div>
+                    </div>
+
+                    <a href="{{ route('auth.google.redirect', ['type' => 'register']) }}"
+                        class="inline-flex items-center justify-center w-64 px-5 py-2.5 text-sm font-medium  bg-white border border-gray-300 rounded-lg hover:bg-gray-50 focus:ring-4 focus:ring-gray-200 shadow-sm">
+                        <img src="https://www.svgrepo.com/show/475656/google-color.svg" class="w-6 h-6 mr-3" alt="Google">
+                        สมัครสมาชิกด้วย Google
+                    </a>
                 </div>
 
                 <div class="text-center pt-2">
