@@ -148,6 +148,9 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/report', function () {
             return view('pages.Report.index');
         })->name('report');
+        Route::get('/dashboard', function () {
+            return view('pages.Report.dashboard');
+        })->name('dashboard');
     });
 
     // Super Admin 1
