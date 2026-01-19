@@ -9,6 +9,7 @@ use App\Models\Location;
 use App\Models\Enrollment;
 use App\Models\User;
 use App\Models\SessionCheckPoint;
+use Illuminate\Support\Str;
 
 class CourseSessionController extends Controller
 {
@@ -34,21 +35,22 @@ class CourseSessionController extends Controller
 
         // 1. เริ่มต้น Query
         $query = CourseSession::query()
-            ->select('CourseSession.*') 
+            ->select('CourseSession.*')
             // Join ตาราง Course (One-to-Many)
             ->join('Course', 'CourseSession.course_id', '=', 'Course.course_id')
             // Join ตารางตัวกลาง (Many-to-Many) - ใช้ leftJoin เพื่อให้ Session ที่ไม่มีสถานที่ยังคงแสดงผล
             ->leftJoin('CourseSessionLocation', 'CourseSession.course_session_id', '=', 'CourseSessionLocation.course_session_id')
             // Join ไปที่ตาราง Location จริงๆ
             ->leftJoin('Location', 'CourseSessionLocation.location_id', '=', 'Location.location_id')
-            
+
             ->with(['course', 'locations']) // Eager load เพื่อใช้ใน Blade
-            ->withCount(['enrollments as approved_enrollments_count' => function ($q) 
-            {$q->where('registration_status', 1);}])
+            ->withCount(['enrollments as approved_enrollments_count' => function ($q) {
+                $q->where('registration_status', 1);
+            }])
             ->where('CourseSession.deleted_at', null)
             // ใช้ groupBy เพื่อป้องกันกรณี 1 Session มีหลายสถานที่แล้วทำให้แถวในตารางเบิ้ล
             ->groupBy('CourseSession.course_session_id');
-        
+
         // 2. เงื่อนไข Search (ถ้ามีคำค้นหา)
         if ($search) {
             $searchTerm = '%' . $search . '%';
@@ -56,7 +58,7 @@ class CourseSessionController extends Controller
             $query->whereHas('course', function ($q) use ($searchTerm) {
                 // $q คือ Query Builder ที่กำลังทำงานกับตาราง Course
                 $q->where('course_name_th', 'LIKE', $searchTerm)
-                ->orWhere('course_name_en', 'LIKE', $searchTerm);
+                    ->orWhere('course_name_en', 'LIKE', $searchTerm);
             });
         }
 
@@ -110,8 +112,8 @@ class CourseSessionController extends Controller
             'seats_total' => 'required|integer|min:1',
             'check_num' => 'nullable|integer|min:1',
             // ตรวจสอบ location_id แค่ให้แน่ใจว่าส่งมา และมีอยู่ใน DB
-            'location_id' => 'required|exists:Location,location_id', 
-        ]); 
+            'location_id' => 'required|exists:Location,location_id',
+        ]);
 
         // 2. จัดเตรียมข้อมูลสำหรับตาราง CourseSession (ตารางหลัก)
         // ดึงเฉพาะ field ที่มีอยู่ในตาราง CourseSession จริงๆ
@@ -131,6 +133,13 @@ class CourseSessionController extends Controller
             'session_status' => 'open',
             'created_at' => now(),
         ];
+        if ($request->has('has_evaluation')) {
+            $sessionData['uuid'] = substr(
+                str_replace('-', '', Str::uuid()->toString()),
+                0,
+                16
+            );
+        }
 
         // echo '<script>console.log("Validated Data: ", ' . json_encode($validated) . ');</script>';
 
@@ -168,7 +177,7 @@ class CourseSessionController extends Controller
     {
         // 1. ดึงข้อมูล Session ที่ต้องการแก้ไข พร้อมความสัมพันธ์
         $courseSession = CourseSession::with(['course', 'locations'])->findOrFail($id);
-        
+
         // 2. ดึงลิสต์หลักสูตรและสถานที่ทั้งหมด เพื่อให้ User เลือกเปลี่ยนได้
         $courses = Course::where('status', 1)->get();
         $locations = Location::where('is_active', 1)->get();
@@ -210,9 +219,9 @@ class CourseSessionController extends Controller
         $courseSession->attendance_check = $request->has('is_check_name') ? 1 : 0;
         $courseSession->auto_close_if_full = $request->has('auto_close') ? 1 : 0;
         $courseSession->auto_approve_registration = $request->has('auto_approve') ? 1 : 0;
-        
+
         // (Optional) ถ้ามี field จำนวนครั้งที่เช็คชื่อใน DB ให้บันทึกด้วย
-        // $courseSession->check_name_count = $request->check_name_count; 
+        // $courseSession->check_name_count = $request->check_name_count;
 
         $courseSession->save();
 
@@ -297,27 +306,27 @@ class CourseSessionController extends Controller
     //     return response()->json($formattedSessions);
     // }
     public function getLocationSchedule($id)
-{
-    $location = Location::with(['courseSessions' => function ($q) {
-        $q->whereNull('CourseSession.deleted_at')
-          ->with('course')
-          ->orderBy('session_start_datetime', 'asc');
-    }])->findOrFail($id);
+    {
+        $location = Location::with(['courseSessions' => function ($q) {
+            $q->whereNull('CourseSession.deleted_at')
+                ->with('course')
+                ->orderBy('session_start_datetime', 'asc');
+        }])->findOrFail($id);
 
-    $formattedSessions = $location->courseSessions->map(function ($session) {
-        return [
-            'start' => \Carbon\Carbon::parse($session->session_start_datetime)
-                        ->locale('th')
-                        ->translatedFormat('j F Y H:i น.'),
-            'end' => \Carbon\Carbon::parse($session->session_end_datetime)
-                        ->locale('th')
-                        ->translatedFormat('j F Y H:i น.'),
-            'course' => $session->course->course_name_th ?? '-',
-        ];
-    });
+        $formattedSessions = $location->courseSessions->map(function ($session) {
+            return [
+                'start' => \Carbon\Carbon::parse($session->session_start_datetime)
+                    ->locale('th')
+                    ->translatedFormat('j F Y H:i น.'),
+                'end' => \Carbon\Carbon::parse($session->session_end_datetime)
+                    ->locale('th')
+                    ->translatedFormat('j F Y H:i น.'),
+                'course' => $session->course->course_name_th ?? '-',
+            ];
+        });
 
-    return response()->json($formattedSessions);
-}
+        return response()->json($formattedSessions);
+    }
 
 
     public function showAttendanceSheet($course_session_id)
@@ -337,18 +346,18 @@ class CourseSessionController extends Controller
         $search = $request->get('search');
 
         $courseSession = CourseSession::with('course')->findOrFail($id);
-        
-        $query = Enrollment::with(['user.information.faculty', 'user.information.department', 'user.information.title']) 
-            ->where('course_session_id', $id); 
+
+        $query = Enrollment::with(['user.information.faculty', 'user.information.department', 'user.information.title'])
+            ->where('course_session_id', $id);
 
         if ($search) {
-            $query->whereHas('user.information', function($q) use ($search) {
+            $query->whereHas('user.information', function ($q) use ($search) {
                 $q->where('firstname', 'LIKE', "%{$search}%")
-                  ->orWhere('lastname', 'LIKE', "%{$search}%")
-                  ->orWhere('username', 'LIKE', "%{$search}%");
+                    ->orWhere('lastname', 'LIKE', "%{$search}%")
+                    ->orWhere('username', 'LIKE', "%{$search}%");
             });
         }
-        
+
         $enrollments = $query
             ->orderByRaw("CASE WHEN registration_status = 3 THEN 1 ELSE 0 END ASC")
             ->orderBy('registration_date', 'asc')
@@ -366,20 +375,20 @@ class CourseSessionController extends Controller
         $candidates = User::whereNotIn('username', $enrolledUsernames)
             ->with(['information.faculty', 'information.title']) // 🟢 เพิ่ม information.title
             ->get();
-            
+
         return view('pages.CourseSession.participants', compact('courseSession', 'enrollments', 'search', 'candidates'));
     }
 
-    
+
     //อัปเดตสถานะรายบุคคล (ยืนยัน / ยกเลิก)
 
     /* public function updateEnrollmentStatus(Request $request, $enrollment_id)
     {
         $enrollment = Enrollment::findOrFail($enrollment_id);
-        
+
         // รับค่า status ที่ส่งมา ('สำเร็จ' หรือ 'ยกเลิก')
         $newStatus = $request->input('status');
-        
+
         if (in_array($newStatus, [1, 3, 2])) {
             $enrollment->registration_status = $newStatus;
             $enrollment->save();
@@ -388,47 +397,47 @@ class CourseSessionController extends Controller
 
         return redirect()->back()->with('error', 'สถานะไม่ถูกต้อง');
     } */
-   public function updateEnrollmentStatus(Request $request, $enrollment_id)
-{
-    $enrollment = Enrollment::findOrFail($enrollment_id);
-    $newStatus = $request->input('status');
-    
-    if (in_array($newStatus, [1, 3, 2, 'สำเร็จ', 'ยกเลิก'])) {
+    public function updateEnrollmentStatus(Request $request, $enrollment_id)
+    {
+        $enrollment = Enrollment::findOrFail($enrollment_id);
+        $newStatus = $request->input('status');
 
-        // Logic เมื่อกดยกเลิก
-        if ($newStatus == 'ยกเลิก' || $newStatus == 3) {              
-            // ตรวจสอบ note
-            $request->validate([
-                'note' => 'required|string|max:255',
-            ]);
+        if (in_array($newStatus, [1, 3, 2, 'สำเร็จ', 'ยกเลิก'])) {
 
-            $enrollment->note = $request->input('note');
-            $enrollment->cancel_by = 'admin';
-            
-            // --- [จุดที่ต้องแก้] ---
-            // บังคับเปลี่ยนค่าเป็นเลข 3 ทันที เพื่อไม่ให้ Error ตอน save
-            $newStatus = 3; 
+            // Logic เมื่อกดยกเลิก
+            if ($newStatus == 'ยกเลิก' || $newStatus == 3) {
+                // ตรวจสอบ note
+                $request->validate([
+                    'note' => 'required|string|max:255',
+                ]);
+
+                $enrollment->note = $request->input('note');
+                $enrollment->cancel_by = 'admin';
+
+                // --- [จุดที่ต้องแก้] ---
+                // บังคับเปลี่ยนค่าเป็นเลข 3 ทันที เพื่อไม่ให้ Error ตอน save
+                $newStatus = 3;
+            }
+
+            // เพิ่มเติม: เผื่อกรณี 'สำเร็จ' ถ้า Database เก็บเป็นเลข 2 ก็ควรแปลงตรงนี้ด้วย
+            // if ($newStatus == 'สำเร็จ') { $newStatus = 2; }
+
+            $enrollment->registration_status = $newStatus; // ตอนนี้จะเป็นเลข 3 แล้ว ไม่ใช่คำว่า 'ยกเลิก'
+            $enrollment->save();
+
+            return redirect()->back()->with('success', 'อัปเดตสถานะเรียบร้อยแล้ว');
         }
 
-        // เพิ่มเติม: เผื่อกรณี 'สำเร็จ' ถ้า Database เก็บเป็นเลข 2 ก็ควรแปลงตรงนี้ด้วย
-        // if ($newStatus == 'สำเร็จ') { $newStatus = 2; }
-
-        $enrollment->registration_status = $newStatus; // ตอนนี้จะเป็นเลข 3 แล้ว ไม่ใช่คำว่า 'ยกเลิก'
-        $enrollment->save();
-        
-        return redirect()->back()->with('success', 'อัปเดตสถานะเรียบร้อยแล้ว');
+        return redirect()->back()->with('error', 'สถานะไม่ถูกต้อง');
     }
 
-    return redirect()->back()->with('error', 'สถานะไม่ถูกต้อง');
-}
 
-
-     //ยืนยันผู้สมัครทั้งหมด (ที่สถานะเป็น 'รอยืนยัน')
+    //ยืนยันผู้สมัครทั้งหมด (ที่สถานะเป็น 'รอยืนยัน')
 
     public function confirmAllParticipants($id)
     {
         Enrollment::where('course_session_id', $id)
-            ->where('registration_status', 2) 
+            ->where('registration_status', 2)
             ->update(['registration_status' => 1]);
 
         return redirect()->back()->with('success', 'ยืนยันผู้เข้าร่วมทั้งหมดเรียบร้อยแล้ว');
@@ -447,7 +456,7 @@ class CourseSessionController extends Controller
             ->where('username', $request->username)
             ->exists();
 
-        if($exists) {
+        if ($exists) {
             return redirect()->back()->with('error', 'ผู้ใช้นี้มีรายชื่อในการลงทะเบียนแล้ว');
         }
 
@@ -456,7 +465,7 @@ class CourseSessionController extends Controller
             'course_session_id' => $id,
             'username' => $request->username,
             'registration_status' => $request->registration_status,
-            'registration_date' => now(), 
+            'registration_date' => now(),
             'completion_status' => null,  // แก้เป็น NULL
             'evaluation_status' => null,  // แก้เป็น NULL
             'final_score' => null         // แก้เป็น NULL
@@ -476,13 +485,13 @@ class CourseSessionController extends Controller
         // แต่ควรเอาเฉพาะคนที่ registration_status ไม่ใช่ 'ยกเลิก' เพื่อความถูกต้องของข้อมูล
         $query = Enrollment::with(['user.information.title'])
             ->where('course_session_id', $id)
-            ->where('registration_status', '!=', 'ยกเลิก'); 
+            ->where('registration_status', '!=', 'ยกเลิก');
 
         if ($search) {
-            $query->whereHas('user.information', function($q) use ($search) {
+            $query->whereHas('user.information', function ($q) use ($search) {
                 $q->where('firstname', 'LIKE', "%{$search}%")
-                  ->orWhere('lastname', 'LIKE', "%{$search}%")
-                  ->orWhere('username', 'LIKE', "%{$search}%");
+                    ->orWhere('lastname', 'LIKE', "%{$search}%")
+                    ->orWhere('username', 'LIKE', "%{$search}%");
             });
         }
 
@@ -496,7 +505,7 @@ class CourseSessionController extends Controller
     {
         $enrollment = Enrollment::findOrFail($enrollmentId);
         $status = $request->input('certificate_status'); // 1=อนุมัติ, 0=ไม่อนุมัติ
-        
+
         $enrollment->update([
             'certificate_status' => $status
         ]);
@@ -505,7 +514,7 @@ class CourseSessionController extends Controller
         return redirect()->back()->with('success', $msg);
     }
 
-    // อนุมัติทั้งหมด 
+    // อนุมัติทั้งหมด
     public function approveAllCertificates($id)
     {
         // ดึง ID ของ Enrollment ที่เข้าเงื่อนไขออกมาก่อน (คนที่ไม่ใช่สถานะ 'ยกเลิก')
