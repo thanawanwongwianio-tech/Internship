@@ -1,6 +1,6 @@
 <?php
 
-/* namespace App\Http\Controllers;
+namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Models\UserInformation;
@@ -85,9 +85,9 @@ class GoogleAuthController extends Controller
             return redirect()->route('home');
         }
     }
-} */
+}
 
-namespace App\Http\Controllers;
+/* namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Models\UserInformation;
@@ -115,6 +115,7 @@ class GoogleAuthController extends Controller
             $googleUser = Socialite::driver('google')->user();
         } catch (Exception $e) {
             return redirect()->route('login')->with('error', 'Google Login Failed');
+            //dd($e->getMessage());
         }
 
         $email = $googleUser->getEmail();
@@ -243,4 +244,4 @@ class GoogleAuthController extends Controller
         Auth::login($newUser);
         return redirect()->route('home')->with('success', 'ลงทะเบียนสำเร็จ');
     }
-}
+} */
