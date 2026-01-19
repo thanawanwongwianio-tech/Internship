@@ -46,11 +46,22 @@ Route::get('/register', [AuthController::class, 'showRegister'])->name('register
 Route::post('/register', [AuthController::class, 'register'])->name('register.post');
 
 // Google Auth
-Route::get('/auth/google/redirect/{type}', [GoogleAuthController::class, 'redirect'])->name('auth.google.redirect');
+/* Route::get('/auth/google/redirect/{type}', [GoogleAuthController::class, 'redirect'])->name('auth.google.redirect');
 Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('auth.google.callback');
 // Route หน้ากรอกข้อมูลเพิ่มเติม ถ้า Google Callback แล้วข้อมูลไม่ครบ
 Route::get('/auth/google/continue', [GoogleAuthController::class, 'showContinueForm'])->name('auth.google.continue');
-Route::post('/auth/google/store', [GoogleAuthController::class, 'storeGoogleUser'])->name('auth.google.store');
+Route::post('/auth/google/store', [GoogleAuthController::class, 'storeGoogleUser'])->name('auth.google.store'); */
+// รับ parameter {type} เพื่อแยกว่ากดมาจากปุ่ม Login หรือ Register
+Route::get('/auth/google/redirect/{type}', [GoogleAuthController::class, 'redirect'])
+    ->name('auth.google.redirect');
+Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])
+    ->name('auth.google.callback');
+// หน้ากรอกข้อมูลเพิ่มเติม (สมัครสมาชิกแล้วข้อมูลไม่ครบ)
+Route::get('/auth/google/continue', [GoogleAuthController::class, 'showContinueForm'])
+    ->name('auth.google.continue');
+// บันทึกข้อมูลจากหน้า continue ลง Database
+Route::post('/auth/google/store', [GoogleAuthController::class, 'storeGoogleUser'])
+    ->name('auth.google.store');
 
 // test ASM Validate form
 Route::get('/validate-enrollment', [ValidateFormController::class, 'checkAccess'])->name('validateEnrollment');
