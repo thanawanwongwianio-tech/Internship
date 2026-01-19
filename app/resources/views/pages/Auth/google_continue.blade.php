@@ -19,7 +19,7 @@
 
     @include('layouts.header-auth')
 
-    <main class="relative z-10 flex items-center justify-center min-h-screen px-4 pt-20">
+    <main class="relative z-10 flex items-start justify-center min-h-screen px-4 pt-24 pb-10">
     
     <div class="fixed inset-0 z-0">
             <img src="{{ asset('asset/images/login_bg.jpg') }}" alt="Background" class="w-full h-full object-cover">
