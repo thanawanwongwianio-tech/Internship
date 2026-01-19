@@ -130,8 +130,13 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/course-session/location/type/{type}', [CourseSessionController::class, 'getLocationsByType']);
         Route::get('/course-session/location/schedule/{id}', [CourseSessionController::class, 'getLocationSchedule']);
         Route::get('/locations/{id}/schedule', 
-    [CourseSessionController::class, 'getLocationSchedule']
-)->name('locations.schedule');
+            [CourseSessionController::class, 'getLocationSchedule']
+        )->name('locations.schedule');
+
+        // รายงาน
+        Route::get('/report', function () {
+            return view('pages.Report.index');
+        })->name('report');
     });
 
     // Super Admin 1
