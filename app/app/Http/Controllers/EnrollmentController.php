@@ -189,31 +189,54 @@ public function historyenrollment(Request $request)
 {
     $user = Auth::user();
     $now = Carbon::now();
+    $search = $request->get('search');
 
-    $enrollments = Enrollment::with([
-            'courseSession.course'
-        ])
+    $query = Enrollment::with(['courseSession.course'])
         ->where('username', $user->username)
 
-        // ✅ ลงทะเบียนสำเร็จ
+        // เคยลงทะเบียนสำเร็จ
         ->where('registration_status', 1)
 
-        // ✅ ผ่านการอบรม
-        // ->where('completion_status', 0)
-
-        // ✅ session จบแล้ว
+        // session จบแล้ว
         ->whereHas('courseSession', function ($q) use ($now) {
             $q->whereNotNull('session_end_datetime')
               ->where('session_end_datetime', '<', $now);
-        })
+        });
 
+    // 🔍 Search
+    if ($search) {
+        $query->where(function ($q) use ($search) {
+            $q->whereHas('courseSession.course', function ($q2) use ($search) {
+                $q2->where('course_name_th', 'LIKE', "%{$search}%")
+                   ->orWhere('course_name_en', 'LIKE', "%{$search}%");
+            });
+        });
+    }
+
+    $enrollments = $query
         ->orderByDesc('enrollment_id')
-        ->paginate(10);
-
-    return view('pages.historyenrollment', compact('enrollments'));
+        ->paginate(10)
+        ->withQueryString();
+        
+  // ✅ ถ้าเป็น AJAX → ส่งเฉพาะ table
+    if ($request->ajax()) {
+        return view('pages.historyenrollment', compact('enrollments'))->render();}
+        
+    return view('pages.historyenrollment', compact('enrollments', 'search'));
 }
+public function events()
+{
+    $sessions = \App\Models\CourseSession::with('course')->get();
 
-
+    return response()->json(
+        $sessions->map(fn ($s) => [
+            'title' => $s->course->course_name_th,
+            'start' => \Carbon\Carbon::parse($s->session_start_datetime)->toDateString(),
+            'end'   => \Carbon\Carbon::parse($s->session_start_datetime)->addDay()->toDateString(),
+            'allDay' => true,
+        ])
+    );
+}
 
 
 }

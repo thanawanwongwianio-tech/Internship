@@ -55,7 +55,7 @@
                                         {{ request()->is('user_manage*', 'location*', 'course*', 'course-session*')
                         ? 'bg-yellow-100 text-yellow-800'
                         : 'text-body hover:bg-neutral-tertiary hover:text-fg-brand' }}"
-                                aria-controls="dropdown-example" data-collapse-toggle="dropdown-example">
+                                aria-controls="dropdown-manage" data-collapse-toggle="dropdown-manage">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M21 13v-2a1 1 0 0 0-1-1h-.757l-.707-1.707.535-.536a1 1 0 0 0 0-1.414l-1.414-1.414a1 1 0 0 0-1.414 0l-.536.535L14 4.757V4a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v.757l-1.707.707-.536-.535a1 1 0 0 0-1.414 0L4.929 6.343a1 1 0 0 0 0 1.414l.536.536L4.757 10H4a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h.757l.707 1.707-.535.536a1 1 0 0 0 0 1.414l1.414 1.414a1 1 0 0 0 1.414 0l.536-.535 1.707.707V20a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-.757l1.707-.708.536.536a1 1 0 0 0 1.414 0l1.414-1.414a1 1 0 0 0 0-1.414l-.535-.536.707-1.707H20a1 1 0 0 0 1-1Z" />
@@ -69,7 +69,7 @@
                                         d="m19 9-7 7-7-7" />
                                 </svg>
                             </button>
-                            <ul id="dropdown-example"
+                            <ul id="dropdown-manage"
                                 class="py-2 space-y-2 {{ request()->is('user_manage*', 'location*', 'course*', 'course-session*') ? '' : 'hidden' }}">
 
                                 @if(Auth::user()->role_id == 1)
@@ -105,6 +105,44 @@
                         ? 'bg-yellow-100 text-yellow-800'
                         : 'text-body hover:bg-neutral-tertiary hover:text-fg-brand' }}">
                                         รอบการอบรม
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        
+                        <li>
+                            <button type="button" class="flex items-center w-full justify-between px-2 py-1.5 rounded-base group
+                                        {{ request()->routeIs('report.*')
+                        ? 'bg-yellow-100 text-yellow-800'
+                        : 'text-body hover:bg-neutral-tertiary hover:text-fg-brand' }}"
+                                aria-controls="dropdown-report" data-collapse-toggle="dropdown-report">
+                                <svg class="w-6 h-6 text-gray-800" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                    <path stroke="currentColor" stroke-linejoin="round" stroke-width="2" d="M10 3v4a1 1 0 0 1-1 1H5m14-4v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7.914a1 1 0 0 1 .293-.707l3.914-3.914A1 1 0 0 1 9.914 3H18a1 1 0 0 1 1 1Z"/>
+                                </svg>
+
+                                <span class="flex-1 ms-3 text-left rtl:text-right whitespace-nowrap">รายงาน</span>
+                                <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                    fill="none" viewBox="0 0 24 24">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="m19 9-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <ul id="dropdown-report"
+                                class="py-2 space-y-2 {{ request()->is('report*') ? '' : 'hidden' }}">
+                                <li>
+                                <a href="{{ route('report.index') }}" class="pl-10 flex items-center px-2 py-1.5 rounded-base
+                                        {{ request()->routeIs('report.index')
+                            ? 'bg-yellow-100 text-yellow-800'
+                            : 'text-body hover:bg-neutral-tertiary hover:text-fg-brand' }}">
+                                        <span class="ms-3">รายงานทั้งหมด</span>
+                                    </a>
+                                </li>
+                                <li>
+                                <a href="{{ route('report.dashboard') }}" class="pl-10 flex items-center px-2 py-1.5 rounded-base
+                                        {{ request()->routeIs('report.dashboard')
+                            ? 'bg-yellow-100 text-yellow-800'
+                            : 'text-body hover:bg-neutral-tertiary hover:text-fg-brand' }}">
+                                        <span class="ms-3">รายงานประจำเดือน</span>
                                     </a>
                                 </li>
                             </ul>

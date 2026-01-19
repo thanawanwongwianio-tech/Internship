@@ -29,10 +29,12 @@
 @endsection
 
 @push('scripts')
-<script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js'></script>
-<script>
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+{{-- <script>
     document.addEventListener('DOMContentLoaded', function() {
         var calendarEl = document.getElementById('calendar');
+            
         var calendar = new FullCalendar.Calendar(calendarEl, {
             initialView: 'dayGridMonth',
             locale: 'th',
@@ -49,7 +51,14 @@
                 list: 'รายการ'
             },
             height: 'auto',
-            events: [],
+        events: {
+    url: '{{ route('calendar.events') }}',
+    method: 'GET',
+}
+                // แสดงหลาย event ต่อวัน
+    dayMaxEvents: true,
+
+    eventDisplay: 'block',   // ให้เป็นแท่งสี
             dayCellClassNames: function(arg) {
                 if (arg.isToday) {
                     return ['bg-yellow-50'];
@@ -71,6 +80,29 @@
             calendar.updateSize();
         }, 100);
     });
+</script> --}}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    let calendarEl = document.getElementById('calendar');
+
+    let calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        locale: 'th',
+        height: 'auto',
+
+        events: {
+            url: '{{ route('calendar.events') }}',
+            method: 'GET',
+            failure: function() {
+                alert('โหลดข้อมูลกิจกรรมไม่สำเร็จ');
+            }
+        }
+        
+        
+    });
+
+    calendar.render();
+});
 </script>
 <style>
     .fc-toolbar-title {
@@ -99,5 +131,12 @@
     .fc-day-today {
         background-color: #FEFCE8 !important;
     }
+    .fc-daygrid-event {
+    background-color: #FEF3C7 !important; /* เหลืองอ่อน */
+    border: 1px solid #F59E0B !important;
+    color: #92400E !important;
+    font-size: 0.75rem;
+}
+
 </style>
 @endpush

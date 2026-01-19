@@ -4,6 +4,171 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Models\UserInformation;
+use App\Models\Title;
+use App\Models\Faculty;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
+use Laravel\Socialite\Facades\Socialite;
+use Exception;
+
+class GoogleAuthController extends Controller
+{
+    // รับ parameter type (login หรือ register) มาเก็บไว้ใน Session ก่อนส่งไป Google
+    public function redirect($type)
+    {
+        session(['google_auth_type' => $type]);
+        return Socialite::driver('google')->redirect();
+    }
+
+    public function callback()
+    {
+        try {
+            // ใช้ stateless() เพื่อลดปัญหา Session Mismatch
+            $googleUser = Socialite::driver('google')->stateless()->user();
+        } catch (Exception $e) {
+            return redirect()->route('login')->with('error', 'Google Login Failed');
+        }
+
+        $email = $googleUser->getEmail();
+        $type = session('google_auth_type'); // ดึงค่าที่ฝากไว้ (login หรือ register)
+
+        // ตรวจสอบว่ามี User นี้ในระบบหรือไม่
+        $existingUser = User::where('email', $email)->first();
+
+        // ---------------------------------------------------------
+        // CASE 1: กดมาจากหน้า LOGIN
+        // ---------------------------------------------------------
+        if ($type == 'login') {
+            if ($existingUser) {
+                // มีข้อมูล -> Login สำเร็จ
+                Auth::login($existingUser);
+                return redirect()->route('home');
+            } else {
+                // เงื่อนไขข้อ 1: ไม่มีข้อมูล -> เด้งกลับหน้า Login แจ้งเตือน
+                return redirect()->route('login')->with('error', 'ไม่พบข้อมูลผู้ใช้นี้ในระบบ กรุณาสมัครสมาชิก');
+            }
+        }
+
+        // ---------------------------------------------------------
+        // CASE 2: กดมาจากหน้า REGISTER
+        // ---------------------------------------------------------
+        if ($type == 'register') {
+            if ($existingUser) {
+                // มีข้อมูลแล้ว -> แจ้งให้ไป Login
+                return redirect()->route('login')->with('error', 'อีเมลนี้เป็นสมาชิกอยู่แล้ว กรุณาเข้าสู่ระบบ');
+            } else {
+                // เงื่อนไขข้อ 3: ยังไม่บันทึกลง Database
+                // เก็บข้อมูลจาก Google ลง Session แล้วพาไปหน้ากรอกข้อมูลเพิ่มเติม
+                session([
+                    'google_register_data' => [
+                        'email' => $email,
+                        'firstname' => $googleUser->user['given_name'] ?? '',
+                        'lastname' => $googleUser->user['family_name'] ?? '',
+                    ]
+                ]);
+                
+                return redirect()->route('auth.google.continue');
+            }
+        }
+
+        // กรณี Session หายหรืออื่นๆ ให้กลับไปหน้า Login
+        return redirect()->route('login');
+    }
+
+    // แสดงหน้าฟอร์มกรอกข้อมูลส่วนที่ขาด
+    public function showContinueForm()
+    {
+        $googleData = session('google_register_data');
+
+        // ถ้าไม่มี Session (กด refresh หรือเข้าผ่าน URL ตรงๆ) ให้ดีดออก
+        if (!$googleData) {
+            return redirect()->route('register')->with('error', 'หมดเวลาทำรายการ กรุณาลองใหม่อีกครั้ง');
+        }
+
+        $titles = Title::all();
+        $faculties = Faculty::all();
+
+        return view('pages.Auth.google_continue', compact('googleData', 'titles', 'faculties'));
+    }
+
+    // บันทึกข้อมูลจริงลง Database
+    public function storeGoogleUser(Request $request)
+    {
+        $googleData = session('google_register_data');
+
+        if (!$googleData) {
+            return redirect()->route('register')->with('error', 'เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง');
+        }
+
+        // Validate ข้อมูล
+        $request->validate([
+            'title_id' => 'required',
+            'phone_number' => 'required',
+            'institute' => 'required',
+            'contact_address' => 'required',
+            'faculty_id' => 'nullable', // แล้วแต่ requirement ว่าบังคับไหม
+        ]);
+
+        // สร้าง Username (Logic เดิม: ใช้ชื่อหน้า email + ตัวเลขรัน)
+        $email = $googleData['email'];
+        $baseUsername = explode('@', $email)[0];
+        $username = $baseUsername;
+        $counter = 1;
+        while (User::where('username', $username)->exists()) {
+            $username = $baseUsername . $counter;
+            $counter++;
+        }
+
+        // ตรวจสอบ Status (Logic เดิม)
+        $status = 'external';
+        if (str_ends_with($email, '@go.buu.ac.th')) {
+            $status = 'internal';
+        }
+
+        // 1. บันทึก Table User
+        $newUser = User::create([
+            'username' => $username,
+            'email' => $email,
+            'password' => bcrypt(Str::random(16)), // สุ่มรหัสผ่าน
+            'status' => $status,
+            'role_id' => 3, // Default User Role
+            'created_at' => now(),
+        ]);
+
+        // 2. บันทึก Table UserInformation
+        UserInformation::create([
+            'username' => $username,
+            // ข้อมูลจาก Google (Readonly ในฟอร์ม)
+            'firstname' => $googleData['firstname'], 
+            'lastname' => $googleData['lastname'],
+            // ข้อมูลที่กรอกเพิ่ม
+            'title_id' => $request->title_id,
+            'phone_number' => $request->phone_number,
+            'institute' => $request->institute,
+            'contact_address' => $request->contact_address,
+            'faculty_id' => $request->faculty_id,
+            'department_id' => null, 
+            'status' => $status,
+            'created_at' => now(),
+        ]);
+
+        // ล้าง Session
+        session()->forget(['google_register_data', 'google_auth_type']);
+
+        // Login เข้าใช้งานทันที
+        Auth::login($newUser);
+
+        return redirect()->route('home')->with('success', 'สมัครสมาชิกสำเร็จ');
+    }
+}
+
+/* namespace App\Http\Controllers;
+
+use App\Models\User;
+use App\Models\UserInformation;
+use App\Models\Title;
+use App\Models\Faculty;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
@@ -83,4 +248,4 @@ class GoogleAuthController extends Controller
             return redirect()->route('home');
         }
     }
-}
+} */

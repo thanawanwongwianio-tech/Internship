@@ -17,18 +17,18 @@
     </style>
 </head>
 
-<body class="h-screen overflow-hidden relative">
+<body class="min-h-screen relative">
 
     @include('layouts.header-auth')
 
-    <main class="relative z-10 flex items-center justify-center h-full px-4 pt-16">
+    <main class="relative z-10 flex items-center justify-center min-h-screen px-4 pt-20">
 
-        <div class="absolute inset-0 z-0">
+        <div class="fixed inset-0 z-0">
             <img src="{{ asset('asset/images/login_bg.jpg') }}" alt="Background" class="w-full h-full object-cover">
             <div class="absolute inset-0 bg-white/30 backdrop-blur-[2px]"></div>
         </div>
 
-        <div class="w-full max-w-4xl bg-white/60 backdrop-blur-md rounded-3xl shadow-2xl p-8">
+        <div class="w-full max-w-3xl bg-white/60 backdrop-blur-md rounded-3xl shadow-2xl p-6">
 
             <div class="text-center space-y-2">
                 <h1 class="text-2xl md:text-3xl font-bold text-gray-800">
@@ -47,9 +47,9 @@
                 </div>
             @endif
 
-            <form action="{{ route('register.post') }}" method="POST" class="space-y-5 mt-5">
+            <form action="{{ route('register.post') }}" method="POST" class="space-y-3 mt-4">
                 @csrf
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div class="relative">
                         <div class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
                             <svg class="w-4 h-4 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
@@ -65,7 +65,7 @@
 
                     <div>
                         <select id="title_id" name="title_id"
-                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 w-full p-2"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 w-full p-2.5"
                             required>
                             <option selected disabled>เลือกคำนำหน้า</option>
                             @foreach($titles as $title)
@@ -75,7 +75,7 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
 
                     <div class="relative">
                         <div class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
@@ -109,7 +109,7 @@
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div class="relative">
                         <div class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
                             <svg class="w-4 h-4 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
@@ -139,7 +139,7 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div class="relative">
                         <div class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
                             <svg class="w-4 h-4 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
@@ -167,7 +167,7 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-5">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
                     <div class="relative">
                         <div class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
                             <svg class="w-4 h-4 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
@@ -177,7 +177,7 @@
                             </svg>
                         </div>
                         <select id="status" name="status"
-                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 w-full p-2 pl-10"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 w-full p-2.5 pl-10"
                             required>
                             <option selected disabled>เลือกสถานะ</option>
                             <option value="internal">บุคคลภายใน</option>
@@ -186,11 +186,22 @@
                     </div>
                 </div>
 
-                <div class="pt-2 text-center">
-                    <button type="submit"
+                <div class="pt-2 text-center space-y-3"> <button type="submit"
                         class="w-48 text-gray-900 bg-yellow-300 hover:bg-yellow-400 focus:ring-4 focus:ring-yellow-100 font-bold rounded-lg text-lg px-5 py-2.5 shadow-md transition-all cursor-pointer border-none">
                         สมัครสมาชิก
                     </button>
+
+                    <div class="flex items-center justify-center w-full">
+                        <div class="border-t border-gray-300 flex-grow mr-3"></div>
+                        <span class="text-gray-500 text-sm">หรือ</span>
+                        <div class="border-t border-gray-300 flex-grow ml-3"></div>
+                    </div>
+
+                    <a href="{{ route('auth.google.redirect', ['type' => 'register']) }}"
+                        class="inline-flex items-center justify-center w-64 px-5 py-2.5 text-sm font-medium  bg-white border border-gray-300 rounded-lg hover:bg-gray-50 focus:ring-4 focus:ring-gray-200 shadow-sm">
+                        <img src="https://www.svgrepo.com/show/475656/google-color.svg" class="w-6 h-6 mr-3" alt="Google">
+                        สมัครสมาชิกด้วย Google
+                    </a>
                 </div>
 
                 <div class="text-center pt-2">

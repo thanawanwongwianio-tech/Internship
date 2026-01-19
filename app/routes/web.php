@@ -12,6 +12,7 @@ use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\TrainingController;
 use App\Http\Controllers\AttendanceController;
+use App\Http\Controllers\ReportController;
 
 //Guest ก็เข้าได้
 
@@ -34,6 +35,10 @@ Route::get('/calendar', function () {
     return view('pages.Homepage.calendar');
 })->name('calendar');
 
+Route::get('/calendar/events', [EnrollmentController::class, 'events'])
+    ->name('calendar.events');
+
+
 Route::get('/detailcourse', function () {
     return view('pages.Homepage.detailcourse');
 })->name('detailcourse');
@@ -46,8 +51,17 @@ Route::get('/register', [AuthController::class, 'showRegister'])->name('register
 Route::post('/register', [AuthController::class, 'register'])->name('register.post');
 
 // Google Auth
-Route::get('/auth/google/redirect/{type}', [GoogleAuthController::class, 'redirect'])->name('auth.google.redirect');
-Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('auth.google.callback');
+// รับ {type} เพื่อแยกว่ากดมาจากปุ่ม Login หรือ Register
+Route::get('/auth/google/redirect/{type}', [GoogleAuthController::class, 'redirect'])
+    ->name('auth.google.redirect');
+Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])
+    ->name('auth.google.callback');
+// หน้ากรอกข้อมูลเพิ่มเติม (สมัครสมาชิกแล้วข้อมูลไม่ครบ)
+Route::get('/auth/google/continue', [GoogleAuthController::class, 'showContinueForm'])
+    ->name('auth.google.continue');
+// บันทึกข้อมูลจากหน้า continue ลง Database
+Route::post('/auth/google/store', [GoogleAuthController::class, 'storeGoogleUser'])
+    ->name('auth.google.store');
 
 // test ASM Validate form
 // Route::get('/validate-enrollment', [ValidateFormController::class, 'checkAccess'])->name('validateEnrollment');
@@ -131,6 +145,12 @@ Route::middleware(['auth'])->group(function () {
             '/locations/{id}/schedule',
             [CourseSessionController::class, 'getLocationSchedule']
         )->name('locations.schedule');
+
+        // รายงาน
+        Route::prefix('report')->group(function () {
+            Route::get('/', [ReportController::class, 'index'])->name('report.index');
+            Route::get('/dashboard', [ReportController::class, 'dashboard'])->name('report.dashboard');
+        });
     });
 
     // Super Admin 1

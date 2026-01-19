@@ -212,6 +212,9 @@
             data-link="{{ $courseSession->online_link }}"
             data-start="{{ $start->copy()->addYears(543)->translatedFormat('j F Y H:i') }} น."
             data-end="{{ $end->copy()->addYears(543)->translatedFormat('j F Y H:i') }} น."
+                data-status="{{ $enrollment->registration_status }}"
+    data-note="{{ $enrollment->note ?? '' }}"
+    data-cancel-by="{{ $enrollment->cancel_by ?? '' }}"
             class="open-detail-modal flex items-center text-blue-600 hover:text-blue-800 font-medium text-xs"
         >
             <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -396,6 +399,21 @@ searchInput.addEventListener('keyup', function () {
                 <span class="w-28 font-medium">วันที่สิ้นสุด :</span>
                 <span id="dc-end">-</span>
             </div>
+
+<div id="cancel-wrapper" class="hidden">
+    <div class="mb-2">
+        <span class="font-medium text-red-700">เหตุผลการยกเลิก :</span>
+        <span id="cancel-note" class="text-gray-700"></span>
+        <span class="font-medium text-red-700">By : </span>
+        <span id="cancel-by"></span>
+    </div>
+
+    {{-- <div class="text-xs text-gray-500">
+        By <span id="cancel-by"></span>
+    </div> --}}
+</div>
+
+            
         </div>
     </div>
 </div>
@@ -420,7 +438,39 @@ document.addEventListener('click', function (e) {
 
     document.getElementById('dc-start').textContent = btn.dataset.start;
     document.getElementById('dc-end').textContent = btn.dataset.end;
+        const status = btn.dataset.status;
+    const note = btn.dataset.note;
+    const cancelBy = btn.dataset.cancelBy;
+
+    const cancelBox = document.getElementById('cancel-info');
+    const wrapper = document.getElementById('cancel-wrapper');
+
+    document.getElementById('cancel-by').innerText =
+    cancelBy === 'admin' ? 'Admin' : 'User';
+
+    // เงื่อนไข: แสดงเฉพาะสถานะ "ยกเลิก"
+    // ซ่อนก่อนทุกครั้ง
+    wrapper.classList.add('hidden');
+
+    if (status === '3') {
+        document.getElementById('cancel-note').innerText = note || '-';
+        document.getElementById('cancel-by').innerText = cancelBy || '-';
+
+        wrapper.classList.remove('hidden');
+    }
+
+    // เปิด dialog (ถ้าใช้ Flowbite)
+    document.getElementById('detail-modal').classList.remove('hidden');
 });
+function closeDetailModal() {
+    document.getElementById('detail-modal').classList.add('hidden');
+
+    // reset cancel info
+    document.getElementById('cancel-info').classList.add('hidden');
+    document.getElementById('cancel-note').textContent = '';
+    document.getElementById('cancel-by').textContent = '';
+}
+
 </script>
 
 
