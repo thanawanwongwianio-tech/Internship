@@ -80,7 +80,7 @@
                 </div>
 
                 <div class="space-y-3">
-                    <a href="{{ route('auth.google.redirect', ['type' => 'google']) }}" 
+                    <a href="{{ route('auth.google.redirect', ['type' => 'login']) }}" 
                        class="flex items-center justify-center w-full bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg text-lg px-5 py-3 shadow-sm transition-all transform hover:scale-[1.01]">
                         <img src="https://www.svgrepo.com/show/475656/google-color.svg" class="w-6 h-6 mr-3" alt="Google">
                         เข้าสู่ระบบด้วย Google

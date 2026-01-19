@@ -224,5 +224,19 @@ public function historyenrollment(Request $request)
         
     return view('pages.historyenrollment', compact('enrollments', 'search'));
 }
+public function events()
+{
+    $sessions = \App\Models\CourseSession::with('course')->get();
+
+    return response()->json(
+        $sessions->map(fn ($s) => [
+            'title' => $s->course->course_name_th,
+            'start' => \Carbon\Carbon::parse($s->session_start_datetime)->toDateString(),
+            'end'   => \Carbon\Carbon::parse($s->session_start_datetime)->addDay()->toDateString(),
+            'allDay' => true,
+        ])
+    );
+}
+
 
 }
