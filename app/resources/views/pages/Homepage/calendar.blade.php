@@ -92,17 +92,33 @@ document.addEventListener('DOMContentLoaded', function () {
 
         events: {
             url: '{{ route('calendar.events') }}',
-            method: 'GET',
-            failure: function() {
-                alert('โหลดข้อมูลกิจกรรมไม่สำเร็จ');
-            }
+            method: 'GET'
+        },
+
+        eventDidMount: function(info) {
+            const day = info.event.start.getDay();
+
+           const colors = {
+  0: '#EF4444', // อาทิตย์ - แดง
+  1: '#FACC15', // จันทร์ - เหลือง
+  2: '#EC4899', // อังคาร - ชมพู
+  3: '#22C55E', // พุธ - เขียว
+  4: '#F97316', // พฤหัส - ส้ม
+  5: '#3B82F6', // ศุกร์ - ฟ้า
+  6: '#8B5CF6'  // เสาร์ - ม่วง
+};
+
+            info.el.style.backgroundColor = colors[day] || '#E5E7EB';
+            info.el.style.color = '#000000';         // ตัวอักษรสีดำ
+            info.el.style.fontWeight = '500';
+                        info.el.style.border = 'none';       // ❌ เอาเส้นขอบออก
+
         }
-        
-        
     });
 
     calendar.render();
 });
+
 </script>
 <style>
     .fc-toolbar-title {
@@ -131,12 +147,17 @@ document.addEventListener('DOMContentLoaded', function () {
     .fc-day-today {
         background-color: #FEFCE8 !important;
     }
-    .fc-daygrid-event {
-    background-color: #FEF3C7 !important; /* เหลืองอ่อน */
-    border: 1px solid #F59E0B !important;
-    color: #92400E !important;
-    font-size: 0.75rem;
-}
+  .fc {
+    color: #000 !important;
+  }
+
+  .fc-daygrid-day-number,
+  .fc-col-header-cell-cushion,
+  .fc-event-title,
+  .fc-event-time {
+    color: #000 !important;
+    font-weight: 500;
+  }
 
 </style>
 @endpush

@@ -100,7 +100,7 @@
                    hover:shadow-md transition-shadow duration-300">
                        {{-- รูป --}}
                        <div class="h-40 bg-gray-200">
-        <img src="{{ asset('images/course-mockup.png') }}"
+        <img src="{{ asset('asset/images/GenAi.jpg') }}"
              class="w-full h-full object-cover">
     </div>
                 <div class="space-y-4 mt-4">
