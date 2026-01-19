@@ -10,7 +10,7 @@ use App\Models\CourseSession;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\EnrollmentController;
-use App\Http\Controllers\TrainingController; 
+use App\Http\Controllers\TrainingController;
 use App\Http\Controllers\AttendanceController;
 
 //Guest ก็เข้าได้
@@ -40,7 +40,7 @@ Route::get('/detailcourse', function () {
 
 // Login & Auth Routes
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.submit'); 
+Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 Route::post('/register', [AuthController::class, 'register'])->name('register.post');
@@ -50,8 +50,9 @@ Route::get('/auth/google/redirect/{type}', [GoogleAuthController::class, 'redire
 Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('auth.google.callback');
 
 // test ASM Validate form
-Route::get('/validate-enrollment', [ValidateFormController::class, 'checkAccess'])->name('validateEnrollment');
-Route::get('/test', [ValidateFormController::class, 'testSigned'])->name('testSigned');
+// Route::get('/validate-enrollment', [ValidateFormController::class, 'checkAccess'])->name('validateEnrollment');
+Route::post('/send', [ValidateFormController::class, 'sendSigned'])->name('sendtoassess');
+Route::get('/status/check', [ValidateFormController::class, 'checkStatus'])->name('checkStatus');
 
 //Authen
 Route::middleware(['auth'])->group(function () {
@@ -70,7 +71,7 @@ Route::middleware(['auth'])->group(function () {
         // Route::get('/historyenrollment', function () {
         //     return view('pages.historyenrollment');
         // })->name('historyenrollment');
-        
+
 
 
         Route::prefix('user_manage')->group(function () {
@@ -80,19 +81,20 @@ Route::middleware(['auth'])->group(function () {
             Route::put('/{username}/info', [UserController::class, 'updateInfo'])->name('user.update_info');
         });
 
-        Route::get('/training/{courseSession}',
+        Route::get(
+            '/training/{courseSession}',
             [TrainingController::class, 'detail']
         )->name('training.detail');
 
-        Route::post('/training/{courseSession}/register', 
+        Route::post(
+            '/training/{courseSession}/register',
             [TrainingController::class, 'register']
         )->name('training.register');
-
     });
 
     // Super และ Admin 1,2
     Route::middleware(['role:1,2'])->group(function () {
-        
+
         Route::prefix('course-session')->group(function () {
             Route::get('/', [CourseSessionController::class, 'index'])->name('course-session.index');
             Route::get('/create', [CourseSessionController::class, 'create'])->name('course-session.create');
@@ -102,7 +104,7 @@ Route::middleware(['auth'])->group(function () {
             Route::delete('/destroy/{id}', [CourseSessionController::class, 'destroy'])->name('course-session.destroy');
             Route::get('/info/{id}', [CourseSessionController::class, 'show'])->name('course-session.show');
             Route::post('/toggle-status/{id}', [CourseSessionController::class, 'toggleStatus'])->name('course-session.toggle-status');
-            
+
             // เช็คชื่อ
             Route::get('/{id}/attendance', [AttendanceController::class, 'showAttendanceSheet'])->name('course-session.attendance-check');
             Route::post('/attendance/mark', [AttendanceController::class, 'markAttendance'])->name('attendance.mark');
@@ -113,27 +115,27 @@ Route::middleware(['auth'])->group(function () {
             Route::post('/enrollment/{enrollment_id}/update-status', [CourseSessionController::class, 'updateEnrollmentStatus'])->name('enrollment.update-status');
             // ปุ่มยืนยันทั้งหมด
             Route::post('/{id}/participants/confirm-all', [CourseSessionController::class, 'confirmAllParticipants'])->name('course-session.participants.confirm-all');
-            
+
             Route::post('/{id}/participants/store', [CourseSessionController::class, 'storeParticipant'])->name('course-session.participants.store');
-            // อนุมัติวุฒิบัตร 
+            // อนุมัติวุฒิบัตร
             Route::get('/{id}/certificate-approval', [CourseSessionController::class, 'certificateApproval'])->name('course-session.certificate-approval');
             Route::post('/{id}/approve-all-certificates', [CourseSessionController::class, 'approveAllCertificates'])->name('course-session.approve-all-certificates');
-            // อนุมัติรายบุคคล 
+            // อนุมัติรายบุคคล
             Route::post('/enrollment/{id}/update-certificate', [CourseSessionController::class, 'updateCertificateStatus'])->name('enrollment.update-certificate');
-
         });
 
         // AJAX/API Routes ที่ใช้ในหน้า Admin
         Route::get('/course-session/location/type/{type}', [CourseSessionController::class, 'getLocationsByType']);
         Route::get('/course-session/location/schedule/{id}', [CourseSessionController::class, 'getLocationSchedule']);
-        Route::get('/locations/{id}/schedule', 
-    [CourseSessionController::class, 'getLocationSchedule']
-)->name('locations.schedule');
+        Route::get(
+            '/locations/{id}/schedule',
+            [CourseSessionController::class, 'getLocationSchedule']
+        )->name('locations.schedule');
     });
 
     // Super Admin 1
     Route::middleware(['role:1'])->group(function () {
-        
+
         Route::prefix('course')->group(function () {
             Route::get('/', [CourseController::class, 'index'])->name('course.index');
             Route::get('/create', [CourseController::class, 'create'])->name('course.create');
@@ -162,5 +164,4 @@ Route::middleware(['auth'])->group(function () {
             Route::delete('/{username}', [UserController::class, 'destroy'])->name('user.destroy');
         });
     });
-
 });
