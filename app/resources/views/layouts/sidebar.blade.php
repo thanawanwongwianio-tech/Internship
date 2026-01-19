@@ -130,16 +130,16 @@
                             <ul id="dropdown-report"
                                 class="py-2 space-y-2 {{ request()->is('report*') ? '' : 'hidden' }}">
                                 <li>
-                                <a href="{{ route('report') }}" class="pl-10 flex items-center px-2 py-1.5 rounded-base
-                                        {{ request()->routeIs('report.*')
+                                <a href="{{ route('report.index') }}" class="pl-10 flex items-center px-2 py-1.5 rounded-base
+                                        {{ request()->routeIs('report.index')
                             ? 'bg-yellow-100 text-yellow-800'
                             : 'text-body hover:bg-neutral-tertiary hover:text-fg-brand' }}">
                                         <span class="ms-3">รายงานทั้งหมด</span>
                                     </a>
                                 </li>
                                 <li>
-                                <a href="{{ route('dashboard') }}" class="pl-10 flex items-center px-2 py-1.5 rounded-base
-                                        {{ request()->routeIs('report.*')
+                                <a href="{{ route('report.dashboard') }}" class="pl-10 flex items-center px-2 py-1.5 rounded-base
+                                        {{ request()->routeIs('report.dashboard')
                             ? 'bg-yellow-100 text-yellow-800'
                             : 'text-body hover:bg-neutral-tertiary hover:text-fg-brand' }}">
                                         <span class="ms-3">รายงานประจำเดือน</span>

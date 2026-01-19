@@ -12,6 +12,7 @@ use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\TrainingController; 
 use App\Http\Controllers\AttendanceController;
+use App\Http\Controllers\ReportController;
 
 //Guest ก็เข้าได้
 
@@ -134,12 +135,10 @@ Route::middleware(['auth'])->group(function () {
         )->name('locations.schedule');
 
         // รายงาน
-        Route::get('/report', function () {
-            return view('pages.Report.index');
-        })->name('report');
-        Route::get('/dashboard', function () {
-            return view('pages.Report.dashboard');
-        })->name('dashboard');
+        Route::prefix('report')->group(function () {
+            Route::get('/', [ReportController::class, 'index'])->name('report.index');
+            Route::get('/dashboard', [ReportController::class, 'dashboard'])->name('report.dashboard');
+        });
     });
 
     // Super Admin 1

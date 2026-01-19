@@ -16,7 +16,7 @@
 
 <!-- Livewire Component สำหรับตารางข้อมูลรายงานการอบรม -->
 <div>
-    
+    <livewire:report-table />
 </div>
 
 @endsection

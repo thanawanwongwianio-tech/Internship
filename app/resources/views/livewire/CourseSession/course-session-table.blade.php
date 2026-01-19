@@ -34,7 +34,6 @@
                                 ปิดลงทะเบียน
                             </option>
                         </select>
-                    </form>
                 </div>  
             </div>
 
