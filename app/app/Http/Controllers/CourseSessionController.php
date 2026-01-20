@@ -10,6 +10,7 @@ use App\Models\Enrollment;
 use App\Models\User;
 use App\Models\SessionCheckPoint;
 use Illuminate\Support\Str;
+use Carbon\Carbon;
 
 class CourseSessionController extends Controller
 {
@@ -136,11 +137,11 @@ class CourseSessionController extends Controller
             'created_at' => now(),
         ];
         if ($request->hasFile('image')) {
-    $file = $request->file('image');
-    $filename = time() . '_' . $file->getClientOriginalName();
-    $path = $file->storeAs('course_sessions', $filename, 'public');
-    $sessionData['image_path'] = $path;
-}
+            $file = $request->file('image');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $path = $file->storeAs('course_sessions', $filename, 'public');
+            $sessionData['image_path'] = $path;
+        }
         if ($request->has('has_evaluation')) {
             $sessionData['uuid'] = substr(
                 str_replace('-', '', Str::uuid()->toString()),
@@ -196,23 +197,23 @@ class CourseSessionController extends Controller
 
     public function update(Request $request, int $id)
     {
-        // 1. Validate ข้อมูล
+        // 1. Validate ข้อมูล (เหมือนเดิม)
         $validated = $request->validate([
-            'course_name' => 'required|exists:Course,course_id', // รับค่า course_id จาก input name="course_name"
+            'course_name' => 'required|exists:Course,course_id',
             'lecturer_name' => 'nullable|string|max:255',
-            'location_id' => 'required|exists:Location,location_id', // รับค่า location_id
+            'location_id' => 'required|exists:Location,location_id',
             'online_link' => 'nullable|url|max:500',
-            'session_start_datetime' => 'required|date', // ชื่อ input ใน form คือ start_date
+            'session_start_datetime' => 'required|date',
             'session_end_datetime' => 'required|date|after:session_start_datetime',
             'reg_start_date' => 'required|date',
             'reg_end_date' => 'required|date|after:reg_start_date',
             'capacity' => 'required|integer|min:1',
-            'check_num' => 'nullable|integer|min:1',
+            'check_num' => 'nullable|integer|min:0', // ปรับเป็น 0 ได้กรณียกเลิก
         ]);
 
         $courseSession = CourseSession::findOrFail($id);
 
-        // 2. อัปเดตข้อมูลหลักในตาราง CourseSession
+        // 2. อัปเดตข้อมูลหลัก (เหมือนเดิม)
         $courseSession->course_id = $request->course_name;
         $courseSession->lecturer_name = $request->lecturer_name;
         $courseSession->online_link = $request->online_link;
@@ -221,23 +222,52 @@ class CourseSessionController extends Controller
         $courseSession->registration_start_datetime = $request->reg_start_date;
         $courseSession->registration_end_datetime = $request->reg_end_date;
         $courseSession->seats_total = $request->capacity;
-        $courseSession->check_num = $request->check_num ?? null;
 
-        // Checkbox: ถ้ามีการส่งมาจะเป็น "on" หรือ "1" ถ้าไม่ติ๊กจะไม่ส่งมา
-        $courseSession->attendance_check = $request->has('is_check_name') ? 1 : 0;
+        // เก็บค่าสถานะการเช็คชื่อไว้ตรวจสอบ
+        $oldAttendanceCheck = $courseSession->attendance_check;
+        $newAttendanceCheck = $request->has('is_check_name') ? 1 : 0;
+        $newCheckNum = $newAttendanceCheck ? ($request->check_num ?? 1) : null;
+
+        $courseSession->check_num = $newCheckNum;
+        $courseSession->attendance_check = $newAttendanceCheck;
         $courseSession->auto_close_if_full = $request->has('auto_close') ? 1 : 0;
         $courseSession->auto_approve_registration = $request->has('auto_approve') ? 1 : 0;
 
-        // (Optional) ถ้ามี field จำนวนครั้งที่เช็คชื่อใน DB ให้บันทึกด้วย
-        // $courseSession->check_name_count = $request->check_name_count;
-if ($request->hasFile('image')) {
-    $file = $request->file('image');
-    $filename = time() . '_' . $file->getClientOriginalName();
-    $path = $file->storeAs('course_sessions', $filename, 'public');
-    $courseSession->image_path = $path;
-}
+        if ($request->hasFile('image')) {
+            $file = $request->file('image');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $path = $file->storeAs('course_sessions', $filename, 'public');
+            $courseSession->image_path = $path;
+        }
 
         $courseSession->save();
+
+        // 3. [หัวใจสำคัญ] จัดการ SessionCheckPoint
+        if (!$newAttendanceCheck) {
+            // กรณีที่ 1: ปิดการเช็คชื่อ -> ลบ CheckPoint ทั้งหมดของรอบนี้
+            $courseSession->checkPoints()->delete();
+        } else {
+            // กรณีที่ 2: เปิดการเช็คชื่อ (หรือเปลี่ยนจำนวน)
+            $currentCheckPoints = $courseSession->checkPoints()->orderBy('sequence_number', 'asc')->get();
+            $currentCount = $currentCheckPoints->count();
+
+            if ($newCheckNum < $currentCount) {
+                // กรณีจำนวนลดลง: ลบตัวที่เกินออก (เช่น จาก 3 เหลือ 1 ลบ sequence 2,3)
+                $courseSession->checkPoints()
+                    ->where('sequence_number', '>', $newCheckNum)
+                    ->delete();
+            } elseif ($newCheckNum > $currentCount) {
+                // กรณีจำนวนมากขึ้น: สร้างเพิ่มเฉพาะส่วนที่ยังไม่มี
+                for ($i = $currentCount + 1; $i <= $newCheckNum; $i++) {
+                    $courseSession->checkPoints()->create([
+                        'sequence_number' => $i,
+                        'qr_secret_key' => bin2hex(random_bytes(16)),
+                        'qr_duration_minutes' => 10,
+                    ]);
+                }
+            }
+            // กรณีเท่าเดิม: ไม่ต้องทำอะไรกับฐานข้อมูล
+        }
 
         // 3. อัปเดตตาราง Pivot (CourseSessionLocation)
         // sync จะลบข้อมูลเก่าของ session นี้ออกแล้วใส่ location ใหม่เข้าไป
@@ -247,7 +277,7 @@ if ($request->hasFile('image')) {
                 'end_datetime' => $request->session_end_datetime
             ]
         ]);
-
+        
         return redirect()->route('course-session.show', $id)->with('success', 'แก้ไขรอบการอบรมเรียบร้อยแล้ว');
     }
 
@@ -520,27 +550,39 @@ if ($request->hasFile('image')) {
         $enrollment = Enrollment::findOrFail($enrollmentId);
         $status = $request->input('certificate_status'); // 1=อนุมัติ, 0=ไม่อนุมัติ
 
-        $enrollment->update([
+        // เตรียมข้อมูลที่จะอัปเดต
+        $dataToUpdate = [
             'certificate_status' => $status
-        ]);
+        ];
+
+        // เพิ่มเงื่อนไขการบันทึกวันที่
+        if ($status == '1') {
+            $dataToUpdate['certificate_date'] = Carbon::now(); // ถ้าอนุมัติ ใส่วันที่ปัจจุบัน
+        } else {
+            $dataToUpdate['certificate_date'] = null; // ถ้าไม่อนุมัติ ให้ลบวันที่ทิ้ง
+        }
+
+        $enrollment->update($dataToUpdate);
 
         $msg = $status == '1' ? 'อนุมัติเรียบร้อยแล้ว' : 'ยกเลิกการอนุมัติเรียบร้อยแล้ว';
         return redirect()->back()->with('success', $msg);
     }
 
-    // อนุมัติทั้งหมด
+    // อนุมัติทั้งหมด (แก้ไขส่วนนี้)
     public function approveAllCertificates($id)
     {
-        // ดึง ID ของ Enrollment ที่เข้าเงื่อนไขออกมาก่อน (คนที่ไม่ใช่สถานะ 'ยกเลิก')
-        // การทำแบบนี้ทำให้การเช็ค string 'ยกเลิก' เกิดขึ้นแค่ตอน Select ซึ่งจะไม่มีปัญหา Error
+        // ดึง ID ของ Enrollment ที่เข้าเงื่อนไขออกมาก่อน
         $enrollmentIds = Enrollment::where('course_session_id', $id)
             ->where('registration_status', '!=', 'ยกเลิก')
-            ->pluck('enrollment_id'); // เอามาแค่ ID
+            ->pluck('enrollment_id');
 
         // สั่งอัปเดตโดยใช้ ID ที่ได้มา
         if ($enrollmentIds->isNotEmpty()) {
             Enrollment::whereIn('enrollment_id', $enrollmentIds)
-                ->update(['certificate_status' => 1]);
+                ->update([
+                    'certificate_status' => 1,
+                    'certificate_date' => Carbon::now() // เพิ่มบรรทัดนี้: บันทึกวันที่ให้ทุกคนที่ถูกเลือก
+                ]);
         }
 
         return redirect()->back()->with('success', 'อนุมัติวุฒิบัตรทั้งหมดเรียบร้อยแล้ว');
