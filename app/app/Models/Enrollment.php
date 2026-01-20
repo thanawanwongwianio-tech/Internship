@@ -22,6 +22,7 @@ class Enrollment extends Model
         'course_session_id',
         'username',
         'certificate_status',
+        'certificate_date',
     ];
     protected $casts = [
         'registration_date' => 'datetime',
@@ -75,5 +76,10 @@ public function courseSession()
     public function course()
     {
         return $this->belongsTo(Course::class, 'course_id');
+    }
+
+    public function userInformation()
+    {
+        return $this->belongsTo(UserInformation::class, 'username', 'username');
     }
 }
