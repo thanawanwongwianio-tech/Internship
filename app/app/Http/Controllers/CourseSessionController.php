@@ -113,6 +113,8 @@ class CourseSessionController extends Controller
             'check_num' => 'nullable|integer|min:1',
             // ตรวจสอบ location_id แค่ให้แน่ใจว่าส่งมา และมีอยู่ใน DB
             'location_id' => 'required|exists:Location,location_id',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+
         ]);
 
         // 2. จัดเตรียมข้อมูลสำหรับตาราง CourseSession (ตารางหลัก)
@@ -133,6 +135,12 @@ class CourseSessionController extends Controller
             'session_status' => 'open',
             'created_at' => now(),
         ];
+        if ($request->hasFile('image')) {
+    $file = $request->file('image');
+    $filename = time() . '_' . $file->getClientOriginalName();
+    $path = $file->storeAs('course_sessions', $filename, 'public');
+    $sessionData['image_path'] = $path;
+}
         if ($request->has('has_evaluation')) {
             $sessionData['uuid'] = substr(
                 str_replace('-', '', Str::uuid()->toString()),
@@ -222,6 +230,12 @@ class CourseSessionController extends Controller
 
         // (Optional) ถ้ามี field จำนวนครั้งที่เช็คชื่อใน DB ให้บันทึกด้วย
         // $courseSession->check_name_count = $request->check_name_count;
+if ($request->hasFile('image')) {
+    $file = $request->file('image');
+    $filename = time() . '_' . $file->getClientOriginalName();
+    $path = $file->storeAs('course_sessions', $filename, 'public');
+    $courseSession->image_path = $path;
+}
 
         $courseSession->save();
 

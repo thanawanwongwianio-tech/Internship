@@ -38,7 +38,8 @@ class CourseSession extends Model
         'deleted_at',
         'course_id',
         'location_id',
-        'uuid'
+        'uuid',
+        'image_path',
     ];
 
     /**

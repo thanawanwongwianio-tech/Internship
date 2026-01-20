@@ -13,8 +13,8 @@
                 <div class="relative w-full md:w-64">
                     <form method="GET" action="{{ route('home') }}" class="relative w-full md:w-64">
                         <input type="text" id="search" name="search" value="{{ request('search') }}"
-                                class="bg-white border border-gray-400 text-sm rounded-lg block w-full pl-4 p-2.5"
-                                placeholder="ค้นหาคอร์ส">
+                            class="bg-white border border-gray-400 text-sm rounded-lg block w-full pl-4 p-2.5"
+                            placeholder="ค้นหาคอร์ส">
                     </form>
                     <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
                         <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
@@ -36,7 +36,7 @@
                             </svg>
                         </div>
                         <input type="date" id="date_start"
-    class="w-full bg-white border border-gray-400 text-sm rounded-lg pl-10 p-2.5">
+                            class="w-full bg-white border border-gray-400 text-sm rounded-lg pl-10 p-2.5">
 
                     </div>
                 </div>
@@ -52,7 +52,7 @@
                             </svg>
                         </div>
                         <input type="date" id="date_end"
-    class="w-full bg-white border border-gray-400 text-sm rounded-lg pl-10 p-2.5">
+                            class="w-full bg-white border border-gray-400 text-sm rounded-lg pl-10 p-2.5">
 
                     </div>
                 </div>
@@ -60,49 +60,55 @@
 
             <a href="{{ route('calendar') }}"
                 class="text-gray-900 bg-white border border-gray-400 focus:outline-none hover:bg-gray-100 focus:ring-4 focus:ring-gray-200 font-medium rounded-lg text-sm px-5 py-2.5 mr-2 mb-2 inline-flex items-center transition-colors">
-                <svg class="w-6 h-6 text-gray-800" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 10h16m-8-3V4M7 7V4m10 3V4M5 20h14a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Zm3-7h.01v.01H8V13Zm4 0h.01v.01H12V13Zm4 0h.01v.01H16V13Zm-8 4h.01v.01H8V17Zm4 0h.01v.01H12V17Zm4 0h.01v.01H16V17Z"/>
+                <svg class="w-6 h-6 text-gray-800" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
+                    height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 10h16m-8-3V4M7 7V4m10 3V4M5 20h14a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Zm3-7h.01v.01H8V13Zm4 0h.01v.01H12V13Zm4 0h.01v.01H16V13Zm-8 4h.01v.01H8V17Zm4 0h.01v.01H12V17Zm4 0h.01v.01H16V17Z" />
                 </svg>
                 <span class="ml-2">ปฏิทินการอบรม</span>
             </a>
         </div>
     </div>
     <!-- ส่วนของ card -->
-     <div id="session-list"
-     class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 -mt-2 place-items-stretch">
-@forelse ($sessions as $session)
-    @php
-        $course = $session->course;
+    <div id="session-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 -mt-2 place-items-stretch">
+        @forelse ($sessions as $session)
+            @php
+                $course = $session->course;
 
-        $start = $session->session_start_datetime
-            ? \Carbon\Carbon::parse($session->session_start_datetime)
-            : null;
+                $start = $session->session_start_datetime
+                    ? \Carbon\Carbon::parse($session->session_start_datetime)
+                    : null;
 
-        $end = $session->session_end_datetime
-            ? \Carbon\Carbon::parse($session->session_end_datetime)
-            : null;
+                $end = $session->session_end_datetime ? \Carbon\Carbon::parse($session->session_end_datetime) : null;
 
-        // ✅ นับเฉพาะสถานะ "สำเร็จ"
-        $booked = $session->approved_enrollments_count ?? 0; // คนที่ยืนยันแล้ว
-    $total = $session->seats_total ?? 0;
-    $remaining = max(0, $total - $booked);
+                // ✅ นับเฉพาะสถานะ "สำเร็จ"
+                $booked = $session->approved_enrollments_count ?? 0; // คนที่ยืนยันแล้ว
+                $total = $session->seats_total ?? 0;
+                $remaining = max(0, $total - $booked);
 
-        $location = $session->locations->pluck('room_name')->join(', ');
+                $location = $session->locations->pluck('room_name')->join(', ');
 
-        $statusLabel = $remaining <= 0 ? 'เต็ม' : 'ว่าง';
-    $statusClass = $remaining <= 0 ? 'text-red-500' : 'text-green-500';
-    @endphp
+                $statusLabel = $remaining <= 0 ? 'เต็ม' : 'ว่าง';
+                $statusClass = $remaining <= 0 ? 'text-red-500' : 'text-green-500';
+            @endphp
 
             <div
                 class="bg-white rounded-xl border border-gray-200 drop-shadow
                    p-5 w-full max-w-sm mx-auto h-full
                    flex flex-col
                    hover:shadow-md transition-shadow duration-300">
-                       {{-- รูป --}}
-                       <div class="h-40 bg-gray-200">
-        <img src="{{ asset('asset/images/GenAi.jpg') }}"
-             class="w-full h-full object-cover">
-    </div>
+                {{-- รูป --}}
+                <div class="h-40 bg-gray-200">
+                    <div class="h-40 bg-gray-200">
+                        @if ($session->image_path)
+                            <img src="{{ asset('storage/' . $session->image_path) }}" class="w-full h-full object-cover"
+                                alt="รูปคอร์ส">
+                        @else
+                            <img src="{{ asset('asset/images/default.jpg') }}" class="w-full h-full object-cover"
+                                alt="default">
+                        @endif
+                    </div>
+                </div>
                 <div class="space-y-4 mt-4">
                     <div class="flex items-start gap-3">
                         <p class="text-gray-900 font-semibold leading-snug">
@@ -117,21 +123,21 @@
                                     d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                             </svg>
                         </div>
-                        <p class="text-gray-700 text-sm">                        
+                        <p class="text-gray-700 text-sm">
                             @php
-                            $start_datetime = \Carbon\Carbon::parse($session->session_start_datetime)->locale('th');
-                            $start_date = $start_datetime->copy()->addYears(543)->translatedFormat('j F Y');
-                            $start_time = $start_datetime->translatedFormat('H:i น.');
+                                $start_datetime = \Carbon\Carbon::parse($session->session_start_datetime)->locale('th');
+                                $start_date = $start_datetime->copy()->addYears(543)->translatedFormat('j F Y');
+                                $start_time = $start_datetime->translatedFormat('H:i น.');
                             @endphp
                             @php
-                            $end_datetime = \Carbon\Carbon::parse($session->session_end_datetime)->locale('th');
-                            $end_date = $end_datetime->copy()->addYears(543)->translatedFormat('j F Y');
-                            $end_time = $end_datetime->translatedFormat('H:i น.');
+                                $end_datetime = \Carbon\Carbon::parse($session->session_end_datetime)->locale('th');
+                                $end_date = $end_datetime->copy()->addYears(543)->translatedFormat('j F Y');
+                                $end_time = $end_datetime->translatedFormat('H:i น.');
                             @endphp
                             {{ $start_date }}
-                        <span
-                                class="mx-1 text-gray-400">|</span> {{ $start_time }} -
-                            {{ $end_time }}</p>
+                            <span class="mx-1 text-gray-400">|</span> {{ $start_time }} -
+                            {{ $end_time }}
+                        </p>
                     </div>
 
                     <div class="flex items-center gap-3">
@@ -164,12 +170,12 @@
                 </div>
 
                 <div class="flex justify-end mt-auto">
-                   <a href="{{ route('training.detail', $session->course_session_id) }}"
-   class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full
+                    <a href="{{ route('training.detail', $session->course_session_id) }}"
+                        class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full
           border border-blue-500 text-blue-600 text-sm font-medium
           hover:bg-blue-50 transition-colors">
-    ดูเพิ่มเติม
-</a>
+                        ดูเพิ่มเติม
+                    </a>
 
                 </div>
             </div>
@@ -180,47 +186,48 @@
 
     </div>
     <div id="pagination" class="mt-8 flex justify-center">
-    {{ $sessions->links('pagination::tailwind') }}
-</div>
-<br>
+        {{ $sessions->links('pagination::tailwind') }}
+    </div>
+    <br>
 
-  
-<script>
-const searchInput = document.getElementById('search');
-const startInput  = document.getElementById('date_start');
-const endInput    = document.getElementById('date_end');
 
-function fetchSessions() {
-    const search = searchInput.value;
-    const start  = startInput.value;
-    const end    = endInput.value;
+    <script>
+        const searchInput = document.getElementById('search');
+        const startInput = document.getElementById('date_start');
+        const endInput = document.getElementById('date_end');
 
-    const params = new URLSearchParams({
-        search: search,
-        start_date: start,
-        end_date: end
-    });
+        function fetchSessions() {
+            const search = searchInput.value;
+            const start = startInput.value;
+            const end = endInput.value;
 
-    fetch(`/?${params.toString()}`, {
-        headers: { 'X-Requested-With': 'XMLHttpRequest' }
-    })
-    .then(res => res.text())
-    .then(html => {
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(html, 'text/html');
+            const params = new URLSearchParams({
+                search: search,
+                start_date: start,
+                end_date: end
+            });
 
-    document.getElementById('session-list').innerHTML =
-        doc.getElementById('session-list').innerHTML;
+            fetch(`/?${params.toString()}`, {
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                })
+                .then(res => res.text())
+                .then(html => {
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(html, 'text/html');
 
-    document.getElementById('pagination').innerHTML =
-        doc.getElementById('pagination').innerHTML;
-});
+                    document.getElementById('session-list').innerHTML =
+                        doc.getElementById('session-list').innerHTML;
 
-}
+                    document.getElementById('pagination').innerHTML =
+                        doc.getElementById('pagination').innerHTML;
+                });
 
-searchInput.addEventListener('keyup', fetchSessions);
-startInput.addEventListener('change', fetchSessions);
-endInput.addEventListener('change', fetchSessions);
-</script>
+        }
 
+        searchInput.addEventListener('keyup', fetchSessions);
+        startInput.addEventListener('change', fetchSessions);
+        endInput.addEventListener('change', fetchSessions);
+    </script>
 @endsection
