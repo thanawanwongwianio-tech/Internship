@@ -173,7 +173,7 @@ public function cancel(Request $request, Enrollment $enrollment)
     ]);
 
     // กำหนดค่า cancel_by
-    // ถ้าเป็น Role 3 ให้เป็น 'user' 
+    // ถ้าเป็น Role 3 ให้เป็น 'user'
     // ถ้าไม่ใช่ (เป็น Admin) ให้เป็น 'admin'
     $cancelBy = $user->role_id == 3 ? 'user' : 'admin';
 
@@ -217,11 +217,11 @@ public function historyenrollment(Request $request)
         ->orderByDesc('enrollment_id')
         ->paginate(10)
         ->withQueryString();
-        
+
   // ✅ ถ้าเป็น AJAX → ส่งเฉพาะ table
     if ($request->ajax()) {
         return view('pages.historyenrollment', compact('enrollments'))->render();}
-        
+
     return view('pages.historyenrollment', compact('enrollments', 'search'));
 }
 public function events()
@@ -236,6 +236,14 @@ public function events()
             'allDay' => true,
         ])
     );
+}
+public function coursesByDate($date)
+{
+    $sessions = \App\Models\CourseSession::with('course', 'locations')
+        ->whereDate('session_start_datetime', $date)
+        ->get();
+
+    return view('pages.Homepage.calendar_by_date', compact('sessions', 'date'));
 }
 
 

@@ -38,6 +38,10 @@ Route::get('/calendar', function () {
 Route::get('/calendar/events', [EnrollmentController::class, 'events'])
     ->name('calendar.events');
 
+    Route::get('/calendar/date/{date}', [EnrollmentController::class, 'coursesByDate'])
+    ->name('calendar.byDate');
+
+
 
 Route::get('/detailcourse', function () {
     return view('pages.Homepage.detailcourse');
