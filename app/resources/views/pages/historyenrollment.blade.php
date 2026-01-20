@@ -145,7 +145,7 @@
                                     <span class="text-xs mt-1">ประเมินแล้ว</span>
                                 </button>
                                 @else
-                                <form method="POST" action="{{ route('sendtoassess') }}">
+                                <form method="POST" action="{{ route('sendtoassess') }}" target="_blank">
                                     @csrf
                                     <input type="hidden" name="enrollment_id" value="{{ $enrollment->enrollment_id }}">
                                     <input type="hidden" name="course_session_uuid" value="{{ $enrollment->courseSession->uuid }}">
