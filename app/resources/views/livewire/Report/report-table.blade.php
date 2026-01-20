@@ -39,7 +39,7 @@
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 10V4a1 1 0 0 0-1-1H9.914a1 1 0 0 0-.707.293L5.293 7.207A1 1 0 0 0 5 7.914V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2M10 3v4a1 1 0 0 1-1 1H5m5 6h9m0 0-2-2m2 2-2 2"/>
                     </svg>
                     <div class="ml-2">
-                        Export รายงาน
+                        ดาวน์โหลดรายงาน
                     </div>
                 </a>
             </div>
@@ -128,19 +128,27 @@
                         </td>
                         <td class="text-left px-4 py-2">
                             <div class="flex items-left gap-2 shrink-0">
-                                <a href="{{ route('course-session.show', $courseSession->course_session_id) }}" 
+                                <!-- ปุ่มดูรายละเอียดรายงานการอบรม -->
+                                <a href="{{ route('report.show', $courseSession->course_session_id) }}" 
                                 class="text-blue-600 font-medium  hover:underline text-sm p-2 inline-flex transition-colors whitespace-nowrap">
-                                    <svg class="w-6 h-6 text-gray-800" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                    <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 3v4a1 1 0 0 1-1 1H5m8 7.5 2.5 2.5M19 4v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7.914a1 1 0 0 1 .293-.707l3.914-3.914A1 1 0 0 1 9.914 3H18a1 1 0 0 1 1 1Zm-5 9.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/>
                                     </svg>
+                                    <div class="ml-2">
+                                        รายละเอียด
+                                    </div>
                                 </a>
 
+                                <!-- ปุ่มดาวน์โหลดรายงานการอบรม -->
                                 <button 
                                     type="button"
-                                    class="text-gray-600 hover:underline font-medium rounded-lg text-sm p-2 inline-flex whitespace-nowrap">
-                                    <svg class="w-6 h-6 text-gray-800" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 13V4M7 14H5a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1h-2m-1-5-4 5-4-5m9 8h.01"/>
+                                    class="text-blue-600 hover:underline font-medium rounded-lg text-sm p-2 inline-flex whitespace-nowrap">
+                                    <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 10V4a1 1 0 0 0-1-1H9.914a1 1 0 0 0-.707.293L5.293 7.207A1 1 0 0 0 5 7.914V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2M10 3v4a1 1 0 0 1-1 1H5m5 6h9m0 0-2-2m2 2-2 2"/>
                                     </svg>
+                                    <div class="ml-2">
+                                        ดาวน์โหลด
+                                    </div>
                                 </button>
                             </div>
                         </td>

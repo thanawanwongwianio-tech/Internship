@@ -5,8 +5,8 @@
                 {{-- *** ช่องค้นหา *** --}}
                 <div class="relative w-full md:w-64">
                     <input type="text" wire:model.live.debounce.300ms="search" name="search"
-                            class="bg-white border border-gray-400 text-sm rounded-lg block w-full pl-4 p-2.5"
-                            placeholder="ค้นหาสถานที่อบรม...">
+                        class="bg-white border border-gray-400 text-sm rounded-lg block w-full pl-4 p-2.5"
+                        placeholder="ค้นหาสถานที่อบรม...">
                     <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
                         <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                             xmlns="http://www.w3.org/2000/svg">
@@ -20,29 +20,26 @@
             <div class="flex flex-col w-full gap-4 md:flex-row md:w-auto flex-1">
                 {{-- *** Dropdown Filter สำหรับสถานะ *** --}}
                 <div class="flex flex-col w-full md:w-48">
-                        <select 
-                            name="filter" 
-                            wire:model.live="filter"
-                            class="bg-white border border-gray-400 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 shadow-sm"
-                        >
-                            <option value="all">
-                                แสดงทั้งหมด
-                            </option>
-                            <option value="open">
-                                เปิดใช้งาน
-                            </option>
-                            <option value="close">
-                                ปิดใช้งาน
-                            </option>
-                        </select>
+                    <select name="filter" wire:model.live="filter"
+                        class="bg-white border border-gray-400 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 shadow-sm">
+                        <option value="all">
+                            แสดงทั้งหมด
+                        </option>
+                        <option value="open">
+                            เปิดใช้งาน
+                        </option>
+                        <option value="close">
+                            ปิดใช้งาน
+                        </option>
+                    </select>
                     </form>
-                </div>  
+                </div>
             </div>
             {{-- Dialog เพิ่ม --}}
             <button type="button" data-modal-toggle="addlocation-dg"
                 class="text-blue-600 bg-white border border-blue-600 hover:bg-blue-400 hover:text-white font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center transition-colors">
-                <svg class="w-6 h-6 text-blue-600 mr-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
-                    height="24" fill="none" viewBox="0 0 24 24">
+                <svg class="w-6 h-6 text-blue-600 mr-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                    width="24" height="24" fill="none" viewBox="0 0 24 24">
                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M5 12h14m-7 7V5" />
                 </svg>
@@ -57,23 +54,33 @@
                 <thead class="text-sm text-body bg-yellow-300 border-b border-default-medium">
                     <tr>
                         <th scope="col" class="px-4 py-3 font-medium text-heading text-center w-12">
-                            <div class="flex items-center justify-center cursor-pointer" wire:click="sortBy('location_id')">
-                                ลำดับ @if($sortColumn == 'location_id') {{ $sortDirection == 'asc' ? '↑' : '↓' }} @endif
+                            <div class="flex items-center justify-center cursor-pointer"
+                                wire:click="sortBy('location_id')">
+                                ลำดับ @if ($sortColumn == 'location_id')
+                                    {{ $sortDirection == 'asc' ? '↑' : '↓' }}
+                                @endif
                             </div>
                         </th>
                         <th scope="col" class="px-4 py-3 font-medium text-heading text-center min-w-[200px]">
-                            <div class="flex items-center justify-center cursor-pointer" wire:click="sortBy('location_type')">
-                                ประเภท/สถานที่ @if($sortColumn == 'location_type') {{ $sortDirection == 'asc' ? '↑' : '↓' }} @endif
+                            <div class="flex items-center justify-center cursor-pointer"
+                                wire:click="sortBy('location_type')">
+                                ประเภท/สถานที่ @if ($sortColumn == 'location_type')
+                                    {{ $sortDirection == 'asc' ? '↑' : '↓' }}
+                                @endif
                             </div>
                         </th>
                         <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
                             <div class="flex items-center cursor-pointer" wire:click="sortBy('room_name')">
-                                ชื่อห้อง @if($sortColumn == 'room_name') {{ $sortDirection == 'asc' ? '↑' : '↓' }} @endif
+                                ชื่อห้อง @if ($sortColumn == 'room_name')
+                                    {{ $sortDirection == 'asc' ? '↑' : '↓' }}
+                                @endif
                             </div>
                         </th>
                         <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
                             <div class="flex items-center justify-center cursor-pointer" wire:click="sortBy('floor')">
-                                ชั้น @if($sortColumn == 'floor') {{ $sortDirection == 'asc' ? '↑' : '↓' }} @endif
+                                ชั้น @if ($sortColumn == 'floor')
+                                    {{ $sortDirection == 'asc' ? '↑' : '↓' }}
+                                @endif
                             </div>
                         </th>
                         <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
@@ -103,23 +110,22 @@
                             </td>
                             <td class="px-6 py-4 text-center">
                                 {{-- ตารางการใช้ห้อง (ยังไม่มีข้อมูล) --}}
-                                <button
-    onclick="openScheduleModal({{ $loc->location_id }}, '{{ $loc->room_name }}')"
-    class="text-blue-600 hover:underline"
->
-    📅 ตารางการใช้ห้อง
-</button>
+                                <button onclick="openScheduleModal({{ $loc->location_id }}, '{{ $loc->room_name }}')"
+                                    class="text-blue-600 hover:underline">
+                                    📅
+                                </button>
                             </td>
-                                
+
                             <td class="items-center px-6 py-4">
                                 <div class="flex items-center justify-center gap-2">
                                     <!-- Toggle สถานะ เปิด/ปิด -->
                                     <label class="inline-flex items-center cursor-pointer">
                                         <input type="checkbox" class="sr-only peer toggle-switch"
                                             data-id="{{ $loc->location_id }}" {{ $loc->is_active ? 'checked' : '' }}>
-                                        <div class="relative w-9 h-5 bg-gray-200 rounded-full peer dark:bg-gray-700 
-                                                    peer-checked:after:translate-x-[99%] after:content-[''] after:absolute 
-                                                    after:top-[2px] after:left-[2px] after:bg-white after:rounded-full 
+                                        <div
+                                            class="relative w-9 h-5 bg-gray-200 rounded-full peer dark:bg-gray-700
+                                                    peer-checked:after:translate-x-[99%] after:content-[''] after:absolute
+                                                    after:top-[2px] after:left-[2px] after:bg-white after:rounded-full
                                                     after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600">
                                         </div>
                                     </label>
@@ -147,17 +153,18 @@
                     @endforelse
                 </tbody>
             </table>
-            <nav class="flex items-center flex-column flex-wrap md:flex-row justify-between p-4" aria-label="Table navigation">
-            <span class="text-sm font-normal text-body mb-4 md:mb-0 block w-full md:inline md:w-auto">
-                กำลังแสดงผล
-                <span class="font-semibold text-heading">{{ $locations->firstItem() }}</span>
-                -
-                <span class="font-semibold text-heading">{{ $locations->lastItem() }}</span>
-                จาก
-                <span class="font-semibold text-heading">{{ $locations->total() }}</span>
-            </span>
-            {{ $locations->links('pagination::tailwind') }}
-        </nav>
+            <nav class="flex items-center flex-column flex-wrap md:flex-row justify-between p-4"
+                aria-label="Table navigation">
+                <span class="text-sm font-normal text-body mb-4 md:mb-0 block w-full md:inline md:w-auto">
+                    กำลังแสดงผล
+                    <span class="font-semibold text-heading">{{ $locations->firstItem() }}</span>
+                    -
+                    <span class="font-semibold text-heading">{{ $locations->lastItem() }}</span>
+                    จาก
+                    <span class="font-semibold text-heading">{{ $locations->total() }}</span>
+                </span>
+                {{ $locations->links('pagination::tailwind') }}
+            </nav>
         </div>
     </div>
 </div>

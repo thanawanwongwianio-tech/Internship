@@ -38,6 +38,10 @@ Route::get('/calendar', function () {
 Route::get('/calendar/events', [EnrollmentController::class, 'events'])
     ->name('calendar.events');
 
+    Route::get('/calendar/date/{date}', [EnrollmentController::class, 'coursesByDate'])
+    ->name('calendar.byDate');
+
+
 
 Route::get('/detailcourse', function () {
     return view('pages.Homepage.detailcourse');
@@ -152,6 +156,7 @@ Route::middleware(['auth'])->group(function () {
         // รายงาน
         Route::prefix('report')->group(function () {
             Route::get('/', [ReportController::class, 'index'])->name('report.index');
+            Route::get('/show/{id}', [ReportController::class, 'show'])->name('report.show');
             Route::get('/dashboard', [ReportController::class, 'dashboard'])->name('report.dashboard');
         });
     });

@@ -75,15 +75,34 @@ class CourseSession extends Model
         );
     }
 
-public function approvedEnrollments()
-{
-    return $this->hasMany(Enrollment::class, 'course_session_id')
-        ->where('registration_status', 1);
-}
+    public function approvedEnrollments()
+    {
+        return $this->hasMany(Enrollment::class, 'course_session_id')
+            ->where('registration_status', 1);
+    }
 
     public function checkPoints() 
     {
         return $this->hasMany(SessionCheckPoint::class, 'course_session_id', 'course_session_id')
                 ->orderBy('sequence_number', 'asc');
+    }
+
+    // สร้าง Accessor สำหรับคำนวณ % ผู้ผ่านการอบรม
+    public function getCompletionPercentageAttribute()
+    {
+        // 1. ดึงค่าจำนวนคน (ใส่ ?? 0 กันไว้กรณีไม่ได้เรียก withCount มา)
+        $approved = $this->approved_enrollments_count ?? 0;
+        $passed = $this->passed_enrollments_count ?? 0;
+
+        // 2. ป้องกันการหารด้วย 0 (Division by zero)
+        if ($approved == 0) {
+            return 0;
+        }
+
+        // 3. คำนวณสูตร: (ผ่าน / ทั้งหมด) * 100
+        $percentage = ($passed / $approved) * 100;
+
+        // 4. คืนค่าเป็นทศนิยม 2 ตำแหน่ง (หรือจะส่งกลับเป็น int ก็ได้)
+        return number_format($percentage, 2); 
     }
 }
