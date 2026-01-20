@@ -1,74 +1,5 @@
 <?php
 
-// namespace App\Http\Controllers;
-
-// use Illuminate\Http\Request;
-// use App\Models\Enrollment;
-// use App\Models\CourseSession;
-// use Illuminate\Support\Facades\Schema;
-// use Illuminate\Support\Facades\Auth;
-
-// class EnrollmentController extends Controller
-// {
-//     /**
-//      * Display a listing of the resource.
-//      */
-//     public function index(Request $request)
-//     {
-//         $sortColumn = $request->get('sort', 'enrollment_id');
-//         $sortDirection = $request->get('direction', 'asc');
-//         $search = $request->get('search');
-//         $filter = $request->get('filter', 'all');
-
-//         // ตรวจสอบ $sortColumn และ $sortDirection
-//         $allowedColumns = ['enrollment_id', 'registration_date', 'registration_status'];
-//         if (!in_array($sortColumn, $allowedColumns)) {
-//             $sortColumn = 'enrollment_id';
-//         }
-
-//         if (!in_array($sortDirection, ['asc', 'desc'])) {
-//             $sortDirection = 'asc';
-//         }
-
-//         // 2. เริ่มต้น Query Builder
-//         $query = Enrollment::with(['courseSession.course']);
-//         // Only filter by deleted_at if the column exists (table may not use soft deletes)
-//         if (Schema::hasColumn((new Enrollment)->getTable(), 'deleted_at')) {
-//             $query->whereNull('deleted_at');
-//         }
-
-//         // 3. เงื่อนไข Search (ถ้ามีคำค้นหา)
-//         if ($search) {
-//             // ใช้ where() และ orWhere() เพื่อค้นหาใน 2 คอลัมน์พร้อมกัน
-//             $query->where(function ($q) use ($search) {
-//                 $searchTerm = '%' . $search . '%';
-//                 $q->where('registration_status', 'LIKE', $searchTerm)
-//                 ->orWhere('completion_status', 'LIKE', $searchTerm);
-//             });
-//         }
-
-//         // *** 4. เงื่อนไข Filter สถานะ ***
-//         if ($filter === 'completed') {
-//             $query->where('completion_status', 1);
-//         } elseif ($filter === 'incomplete') {
-//             $query->where('completion_status', 0);
-//         }
-
-//     if ($filter === 'success') {
-//         $query->where('registration_status', 'สำเร็จ');
-//     } elseif ($filter === 'pending') {
-//         $query->where('registration_status', 'รอยืนยัน');
-//     } elseif ($filter === 'cancelled') {
-//         $query->where('registration_status', 'ยกเลิก');
-//         }
-
-//         // 5. ดึงข้อมูลพร้อม Sort และ Pagination
-//         // ใช้ $query แทน Enrollment::
-//         $enrollments = $query->orderBy($sortColumn, $sortDirection)->paginate(10);
-
-//         return view('pages.statusenrollment', compact('enrollments', 'sortColumn', 'sortDirection', 'search', 'filter'));;
-//     }
-// }
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
@@ -76,6 +7,7 @@ use App\Models\Enrollment;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
+use setasign\Fpdi\Fpdi; // Library FPDI จัดการไฟล์ PDF Template
 
 class EnrollmentController extends Controller
 {
@@ -223,20 +155,92 @@ public function historyenrollment(Request $request)
         return view('pages.historyenrollment', compact('enrollments'))->render();}
         
     return view('pages.historyenrollment', compact('enrollments', 'search'));
-}
-public function events()
-{
-    $sessions = \App\Models\CourseSession::with('course')->get();
+    }
+    public function events()
+    {
+        $sessions = \App\Models\CourseSession::with('course')->get();
 
-    return response()->json(
-        $sessions->map(fn ($s) => [
-            'title' => $s->course->course_name_th,
-            'start' => \Carbon\Carbon::parse($s->session_start_datetime)->toDateString(),
-            'end'   => \Carbon\Carbon::parse($s->session_start_datetime)->addDay()->toDateString(),
-            'allDay' => true,
-        ])
-    );
-}
+        return response()->json(
+            $sessions->map(fn ($s) => [
+                'title' => $s->course->course_name_th,
+                'start' => \Carbon\Carbon::parse($s->session_start_datetime)->toDateString(),
+                'end'   => \Carbon\Carbon::parse($s->session_start_datetime)->addDay()->toDateString(),
+                'allDay' => true,
+            ])
+        );
+    }
 
+    // วุฒิบัตร
+    public function downloadCertificate($enrollment_id)
+    {
+        $user = Auth::user();
+        
+        // ดึงข้อมูล enrollment พร้อมข้อมูลที่ต้องใช้ในใบเซอร์
+        $enrollment = Enrollment::with(['userInformation', 'courseSession.course'])
+                        ->findOrFail($enrollment_id);
+
+        // 1. Check Permission: เป็นเจ้าของหรือไม่
+        if ($user->role_id == 3 && $enrollment->username !== $user->username) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        // 2. Check Status: ต้องเป็น 1 (อนุมัติแล้ว) เท่านั้น
+        if ($enrollment->certificate_status != 1) {
+             return back()->with('error', 'วุฒิบัตรยังไม่ได้รับการอนุมัติ');
+        }
+
+        // 3. เริ่มสร้าง PDF
+        $pdf = new Fpdi();
+        
+        // ตั้งค่า Font (ต้องมีไฟล์ฟอนต์ใน public/assets/fonts/)
+        define('FPDF_FONTPATH', public_path('assets/fonts/')); 
+        $pdf->AddFont('THSarabunNew', '', 'THSarabunNew.ttf'); 
+        $pdf->AddFont('THSarabunNew', 'B', 'THSarabunNew_b.php'); 
+
+        // Import Template
+        $pageCount = $pdf->setSourceFile(public_path('assets/templates/certificate_template.pdf'));
+        $tplId = $pdf->importPage(1); 
+        $pdf->AddPage('L'); // แนวนอน
+        $pdf->useTemplate($tplId, 0, 0, 297); 
+
+        // --- ส่วนเขียนข้อมูล ---
+        
+        // 1. ชื่อ-นามสกุล
+        $pdf->SetFont('THSarabunNew', 'B', 30);
+        $pdf->SetXY(0, 95); // ปรับตำแหน่ง Y ตาม Template จริง
+        $fullName = $enrollment->userInformation->firstname . '  ' . $enrollment->userInformation->lastname;
+        $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', $fullName), 0, 1, 'C'); 
+
+        // 2. ชื่อหลักสูตร
+        $pdf->SetFont('THSarabunNew', '', 24);
+        $pdf->SetXY(0, 125); 
+        $courseName = $enrollment->courseSession->course->course_name_th; // หรือ course_name_en
+        $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', $courseName), 0, 1, 'C');
+
+        // 3. วันที่อนุมัติ (ใช้ certificate_date จาก Database)
+        $pdf->SetFont('THSarabunNew', '', 16);
+        $pdf->SetXY(0, 155); 
+        
+        // แปลงวันที่เป็น format ไทย
+        $certDate = $enrollment->certificate_date ? Carbon::parse($enrollment->certificate_date) : Carbon::now();
+        $thaiDate = $this->formatThaiDate($certDate); // เรียก Helper Function ด้านล่าง
+        
+        $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', "ให้ไว้ ณ วันที่ $thaiDate"), 0, 1, 'C');
+
+        // Output 'I' = Inline (เปิดใน Tab ใหม่)
+        return response($pdf->Output('I', 'certificate.pdf'), 200)
+            ->header('Content-Type', 'application/pdf');
+    }
+
+    // Helper แปลงวันที่ไทย
+    private function formatThaiDate($date)
+    {
+        $months = [
+            1 => 'มกราคม', 2 => 'กุมภาพันธ์', 3 => 'มีนาคม', 4 => 'เมษายน', 
+            5 => 'พฤษภาคม', 6 => 'มิถุนายน', 7 => 'กรกฎาคม', 8 => 'สิงหาคม', 
+            9 => 'กันยายน', 10 => 'ตุลาคม', 11 => 'พฤศจิกายน', 12 => 'ธันวาคม'
+        ];
+        return $date->day . ' ' . $months[$date->month] . ' พ.ศ. ' . ($date->year + 543);
+    }
 
 }

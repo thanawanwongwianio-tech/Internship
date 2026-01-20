@@ -10,6 +10,7 @@ use App\Models\Enrollment;
 use App\Models\User;
 use App\Models\SessionCheckPoint;
 use Illuminate\Support\Str;
+use Carbon\Carbon;
 
 class CourseSessionController extends Controller
 {
@@ -520,27 +521,39 @@ if ($request->hasFile('image')) {
         $enrollment = Enrollment::findOrFail($enrollmentId);
         $status = $request->input('certificate_status'); // 1=อนุมัติ, 0=ไม่อนุมัติ
 
-        $enrollment->update([
+        // เตรียมข้อมูลที่จะอัปเดต
+        $dataToUpdate = [
             'certificate_status' => $status
-        ]);
+        ];
+
+        // เพิ่มเงื่อนไขการบันทึกวันที่
+        if ($status == '1') {
+            $dataToUpdate['certificate_date'] = Carbon::now(); // ถ้าอนุมัติ ใส่วันที่ปัจจุบัน
+        } else {
+            $dataToUpdate['certificate_date'] = null; // ถ้าไม่อนุมัติ ให้ลบวันที่ทิ้ง
+        }
+
+        $enrollment->update($dataToUpdate);
 
         $msg = $status == '1' ? 'อนุมัติเรียบร้อยแล้ว' : 'ยกเลิกการอนุมัติเรียบร้อยแล้ว';
         return redirect()->back()->with('success', $msg);
     }
 
-    // อนุมัติทั้งหมด
+    // อนุมัติทั้งหมด (แก้ไขส่วนนี้)
     public function approveAllCertificates($id)
     {
-        // ดึง ID ของ Enrollment ที่เข้าเงื่อนไขออกมาก่อน (คนที่ไม่ใช่สถานะ 'ยกเลิก')
-        // การทำแบบนี้ทำให้การเช็ค string 'ยกเลิก' เกิดขึ้นแค่ตอน Select ซึ่งจะไม่มีปัญหา Error
+        // ดึง ID ของ Enrollment ที่เข้าเงื่อนไขออกมาก่อน
         $enrollmentIds = Enrollment::where('course_session_id', $id)
             ->where('registration_status', '!=', 'ยกเลิก')
-            ->pluck('enrollment_id'); // เอามาแค่ ID
+            ->pluck('enrollment_id');
 
         // สั่งอัปเดตโดยใช้ ID ที่ได้มา
         if ($enrollmentIds->isNotEmpty()) {
             Enrollment::whereIn('enrollment_id', $enrollmentIds)
-                ->update(['certificate_status' => 1]);
+                ->update([
+                    'certificate_status' => 1,
+                    'certificate_date' => Carbon::now() // เพิ่มบรรทัดนี้: บันทึกวันที่ให้ทุกคนที่ถูกเลือก
+                ]);
         }
 
         return redirect()->back()->with('success', 'อนุมัติวุฒิบัตรทั้งหมดเรียบร้อยแล้ว');

@@ -82,6 +82,9 @@ Route::middleware(['auth'])->group(function () {
 
         Route::get('historyenrollment', [EnrollmentController::class, 'historyenrollment'])
             ->name('historyenrollment');
+        //โหลด pdf วุฒิบัตร
+        Route::get('/enrollment/certificate/{enrollment_id}', [EnrollmentController::class, 'downloadCertificate'])
+            ->name('enrollment.certificate');
         // Route::get('/historyenrollment', function () {
         //     return view('pages.historyenrollment');
         // })->name('historyenrollment');
