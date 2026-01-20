@@ -114,9 +114,16 @@ document.addEventListener('DOMContentLoaded', function () {
                         info.el.style.border = 'none';       // ❌ เอาเส้นขอบออก
 
         }
+        
     });
 
     calendar.render();
+    setTimeout(() => {
+            calendar.updateSize();
+        }, 100);
+        if (typeof globalCalendarInstance !== 'undefined') {
+            globalCalendarInstance = calendar;
+        }
 });
 
 </script>
