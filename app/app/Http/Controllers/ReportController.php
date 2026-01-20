@@ -3,9 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use App\Models\CourseSession;
-use App\Models\Course;
-use App\Models\Location;
 use App\Models\Enrollment;
 use App\Models\User;
 
@@ -38,11 +37,22 @@ class ReportController extends Controller
             ->where('course_session_id', $request->id) // หรือ $id ตามที่คุณรับมา
             ->firstOrFail();
 
+        // 2. Query ดึงสถิติรายคณะ (เฉพาะคนที่ลงทะเบียนสำเร็จ)
+        // เชื่อมจาก Enrollment -> User -> UserInformation -> Faculty
+        $facultyStats = \App\Models\Enrollment::join('User', 'Enrollment.username', '=', 'User.username')
+            ->join('UserInformation', 'User.username', '=', 'UserInformation.username')
+            ->join('Faculty', 'UserInformation.faculty_id', '=', 'Faculty.faculty_id')
+            ->where('Enrollment.course_session_id', $courseSession->course_session_id)
+            ->where('Enrollment.registration_status', 1)
+            ->select('Faculty.faculty_name', DB::raw('count(*) as total'))
+            ->groupBy('Faculty.faculty_name')
+            ->get();
+
         $enrollments = Enrollment::where('course_session_id', $courseSession->id)->get();
 
         $users = User::whereIn('id', $enrollments->pluck('user_id'))->get();
 
-        return view('pages.Report.show', compact('courseSession', 'enrollments', 'users'));
+        return view('pages.Report.show', compact('courseSession', 'enrollments', 'users', 'facultyStats'));
     }
 
     public function dashboard() {

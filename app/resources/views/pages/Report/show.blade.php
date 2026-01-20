@@ -79,7 +79,7 @@
                     <span class="font-bold text-gray-700 min-w-[140px]">การเช็คชื่อ :</span>
                     <span class="text-gray-600">
                         @if($courseSession->attendance_check == 1)
-                            เช็คชื่อ
+                            เช็คชื่อ ({{ $courseSession->check_num }} ครั้ง)
                         @else
                             ไม่เช็คชื่อ
                         @endif
@@ -124,7 +124,23 @@
     {{-- สถิติของอบรบแบบกราฟ (Statistics Chart) --}}
     <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-4">
         <h2 class="text-lg font-bold text-gray-800 mb-6">สถิติแบบกราฟ</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            {{-- กราฟสัดส่วนการลงทะเบียน --}}
+            <div>
+                <p class="text-center font-bold text-gray-700 mb-4">สัดส่วนการลงทะเบียนเทียบกับที่นั่ง</p>
+                <div class="h-64">
+                    <canvas id="registrationChart"></canvas>
+                </div>
+            </div>
 
+            {{-- กราฟผู้สมัครแยกตามคณะ --}}
+            <div>
+                <p class="text-center font-bold text-gray-700 mb-4">จำนวนผู้สมัครแยกตามคณะ</p>
+                <div class="h-64">
+                    <canvas id="facultyChart"></canvas>
+                </div>
+            </div>
+        </div>
     </div>
 
     {{-- ตารางรายชื่อผู้เข้าร่วม (Enrollment Table) --}}
@@ -133,4 +149,67 @@
         <livewire:enrollment-table :courseSessionId="$courseSession->course_session_id" />
     </div>
 </div>
+<script>
+    // --- กราฟที่ 1: Registration Donut Chart ---
+    const regCtx = document.getElementById('registrationChart');
+    new Chart(regCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['ลงทะเบียนสำเร็จ', 'ยกเลิก', 'ที่นั่งว่าง'],
+            datasets: [{
+                data: [
+                    {{ $courseSession->approved_enrollments_count }},
+                    {{ $courseSession->cancelled_enrollments_count }},
+                    {{ max(0, $courseSession->seats_total - $courseSession->approved_enrollments_count) }}
+                ],
+                backgroundColor: ['#10B981', '#EF4444', '#E5E7EB'],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'bottom' }
+            }
+        }
+    });
+
+    // --- กราฟที่ 2: Faculty Bar Chart ---
+    const facultyCtx = document.getElementById('facultyChart');
+
+    // ใช้ JSON.parse ร่วมกับ Blade Syntax เพื่อความปลอดภัยและลด Error ใน Editor
+    const facultyLabels = JSON.parse('{!! json_encode($facultyStats->pluck("faculty_name")) !!}');
+    const facultyData = JSON.parse('{!! json_encode($facultyStats->pluck("total")) !!}');
+
+    new Chart(facultyCtx, {
+        type: 'bar',
+        data: {
+            labels: facultyLabels,
+            datasets: [{
+                label: 'จำนวนคน (คน)',
+                data: facultyData,
+                backgroundColor: '#3B82F6',
+                borderRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: { 
+                    beginAtZero: true, 
+                    ticks: { 
+                        stepSize: 1 
+                    } 
+                }
+            },
+            plugins: {
+                legend: { 
+                    display: false 
+                }
+            }
+        }
+    }); 
+</script>
 @endsection

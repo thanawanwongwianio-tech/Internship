@@ -80,13 +80,13 @@
                             @endif
                         </td>
                         <td class="px-4 py-4 text-body text-center">
-                            {{ $enrollment->attendances->count() }} / {{ $totalCheckPoints }}
+                            {{ $enrollment->attendances->count() }} / {{ $courseSession->check_num }}
                         </td>
                     </tr>
                     @empty
                     <tr>
                         <td colspan="8" class="px-4 py-4 text-center text-body">
-                            ไม่มีรายงาน
+                            ไม่มีรายชื่อผู้ลงทะเบียน
                         </td>
                     </tr>
                     @endforelse

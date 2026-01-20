@@ -5,6 +5,7 @@ namespace App\Livewire;
 use Livewire\Component;
 use Livewire\WithPagination;
 use App\Models\Enrollment;
+use App\Models\CourseSession;
 use Illuminate\Support\Facades\DB;
 
 class EnrollmentTable extends Component
@@ -46,14 +47,13 @@ class EnrollmentTable extends Component
             ->orderBy('Enrollment.enrollment_id', 'desc');
 
         // เก็บ totalCheckPoints เพื่อส่งไปยัง Blade
-        $sessionCheckPoints = DB::table('CourseSession')
-            ->join('SessionCheckPoint', 'CourseSession.course_session_id', '=', 'SessionCheckPoint.course_session_id')
-            ->where('CourseSession.course_session_id', $this->courseSessionId)
-            ->count();
+        $courseSession = CourseSession::with('checkPoints')->find($this->courseSessionId);
+        $sessionCheckPoints = $courseSession ? $courseSession->checkPoints->count() : 0;
 
         return view('livewire.Enrollment.enrollment-table', [
             'enrollments' => $query->paginate(10),
             'totalCheckPoints' => $sessionCheckPoints,
+            'courseSession' => $courseSession
         ]);
     }
 }
