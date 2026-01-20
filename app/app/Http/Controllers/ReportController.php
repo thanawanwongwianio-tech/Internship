@@ -39,7 +39,7 @@ class ReportController extends Controller
 
         // 2. Query ดึงสถิติรายคณะ (เฉพาะคนที่ลงทะเบียนสำเร็จ)
         // เชื่อมจาก Enrollment -> User -> UserInformation -> Faculty
-        $facultyStats = \App\Models\Enrollment::join('User', 'Enrollment.username', '=', 'User.username')
+        $facultyStats = Enrollment::join('User', 'Enrollment.username', '=', 'User.username')
             ->join('UserInformation', 'User.username', '=', 'UserInformation.username')
             ->join('Faculty', 'UserInformation.faculty_id', '=', 'Faculty.faculty_id')
             ->where('Enrollment.course_session_id', $courseSession->course_session_id)
@@ -48,11 +48,9 @@ class ReportController extends Controller
             ->groupBy('Faculty.faculty_name')
             ->get();
 
-        $enrollments = Enrollment::where('course_session_id', $courseSession->id)->get();
+        $enrollments = Enrollment::where('course_session_id', $courseSession->course_session_id)->get();
 
-        $users = User::whereIn('id', $enrollments->pluck('user_id'))->get();
-
-        return view('pages.Report.show', compact('courseSession', 'enrollments', 'users', 'facultyStats'));
+        return view('pages.Report.show', compact('courseSession', 'enrollments', 'facultyStats'));
     }
 
     public function dashboard() {

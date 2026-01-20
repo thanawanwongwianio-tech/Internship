@@ -140,6 +140,14 @@
                     <canvas id="facultyChart"></canvas>
                 </div>
             </div>
+
+            {{-- กราฟยอดการลงทะเบียนรายวัน --}}
+            <div>
+                <p class="text-center font-bold text-gray-700 mb-4">ยอดการลงทะเบียนรายวัน</p>
+                <div class="h-64">
+                    <canvas id="enrollmentCountChart"></canvas>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -211,5 +219,43 @@
             }
         }
     }); 
+
+    // --- กราฟที่ 3: Enrollment Count Line Chart ---
+    const enrollmentCtx = document.getElementById('enrollmentCountChart');
+
+    // ใช้ JSON.parse ร่วมกับ Blade Syntax เพื่อความปลอดภัยและลด Error ใน Editor
+    const enrollmentLabels = JSON.parse('{!! json_encode($courseSession->enrollments->pluck("registration_date")) !!}');
+    const enrollmentData = JSON.parse('{!! json_encode($courseSession->enrollments->count("registration_date")) !!}');
+
+    new Chart(enrollmentCtx, {
+        type: 'line',
+        data: {
+            labels: enrollmentLabels,
+            datasets: [{
+                label: 'จำนวนคน (คน)',
+                data: enrollmentData,
+                backgroundColor: '#3B82F6',
+                borderColor: '#3B82F6',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: { 
+                    beginAtZero: true, 
+                    ticks: { 
+                        stepSize: 1 
+                    } 
+                }
+            },
+            plugins: {
+                legend: { 
+                    display: false 
+                }
+            }
+        }
+    });     
 </script>
 @endsection
