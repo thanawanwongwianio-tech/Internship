@@ -152,8 +152,9 @@ public function historyenrollment(Request $request)
         
   // ✅ ถ้าเป็น AJAX → ส่งเฉพาะ table
     if ($request->ajax()) {
-        return view('pages.historyenrollment', compact('enrollments'))->render();}
-        
+        return view('pages.historyenrollment', compact('enrollments'))->render();
+    }
+
     return view('pages.historyenrollment', compact('enrollments', 'search'));
     }
     public function events()
@@ -167,7 +168,15 @@ public function historyenrollment(Request $request)
                 'end'   => \Carbon\Carbon::parse($s->session_start_datetime)->addDay()->toDateString(),
                 'allDay' => true,
             ])
-        );
+    );
+}
+    public function coursesByDate($date)
+    {
+        $sessions = \App\Models\CourseSession::with('course', 'locations')
+            ->whereDate('session_start_datetime', $date)
+            ->get();
+
+        return view('pages.Homepage.calendar_by_date', compact('sessions', 'date'));
     }
 
     // วุฒิบัตร

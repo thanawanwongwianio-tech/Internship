@@ -131,7 +131,7 @@
                                 class="py-2 space-y-2 {{ request()->is('report*') ? '' : 'hidden' }}">
                                 <li>
                                 <a href="{{ route('report.index') }}" class="pl-10 flex items-center px-2 py-1.5 rounded-base
-                                        {{ request()->routeIs('report.index')
+                                        {{ request()->routeIs('report.*')
                             ? 'bg-yellow-100 text-yellow-800'
                             : 'text-body hover:bg-neutral-tertiary hover:text-fg-brand' }}">
                                         <span class="ms-3">รายงานทั้งหมด</span>
