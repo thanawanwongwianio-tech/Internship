@@ -157,7 +157,7 @@ Route::middleware(['auth'])->group(function () {
         Route::prefix('report')->group(function () {
             Route::get('/', [ReportController::class, 'index'])->name('report.index');
             Route::get('/show/{id}', [ReportController::class, 'show'])->name('report.show');
-            Route::get('/dashboard', [ReportController::class, 'dashboard'])->name('report.dashboard');
+            Route::get('/monthly', [ReportController::class, 'monthlyReport'])->name('report.monthly');
         });
     });
 

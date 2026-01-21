@@ -138,8 +138,8 @@
                                     </a>
                                 </li>
                                 <li>
-                                <a href="{{ route('report.dashboard') }}" class="pl-10 flex items-center px-2 py-1.5 rounded-base
-                                        {{ request()->routeIs('report.dashboard')
+                                <a href="{{ route('report.monthly') }}" class="pl-10 flex items-center px-2 py-1.5 rounded-base
+                                        {{ request()->routeIs('report.monthly')
                             ? 'bg-yellow-100 text-yellow-800'
                             : 'text-body hover:bg-neutral-tertiary hover:text-fg-brand' }}">
                                         <span class="ms-3">รายงานรายเดือน</span>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Models\CourseSession;
+use App\Models\Course;
 use App\Models\Enrollment;
 use App\Models\User;
 
@@ -68,7 +69,41 @@ class ReportController extends Controller
         return view('pages.Report.show', compact('courseSession', 'enrollments', 'facultyStats', 'dailyEnrollments'));
     }
 
-    public function dashboard() {
-        return view('pages.Report.dashboard');
+    public function monthlyReport(Request $request) {
+        // กำหนดปีและเดือนปัจจุบันเป็นค่าเริ่มต้น
+        $year = $request->get('year', date('Y'));
+        $month = $request->get('month', date('m'));
+
+        // 1. ดึงสถิติภาพรวม
+        $sessionsQuery = CourseSession::whereYear('session_start_datetime', $year)
+            ->whereMonth('session_start_datetime', $month)
+            ->whereNull('deleted_at');
+
+        $totalSessions = (clone $sessionsQuery)->count();
+        $activeSessions = (clone $sessionsQuery)->where('session_status', 'open')->count();
+        
+        $totalEnrollments = Enrollment::whereHas('courseSession', function($q) use ($year, $month) {
+                $q->whereYear('session_start_datetime', $year)
+                ->whereMonth('session_start_datetime', $month);
+            })
+            ->where('registration_status', 1)
+            ->count();
+
+        // 2. ดึง Top 5 หลักสูตรยอดนิยม
+        $topCourses = Course::select('Course.course_name_th')
+            ->join('CourseSession', 'Course.course_id', '=', 'CourseSession.course_id')
+            ->join('Enrollment', 'CourseSession.course_session_id', '=', 'Enrollment.course_session_id')
+            ->whereYear('CourseSession.session_start_datetime', $year)
+            ->whereMonth('CourseSession.session_start_datetime', $month)
+            ->where('Enrollment.registration_status', 1) // นับเฉพาะที่ลงทะเบียนสำเร็จ
+            ->groupBy('Course.course_id', 'Course.course_name_th')
+            ->selectRaw('count(Enrollment.enrollment_id) as total_enrollments')
+            ->orderByDesc('total_enrollments')
+            ->take(5)
+            ->get();
+
+        return view('pages.Report.monthly', compact(
+            'totalSessions', 'activeSessions', 'totalEnrollments', 'topCourses', 'year', 'month'
+        ));
     }
-}
+}                                   

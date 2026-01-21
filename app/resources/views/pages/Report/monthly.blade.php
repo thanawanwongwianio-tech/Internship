@@ -1,0 +1,172 @@
+@extends('layouts.main')
+
+@section('content')
+<div id="content-header"
+    class="bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 flex-shrink-0 mt-4">
+    <div class="text-md font-medium text-white">
+        <a href="#" class="text-white">รายงาน</a>
+    </div>
+</div>
+
+<div class="p-4">
+    <div class="px-4 py-3 mb-4 bg-white rounded-lg shadow-md flex items-center justify-between">
+        <h2 class="text-gray-800 text-base md:text-lg font-bold truncate">รายงานการอบรมรายเดือน</h2>
+    </div>
+
+    {{-- ตัวกรองรายงาน --}}
+    <div class="mb-4 bg-gray-100 rounded-lg">
+        <div class="flex flex-col items-center justify-start gap-4 md:flex-row">
+            <div class="flex flex-col w-full gap-4 md:flex-row md:w-auto shrink-0">
+                {{-- *** Dropdown Filter สำหรับปี *** --}}
+                <div class="flex flex-col w-full md:w-48">
+                    <select 
+                        name="filter" 
+                        wire:model.live="filter"
+                        class="bg-white border border-gray-400 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 shadow-sm"
+                    >
+                        <option value="">
+                            2568
+                        </option>
+                    </select>
+                </div>  
+            </div>
+
+            <div class="flex flex-col w-full gap-4 md:flex-row md:w-auto shrink-0">
+                {{-- *** Dropdown Filter สำหรับเดือน *** --}}
+                <div class="flex flex-col w-full md:w-48">
+                    <select 
+                        name="filter" 
+                        wire:model.live="filter"
+                        class="bg-white border border-gray-400 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 shadow-sm"
+                    >
+                        <option value="">
+                            ธันวาคม
+                        </option>
+                    </select>
+                </div>  
+            </div>
+
+            <div class="flex flex-col items-center justify-end gap-2 shrink-0 md:ml-auto">
+                {{-- ปุ่ม export รายงานทั้งหมด --}}
+                <a href="#"
+                    class="text-blue-600 bg-white border border-blue-600 hover:bg-blue-400 hover:text-white font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center transition-colors">
+                    <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 10V4a1 1 0 0 0-1-1H9.914a1 1 0 0 0-.707.293L5.293 7.207A1 1 0 0 0 5 7.914V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2M10 3v4a1 1 0 0 1-1 1H5m5 6h9m0 0-2-2m2 2-2 2"/>
+                    </svg>
+                    <div class="ml-2">
+                        ดาวน์โหลดรายงาน
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    {{-- สถิติของการอบรมรายเดือน (Statistics) --}}
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-4">
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-6 text-center md:text-left">
+            <div class="text-center">
+                <p class="text-sm font-bold text-gray-700 mb-1">การอบรมทั้งหมดในเดือนนี้</p>
+                <p class="text-xl text-gray-800"></p>
+            </div>
+            
+            <div class="text-center"> 
+                <p class="text-sm font-bold text-gray-700 mb-1">การอบรมที่ดำเนินการอยู่</p>
+                <p class="text-xl text-gray-800"></p>
+            </div>
+            
+            <div class="text-center">
+                <p class="text-sm font-bold text-gray-700 mb-1">ยอดผู้ลงทะเบียนทั้งหมด</p>
+                <p class="text-xl text-gray-800"></p>
+            </div>
+        </div>
+    </div>
+
+    {{-- ส่วนแสดงผลกราฟและตาราง --}}
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-4">
+        <h3 class="text-lg font-bold text-gray-900 mb-6">5 อันดับหลักสูตรยอดนิยม (คนลงทะเบียนสูงสุด)</h3>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {{-- กราฟแท่ง --}}
+            <div class="h-80">
+                <canvas id="topCoursesChart"></canvas>
+            </div>
+
+            {{-- ตารางประกอบ --}}
+            <div class="overflow-x-auto border rounded-lg">
+                <table class="w-full text-sm text-left text-gray-500">
+                    <thead class="text-xs text-gray-700 uppercase bg-gray-50 border-b">
+                        <tr>
+                            <th class="px-6 py-3 w-16 text-center">อันดับ</th>
+                            <th class="px-6 py-3">ชื่อหลักสูตร</th>
+                            <th class="px-6 py-3 text-center">จำนวนผู้สมัคร (คน)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        @forelse($topCourses as $index => $course)
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="px-6 py-4 text-center font-bold text-gray-700">{{ $index + 1 }}</td>
+                            <td class="px-6 py-4 text-gray-900 font-medium">{{ $course->course_name_th }}</td>
+                            <td class="px-6 py-4 text-center">
+                                <span class="bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full font-bold">
+                                    {{ $course->total_enrollments }}
+                                </span>
+                            </td>
+                        </tr>
+                        @empty
+                        <tr>
+                            <td colspan="3" class="px-6 py-10 text-center text-gray-400">ไม่มีข้อมูลการลงทะเบียนในเดือนนี้</td>
+                        </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    const ctx = document.getElementById('topCoursesChart');
+    
+    // เตรียมข้อมูลจาก PHP
+    const courseNames = JSON.parse('{!! json_encode($topCourses->pluck("course_name_th")) !!}');
+    const enrollmentCounts = JSON.parse('{!! json_encode($topCourses->pluck("total_enrollments")) !!}');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: courseNames,
+            datasets: [{
+                label: 'จำนวนผู้ลงทะเบียน (คน)',
+                data: enrollmentCounts,
+                backgroundColor: [
+                    'rgba(59, 130, 246, 0.8)', // Blue
+                    'rgba(16, 185, 129, 0.8)', // Green
+                    'rgba(245, 158, 11, 0.8)', // Amber
+                    'rgba(239, 68, 68, 0.8)',  // Red
+                    'rgba(139, 92, 246, 0.8)'  // Purple
+                ],
+                borderRadius: 6,
+                maxBarThickness: 50
+            }]
+        },
+        options: {
+            indexAxis: 'y', // เปลี่ยนเป็นกราฟแท่งแนวนอนเพื่อให้ชื่อหลักสูตรยาวๆ อ่านง่าย
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                x: { beginAtZero: true, ticks: { stepSize: 1 } },
+                y: {
+                    ticks: {
+                        callback: function(value, index) {
+                            const label = this.getLabelForValue(index);
+                            return label.length > 25 ? label.substr(0, 25) + '...' : label;
+                        }
+                    }
+                }
+            }
+        }
+    });
+</script>
+@endsection
