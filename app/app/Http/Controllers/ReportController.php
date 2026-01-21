@@ -42,15 +42,30 @@ class ReportController extends Controller
         $facultyStats = Enrollment::join('User', 'Enrollment.username', '=', 'User.username')
             ->join('UserInformation', 'User.username', '=', 'UserInformation.username')
             ->join('Faculty', 'UserInformation.faculty_id', '=', 'Faculty.faculty_id')
-            ->where('Enrollment.course_session_id', $courseSession->course_session_id)
+            ->where('Enrollment.course_session_id', $request->id)
             ->where('Enrollment.registration_status', 1)
             ->select('Faculty.faculty_name', DB::raw('count(*) as total'))
             ->groupBy('Faculty.faculty_name')
             ->get();
 
-        $enrollments = Enrollment::where('course_session_id', $courseSession->course_session_id)->get();
+        $enrollments = Enrollment::where('course_session_id', $request->id)->get();
 
-        return view('pages.Report.show', compact('courseSession', 'enrollments', 'facultyStats'));
+        // เพิ่ม: สถิติการลงทะเบียนรายวัน
+        $dailyEnrollments = Enrollment::where('course_session_id', $request->id)
+            ->where('registration_status', '!=', 3) // ไม่นับคนที่ยกเลิก
+            ->select(DB::raw('DATE(registration_date) as date'), DB::raw('count(*) as total'))
+            ->groupBy('date')
+            ->orderBy('date', 'asc')
+            ->get()
+            ->map(function($item) {
+                return [
+                    // แปลงวันที่เป็น "9 ม.ค. 69" (ภาษาไทย)
+                    'label' => \Carbon\Carbon::parse($item->date)->locale('th')->translatedFormat('j M y'),
+                    'total' => $item->total
+                ];
+            });
+
+        return view('pages.Report.show', compact('courseSession', 'enrollments', 'facultyStats', 'dailyEnrollments'));
     }
 
     public function dashboard() {

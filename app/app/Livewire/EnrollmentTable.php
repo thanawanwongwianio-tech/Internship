@@ -10,8 +10,6 @@ use Illuminate\Support\Facades\DB;
 
 class EnrollmentTable extends Component
 {
-    use WithPagination;
-
     // 1. ประกาศตัวแปร Public เพื่อรับค่าจาก Blade
     public $courseSessionId; 
 
@@ -51,7 +49,7 @@ class EnrollmentTable extends Component
         $sessionCheckPoints = $courseSession ? $courseSession->checkPoints->count() : 0;
 
         return view('livewire.Enrollment.enrollment-table', [
-            'enrollments' => $query->paginate(10),
+            'enrollments' => $query->get(),
             'totalCheckPoints' => $sessionCheckPoints,
             'courseSession' => $courseSession
         ]);
