@@ -42,10 +42,10 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse ($enrollments as $enrollment)
+                    @forelse ($enrollments as $index => $enrollment)
                     <tr class="bg-neutral-primary-soft border-b border-default hover:bg-gray-50">
                         <th scope="row" class="px-4 py-4 font-medium text-heading whitespace-nowrap text-center">
-                            {{ $enrollments->firstItem() + $loop->index }}
+                            {{ $index + 1 }}
                         </th>
                         <td class="px-4 py-4 text-body">
                             {{ $enrollment->user->information->title->title_name ?? '' }}

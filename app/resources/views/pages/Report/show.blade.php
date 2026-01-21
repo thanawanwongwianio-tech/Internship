@@ -223,9 +223,9 @@
     // --- กราฟที่ 3: Enrollment Count Line Chart ---
     const enrollmentCtx = document.getElementById('enrollmentCountChart');
 
-    // ใช้ JSON.parse ร่วมกับ Blade Syntax เพื่อความปลอดภัยและลด Error ใน Editor
-    const enrollmentLabels = JSON.parse('{!! json_encode($courseSession->enrollments->pluck("registration_date")) !!}');
-    const enrollmentData = JSON.parse('{!! json_encode($courseSession->enrollments->count("registration_date")) !!}');
+    // ดึงข้อมูล Label (วันที่ไทย) และ Data (จำนวนคน) จากตัวแปรที่ส่งมาจาก Controller
+    const enrollmentLabels = JSON.parse('{!! json_encode($dailyEnrollments->pluck("label")) !!}');
+    const enrollmentData = JSON.parse('{!! json_encode($dailyEnrollments->pluck("total")) !!}');
 
     new Chart(enrollmentCtx, {
         type: 'line',
@@ -234,9 +234,13 @@
             datasets: [{
                 label: 'จำนวนคน (คน)',
                 data: enrollmentData,
-                backgroundColor: '#3B82F6',
+                fill: true, // เพิ่มการระบายสีใต้เส้นให้ดูสวยงาม
+                backgroundColor: 'rgba(59, 130, 246, 0.1)', // สีฟ้าอ่อนจางๆ
                 borderColor: '#3B82F6',
-                borderWidth: 1
+                borderWidth: 2,
+                tension: 0.3, // ทำให้เส้นมีความโค้งมน (Smooth Line)
+                pointBackgroundColor: '#3B82F6',
+                pointRadius: 4
             }]
         },
         options: {
@@ -246,16 +250,29 @@
                 y: { 
                     beginAtZero: true, 
                     ticks: { 
-                        stepSize: 1 
+                        stepSize: 1,
+                        callback: function(value) { if (value % 1 === 0) { return value; } }
                     } 
+                },
+                x: {
+                    grid: {
+                        display: false // ซ่อนเส้นตารางแนวตั้งเพื่อให้กราฟดูสะอาดขึ้น
+                    }
                 }
             },
             plugins: {
                 legend: { 
                     display: false 
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return ` ลงทะเบียน: ${context.parsed.y} คน`;
+                        }
+                    }
                 }
             }
         }
-    });     
+    });      
 </script>
 @endsection

@@ -65,12 +65,16 @@ class EnrollmentController extends Controller
         }
 
         // 5. Pagination
-        $enrollments = $query
-            ->orderBy($sortColumn, $sortDirection)
-            ->paginate(10)
-            ->withQueryString();
+        // $enrollments = $query
+        //     ->orderBy($sortColumn, $sortDirection)
+        //     ->paginate(10)
+        //     ->withQueryString();
         // $enrollments = $query->paginate(10)->appends($request->all());
-
+    // ✅ เรียงข้อมูลล่าสุดก่อน
+    $enrollments = $query
+        ->orderByDesc('registration_date') // หรือ created_at
+        ->paginate(10)
+        ->withQueryString();
             // ✅ ถ้าเป็น AJAX → ส่งเฉพาะ table
     if ($request->ajax()) {
     return view('pages.statusenrollment', [
@@ -105,7 +109,7 @@ public function cancel(Request $request, Enrollment $enrollment)
     ]);
 
     // กำหนดค่า cancel_by
-    // ถ้าเป็น Role 3 ให้เป็น 'user' 
+    // ถ้าเป็น Role 3 ให้เป็น 'user'
     // ถ้าไม่ใช่ (เป็น Admin) ให้เป็น 'admin'
     $cancelBy = $user->role_id == 3 ? 'user' : 'admin';
 
@@ -149,11 +153,10 @@ public function historyenrollment(Request $request)
         ->orderByDesc('enrollment_id')
         ->paginate(10)
         ->withQueryString();
-        
+
   // ✅ ถ้าเป็น AJAX → ส่งเฉพาะ table
     if ($request->ajax()) {
-        return view('pages.historyenrollment', compact('enrollments'))->render();
-    }
+        return view('pages.historyenrollment', compact('enrollments'))->render();}
 
     return view('pages.historyenrollment', compact('enrollments', 'search'));
     }
@@ -161,23 +164,23 @@ public function historyenrollment(Request $request)
     {
         $sessions = \App\Models\CourseSession::with('course')->get();
 
-        return response()->json(
-            $sessions->map(fn ($s) => [
-                'title' => $s->course->course_name_th,
-                'start' => \Carbon\Carbon::parse($s->session_start_datetime)->toDateString(),
-                'end'   => \Carbon\Carbon::parse($s->session_start_datetime)->addDay()->toDateString(),
-                'allDay' => true,
-            ])
+    return response()->json(
+        $sessions->map(fn ($s) => [
+            'title' => $s->course->course_name_th,
+            'start' => \Carbon\Carbon::parse($s->session_start_datetime)->toDateString(),
+            'end'   => \Carbon\Carbon::parse($s->session_start_datetime)->addDay()->toDateString(),
+            'allDay' => true,
+        ])
     );
 }
-    public function coursesByDate($date)
-    {
-        $sessions = \App\Models\CourseSession::with('course', 'locations')
-            ->whereDate('session_start_datetime', $date)
-            ->get();
+public function coursesByDate($date)
+{
+    $sessions = \App\Models\CourseSession::with('course', 'locations')
+        ->whereDate('session_start_datetime', $date)
+        ->get();
 
-        return view('pages.Homepage.calendar_by_date', compact('sessions', 'date'));
-    }
+    return view('pages.Homepage.calendar_by_date', compact('sessions', 'date'));
+}
 
     // วุฒิบัตร
     public function downloadCertificate($enrollment_id)
@@ -222,10 +225,10 @@ public function historyenrollment(Request $request)
         $pageCount = $pdf->setSourceFile($templatePath);
         $tplId = $pdf->importPage(1); 
         $pdf->AddPage('L'); // แนวนอน
-        $pdf->useTemplate($tplId, 0, 0, 297); 
+        $pdf->useTemplate($tplId, 0, 0, 297);
 
         // --- ส่วนเขียนข้อมูล ---
-        
+
         // 1. ชื่อ-นามสกุล
         $pdf->SetFont('NotoSansThai', 'B', 18);
         $pdf->SetXY(0, 70); 
@@ -255,8 +258,8 @@ public function historyenrollment(Request $request)
     private function formatThaiDate($date)
     {
         $months = [
-            1 => 'มกราคม', 2 => 'กุมภาพันธ์', 3 => 'มีนาคม', 4 => 'เมษายน', 
-            5 => 'พฤษภาคม', 6 => 'มิถุนายน', 7 => 'กรกฎาคม', 8 => 'สิงหาคม', 
+            1 => 'มกราคม', 2 => 'กุมภาพันธ์', 3 => 'มีนาคม', 4 => 'เมษายน',
+            5 => 'พฤษภาคม', 6 => 'มิถุนายน', 7 => 'กรกฎาคม', 8 => 'สิงหาคม',
             9 => 'กันยายน', 10 => 'ตุลาคม', 11 => 'พฤศจิกายน', 12 => 'ธันวาคม'
         ];
         return $date->day . ' ' . $months[$date->month] . ' พ.ศ. ' . ($date->year + 543);
