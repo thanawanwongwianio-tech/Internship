@@ -184,30 +184,42 @@ public function historyenrollment(Request $request)
     {
         $user = Auth::user();
         
-        // ดึงข้อมูล enrollment พร้อมข้อมูลที่ต้องใช้ในใบเซอร์
+        // ดึงข้อมูล
         $enrollment = Enrollment::with(['userInformation', 'courseSession.course'])
                         ->findOrFail($enrollment_id);
 
-        // 1. Check Permission: เป็นเจ้าของหรือไม่
+        // 1. Check Permission
         if ($user->role_id == 3 && $enrollment->username !== $user->username) {
             abort(403, 'Unauthorized action.');
         }
 
-        // 2. Check Status: ต้องเป็น 1 (อนุมัติแล้ว) เท่านั้น
+        // 2. Check Status
         if ($enrollment->certificate_status != 1) {
              return back()->with('error', 'วุฒิบัตรยังไม่ได้รับการอนุมัติ');
         }
 
-        // 3. เริ่มสร้าง PDF
+
+        if (!defined('FPDF_FONTPATH')) {
+            // เช็คว่าโฟลเดอร์ในเครื่องจริงชื่อ 'asset' หรือ 'assets' (โค้ดเก่าคุณใช้ asset ไม่มี s)
+            define('FPDF_FONTPATH', public_path('asset/fonts/')); 
+        }
+
+        // 3. เริ่มสร้าง PDF (Library จะโหลด config จากบรรทัดบนทันที)
         $pdf = new Fpdi();
         
-        // ตั้งค่า Font 
-        define('FPDF_FONTPATH', public_path('asset/fonts/')); 
-        $pdf->AddFont('THSarabunNew', '', 'THSarabunNew.php'); 
-        $pdf->AddFont('THSarabunNew', 'B', 'THSarabunNew Bold.php'); 
+        // เพิ่ม Font (ต้องมีไฟล์ .php และ .z ในโฟลเดอร์ asset/fonts/)
+        $pdf->AddFont('NotoSansThai', '', 'NotoSansThai-Regular.php'); 
+        
+        // ถ้าไฟล์จริงชื่อ "THSarabunNew Bold.php" ก็ใช้ตามนี้ได้เลย
+        $pdf->AddFont('NotoSansThai', 'B', 'NotoSansThai-Bold.php'); 
 
-        // Import Template
-        $pageCount = $pdf->setSourceFile(public_path('assets/templates/certificate_template.pdf'));
+        $templatePath = public_path('asset/templates/certificate_template.pdf');
+        
+        if (!file_exists($templatePath)) {
+            dd("หาไฟล์ Template ไม่เจอที่: " . $templatePath); // ดัก Error ไว้เช็ค
+        }
+
+        $pageCount = $pdf->setSourceFile($templatePath);
         $tplId = $pdf->importPage(1); 
         $pdf->AddPage('L'); // แนวนอน
         $pdf->useTemplate($tplId, 0, 0, 297); 
@@ -215,28 +227,26 @@ public function historyenrollment(Request $request)
         // --- ส่วนเขียนข้อมูล ---
         
         // 1. ชื่อ-นามสกุล
-        $pdf->SetFont('THSarabunNew', 'B', 30);
-        $pdf->SetXY(0, 95); // ปรับตำแหน่ง Y ตาม Template จริง
-        $fullName = $enrollment->userInformation->firstname . '  ' . $enrollment->userInformation->lastname;
+        $pdf->SetFont('NotoSansThai', 'B', 18);
+        $pdf->SetXY(0, 70); 
+        $fullName = $enrollment->userInformation->title_name . '  ' . $enrollment->userInformation->firstname . '  ' . $enrollment->userInformation->lastname;
         $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', $fullName), 0, 1, 'C'); 
 
         // 2. ชื่อหลักสูตร
-        $pdf->SetFont('THSarabunNew', '', 24);
-        $pdf->SetXY(0, 125); 
-        $courseName = $enrollment->courseSession->course->course_name_th; // หรือ course_name_en
+        $pdf->SetFont('NotoSansThai', '', 16);
+        $pdf->SetXY(0, 97); 
+        $courseName = $enrollment->courseSession->course->course_name_th; 
         $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', $courseName), 0, 1, 'C');
 
-        // 3. วันที่อนุมัติ (ใช้ certificate_date จาก Database)
-        $pdf->SetFont('THSarabunNew', '', 16);
-        $pdf->SetXY(0, 155); 
+        // 3. วันที่อนุมัติ
+        $pdf->SetFont('NotoSansThai', '', 14);
+        $pdf->SetXY(13, 111.8); 
         
-        // แปลงวันที่เป็น format ไทย
         $certDate = $enrollment->certificate_date ? Carbon::parse($enrollment->certificate_date) : Carbon::now();
-        $thaiDate = $this->formatThaiDate($certDate); // เรียก Helper Function ด้านล่าง
+        $thaiDate = $this->formatThaiDate($certDate); 
         
-        $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', "ให้ไว้ ณ วันที่ $thaiDate"), 0, 1, 'C');
+        $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', "$thaiDate"), 0, 1, 'C');
 
-        // Output 'I' = Inline (เปิดใน Tab ใหม่)
         return response($pdf->Output('I', 'certificate.pdf'), 200)
             ->header('Content-Type', 'application/pdf');
     }
