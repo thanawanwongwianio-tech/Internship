@@ -66,22 +66,22 @@
         <div class="grid grid-cols-2 md:grid-cols-3 gap-6 text-center md:text-left">
             <div class="text-center">
                 <p class="text-sm font-bold text-gray-700 mb-1">การอบรมทั้งหมดในเดือนนี้</p>
-                <p class="text-xl text-gray-800"></p>
+                <p class="text-xl text-gray-800">{{ $totalSessions }}</p>
             </div>
             
             <div class="text-center"> 
                 <p class="text-sm font-bold text-gray-700 mb-1">การอบรมที่ดำเนินการอยู่</p>
-                <p class="text-xl text-gray-800"></p>
+                <p class="text-xl text-gray-800">{{ $activeSessions }}</p>
             </div>
             
             <div class="text-center">
                 <p class="text-sm font-bold text-gray-700 mb-1">ยอดผู้ลงทะเบียนทั้งหมด</p>
-                <p class="text-xl text-gray-800"></p>
+                <p class="text-xl text-gray-800">{{ $totalEnrollments }} คน</p>
             </div>
         </div>
     </div>
 
-    {{-- ส่วนแสดงผลกราฟและตาราง --}}
+    <!-- {{-- ส่วนแสดงผลกราฟและตาราง --}}
     <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-4">
         <h3 class="text-lg font-bold text-gray-900 mb-6">5 อันดับหลักสูตรยอดนิยม (คนลงทะเบียนสูงสุด)</h3>
         
@@ -119,6 +119,28 @@
                         @endforelse
                     </tbody>
                 </table>
+            </div>
+        </div>
+    </div> -->
+
+    <div class="md:flex md:space-x-2 mb-4">
+    {{-- กราฟสัดส่วนสถานที่จัดอบรม --}}
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 w-full md:w-1/3">
+            <h3 class="text-lg font-bold text-gray-900 mb-4 text-center">สัดส่วนรูปแบบการจัดอบรม</h3>
+            <div class="h-64">
+                <canvas id="locationTypeChart"></canvas>
+            </div>
+            <div class="mt-4 flex justify-around text-sm font-medium">
+                <div class="flex items-center"><span class="w-3 h-3 bg-amber-500 rounded-full mr-2"></span> Onsite</div>
+                <div class="flex items-center"><span class="w-3 h-3 bg-blue-500 rounded-full mr-2"></span> Online</div>
+            </div>
+        </div>
+
+        {{-- กราฟ Top 5 ที่ทำไว้ก่อนหน้า (ปรับขนาดให้เล็กลงมาอยู่คู่กันได้) --}}
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 w-full md:w-2/3">
+            <h3 class="text-lg font-bold text-gray-900 mb-4">5 หลักสูตรยอดนิยม</h3>
+            <div class="h-64">
+                <canvas id="topCoursesChart"></canvas>
             </div>
         </div>
     </div>
@@ -168,5 +190,34 @@
             }
         }
     });
+
+    const locationCtx = document.getElementById('locationTypeChart');
+
+    // เตรียมข้อมูล (ตรวจสอบกรณีไม่มีข้อมูลเพื่อไม่ให้กราฟพัง)
+    const onsiteCount = {{ $locationTypeStats->where('location_type', 'onsite')->first()->total ?? 0 }};
+    const onlineCount = {{ $locationTypeStats->where('location_type', 'online')->first()->total ?? 0 }};
+
+    new Chart(locationCtx, {
+        type: 'doughnut', // ใช้ doughnut จะดูทันสมัยกว่า pie
+        data: {
+            labels: ['Onsite', 'Online'],
+            datasets: [{
+                data: [onsiteCount, onlineCount],
+                backgroundColor: ['#F59E0B', '#3B82F6'], // Amber-500, Blue-500
+                borderWidth: 0,
+                hoverOffset: 10
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false // ปิด legend มาตรฐานแล้วใช้ div ที่เราเขียนเองด้านบนเพื่อความสวยงาม
+                }
+            },
+            cutout: '70%' // ปรับความหนาของวงแหวน
+        }
+    }); 
 </script>
 @endsection

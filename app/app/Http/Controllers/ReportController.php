@@ -102,8 +102,17 @@ class ReportController extends Controller
             ->take(5)
             ->get();
 
+        // 3. ดึงสถิติการใช้สถานที่
+        $locationTypeStats = CourseSession::whereYear('session_start_datetime', $year)
+            ->whereMonth('session_start_datetime', $month)
+            ->join('CourseSessionLocation', 'CourseSession.course_session_id', '=', 'CourseSessionLocation.course_session_id')
+            ->join('Location', 'CourseSessionLocation.location_id', '=', 'Location.location_id')
+            ->select('Location.location_type', DB::raw('count(*) as total'))
+            ->groupBy('Location.location_type')
+            ->get();
+
         return view('pages.Report.monthly', compact(
-            'totalSessions', 'activeSessions', 'totalEnrollments', 'topCourses', 'year', 'month'
+            'totalSessions', 'activeSessions', 'totalEnrollments', 'topCourses', 'year', 'month', 'locationTypeStats'
         ));
     }
 }                                   
