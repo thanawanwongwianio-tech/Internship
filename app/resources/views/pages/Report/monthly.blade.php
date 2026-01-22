@@ -81,51 +81,9 @@
         </div>
     </div>
 
-    <!-- {{-- ส่วนแสดงผลกราฟและตาราง --}}
-    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-4">
-        <h3 class="text-lg font-bold text-gray-900 mb-6">5 อันดับหลักสูตรยอดนิยม (คนลงทะเบียนสูงสุด)</h3>
-        
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {{-- กราฟแท่ง --}}
-            <div class="h-80">
-                <canvas id="topCoursesChart"></canvas>
-            </div>
-
-            {{-- ตารางประกอบ --}}
-            <div class="overflow-x-auto border rounded-lg">
-                <table class="w-full text-sm text-left text-gray-500">
-                    <thead class="text-xs text-gray-700 uppercase bg-gray-50 border-b">
-                        <tr>
-                            <th class="px-6 py-3 w-16 text-center">อันดับ</th>
-                            <th class="px-6 py-3">ชื่อหลักสูตร</th>
-                            <th class="px-6 py-3 text-center">จำนวนผู้สมัคร (คน)</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-gray-100">
-                        @forelse($topCourses as $index => $course)
-                        <tr class="hover:bg-gray-50 transition-colors">
-                            <td class="px-6 py-4 text-center font-bold text-gray-700">{{ $index + 1 }}</td>
-                            <td class="px-6 py-4 text-gray-900 font-medium">{{ $course->course_name_th }}</td>
-                            <td class="px-6 py-4 text-center">
-                                <span class="bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full font-bold">
-                                    {{ $course->total_enrollments }}
-                                </span>
-                            </td>
-                        </tr>
-                        @empty
-                        <tr>
-                            <td colspan="3" class="px-6 py-10 text-center text-gray-400">ไม่มีข้อมูลการลงทะเบียนในเดือนนี้</td>
-                        </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div> -->
-
     <div class="md:flex md:space-x-2 mb-4">
-    {{-- กราฟสัดส่วนสถานที่จัดอบรม --}}
-        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 w-full md:w-1/3">
+        {{-- กราฟสัดส่วนสถานที่จัดอบรม --}}
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 w-full md:w-1/4">
             <h3 class="text-lg font-bold text-gray-900 mb-4 text-center">สัดส่วนรูปแบบการจัดอบรม</h3>
             <div class="h-64">
                 <canvas id="locationTypeChart"></canvas>
@@ -137,11 +95,44 @@
         </div>
 
         {{-- กราฟ Top 5 ที่ทำไว้ก่อนหน้า (ปรับขนาดให้เล็กลงมาอยู่คู่กันได้) --}}
-        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 w-full md:w-2/3">
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 w-full md:w-3/4">
             <h3 class="text-lg font-bold text-gray-900 mb-4">5 หลักสูตรยอดนิยม</h3>
-            <div class="h-64">
-                <canvas id="topCoursesChart"></canvas>
-            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                {{-- กราฟแท่ง --}}
+                <div class="h-80">
+                    <canvas id="topCoursesChart"></canvas>
+                </div>
+
+                {{-- ตารางประกอบ --}}
+                <div class="overflow-x-auto border rounded-lg">
+                    <table class="w-full text-sm text-left text-gray-500">
+                        <thead class="text-xs text-gray-700 uppercase bg-gray-50 border-b">
+                            <tr>
+                                <th class="px-6 py-3 w-16 text-center">อันดับ</th>
+                                <th class="px-6 py-3">ชื่อหลักสูตร</th>
+                                <th class="px-6 py-3 text-center">จำนวนผู้สมัคร (คน)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            @forelse($topCourses as $index => $course)
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4 text-center font-bold text-gray-700">{{ $index + 1 }}</td>
+                                <td class="px-6 py-4 text-gray-900 font-medium">{{ $course->course_name_th }}</td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full font-bold">
+                                        {{ $course->total_enrollments }}
+                                    </span>
+                                </td>
+                            </tr>
+                            @empty
+                            <tr>
+                                <td colspan="3" class="px-6 py-10 text-center text-gray-400">ไม่มีข้อมูลการลงทะเบียนในเดือนนี้</td>
+                            </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>  
         </div>
     </div>
 </div>
