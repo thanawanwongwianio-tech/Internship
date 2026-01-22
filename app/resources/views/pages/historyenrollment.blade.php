@@ -144,6 +144,15 @@
                                     </span>
                                     <span class="text-xs mt-1">ประเมินแล้ว</span>
                                 </button>
+                                @elseif($enrollment->completion_status != 1)
+                                <button disabled class="flex flex-col items-center text-gray-400  cursor-not-allowed">
+                                    <span class="w-9 h-9 rounded-full  flex items-center justify-center shadow-sm">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5h6M4 7v12a2 2 0 002 2h12a2 2 0 002-2V7M7 7l10 0M9 11l6 0M9 15l6 0" />
+                                        </svg>
+                                    </span>
+                                    <span class="text-xs mt-1">ยังไม่ผ่านการอบรม</span>
+                                </button>
                                 @else
                                 <form method="POST" action="{{ route('sendtoassess') }}" target="_blank">
                                     @csrf
@@ -171,30 +180,25 @@
                                     <span class="text-xs mt-1">วุฒิบัตร</span>
                                 </button> --}}
                                 @if($enrollment->certificate_status == 1)
-                                    {{-- 1. กรณีอนุมัติ (Status=1): ปุ่มสีเขียว ลิงก์ไป Download --}}
-                                    <a href="{{ route('enrollment.certificate', $enrollment->enrollment_id) }}" 
-                                       target="_blank" 
-                                       title="ดาวน์โหลดวุฒิบัตร" 
-                                       class="flex flex-col items-center text-green-600 hover:text-green-800 cursor-pointer">
-                                        <span class="w-9 h-9 rounded-full bg-white hover:bg-gray-100 flex items-center justify-center shadow-sm">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v8m0 0l3-3m-3 3l-3-3M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                            </svg>
-                                        </span>
-                                        <span class="text-xs mt-1">วุฒิบัตร</span>
-                                    </a>
+                                {{-- 1. กรณีอนุมัติ (Status=1): ปุ่มสีเขียว ลิงก์ไป Download --}}
+                                <a href="{{ route('enrollment.certificate', $enrollment->enrollment_id) }}" target="_blank" title="ดาวน์โหลดวุฒิบัตร" class="flex flex-col items-center text-green-600 hover:text-green-800 cursor-pointer">
+                                    <span class="w-9 h-9 rounded-full bg-white hover:bg-gray-100 flex items-center justify-center shadow-sm">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v8m0 0l3-3m-3 3l-3-3M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                    </span>
+                                    <span class="text-xs mt-1">วุฒิบัตร</span>
+                                </a>
                                 @else
-                                    {{-- 2. กรณีอื่นๆ (Status=0, Null): ปุ่มสีเทา กดไม่ได้ (แต่หน้าตาเหมือนเดิม) --}}
-                                    <button type="button" disabled 
-                                            title="{{ $enrollment->certificate_status === 0 ? 'ไม่อนุมัติ' : 'รออนุมัติ' }}"
-                                            class="flex flex-col items-center text-gray-400 cursor-not-allowed">
-                                        <span class="w-9 h-9 rounded-full bg-white flex items-center justify-center shadow-sm">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v8m0 0l3-3m-3 3l-3-3M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                            </svg>
-                                        </span>
-                                        <span class="text-xs mt-1">วุฒิบัตร</span>
-                                    </button>
+                                {{-- 2. กรณีอื่นๆ (Status=0, Null): ปุ่มสีเทา กดไม่ได้ (แต่หน้าตาเหมือนเดิม) --}}
+                                <button type="button" disabled title="{{ $enrollment->certificate_status === 0 ? 'ไม่อนุมัติ' : 'รออนุมัติ' }}" class="flex flex-col items-center text-gray-400 cursor-not-allowed">
+                                    <span class="w-9 h-9 rounded-full bg-white flex items-center justify-center shadow-sm">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v8m0 0l3-3m-3 3l-3-3M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                    </span>
+                                    <span class="text-xs mt-1">วุฒิบัตร</span>
+                                </button>
                                 @endif
 
                                 <!-- ดูเพิ่มเติม -->

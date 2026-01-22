@@ -103,7 +103,7 @@ class ValidateFormController extends Controller
                 ], 403);
             }
 
-            $enroll = Enrollment::findOrFail($enrollmentId);
+            $enroll = Enrollment::with('user.information')->find($enrollmentId);
             //ไม่เจอ
             if (!$enroll) {
                 return response()->json([
@@ -125,10 +125,13 @@ class ValidateFormController extends Controller
                     'msg' => 'failed_the_training'
                 ], 200);
             }
+
             // ผ่าน
             return response()->json([
                 'success'   => true,
-                'evaluated' => $enroll->evaluation_status === 1
+                'evaluated' => $enroll->evaluation_status === 1,
+                'user'     => $enroll->user,
+                'enrollId' => $enroll->enrollment_id,
             ], 200);
         } catch (\Exception $e) {
             return response()->json(['msg' =>  $e->getMessage()], 403);;
