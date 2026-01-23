@@ -260,9 +260,23 @@
                                         @endif
 
                                         <!-- ดูเพิ่มเติม -->
-                                        <button data-modal-target="detailcourse-dg" data-modal-toggle="detailcourse-dg"
-                                            title="ดูเพิ่มเติม" aria-label="ดูเพิ่มเติม"
+                                        <button
+                                            onclick="
+    document.getElementById('dg-title').innerText   = '{{ addslashes(optional($enrollment->courseSession?->course)->course_name_th ?? '-') }}';
+    document.getElementById('dg-detail').innerText  = '{{ addslashes(optional($enrollment->courseSession?->course)->course_name_th ?? '-') }}';
+    document.getElementById('dg-speaker').innerText = '{{ addslashes(optional($enrollment->courseSession?->course)->speaker ?? '-') }}';
+    document.getElementById('dg-location').innerText= '{{ addslashes($locations ?: '-') }}';
+    document.getElementById('dg-start').innerText   = '{{ addslashes($start_date . ' ' . $start_time . ' น.') }}';
+    document.getElementById('dg-end').innerText     = '{{ addslashes($end_date . ' ' . $end_time . ' น.') }}';
+    document.getElementById('dg-result').innerText  = '{{ $enrollment->completion_status == 1 ? 'ผ่าน' : 'ไม่ผ่าน' }}';
+    document.getElementById('dg-eval').innerText    = '{{ $enrollment->evaluation_status == 1 ? 'ประเมินแล้ว' : 'ยังไม่ประเมิน' }}';
+    document.getElementById('dg-cert').innerText    = '{{ $enrollment->certificate_status == 1 ? 'สามารถรับวุฒิบัตรได้' : 'ยังไม่สามารถรับวุฒิบัตรได้' }}';
+    document.getElementById('dg-download').href     = '{{ $enrollment->certificate_status == 1 ? route('enrollment.certificate', $enrollment->enrollment_id) : '#' }}';
+"
+                                            data-modal-target="detailcourse-dg" data-modal-toggle="detailcourse-dg"
                                             class="flex flex-col items-center text-blue-600 hover:text-blue-800">
+
+
                                             <span
                                                 class="w-9 h-9 rounded-full bg-white hover:bg-gray-100 flex items-center justify-center shadow-sm">
                                                 <svg class="w-4 h-4" fill="none" stroke="currentColor"
@@ -273,6 +287,7 @@
                                             </span>
                                             <span class="text-xs mt-1">ดูเพิ่มเติม</span>
                                         </button>
+
                                     </div>
                                 </td>
                             </tr>
@@ -326,4 +341,76 @@
             }, 300); // debounce
         });
     </script>
+    <!-- 🔹 Dialog: ดูรายละเอียดการอบรม -->
+    <div id="detailcourse-dg" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40">
+
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-2xl p-6 relative">
+
+            <!-- ปุ่มปิด -->
+            <button type="button" data-modal-hide="detailcourse-dg"
+                class="absolute top-4 right-4 text-gray-400 hover:text-black text-xl">
+                ✕
+            </button>
+
+            <!-- Title -->
+            <h2 id="dg-title" class="text-xl font-semibold text-center mb-6">
+                ชื่อหลักสูตร
+            </h2>
+
+            <div class="space-y-3 text-sm text-gray-800">
+
+                <div class="flex gap-4">
+                    <span class="w-32 text-gray-500">รายละเอียด :</span>
+                    <span id="dg-detail">-</span>
+                </div>
+
+                <div class="flex gap-4">
+                    <span class="w-32 text-gray-500">ชื่อผู้บรรยาย :</span>
+                    <span id="dg-speaker">-</span>
+                </div>
+
+                <div class="flex gap-4">
+                    <span class="w-32 text-gray-500">สถานที่ :</span>
+                    <span id="dg-location">-</span>
+                </div>
+
+                <div class="flex gap-4">
+                    <span class="w-32 text-gray-500">วันที่เริ่ม :</span>
+                    <span id="dg-start">-</span>
+                </div>
+
+                <div class="flex gap-4">
+                    <span class="w-32 text-gray-500">วันที่สิ้นสุด :</span>
+                    <span id="dg-end">-</span>
+                </div>
+
+                <div class="flex gap-4">
+                    <span class="w-32 text-gray-500">ผลการอบรม :</span>
+                    <span id="dg-result" class="text-green-500 font-medium">-</span>
+                </div>
+
+                <div class="flex gap-4">
+                    <span class="w-32 text-gray-500">สถานะการประเมิน :</span>
+                    <span id="dg-eval" class="text-green-500 font-medium">-</span>
+                </div>
+
+                <div class="flex gap-4">
+                    <span class="w-32 text-gray-500">การรับวุฒิบัตร :</span>
+                    <span id="dg-cert" class="text-green-500 font-medium">-</span>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex gap-10 mt-6 text-sm">
+                <button class="flex items-center gap-1 text-gray-400 hover:text-black">
+                    📝 ประเมิน
+                </button>
+
+                <a id="dg-download" href="#" class="flex items-center gap-1 text-green-500 hover:underline">
+                    ⬇ วุฒิบัตร
+                </a>
+            </div>
+
+        </div>
+    </div>
 @endsection
