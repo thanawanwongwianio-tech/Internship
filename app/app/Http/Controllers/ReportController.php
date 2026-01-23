@@ -122,8 +122,31 @@ class ReportController extends Controller
             ->groupBy('Location.location_type')
             ->get();
 
+        // --- สถิติการลงทะเบียนรายวันในเดือนนั้น ---
+        $dailyRegistrations = Enrollment::whereIn('course_session_id', (clone $sessionsQuery)->pluck('course_session_id'))
+            ->whereBetween('registration_date', [$startDate, $endDate]) // นับเฉพาะคนที่มากดลงทะเบียนภายในเดือนนี้จริง ๆ
+            ->where('registration_status', 1)
+            ->select(DB::raw('DATE(registration_date) as date'), DB::raw('count(*) as total'))
+            ->groupBy('date')
+            ->orderBy('date', 'asc')
+            ->get();
+
+        // เตรียมข้อมูลสำหรับส่งไปที่ View (จัด Format วันที่ให้ JS อ่านง่าย)
+        $dailyLabels = [];
+        $dailyData = [];
+
+        // วนลูปสร้างวันที่ตั้งแต่วันที่ 1 จนถึงวันสุดท้ายของเดือน เพื่อให้กราฟแสดงครบทุกวันแม้บางวันจะไม่มีคนลงทะเบียน
+        for ($date = clone $startDate; $date->lte($endDate); $date->addDay()) {
+            $currentDate = $date->format('Y-m-d');
+            $dailyLabels[] = $date->locale('th')->translatedFormat('j M'); // เช่น "1 ม.ค."
+            
+            // หาว่าวันที่นี้มียอดลงทะเบียนไหม ถ้าไม่มีให้เป็น 0
+            $found = $dailyRegistrations->where('date', $currentDate)->first();
+            $dailyData[] = $found ? $found->total : 0;
+        }
+
         return view('pages.Report.monthly', compact(
-            'totalSessions', 'activeSessions', 'newSessions', 'totalEnrollments', 'topCourses', 'locationTypeStats', 'year', 'month'
+            'totalSessions', 'activeSessions', 'newSessions', 'totalEnrollments', 'topCourses', 'locationTypeStats', 'year', 'month', 'dailyLabels', 'dailyData'
         ));
     }
 }                                   

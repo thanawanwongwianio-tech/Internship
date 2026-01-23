@@ -138,6 +138,13 @@
             </div>  
         </div>
     </div>
+    {{-- กราฟยอดการลงทะเบียนรายวัน --}}
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mt-4">
+        <h3 class="text-lg font-bold text-gray-900 mb-4 text-center">ยอดการลงทะเบียนรายวัน</h3>
+        <div class="h-80">
+            <canvas id="dailyRegistrationChart"></canvas>
+        </div>
+    </div>
 </div>
 <script>
     const ctx = document.getElementById('topCoursesChart');
@@ -212,6 +219,44 @@
             },
             cutout: '70%' // ปรับความหนาของวงแหวน
         }
-    }); 
+    });
+    const dailyCtx = document.getElementById('dailyRegistrationChart');
+
+    new Chart(dailyCtx, {
+        type: 'line',
+        data: {
+            labels: @json($dailyLabels),
+            datasets: [{
+                label: 'จำนวนผู้ลงทะเบียน',
+                data: @json($dailyData),
+                borderColor: '#3B82F6', // สีน้ำเงิน
+                backgroundColor: 'rgba(59, 130, 246, 0.1)', // สีพื้นหลังจางๆ ใต้เส้น
+                fill: true,
+                tension: 0.3, // ทำให้เส้นมีความโค้งมน
+                pointRadius: 4,
+                pointBackgroundColor: '#3B82F6'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 1 // ให้แกน Y แสดงเป็นจำนวนเต็ม
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false // ปิดเส้นตารางแนวตั้งเพื่อให้ดูสะอาดตา
+                    }
+                }
+            }
+        }
+    });
 </script>
 @endsection
