@@ -214,7 +214,11 @@ public function coursesByDate($date)
         // ถ้าไฟล์จริงชื่อ "THSarabunNew Bold.php" ก็ใช้ตามนี้ได้เลย
         $pdf->AddFont('NotoSansThai', 'B', 'NotoSansThai-Bold.php'); 
 
-        $templatePath = public_path('asset/templates/eng_certificate_template.pdf');
+        // แยกวันที่ ไทย, ENG ตามไฟล์
+        //$templatePath = public_path('asset/templates/eng_certificate_template.pdf');
+        $templatePath = public_path('asset/templates/certificate_template.pdf');
+        $isEnglish = ($templatePath == public_path('asset/templates/eng_certificate_template.pdf')); //เช็คว่าไทยหรือ eng
+
         
         if (!file_exists($templatePath)) {
             dd("หาไฟล์ Template ไม่เจอที่: " . $templatePath); // ดัก Error ไว้เช็ค
@@ -244,10 +248,11 @@ public function coursesByDate($date)
         $pdf->SetFont('NotoSansThai', '', 16);
         $pdf->SetXY(10, 116.8); 
         
+        // เดี๋ยวมาแก้ วันที่ ให้ดึงจาก DB 
         $certDate = $enrollment->certificate_date ? Carbon::parse($enrollment->certificate_date) : Carbon::now();
-        $thaiDate = $this->formatThaiDate($certDate); 
+        $Date = $this->formatDate($certDate, $isEnglish); 
         
-        $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', "$thaiDate"), 0, 1, 'C');
+        $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', "$Date"), 0, 1, 'C');
 
         // ลายเซ็น
         $sigPath = public_path('asset/images/signature_certificate.png');
@@ -263,9 +268,9 @@ public function coursesByDate($date)
     }
 
     // Helper แปลงวันที่ไทย
-    private function formatThaiDate($date)
+    private function formatDate($date, $isEnglish)
     {
-        if ($templatePath = 'eng_certificate_template.pdf') {
+        if ($isEnglish) {
             $months = [
                 1 => 'January', 2 => 'February', 3 => 'March', 4 => 'April',
                 5 => 'May', 6 => 'June', 7 => 'July', 8 => 'August',
