@@ -188,9 +188,8 @@ public function coursesByDate($date)
         $user = Auth::user();
         
         // ดึงข้อมูล
-        $enrollment = Enrollment::with(['userInformation', 'courseSession.course'])
+        $enrollment = Enrollment::with(['userInformation.title', 'courseSession.course'])
                         ->findOrFail($enrollment_id);
-
         // 1. Check Permission
         if ($user->role_id == 3 && $enrollment->username !== $user->username) {
             abort(403, 'Unauthorized action.');
@@ -216,7 +215,7 @@ public function coursesByDate($date)
         // ถ้าไฟล์จริงชื่อ "THSarabunNew Bold.php" ก็ใช้ตามนี้ได้เลย
         $pdf->AddFont('NotoSansThai', 'B', 'NotoSansThai-Bold.php'); 
 
-        $templatePath = public_path('asset/templates/certificate_template.pdf');
+        $templatePath = public_path('asset/templates/eng_certificate_template.pdf');
         
         if (!file_exists($templatePath)) {
             dd("หาไฟล์ Template ไม่เจอที่: " . $templatePath); // ดัก Error ไว้เช็ค
@@ -232,11 +231,12 @@ public function coursesByDate($date)
         // 1. ชื่อ-นามสกุล
         $pdf->SetFont('NotoSansThai', 'B', 18);
         $pdf->SetXY(0, 70); 
-        $fullName = $enrollment->userInformation->title_name . '  ' . $enrollment->userInformation->firstname . '  ' . $enrollment->userInformation->lastname;
+        $titleName = optional($enrollment->userInformation->title)->title_name ?? '';
+        $fullName = $titleName . '  ' . $enrollment->userInformation->firstname . '  ' . $enrollment->userInformation->lastname;
         $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', $fullName), 0, 1, 'C'); 
 
         // 2. ชื่อหลักสูตร
-        $pdf->SetFont('NotoSansThai', '', 16);
+        $pdf->SetFont('NotoSansThai', 'B', 16);
         $pdf->SetXY(0, 97); 
         $courseName = $enrollment->courseSession->course->course_name_th; 
         $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', $courseName), 0, 1, 'C');
