@@ -13,17 +13,20 @@ class ReportTable extends Component
 
     // Properties สำหรับเก็บสถานะ (State)
     public $search = '';
-    public $filter = 'all';
+    public $filterYear = 'all';  // เปลี่ยนชื่อให้ชัดเจน
+    public $filterMonth = 'all'; // เปลี่ยนชื่อให้ชัดเจน
     public $sortColumn = 'course_session_id';
     public $sortDirection = 'desc';
 
     // กำหนดให้ใช้ Pagination ธีม Tailwind (ถ้าคุณแก้ใน vendor/pagination/tailwind ไว้แล้ว)
     protected $paginationTheme = 'tailwind';
 
-    // เมื่อค่า search เปลี่ยน ให้กลับไปเริ่มหน้า 1 ใหม่
-    public function updatedSearch()
+    // ดักจับการเปลี่ยนค่าเพื่อ Reset หน้า Pagination
+    public function updated($property)
     {
-        $this->resetPage();
+        if (in_array($property, ['search', 'filterYear', 'filterMonth'])) {
+            $this->resetPage();
+        }
     }
 
     // ฟังก์ชันสำหรับสลับการเรียงลำดับ
@@ -39,7 +42,6 @@ class ReportTable extends Component
 
     public function render()
     {
-        // 1. เริ่มต้น Query เหมือนใน Controller เดิม
         $query = CourseSession::query()
             ->select('CourseSession.*')
             ->join('Course', 'CourseSession.course_id', '=', 'Course.course_id')
@@ -52,7 +54,17 @@ class ReportTable extends Component
             ->whereNull('CourseSession.deleted_at')
             ->groupBy('CourseSession.course_session_id');
 
-        // 2. เงื่อนไข Search
+        // Filter: ปี
+        if ($this->filterYear !== 'all') {
+            $query->whereYear('session_start_datetime', $this->filterYear);
+        }
+
+        // Filter: เดือน
+        if ($this->filterMonth !== 'all') {
+            $query->whereMonth('session_start_datetime', $this->filterMonth);
+        }
+
+        // Search: ชื่อหลักสูตร
         if ($this->search) {
             $searchTerm = '%' . $this->search . '%';
             $query->whereHas('course', function ($q) use ($searchTerm) {
@@ -61,25 +73,27 @@ class ReportTable extends Component
             });
         }
 
-        // 3. เงื่อนไข Filter
-        if ($this->filter === 'open') {
-            $query->where('session_status', 'open');
-        } elseif ($this->filter === 'close') {
-            $query->where('session_status', 'close');
-        }
-
-        // 4. การ Sort (ใช้ Logic orderByRaw เดิมของคุณ)
+        // Sorting Logic (เหมือนเดิม)
         if ($this->sortColumn == 'course_name_th') {
             $query->orderByRaw("MIN(Course.course_name_th) {$this->sortDirection}");
         } elseif ($this->sortColumn == 'room_name') {
             $query->orderByRaw("MIN(Location.room_name) {$this->sortDirection}");
         } else {
-            // คอลัมน์พื้นฐานในตาราง CourseSession
             $query->orderBy('CourseSession.' . $this->sortColumn, $this->sortDirection);
         }
 
+        // เตรียมข้อมูลปี (ย้อนหลัง 5 ปี) และเดือนสำหรับ Dropdown
+        $years = range(date('Y'), date('Y') - 5);
+        $months = [
+            '01' => 'มกราคม', '02' => 'กุมภาพันธ์', '03' => 'มีนาคม', '04' => 'เมษายน',
+            '05' => 'พฤษภาคม', '06' => 'มิถุนายน', '07' => 'กรกฎาคม', '08' => 'สิงหาคม',
+            '09' => 'กันยายน', '10' => 'ตุลาคม', '11' => 'พฤศจิกายน', '12' => 'ธันวาคม',
+        ];
+
         return view('livewire.Report.report-table', [
-            'courseSessions' => $query->paginate(10)
+            'courseSessions' => $query->paginate(10),
+            'years' => $years,
+            'months' => $months
         ]);
     }
 }

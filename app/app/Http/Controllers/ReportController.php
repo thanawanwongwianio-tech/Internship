@@ -145,8 +145,17 @@ class ReportController extends Controller
             $dailyData[] = $found ? $found->total : 0;
         }
 
+        // 2. เตรียมข้อมูลสำหรับ Dropdown Filter
+        $years = range(date('Y'), date('Y') - 5); // รายการปีย้อนหลัง 5 ปี
+        $months = [
+            '01' => 'มกราคม', '02' => 'กุมภาพันธ์', '03' => 'มีนาคม', '04' => 'เมษายน',
+            '05' => 'พฤษภาคม', '06' => 'มิถุนายน', '07' => 'กรกฎาคม', '08' => 'สิงหาคม',
+            '09' => 'กันยายน', '10' => 'ตุลาคม', '11' => 'พฤศจิกายน', '12' => 'ธันวาคม',
+        ];
+
         return view('pages.Report.monthly', compact(
-            'totalSessions', 'activeSessions', 'newSessions', 'totalEnrollments', 'topCourses', 'locationTypeStats', 'year', 'month', 'dailyLabels', 'dailyData'
+            'totalSessions', 'activeSessions', 'newSessions', 'totalEnrollments', 'topCourses', 
+            'locationTypeStats', 'year', 'month', 'dailyLabels', 'dailyData', 'years', 'months'
         ));
     }
 }                                   

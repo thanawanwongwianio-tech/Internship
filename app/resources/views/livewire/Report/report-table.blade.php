@@ -2,33 +2,33 @@
     <div class="px-4 mb-4 bg-gray-100 rounded-lg">
         <div class="flex flex-col items-center justify-start gap-4 md:flex-row">
             <div class="flex flex-col w-full gap-4 md:flex-row md:w-auto shrink-0">
-                {{-- *** Dropdown Filter สำหรับปี *** --}}
-                <div class="flex flex-col w-full md:w-48">
-                    <select 
-                        name="filter" 
-                        wire:model.live="filter"
-                        class="bg-white border border-gray-400 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 shadow-sm"
-                    >
-                        <option value="all">
-                            แสดงทุกปี
-                        </option>
-                    </select>
-                </div>  
+                {{-- Dropdown Filter สำหรับปี --}}
+                <div class="flex flex-col w-full md:w-auto">
+                    <div class="flex flex-col w-full md:w-48">
+                        <select wire:model.live="filterYear" 
+                            class="bg-white border border-gray-400 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 shadow-sm">
+                            <option value="all">แสดงทุกปี</option>
+                            @foreach($years as $y)
+                                <option value="{{ $y }}">พ.ศ. {{ $y + 543 }}</option>
+                            @endforeach
+                        </select>
+                    </div>  
+                </div> 
             </div>
 
             <div class="flex flex-col w-full gap-4 md:flex-row md:w-auto shrink-0">
-                {{-- *** Dropdown Filter สำหรับเดือน *** --}}
-                <div class="flex flex-col w-full md:w-48">
-                    <select 
-                        name="filter" 
-                        wire:model.live="filter"
-                        class="bg-white border border-gray-400 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 shadow-sm"
-                    >
-                        <option value="all">
-                            แสดงทุกเดือน
-                        </option>
-                    </select>
-                </div>  
+                {{-- Dropdown Filter สำหรับเดือน --}}
+                <div class="flex flex-col w-full md:w-auto">
+                    <div class="flex flex-col w-full md:w-48">
+                        <select wire:model.live="filterMonth" 
+                            class="bg-white border border-gray-400 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 shadow-sm">
+                            <option value="all">แสดงทุกเดือน</option>
+                            @foreach($months as $val => $name)
+                                <option value="{{ $val }}">{{ $name }}</option>
+                            @endforeach
+                        </select>
+                    </div>  
+                </div>
             </div>
 
             <div class="flex flex-col items-center justify-end gap-2 shrink-0 md:ml-auto">
