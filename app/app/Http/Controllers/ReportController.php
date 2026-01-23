@@ -153,9 +153,65 @@ class ReportController extends Controller
             '09' => 'กันยายน', '10' => 'ตุลาคม', '11' => 'พฤศจิกายน', '12' => 'ธันวาคม',
         ];
 
+        // ข้อมูลหลักสูตรสำหรับตารางสรุป (Summary Table)
+        $groupedCourses = Course::join('CourseSession', 'Course.course_id', '=', 'CourseSession.course_id')
+            ->leftJoin('Enrollment', 'CourseSession.course_session_id', '=', 'Enrollment.course_session_id')
+            ->where(function ($q) use ($startDate, $endDate) {
+                $q->where('session_start_datetime', '<=', $endDate)
+                ->where('session_end_datetime', '>=', $startDate);
+            })
+            ->whereNull('CourseSession.deleted_at')
+            ->select(
+                'Course.course_name_th',
+                'Course.course_name_en',
+                DB::raw('COUNT(DISTINCT CourseSession.course_session_id) as session_count'), // จัดกี่ครั้ง
+                DB::raw('SUM(CourseSession.seats_total) as total_seats'), // ที่นั่งรวมทั้งหมด
+                DB::raw('COUNT(CASE WHEN Enrollment.registration_status = 1 THEN 1 END) as total_approved') // ผู้สมัครรวมทั้งหมด
+            )
+            ->groupBy('Course.course_id', 'Course.course_name_th', 'Course.course_name_en')
+            ->orderByDesc('total_approved')
+            ->get();
+
         return view('pages.Report.monthly', compact(
             'totalSessions', 'activeSessions', 'newSessions', 'totalEnrollments', 'topCourses', 
-            'locationTypeStats', 'year', 'month', 'dailyLabels', 'dailyData', 'years', 'months'
+            'locationTypeStats', 'year', 'month', 'dailyLabels', 'dailyData', 'years', 'months', 'groupedCourses'
         ));
+    }
+
+    public function exportMonthly(Request $request)
+    {
+        $year = $request->get('year', date('Y'));
+        $month = $request->get('month', date('m'));
+        
+        $startDate = \Carbon\Carbon::createFromDate($year, $month, 1)->startOfMonth();
+        $endDate = \Carbon\Carbon::createFromDate($year, $month, 1)->endOfMonth();
+
+        $exportData = \App\Models\Course::whereHas('sessions', function($q) use ($startDate, $endDate) {
+                $q->where('session_start_datetime', '<=', $endDate)
+                ->where('session_end_datetime', '>=', $startDate)
+                ->whereNull('deleted_at');
+            })
+            ->with(['sessions' => function($q) use ($startDate, $endDate) {
+                $q->where('session_start_datetime', '<=', $endDate)
+                ->where('session_end_datetime', '>=', $startDate)
+                ->withCount(['enrollments as approved_count' => function($query) {
+                    $query->where('registration_status', 1);
+                }]);
+            }])
+            ->get()
+            ->map(function($course) {
+                $totalSeats = $course->sessions->sum('seats_total');
+                $totalApproved = $course->sessions->sum('approved_count');
+                return [
+                    'name' => $course->course_name_th,
+                    'sessions' => $course->sessions->count(),
+                    'approved' => $totalApproved,
+                    'seats' => $totalSeats,
+                    'fill_rate' => $totalSeats > 0 ? number_format(($totalApproved / $totalSeats) * 100, 2) : '0.00'
+                ];
+            });
+
+        $fileName = "รายงานสรุปการอบรม_" . $month . "_" . ($year + 543) . ".xlsx";
+        return \Maatwebsite\Excel\Facades\Excel::download(new \App\Exports\MonthlyReportExport($exportData, "สรุปรายเดือน"), $fileName);
     }
 }                                   

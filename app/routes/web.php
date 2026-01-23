@@ -167,6 +167,7 @@ Route::middleware(['auth'])->group(function () {
             Route::get('/', [ReportController::class, 'index'])->name('report.index');
             Route::get('/show/{id}', [ReportController::class, 'show'])->name('report.show');
             Route::get('/monthly', [ReportController::class, 'monthlyReport'])->name('report.monthly');
+            Route::get('/monthly/export', [ReportController::class, 'exportMonthly'])->name('report.export.monthly');
         });
     });
 

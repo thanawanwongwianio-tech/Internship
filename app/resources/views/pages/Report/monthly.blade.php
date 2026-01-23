@@ -47,11 +47,14 @@
 
         {{-- ปุ่ม Export --}}
         <div class="flex flex-col items-center justify-end gap-2 shrink-0 md:ml-auto">
-            <a href="#" class="text-blue-600 bg-white border border-blue-600 hover:bg-blue-400 hover:text-white font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center transition-colors shadow-sm">
-                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+            <a href="{{ route('report.export.monthly', ['year' => $year, 'month' => $month]) }}"
+                class="text-blue-600 bg-white border border-blue-600 hover:bg-blue-400 hover:text-white font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center transition-colors shadow-sm">
+                <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 10V4a1 1 0 0 0-1-1H9.914a1 1 0 0 0-.707.293L5.293 7.207A1 1 0 0 0 5 7.914V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2M10 3v4a1 1 0 0 1-1 1H5m5 6h9m0 0-2-2m2 2-2 2"/>
                 </svg>
-                ดาวน์โหลดรายงาน
+                <div class="ml-2">
+                    ดาวน์โหลดรายงาน (Excel)
+                </div>
             </a>
         </div>
     </form>
@@ -139,6 +142,49 @@
         <h3 class="text-lg font-bold text-gray-900 mb-4 text-center">ยอดการลงทะเบียนรายวัน</h3>
         <div class="h-80">
             <canvas id="dailyRegistrationChart"></canvas>
+        </div>
+    </div>
+    {{-- ตารางสรุปประสิทธิภาพหลักสูตร --}}
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mt-4">
+        <h3 class="text-lg font-bold text-gray-800 mb-4">สรุปประสิทธิภาพหลักสูตรประจำเดือน</h3>
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+                <thead class="bg-gray-50 text-gray-700 border-b">
+                    <tr>
+                        <th class="px-4 py-3">ชื่อหลักสูตร</th>
+                        <th class="px-4 py-3 text-center">จำนวนรอบที่จัด</th>
+                        <th class="px-4 py-3 text-center">ยอดผู้สมัครรวม / ที่นั่งรวม</th>
+                        <th class="px-4 py-3 text-center">อัตราการเติมเต็ม (Fill Rate)</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y">
+                    @forelse($groupedCourses as $item)
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-4 py-4">
+                            <div class="font-medium text-gray-900">{{ $item->course_name_th }}</div>
+                            <div class="text-xs text-gray-500">{{ $item->course_name_en }}</div>
+                        </td>
+                        <td class="px-4 py-4 text-center font-bold text-blue-600">
+                            {{ $item->session_count }} รอบ
+                        </td>
+                        <td class="px-4 py-4 text-center">
+                            {{ number_format($item->total_approved) }} / {{ number_format($item->total_seats) }}
+                        </td>
+                        <td class="px-4 py-4 text-center">
+                            @php
+                                $rate = $item->total_seats > 0 ? ($item->total_approved / $item->total_seats) * 100 : 0;
+                                $color = $rate >= 80 ? 'text-green-600' : ($rate >= 50 ? 'text-amber-600' : 'text-red-600');
+                            @endphp
+                            <span class="font-bold {{ $color }}">{{ number_format($rate, 1) }}%</span>
+                        </td>
+                    </tr>
+                    @empty
+                    <tr>
+                        <td colspan="4" class="px-4 py-10 text-center text-gray-400">ไม่มีข้อมูลหลักสูตรในเดือนนี้</td>
+                    </tr>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
     </div>
 </div>
