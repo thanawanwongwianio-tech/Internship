@@ -200,7 +200,6 @@ public function coursesByDate($date)
              return back()->with('error', 'วุฒิบัตรยังไม่ได้รับการอนุมัติ');
         }
 
-
         if (!defined('FPDF_FONTPATH')) {
             // เช็คว่าโฟลเดอร์ในเครื่องจริงชื่อ 'asset' หรือ 'assets' (โค้ดเก่าคุณใช้ asset ไม่มี s)
             define('FPDF_FONTPATH', public_path('asset/fonts/')); 
@@ -237,32 +236,50 @@ public function coursesByDate($date)
 
         // 2. ชื่อหลักสูตร
         $pdf->SetFont('NotoSansThai', 'B', 16);
-        $pdf->SetXY(0, 97); 
+        $pdf->SetXY(0, 99); 
         $courseName = $enrollment->courseSession->course->course_name_th; 
-        $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', $courseName), 0, 1, 'C');
+        $pdf->MultiCell(297, 8, iconv('UTF-8', 'cp874', $courseName), 0, 'C');
 
         // 3. วันที่อนุมัติ
-        $pdf->SetFont('NotoSansThai', '', 14);
-        $pdf->SetXY(13, 111.8); 
+        $pdf->SetFont('NotoSansThai', '', 16);
+        $pdf->SetXY(10, 116.8); 
         
         $certDate = $enrollment->certificate_date ? Carbon::parse($enrollment->certificate_date) : Carbon::now();
         $thaiDate = $this->formatThaiDate($certDate); 
         
         $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', "$thaiDate"), 0, 1, 'C');
 
+        // ลายเซ็น
+        $sigPath = public_path('asset/images/signature_certificate.png');
+        // เช็คก่อนว่ามีไฟล์ไหม 
+        if (file_exists($sigPath)) {
+            // $pdf->Image('path_to_file', x, y, width, height);
+            $pdf->Image($sigPath, 115, 145, 0, 0); 
+        }
+
         return response($pdf->Output('I', 'certificate.pdf'), 200)
             ->header('Content-Type', 'application/pdf');
+            
     }
 
     // Helper แปลงวันที่ไทย
     private function formatThaiDate($date)
     {
-        $months = [
-            1 => 'มกราคม', 2 => 'กุมภาพันธ์', 3 => 'มีนาคม', 4 => 'เมษายน',
-            5 => 'พฤษภาคม', 6 => 'มิถุนายน', 7 => 'กรกฎาคม', 8 => 'สิงหาคม',
-            9 => 'กันยายน', 10 => 'ตุลาคม', 11 => 'พฤศจิกายน', 12 => 'ธันวาคม'
-        ];
-        return $date->day . ' ' . $months[$date->month] . ' พ.ศ. ' . ($date->year + 543);
+        if ($templatePath = 'eng_certificate_template.pdf') {
+            $months = [
+                1 => 'January', 2 => 'February', 3 => 'March', 4 => 'April',
+                5 => 'May', 6 => 'June', 7 => 'July', 8 => 'August',
+                9 => 'September', 10 => 'October', 11 => 'November', 12 => 'December'
+            ];
+            return $date->day . '  ' . $months[$date->month] . '  ' . ($date->year);
+        } else {
+            $months = [
+                1 => 'มกราคม', 2 => 'กุมภาพันธ์', 3 => 'มีนาคม', 4 => 'เมษายน',
+                5 => 'พฤษภาคม', 6 => 'มิถุนายน', 7 => 'กรกฎาคม', 8 => 'สิงหาคม',
+                9 => 'กันยายน', 10 => 'ตุลาคม', 11 => 'พฤศจิกายน', 12 => 'ธันวาคม'
+            ];
+            return $date->day . ' ' . $months[$date->month] . ' พ.ศ. ' . ($date->year + 543);
+        }
     }
 
 }
