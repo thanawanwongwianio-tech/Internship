@@ -41,6 +41,18 @@ class TrainingController extends Controller
             ELSE 0
         END ASC
     ')
+    ->withCount([
+    'enrollments as approved_enrollments_count' => function ($q) {
+        $q->where('registration_status', 1);
+    }
+])
+
+->orderByRaw('
+    CASE
+        WHEN approved_enrollments_count >= seats_total THEN 1
+        ELSE 0
+    END ASC
+')
         ->orderByRaw('(seats_total - approved_enrollments_count) ASC')
         ->orderBy('session_start_datetime', 'asc')
         ->paginate(9)

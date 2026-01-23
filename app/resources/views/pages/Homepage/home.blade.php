@@ -148,10 +148,26 @@
                                     d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                             </svg>
                         </div>
-                        <p class="text-sm">
+                        {{-- <p class="text-sm">
                             <span class="{{ $statusClass }} font-medium">{{ $statusLabel }}</span>
                             <span class="text-gray-600 ml-1">{{ $total }} / {{ $remaining }}</span>
+                        </p> --}}
+                        <p class="text-sm flex items-center gap-2">
+                            @if ($remaining <= 0)
+                                <span class="px-2 py-0.5 text-xs font-semibold text-white bg-red-500 rounded-full">
+                                    เต็ม
+                                </span>
+                            @else
+                                <span class="px-2 py-0.5 text-xs font-semibold text-white bg-green-500 rounded-full">
+                                    ว่าง
+                                </span>
+                            @endif
+
+                            <span class="text-gray-600">
+                                {{ $total }} / {{ $remaining }}
+                            </span>
                         </p>
+
                     </div>
 
                     <div class="flex items-start gap-3">
