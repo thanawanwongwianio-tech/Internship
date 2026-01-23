@@ -63,20 +63,23 @@
 
     {{-- สถิติของการอบรมรายเดือน (Statistics) --}}
     <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-4">
-        <div class="grid grid-cols-2 md:grid-cols-3 gap-6 text-center md:text-left">
-            <div class="text-center">
-                <p class="text-sm font-bold text-gray-700 mb-1">การอบรมทั้งหมดในเดือนนี้</p>
-                <p class="text-xl text-gray-800">{{ $totalSessions }}</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+            <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-blue-500">
+                <p class="text-sm font-bold text-gray-500 mb-1">การอบรมทั้งหมดในเดือนนี้</p>
+                <p class="text-2xl font-bold text-gray-800">{{ $totalSessions }}</p>
+                <p class="text-xs text-gray-400 mt-1">(เริ่มใหม่ในเดือนนี้ {{ $newSessions }})</p>
+            </div>
+
+            <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-purple-500">
+                <p class="text-sm font-bold text-gray-500 mb-1">การอบรมที่ดำเนินการอยู่</p>
+                <p class="text-2xl font-bold text-gray-800">{{ $activeSessions }}</p>
+                <p class="text-xs text-gray-400 mt-1"></p>
             </div>
             
-            <div class="text-center"> 
-                <p class="text-sm font-bold text-gray-700 mb-1">การอบรมที่ดำเนินการอยู่</p>
-                <p class="text-xl text-gray-800">{{ $activeSessions }}</p>
-            </div>
-            
-            <div class="text-center">
-                <p class="text-sm font-bold text-gray-700 mb-1">ยอดผู้ลงทะเบียนทั้งหมด</p>
-                <p class="text-xl text-gray-800">{{ $totalEnrollments }} คน</p>
+            <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-green-500"> 
+                <p class="text-sm font-bold text-gray-500 mb-1">ยอดผู้ลงทะเบียนรวม</p>
+                <p class="text-2xl font-bold text-gray-800">{{ number_format($totalEnrollments) }} คน</p>
+                <p class="text-xs text-gray-400 mt-1">* นับเฉพาะสถานะลงทะเบียนสำเร็จ</p>
             </div>
         </div>
     </div>

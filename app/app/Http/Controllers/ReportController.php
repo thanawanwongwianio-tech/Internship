@@ -70,41 +70,52 @@ class ReportController extends Controller
     }
 
     public function monthlyReport(Request $request) {
-        // กำหนดปีและเดือนปัจจุบันเป็นค่าเริ่มต้น
+        // 1. กำหนดช่วงเริ่มต้นและสิ้นสุดของเดือนที่เลือก
         $year = $request->get('year', date('Y'));
         $month = $request->get('month', date('m'));
+        
+        $startDate = \Carbon\Carbon::createFromDate($year, $month, 1)->startOfMonth();
+        $endDate = \Carbon\Carbon::createFromDate($year, $month, 1)->endOfMonth();
 
-        // 1. ดึงสถิติภาพรวม
-        $sessionsQuery = CourseSession::whereYear('session_start_datetime', $year)
-            ->whereMonth('session_start_datetime', $month)
+        // 2. Query หลักสูตรที่มีการดำเนินกิจกรรมภายในเดือนนี้ (ไม่ว่าจะเริ่มหรือจบตอนไหน)
+        $sessionsQuery = CourseSession::where(function ($q) use ($startDate, $endDate) {
+                $q->where('session_start_datetime', '<=', $endDate)
+                ->where('session_end_datetime', '>=', $startDate);
+            })
             ->whereNull('deleted_at');
 
+        // --- ส่วนของสถิติ (Statistics Cards) ---
+        
+        // นับจำนวนรอบที่มีการสอนจริงในเดือนนี้
         $totalSessions = (clone $sessionsQuery)->count();
+
+        // นับจำนวนการอบรมที่ยังดำเนินอยู่ในเดือนนี้ (สำหรับดู Active Training)
         $activeSessions = (clone $sessionsQuery)->where('session_status', 'open')->count();
         
-        $totalEnrollments = Enrollment::whereHas('courseSession', function($q) use ($year, $month) {
-                $q->whereYear('session_start_datetime', $year)
-                ->whereMonth('session_start_datetime', $month);
-            })
+        // นับจำนวนหลักสูตรใหม่ที่ "เริ่ม" ในเดือนนี้ (สำหรับดู New Launch)
+        $newSessions = (clone $sessionsQuery)->whereBetween('session_start_datetime', [$startDate, $endDate])->count();
+
+        // ยอดผู้ลงทะเบียน (นับจากรอบที่คาบเกี่ยวในเดือนนี้)
+        $totalEnrollments = Enrollment::whereIn('course_session_id', $sessionsQuery->pluck('course_session_id'))
             ->where('registration_status', 1)
             ->count();
+        
+        // --- ส่วนของกราฟ (Charts) ---
 
-        // 2. ดึง Top 5 หลักสูตรยอดนิยม
+        // Top 5 หลักสูตร (ใช้ Query เดียวกันเพื่อให้ตัวเลขตรงกัน)
         $topCourses = Course::select('Course.course_name_th')
             ->join('CourseSession', 'Course.course_id', '=', 'CourseSession.course_id')
             ->join('Enrollment', 'CourseSession.course_session_id', '=', 'Enrollment.course_session_id')
-            ->whereYear('CourseSession.session_start_datetime', $year)
-            ->whereMonth('CourseSession.session_start_datetime', $month)
-            ->where('Enrollment.registration_status', 1) // นับเฉพาะที่ลงทะเบียนสำเร็จ
+            ->whereIn('CourseSession.course_session_id', (clone $sessionsQuery)->pluck('course_session_id'))
+            ->where('Enrollment.registration_status', 1)
             ->groupBy('Course.course_id', 'Course.course_name_th')
             ->selectRaw('count(Enrollment.enrollment_id) as total_enrollments')
             ->orderByDesc('total_enrollments')
             ->take(5)
             ->get();
 
-        // 3. ดึงสถิติการใช้สถานที่
-        $locationTypeStats = CourseSession::whereYear('session_start_datetime', $year)
-            ->whereMonth('session_start_datetime', $month)
+        // สถิติ Onsite vs Online
+        $locationTypeStats = CourseSession::whereIn('CourseSession.course_session_id', (clone $sessionsQuery)->pluck('course_session_id'))
             ->join('CourseSessionLocation', 'CourseSession.course_session_id', '=', 'CourseSessionLocation.course_session_id')
             ->join('Location', 'CourseSessionLocation.location_id', '=', 'Location.location_id')
             ->select('Location.location_type', DB::raw('count(*) as total'))
@@ -112,7 +123,7 @@ class ReportController extends Controller
             ->get();
 
         return view('pages.Report.monthly', compact(
-            'totalSessions', 'activeSessions', 'totalEnrollments', 'topCourses', 'year', 'month', 'locationTypeStats'
+            'totalSessions', 'activeSessions', 'newSessions', 'totalEnrollments', 'topCourses', 'locationTypeStats', 'year', 'month'
         ));
     }
 }                                   
