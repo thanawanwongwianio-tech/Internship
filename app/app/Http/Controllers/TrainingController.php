@@ -36,16 +36,15 @@ class TrainingController extends Controller
                 )
 
                     ->orderByRaw('
-        CASE 
+        CASE
             WHEN approved_enrollments_count >= seats_total THEN 1
             ELSE 0
         END ASC
     ')
-            
-            ->orderBy('session_start_datetime', 'asc')
-
-        ->paginate(9)               
-        ->withQueryString();        
+        ->orderByRaw('(seats_total - approved_enrollments_count) ASC')
+        ->orderBy('session_start_datetime', 'asc')
+        ->paginate(9)
+        ->withQueryString();
 
         return view('pages.Homepage.home', compact('sessions'));
     }
