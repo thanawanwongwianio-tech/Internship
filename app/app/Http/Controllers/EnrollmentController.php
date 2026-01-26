@@ -214,10 +214,17 @@ public function coursesByDate($date)
         // ถ้าไฟล์จริงชื่อ "THSarabunNew Bold.php" ก็ใช้ตามนี้ได้เลย
         $pdf->AddFont('NotoSansThai', 'B', 'NotoSansThai-Bold.php'); 
 
-        // แยกวันที่ ไทย, ENG ตามไฟล์
-        //$templatePath = public_path('asset/templates/eng_certificate_template.pdf');
-        $templatePath = public_path('asset/templates/certificate_template.pdf');
-        $isEnglish = ($templatePath == public_path('asset/templates/eng_certificate_template.pdf')); //เช็คว่าไทยหรือ eng
+        //แยก th, en
+        $courseLang = $enrollment->courseSession->course->language; // 'th' หรือ 'en'
+        $isEnglish = ($courseLang === 'en');
+        // เลือกชื่อไฟล์ Template ตามภาษา
+        $templateFilename = $isEnglish ? 'eng_certificate_template.pdf' : 'certificate_template.pdf';
+        $templatePath = public_path('asset/templates/' . $templateFilename);
+
+        if (!file_exists($templatePath)) {
+            // Error แจ้งเตือนชัดเจนว่าหาไฟล์ไหนไม่เจอ
+            dd("หาไฟล์ Template ไม่เจอ: " . $templateFilename . " (ตรวจสอบโฟลเดอร์ public/asset/templates/)");
+        }
 
         
         if (!file_exists($templatePath)) {
@@ -241,7 +248,12 @@ public function coursesByDate($date)
         // 2. ชื่อหลักสูตร
         $pdf->SetFont('NotoSansThai', 'B', 16);
         $pdf->SetXY(0, 99); 
-        $courseName = $enrollment->courseSession->course->course_name_th; 
+        if ($isEnglish) {
+            // ถ้าเป็น Eng ให้ใช้ชื่อ Eng (ถ้าไม่มีให้ถอยกลับมาใช้ชื่อ Th)
+            $courseName = $enrollment->courseSession->course->course_name_en ?? $enrollment->courseSession->course->course_name_th;
+        } else {
+            $courseName = $enrollment->courseSession->course->course_name_th;
+        }
         $pdf->MultiCell(297, 8, iconv('UTF-8', 'cp874', $courseName), 0, 'C');
 
         // 3. วันที่อนุมัติ
