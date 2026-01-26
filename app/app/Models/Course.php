@@ -15,6 +15,7 @@ class Course extends Model
         'course_name_th',
         'course_name_en',
         'description',
+        'language',
         'status',
         'created_at',
         'deleted_at',

@@ -70,6 +70,11 @@
                             </div>
                         </th>
                         <th scope="col" class="px-6 py-3 font-medium text-heading text-center">
+                            <div class="flex items-center cursor-pointer" wire:click="sortBy('language')">
+                                ภาษา @if($sortColumn == 'language') {{ $sortDirection == 'asc' ? '↑' : '↓' }} @endif
+                            </div>
+                        </th>
+                        <th scope="col" class="px-6 py-3 font-medium text-heading text-center">
                             สถานะ
                         </th>
                         <th scope="col" class="px-6 py-4 text-center w-[200px]">
@@ -90,10 +95,17 @@
                             {{ $course->course_name_en }}
                         </td>
                         <td class="px-6 py-4 text-center">
+                            @if ($course->language == 'th')
+                                ไทย
+                            @elseif ($course->language == 'en')
+                                อังกฤษ
+                            @endif
+                        </td>
+                        <td class="px-6 py-4 text-center">
                             @if ($course->status == 1)
-                            <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-1.5 rounded-full">เปิดใช้งาน</span>
+                            <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-1.5 rounded-full whitespace-nowrap">เปิดใช้งาน</span>
                             @else
-                            <span class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-1.5 rounded-full">ปิดใช้งาน</span>
+                            <span class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-1.5 rounded-full whitespace-nowrap">ปิดใช้งาน</span>
                             @endif
                         </td>
                         <td class="px-6 text-center">

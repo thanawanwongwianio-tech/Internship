@@ -9,7 +9,7 @@
                             class="bg-white border border-gray-400 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 shadow-sm">
                             <option value="all">แสดงทุกปี</option>
                             @foreach($years as $y)
-                                <option value="{{ $y }}">พ.ศ. {{ $y + 543 }}</option>
+                                <option value="{{ $y }}">{{ $y + 543 }}</option>
                             @endforeach
                         </select>
                     </div>  

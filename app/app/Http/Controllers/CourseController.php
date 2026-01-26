@@ -71,6 +71,7 @@ class CourseController extends Controller
             'course_name_th' => 'required|string|max:255',
             'course_name_en' => 'required|string|max:255',
             'description' => 'nullable|string',
+            'language' => 'required|in:th,en',
         ]);
         $validated['status'] = $request->input('status') ? 1 : 0;
         $validated['created_at'] = now();
@@ -100,6 +101,7 @@ class CourseController extends Controller
             'course_name_th' => 'required|string|max:255',
             'course_name_en' => 'required|string|max:255',
             'description' => 'nullable|string',
+            'language' => 'required|in:th,en',
         ]);
         $validated['status'] = $request->input('status') ? 1 : 0;
 

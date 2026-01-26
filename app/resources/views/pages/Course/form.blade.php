@@ -41,6 +41,14 @@
                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">{{ old('description', $course->description ?? '') }}</textarea>
             </div>
             <div class="mb-6">
+                <label for="language" class="block mb-2 text-sm font-medium text-gray-900">ภาษาหลักสูตร</label>
+                <select id="language" name="language"
+                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block md:w-1/4 w-full p-2.5">
+                    <option value="th" {{ old('language', $course->language ?? '') == 'th' ? 'selected' : '' }}>ภาษาไทย</option>
+                    <option value="en" {{ old('language', $course->language ?? '') == 'en' ? 'selected' : '' }}>ภาษาอังกฤษ</option>
+                </select>
+            </div> 
+            <div class="mb-6">
                 @php
                 // 1. กำหนดสถานะเริ่มต้น:
                 // - ถ้ามี old('status') ใช้ค่าจาก old
