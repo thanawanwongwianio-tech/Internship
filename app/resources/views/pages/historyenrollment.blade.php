@@ -263,7 +263,7 @@
                                         <button
                                             onclick="
     document.getElementById('dg-title').innerText   = '{{ addslashes(optional($enrollment->courseSession?->course)->course_name_th ?? '-') }}';
-    document.getElementById('dg-detail').innerText  = '{{ addslashes(optional($enrollment->courseSession?->course)->course_name_th ?? '-') }}';
+    document.getElementById('dg-detail').innerText  = '{{ addslashes(optional($enrollment->courseSession?->course)->description ?? '-') }}';
     document.getElementById('dg-speaker').innerText = '{{ addslashes(optional($enrollment->courseSession?->course)->speaker ?? '-') }}';
     document.getElementById('dg-location').innerText= '{{ addslashes($locations ?: '-') }}';
     document.getElementById('dg-start').innerText   = '{{ addslashes($start_date . ' ' . $start_time . ' น.') }}';
