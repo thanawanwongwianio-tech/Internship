@@ -1,0 +1,251 @@
+<div>
+    <div class="relative w-full md:w-64 mb-4 -mt-4">
+        <input type="text" wire:model.live.debounce.300ms="search"
+            class="bg-white border border-gray-400 text-sm rounded-lg block w-full pl-4 p-2.5"
+            placeholder="ค้นหาหลักสูตรอบรม" />
+        <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+            <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+        </div>
+    </div>
+
+    <div class="relative overflow-x-auto shadow-sm rounded-lg border border-gray-200">
+        <table class="w-full text-sm text-left text-gray-800">
+            {{-- ส่วนหัวตาราง --}}
+            <thead class="text-sm text-body bg-yellow-300 border-b border-default-medium">
+                <tr>
+                    <th scope="col" class="px-4 py-3 font-medium text-heading text-center w-12">
+                        <div class="flex items-center justify-center">
+                            ลำดับ
+                        </div>
+                    </th>
+                    <th scope="col" class="px-4 py-3 font-medium text-heading text-center min-w-[200px]">
+                        <div class="flex items-center justify-center">
+                            ชื่อหลักสูตรอบรม
+                        </div>
+                    </th>
+                    <th scope="col" class="px-4 py-3 font-medium text-heading text-center min-w-[200px]">
+                        <div class="flex items-center justify-center">
+                            สถานที่อบรม
+                        </div>
+                    </th>
+                    <th scope="col"
+                        class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap cursor-pointer hover:bg-yellow-400"
+                        wire:click="sortBy('session_start_datetime')">
+                        <div class="flex items-center justify-center">
+                            วันที่เริ่ม
+                            @if ($sortColumn === 'session_start_datetime')
+                                <span class="ms-1">{{ $sortDirection === 'asc' ? '↑' : '↓' }}</span>
+                            @endif
+
+                        </div>
+                    </th>
+                    <th scope="col"
+                        class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap cursor-pointer hover:bg-yellow-400"
+                        wire:click="sortBy('session_end_datetime')">
+                        <div class="flex items-center justify-center">
+                            วันที่สิ้นสุด
+                            @if ($sortColumn === 'session_end_datetime')
+                                <span class="ms-1">{{ $sortDirection === 'asc' ? '↑' : '↓' }}</span>
+                            @endif
+
+                        </div>
+                    </th>
+                    <th scope="col"
+                        class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap cursor-pointer hover:bg-yellow-400"
+                        wire:click="sortBy('completion_status')">
+                        <div class="flex items-center justify-center">
+                            ผลการอบรม
+                            @if ($sortColumn === 'completion_status')
+                                <span class="ms-1">{{ $sortDirection === 'asc' ? '↑' : '↓' }}</span>
+                            @endif
+
+                        </div>
+                    </th>
+                    <th scope="col" class="px-4 py-3 font-medium text-heading text-center">
+                        จัดการ
+                    </th>
+                </tr>
+            </thead>
+            {{-- ส่วนเนื้อหาตาราง --}}
+            <tbody>
+                @forelse ($enrollments as $enrollment)
+                    @php
+                        $start = \Carbon\Carbon::parse($enrollment->courseSession->session_start_datetime)->locale(
+                            'th',
+                        );
+                        $end = \Carbon\Carbon::parse($enrollment->courseSession->session_end_datetime)->locale('th');
+
+                        $start_date = $start->copy()->addYears(543)->translatedFormat('j F Y');
+                        $start_time = $start->translatedFormat('H:i');
+
+                        $end_date = $end->copy()->addYears(543)->translatedFormat('j F Y');
+                        $end_time = $end->translatedFormat('H:i');
+
+                        $locations = $enrollment->courseSession->locations->pluck('room_name')->join(', ');
+                    @endphp
+                    <tr class="bg-white hover:bg-gray-50">
+                        <td class="px-6 py-4 text-center font-medium">
+                            {{ $enrollments->firstItem() + $loop->index }}
+                        </td>
+                        <td class="px-6 py-4">
+                            {{ optional($enrollment->courseSession?->course)->course_name_th ?? '-' }}
+                        </td>
+                        <td class="px-6 py-4">
+                            {{ $locations ?: '-' }}
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            {{ $start_date }}
+                            <br>
+                            <span class="text-gray-500">{{ $start_time }} น.</span>
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            {{ $end_date }}
+                            <br>
+                            <span class="text-gray-500">{{ $end_time }} น.</span>
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            <span
+                                class="px-3 py-1 rounded-full text-xs font-medium {{ $enrollment->completion_status == 1 ? 'bg-green-200 text-green-800' : 'bg-red-200 text-red-800' }}">
+                                {{ $enrollment->completion_status == 1 ? 'ผ่าน' : 'ไม่ผ่าน' }}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            <div class="flex items-center justify-center gap-6">
+                                <!-- ประเมิน -->
+                                @if ($enrollment->evaluation_status == 1)
+                                    <button disabled
+                                        class="flex flex-col items-center text-gray-600  cursor-not-allowed">
+                                        <span class="w-9 h-9 rounded-full  flex items-center justify-center shadow-sm">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor"
+                                                viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M11 5h6M4 7v12a2 2 0 002 2h12a2 2 0 002-2V7M7 7l10 0M9 11l6 0M9 15l6 0" />
+                                            </svg>
+                                        </span>
+                                        <span class="text-xs mt-1">ประเมินแล้ว</span>
+                                    </button>
+                                @elseif($enrollment->completion_status != 1)
+                                    <button disabled
+                                        class="flex flex-col items-center text-gray-400  cursor-not-allowed">
+                                        <span class="w-9 h-9 rounded-full  flex items-center justify-center shadow-sm">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor"
+                                                viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M11 5h6M4 7v12a2 2 0 002 2h12a2 2 0 002-2V7M7 7l10 0M9 11l6 0M9 15l6 0" />
+                                            </svg>
+                                        </span>
+                                        <span class="text-xs mt-1">ยังไม่ผ่านการอบรม</span>
+                                    </button>
+                                @else
+                                    <form method="POST" action="{{ route('sendtoassess') }}" target="_blank">
+                                        @csrf
+                                        <input type="hidden" name="enrollment_id"
+                                            value="{{ $enrollment->enrollment_id }}">
+                                        <input type="hidden" name="course_session_uuid"
+                                            value="{{ $enrollment->courseSession->uuid }}">
+
+                                        <button aria-label="ประเมิน"
+                                            class="flex flex-col items-center text-gray-600 hover:text-gray-900">
+                                            <span
+                                                class="w-9 h-9 rounded-full bg-white hover:bg-gray-100 flex items-center justify-center shadow-sm">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor"
+                                                    viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        stroke-width="2"
+                                                        d="M11 5h6M4 7v12a2 2 0 002 2h12a2 2 0 002-2V7M7 7l10 0M9 11l6 0M9 15l6 0" />
+                                                </svg>
+                                            </span>
+                                            <span class="text-xs mt-1">ประเมิน</span>
+                                        </button>
+                                    </form>
+                                @endif
+
+                                <!-- วุฒิบัตร / ดาวน์โหลด -->
+                                @if ($enrollment->certificate_status == 1)
+                                    <a href="{{ route('enrollment.certificate', $enrollment->enrollment_id) }}"
+                                        target="_blank" title="ดาวน์โหลดวุฒิบัตร"
+                                        class="flex flex-col items-center text-green-600 hover:text-green-800 cursor-pointer">
+                                        <span
+                                            class="w-9 h-9 rounded-full bg-white hover:bg-gray-100 flex items-center justify-center shadow-sm">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor"
+                                                viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M12 8v8m0 0l3-3m-3 3l-3-3M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                            </svg>
+                                        </span>
+                                        <span class="text-xs mt-1">วุฒิบัตร</span>
+                                    </a>
+                                @else
+                                    <button type="button" disabled
+                                        title="{{ $enrollment->certificate_status === 0 ? 'ไม่อนุมัติ' : 'รออนุมัติ' }}"
+                                        class="flex flex-col items-center text-gray-400 cursor-not-allowed">
+                                        <span
+                                            class="w-9 h-9 rounded-full bg-white flex items-center justify-center shadow-sm">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor"
+                                                viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M12 8v8m0 0l3-3m-3 3l-3-3M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                            </svg>
+                                        </span>
+                                        <span class="text-xs mt-1">วุฒิบัตร</span>
+                                    </button>
+                                @endif
+
+                                <!-- ดูเพิ่มเติม -->
+                                <button
+                                    onclick="
+    document.getElementById('dg-title').innerText   = '{{ addslashes(optional($enrollment->courseSession?->course)->course_name_th ?? '-') }}';
+    document.getElementById('dg-detail').innerText  = '{{ addslashes(optional($enrollment->courseSession?->course)->description ?? '-') }}';
+    document.getElementById('dg-speaker').innerText = '{{ addslashes(optional($enrollment->courseSession?->course)->speaker ?? '-') }}';
+    document.getElementById('dg-location').innerText= '{{ addslashes($locations ?: '-') }}';
+    document.getElementById('dg-start').innerText   = '{{ addslashes($start_date . ' ' . $start_time . ' น.') }}';
+    document.getElementById('dg-end').innerText     = '{{ addslashes($end_date . ' ' . $end_time . ' น.') }}';
+    document.getElementById('dg-result').innerText  = '{{ $enrollment->completion_status == 1 ? 'ผ่าน' : 'ไม่ผ่าน' }}';
+    document.getElementById('dg-eval').innerText    = '{{ $enrollment->evaluation_status == 1 ? 'ประเมินแล้ว' : 'ยังไม่ประเมิน' }}';
+    document.getElementById('dg-cert').innerText    = '{{ $enrollment->certificate_status == 1 ? 'สามารถรับวุฒิบัตรได้' : 'ยังไม่สามารถรับวุฒิบัตรได้' }}';
+    document.getElementById('dg-download').href     = '{{ $enrollment->certificate_status == 1 ? route('enrollment.certificate', $enrollment->enrollment_id) : '#' }}';
+"
+                                    data-modal-target="detailcourse-dg" data-modal-toggle="detailcourse-dg"
+                                    class="flex flex-col items-center text-blue-600 hover:text-blue-800">
+
+                                    <span
+                                        class="w-9 h-9 rounded-full bg-white hover:bg-gray-100 flex items-center justify-center shadow-sm">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                        </svg>
+                                    </span>
+                                    <span class="text-xs mt-1">ดูเพิ่มเติม</span>
+                                </button>
+
+                            </div>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="8" class="px-4 py-4 text-center text-body">
+                            ไม่มีรอบการอบรมที่เคยเข้าร่วม
+                        </td>
+                    </tr>
+                @endforelse
+
+            </tbody>
+        </table>
+        <nav class="flex items-center flex-wrap justify-between p-4 bg-white border-t border-gray-200">
+            <span class="text-sm font-normal text-body mb-4 md:mb-0 block w-full md:inline md:w-auto">
+                กำลังแสดงผล
+                <span class="font-semibold text-heading">{{ $enrollments->firstItem() ?? 0 }}</span>
+                -
+                <span class="font-semibold text-heading">{{ $enrollments->lastItem() ?? 0 }}</span>
+                จาก
+                <span class="font-semibold text-heading">{{ $enrollments->total() }}</span>
+            </span>
+            {{ $enrollments->links('pagination::tailwind') }}
+        </nav>
+    </div>
+</div>

@@ -33,7 +33,7 @@
                         </div>
                     </th>
                     <th scope="col"
-                        class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap cursor-pointer hover:opacity-80"
+                        class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap cursor-pointer hover:bg-yellow-400"
                         wire:click="sortBy('registration_date')">
                         <div class="flex items-center justify-center">
                             วันที่ลงทะเบียน
@@ -43,7 +43,7 @@
                         </div>
                     </th>
                     <th scope="col"
-                        class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap cursor-pointer hover:opacity-80"
+                        class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap cursor-pointer hover:bg-yellow-400"
                         wire:click="sortBy('seats_total')">
                         <div class="flex items-center justify-center">
                             ที่นั่ง/เหลือ
@@ -53,7 +53,7 @@
                         </div>
                     </th>
                     <th scope="col"
-                        class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap cursor-pointer hover:opacity-80"
+                        class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap cursor-pointer hover:bg-yellow-400"
                         wire:click="sortBy('registration_status')">
                         <div class="flex items-center justify-center">
                             ผลการยืนยัน
