@@ -13,83 +13,84 @@ class EnrollmentController extends Controller
 {
     public function index(Request $request)
     {
-        $user = Auth::user(); // ผู้ใช้ปัจจุบัน
+//         $user = Auth::user(); // ผู้ใช้ปัจจุบัน
 
-        $sortColumn = $request->get('sort', 'enrollment_id');
-        $sortDirection = $request->get('direction', 'asc');
-        $search = $request->get('search');
-        $filter = $request->get('filter', 'all');
+//         $sortColumn = $request->get('sort', 'enrollment_id');
+//         $sortDirection = $request->get('direction', 'asc');
+//         $search = $request->get('search');
+//         $filter = $request->get('filter', 'all');
 
-        $allowedColumns = ['enrollment_id', 'registration_date', 'registration_status'];
-        if (!in_array($sortColumn, $allowedColumns)) {
-            $sortColumn = 'enrollment_id';
-        }
+//         $allowedColumns = ['enrollment_id', 'registration_date', 'registration_status'];
+//         if (!in_array($sortColumn, $allowedColumns)) {
+//             $sortColumn = 'enrollment_id';
+//         }
 
-        if (!in_array($sortDirection, ['asc', 'desc'])) {
-            $sortDirection = 'asc';
-        }
+//         if (!in_array($sortDirection, ['asc', 'desc'])) {
+//             $sortDirection = 'asc';
+//         }
 
-        // 1. เริ่ม Query
-        $query = Enrollment::with(['courseSession.course','courseSession.locations']);
+//         // 1. เริ่ม Query
+//         $query = Enrollment::with(['courseSession.course','courseSession.locations']);
 
-        // 2. จำกัดการเห็นข้อมูลตาม role
-        // role_id = 3 คือ user → เห็นเฉพาะของตัวเอง
-        if (in_array($user->role_id, [3,2,1])) {
-            $query->where('username', $user->username);
-        }
-        // admin / superadmin ไม่ต้อง where เพิ่ม
+//         // 2. จำกัดการเห็นข้อมูลตาม role
+//         // role_id = 3 คือ user → เห็นเฉพาะของตัวเอง
+//         if (in_array($user->role_id, [3,2,1])) {
+//             $query->where('username', $user->username);
+//         }
+//         // admin / superadmin ไม่ต้อง where เพิ่ม
 
-        // 3. Search
-    if ($search) {
-        $query->where(function ($q) use ($search) {
-            $searchTerm = '%' . $search . '%';
-            $q->where('registration_status', 'LIKE', $searchTerm)
-              ->orWhereHas('courseSession.course', function ($q2) use ($searchTerm) {
-                  $q2->where('course_name_th', 'LIKE', $searchTerm)
-                     ->orWhere('course_name_en', 'LIKE', $searchTerm);
-              });
-        });
+//         // 3. Search
+//     if ($search) {
+//         $query->where(function ($q) use ($search) {
+//             $searchTerm = '%' . $search . '%';
+//             $q->where('registration_status', 'LIKE', $searchTerm)
+//               ->orWhereHas('courseSession.course', function ($q2) use ($searchTerm) {
+//                   $q2->where('course_name_th', 'LIKE', $searchTerm)
+//                      ->orWhere('course_name_en', 'LIKE', $searchTerm);
+//               });
+//         });
+//     }
+
+//         // 4. Filter
+//         if ($filter === 'completed') {
+//             $query->where('completion_status', 1);
+//         } elseif ($filter === 'incomplete') {
+//             $query->where('completion_status', 0);
+//         } elseif ($filter === 'success') {
+//             $query->where('registration_status', 1);
+//         } elseif ($filter === 'pending') {
+//             $query->where('registration_status', 2);
+//         } elseif ($filter === 'cancelled') {
+//             $query->where('registration_status', 3);
+//         }
+
+//         // 5. Pagination
+//         // $enrollments = $query
+//         //     ->orderBy($sortColumn, $sortDirection)
+//         //     ->paginate(10)
+//         //     ->withQueryString();
+//         // $enrollments = $query->paginate(10)->appends($request->all());
+//     // ✅ เรียงข้อมูลล่าสุดก่อน
+//     $enrollments = $query
+//         ->orderByDesc('registration_date') // หรือ created_at
+//         ->paginate(10)
+//         ->withQueryString();
+//             // ✅ ถ้าเป็น AJAX → ส่งเฉพาะ table
+//     if ($request->ajax()) {
+//     return view('pages.statusenrollment', [
+//         'enrollments' => $enrollments
+//     ])->render();
+// }
+
+
+//         return view(
+//             'pages.statusenrollment',
+//             compact('enrollments', 'sortColumn', 'sortDirection', 'search', 'filter')
+//         );
+ return view('pages.statusenrollment');
     }
 
-        // 4. Filter
-        if ($filter === 'completed') {
-            $query->where('completion_status', 1);
-        } elseif ($filter === 'incomplete') {
-            $query->where('completion_status', 0);
-        } elseif ($filter === 'success') {
-            $query->where('registration_status', 1);
-        } elseif ($filter === 'pending') {
-            $query->where('registration_status', 2);
-        } elseif ($filter === 'cancelled') {
-            $query->where('registration_status', 3);
-        }
-
-        // 5. Pagination
-        // $enrollments = $query
-        //     ->orderBy($sortColumn, $sortDirection)
-        //     ->paginate(10)
-        //     ->withQueryString();
-        // $enrollments = $query->paginate(10)->appends($request->all());
-    // ✅ เรียงข้อมูลล่าสุดก่อน
-    $enrollments = $query
-        ->orderByDesc('registration_date') // หรือ created_at
-        ->paginate(10)
-        ->withQueryString();
-            // ✅ ถ้าเป็น AJAX → ส่งเฉพาะ table
-    if ($request->ajax()) {
-    return view('pages.statusenrollment', [
-        'enrollments' => $enrollments
-    ])->render();
-}
-
-
-        return view(
-            'pages.statusenrollment',
-            compact('enrollments', 'sortColumn', 'sortDirection', 'search', 'filter')
-        );
-    }
-
-public function cancel(Request $request, Enrollment $enrollment)
+    public function cancel(Request $request, Enrollment $enrollment)
 {
     $user = Auth::user();
 
@@ -186,7 +187,7 @@ public function coursesByDate($date)
     public function downloadCertificate($enrollment_id)
     {
         $user = Auth::user();
-        
+
         // ดึงข้อมูล
         $enrollment = Enrollment::with(['userInformation.title', 'courseSession.course'])
                         ->findOrFail($enrollment_id);
@@ -202,17 +203,17 @@ public function coursesByDate($date)
 
         if (!defined('FPDF_FONTPATH')) {
             // เช็คว่าโฟลเดอร์ในเครื่องจริงชื่อ 'asset' หรือ 'assets' (โค้ดเก่าคุณใช้ asset ไม่มี s)
-            define('FPDF_FONTPATH', public_path('asset/fonts/')); 
+            define('FPDF_FONTPATH', public_path('asset/fonts/'));
         }
 
         // 3. เริ่มสร้าง PDF (Library จะโหลด config จากบรรทัดบนทันที)
         $pdf = new Fpdi();
-        
+
         // เพิ่ม Font (ต้องมีไฟล์ .php และ .z ในโฟลเดอร์ asset/fonts/)
-        $pdf->AddFont('NotoSansThai', '', 'NotoSansThai-Regular.php'); 
-        
+        $pdf->AddFont('NotoSansThai', '', 'NotoSansThai-Regular.php');
+
         // ถ้าไฟล์จริงชื่อ "THSarabunNew Bold.php" ก็ใช้ตามนี้ได้เลย
-        $pdf->AddFont('NotoSansThai', 'B', 'NotoSansThai-Bold.php'); 
+        $pdf->AddFont('NotoSansThai', 'B', 'NotoSansThai-Bold.php');
 
         //แยก th, en
         $courseLang = $enrollment->courseSession->course->language; // 'th' หรือ 'en'
@@ -226,13 +227,13 @@ public function coursesByDate($date)
             dd("หาไฟล์ Template ไม่เจอ: " . $templateFilename . " (ตรวจสอบโฟลเดอร์ public/asset/templates/)");
         }
 
-        
+
         if (!file_exists($templatePath)) {
             dd("หาไฟล์ Template ไม่เจอที่: " . $templatePath); // ดัก Error ไว้เช็ค
         }
 
         $pageCount = $pdf->setSourceFile($templatePath);
-        $tplId = $pdf->importPage(1); 
+        $tplId = $pdf->importPage(1);
         $pdf->AddPage('L'); // แนวนอน
         $pdf->useTemplate($tplId, 0, 0, 297);
 
@@ -240,14 +241,14 @@ public function coursesByDate($date)
 
         // 1. ชื่อ-นามสกุล
         $pdf->SetFont('NotoSansThai', 'B', 18);
-        $pdf->SetXY(0, 70); 
+        $pdf->SetXY(0, 70);
         $titleName = optional($enrollment->userInformation->title)->title_name ?? '';
         $fullName = $titleName . '  ' . $enrollment->userInformation->firstname . '  ' . $enrollment->userInformation->lastname;
-        $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', $fullName), 0, 1, 'C'); 
+        $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', $fullName), 0, 1, 'C');
 
         // 2. ชื่อหลักสูตร
         $pdf->SetFont('NotoSansThai', 'B', 16);
-        $pdf->SetXY(0, 99); 
+        $pdf->SetXY(0, 99);
         if ($isEnglish) {
             // ถ้าเป็น Eng ให้ใช้ชื่อ Eng (ถ้าไม่มีให้ถอยกลับมาใช้ชื่อ Th)
             $courseName = $enrollment->courseSession->course->course_name_en ?? $enrollment->courseSession->course->course_name_th;
@@ -258,25 +259,25 @@ public function coursesByDate($date)
 
         // 3. วันที่อนุมัติ
         $pdf->SetFont('NotoSansThai', '', 16);
-        $pdf->SetXY(10, 116.8); 
-        
-        // เดี๋ยวมาแก้ วันที่ ให้ดึงจาก DB 
+        $pdf->SetXY(10, 116.8);
+
+        // เดี๋ยวมาแก้ วันที่ ให้ดึงจาก DB
         $certDate = $enrollment->certificate_date ? Carbon::parse($enrollment->certificate_date) : Carbon::now();
-        $Date = $this->formatDate($certDate, $isEnglish); 
-        
+        $Date = $this->formatDate($certDate, $isEnglish);
+
         $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', "$Date"), 0, 1, 'C');
 
         // ลายเซ็น
         $sigPath = public_path('asset/images/signature_certificate.png');
-        // เช็คก่อนว่ามีไฟล์ไหม 
+        // เช็คก่อนว่ามีไฟล์ไหม
         if (file_exists($sigPath)) {
             // $pdf->Image('path_to_file', x, y, width, height);
-            $pdf->Image($sigPath, 115, 145, 0, 0); 
+            $pdf->Image($sigPath, 115, 145, 0, 0);
         }
 
         return response($pdf->Output('I', 'certificate.pdf'), 200)
             ->header('Content-Type', 'application/pdf');
-            
+
     }
 
     // Helper แปลงวันที่ไทย
