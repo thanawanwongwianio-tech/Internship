@@ -1,4 +1,24 @@
 <div>
+    {{-- 1. เพิ่ม Summary Card ด้านบนสุด --}}
+    @if($totalPendingGlobal > 0)
+    <div class="px-4 mb-4">
+        <div class="p-4 bg-orange-50 border-l-4 border-orange-500 rounded-r-lg shadow-sm flex items-center justify-between animate-fadeIn">
+            <div class="flex items-center">
+                <div class="p-2 bg-orange-500 rounded-full text-white mr-4">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                </div>
+                <div>
+                    <h4 class="text-orange-800 font-bold text-sm md:text-base">ตรวจพบรายการรออนุมัติ!</h4>
+                    <p class="text-orange-700 text-xs md:text-sm">มีผู้สมัครรอการอนุมัติรวม <span class="font-black text-lg">{{ $totalPendingGlobal }}</span> รายการ จากทุกรอบการอบรม</p>
+                </div>
+            </div>
+            <button wire:click="$set('filter', 'pending')" class="hidden md:block px-4 py-2 bg-orange-600 text-white text-xs font-bold rounded hover:bg-orange-700 transition shadow-sm">
+                กรองเฉพาะรายการที่รออนุมัติ
+            </button>
+        </div>
+    </div>
+    @endif
+
     <div class="px-4 mb-4 bg-gray-100 rounded-lg">
         <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
             <div class="flex flex-col w-full gap-4 md:flex-row md:w-auto">
@@ -33,6 +53,8 @@
                             <option value="close">
                                 ปิดลงทะเบียน
                             </option>
+                            {{-- 2. เพิ่ม Option ใน Filter --}}
+                            <option value="pending" class="text-red-600 font-bold">⚠️ รออนุมัติลงทะเบียน</option>
                         </select>
                 </div>  
             </div>
@@ -66,6 +88,11 @@
                             </div>
                         </th>
                         <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
+                            <div class="flex cursor-pointer" wire:click="sortBy('lecturer_name')">
+                                วิทยากร @if($sortColumn == 'lecturer_name') {{ $sortDirection == 'asc' ? '↑' : '↓' }} @endif
+                            </div>
+                        </th>
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
                             <div class="flex cursor-pointer" wire:click="sortBy('room_name')">
                                 สถานที่ @if($sortColumn == 'room_name') {{ $sortDirection == 'asc' ? '↑' : '↓' }} @endif
                             </div>
@@ -82,7 +109,7 @@
                         </th>
                         <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
                             <div class="flex items-center justify-center">
-                                ที่นั่ง/เหลือ
+                                ที่นั่งว่าง / ทั้งหมด
                             </div>
                         </th>
                         <th scope="col" class="px-4 py-3 font-medium text-heading text-center">
@@ -97,15 +124,47 @@
                 </thead>
                 <tbody>
                     @forelse ($courseSessions as $courseSession)
-                    <tr class="bg-neutral-primary-soft border-b border-default hover:bg-gray-50">
+                    {{-- 3. เพิ่มสีพื้นหลังแถวที่รออนุมัติให้เด่นขึ้น --}}
+                    <tr class="bg-neutral-primary-soft border-b border-default hover:bg-gray-50 transition-colors {{ $courseSession->pending_enrollments_count > 0 ? 'bg-orange-50' : '' }}">
                         <th scope="row" class="px-4 py-4 font-medium text-heading whitespace-nowrap text-center">
                             {{ $courseSessions->firstItem() + $loop->index }}
                         </th>
                         <td class="px-4 py-4 font-medium text-heading text-left">
-                            {{ $courseSession->course->course_name_th }}<br>
-                            <span class="text-xs text-gray-500">{{ $courseSession->course->course_name_en }}</span>
+                            <div class="flex flex-col gap-0.5">
+                                <div class="flex items-center gap-2">
+                                    {{-- เช็คภาษาของหลักสูตร --}}
+                                    @if($courseSession->course->language === 'en')
+                                        {{-- ถ้าเป็นภาษาอังกฤษ เอาชื่อ EN ขึ้นก่อน --}}
+                                        <span class="text-sm font-bold">{{ $courseSession->course->course_name_en }}</span>
+                                    @else
+                                        {{-- ถ้าไม่ใช่ (เป็น th หรือ default) เอาชื่อ TH ขึ้นก่อน --}}
+                                        <span class="text-sm font-bold">{{ $courseSession->course->course_name_th }}</span>
+                                    @endif
+                                    
+                                    {{-- ปรับ Badge เป็นปุ่มกด (Link) --}}
+                                    @if($courseSession->pending_enrollments_count > 0)
+                                        <a href="{{ route('course-session.participants', $courseSession->course_session_id) }}" 
+                                        title="คลิกเพื่อไปหน้าอนุมัติรายชื่อ"
+                                        class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black bg-red-600 text-white animate-pulse shadow-sm whitespace-nowrap hover:bg-red-700 hover:scale-105 transition-all cursor-pointer">
+                                            รออนุมัติ {{ $courseSession->pending_enrollments_count }}
+                                        </a>
+                                    @endif
+                                </div>
+
+                                {{-- แสดงชื่อภาษาที่เป็นตัวรอง --}}
+                                <div class="text-xs text-gray-500 font-normal italic">
+                                    @if($courseSession->course->language === 'en')
+                                        {{ $courseSession->course->course_name_th }}
+                                    @else
+                                        {{ $courseSession->course->course_name_en }}
+                                    @endif
+                                </div>
+                            </div>
                         </td>
-                        <td class="px-4 py-4 whitespace-nowrap text-left">
+                        <td class="px-4 py-4 text-left whitespace-nowrap">
+                            {{ $courseSession->lecturer_name }}
+                        </td>
+                        <td class="px-4 py-4 text-left">
                             {{-- วนลูปผ่าน Locations ที่เกี่ยวข้อง --}}
                             @forelse ($courseSession->locations as $location)
                                 <span class="block text-sm">
@@ -137,13 +196,13 @@
                         <td class="px-4 py-4 text-center">
                             @php
                                 $booked = $courseSession->enrollments
-            ->where('registration_status', 1)
-            ->count();
+                                    ->where('registration_status', 1)
+                                    ->count();
 
-        $total = $courseSession->seats_total;
+                                $total = $courseSession->seats_total;
                             @endphp
 
-                            {{ $total }} / {{ max(0, $total - $booked) }}
+                            {{ max(0, $total - $booked) }} / {{ $total }}
                         </td>
                         <td class="text-center">
                             @if ($courseSession->session_status == 'open')
