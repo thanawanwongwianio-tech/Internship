@@ -80,11 +80,12 @@
                 <thead class="text-sm text-gray-700 bg-yellow-300 border-b border-gray-200 uppercase">
                     <tr>
                         <th scope="col" class="px-6 py-3 font-bold text-center w-16">ลำดับที่</th>
-                        <th scope="col" class="px-6 py-3 font-bold">ชื่อ-นามสกุล</th>
+                        <th scope="col" class="px-6 py-3 font-bold text-center">ชื่อ-นามสกุล</th>
                         <th scope="col" class="px-6 py-3 font-bold text-center">สถานะการอบรม</th>
                         <th scope="col" class="px-6 py-3 font-bold text-center">สถานะการประเมิน</th>
                         <th scope="col" class="px-6 py-3 font-bold text-center">คะแนน</th>
                         <th scope="col" class="px-6 py-3 font-bold text-center">สถานะการอนุมัติ</th>
+                        <th scope="col" class="px-6 py-3 font-bold text-center">วันที่อนุมัติ</th>
                         <th scope="col" class="px-6 py-3 font-bold text-center w-32">จัดการ</th>
                     </tr>
                 </thead>
@@ -141,6 +142,18 @@
                                 @else
                                     <span class="text-gray-400 font-light">-</span>
                                 @endif
+                            </td>
+
+                            {{-- วันที่อนุมัติ --}}
+                            <td class="px-4 py-4 whitespace-nowrap text-center">
+                            @php
+                                $cer_date = \Carbon\Carbon::parse($enrollment->certificate_date)->locale('th');
+                                $cer_date = $cer_date->translatedFormat('d F Y');
+                                $cer_date = $cer_date->translatedFormat('H:i น.');
+                            @endphp
+                            
+                            {{ $cer_date }}
+                            <p class="mt-1 text-sm text-gray-700">{{ $cer_date }}</p>
                             </td>
 
                             <td class="px-6 py-4 text-center">
