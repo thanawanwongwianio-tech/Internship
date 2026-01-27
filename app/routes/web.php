@@ -63,6 +63,8 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 Route::post('/register', [AuthController::class, 'register'])->name('register.post');
 
+Route::get('/loginTest', [AuthController::class, 'loginTest'])->name('loginTest');
+
 // Google Auth
 // รับ {type} เพื่อแยกว่ากดมาจากปุ่ม Login หรือ Register
 Route::get('/auth/google/redirect/{type}', [GoogleAuthController::class, 'redirect'])

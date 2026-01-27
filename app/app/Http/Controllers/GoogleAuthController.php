@@ -43,6 +43,7 @@ class GoogleAuthController extends Controller
         if ($type == 'login') {
             if ($existingUser) {
                 // มีข้อมูล -> Login สำเร็จ
+                
                 Auth::login($existingUser);
                 return redirect()->route('home');
             } else {
@@ -162,6 +163,7 @@ class GoogleAuthController extends Controller
 
         return redirect()->route('home')->with('success', 'สมัครสมาชิกสำเร็จ');
     }
+    
 }
 
 /* namespace App\Http\Controllers;
