@@ -1,4 +1,7 @@
 @extends('layouts.main')
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/th.js"></script>
 
 @section('content')
     <div id="content-header" class="bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 flex-shrink-0 mt-4">
@@ -35,14 +38,19 @@
                                     d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
                             </svg>
                         </div>
-                        <input type="date" id="date_start"
-                            class="w-full bg-white border border-gray-400 text-sm rounded-lg pl-10 p-2.5">
-
+                        <input type="text" id="date_start"
+                            class="w-full bg-white border border-gray-400 text-sm rounded-lg pl-10 p-2.5"
+                            placeholder="เลือกวันที่อบรม">
+                        <!-- ปุ่มล้าง -->
+                        <button type="button" id="clear_start"
+                            class="absolute inset-y-0 right-2 flex items-center text-gray-400 hover:text-red-500">
+                            ✕
+                        </button>
                     </div>
                 </div>
 
-                <div class="flex items-center w-full gap-2 md:w-auto">
-                    <label class="text-sm font-medium text-gray-900 whitespace-nowrap sm:w-30">ถึงวันที่</label>
+                <div class="flex items-center w-full gap-5 md:w-auto">
+                    <label class="text-sm font-medium text-gray-900 whitespace-nowrap">ถึงวันที่</label>
                     <div class="relative w-full md:w-40">
                         <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
                             <svg class="w-4 h-4 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
@@ -51,9 +59,13 @@
                                     d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
                             </svg>
                         </div>
-                        <input type="date" id="date_end"
-                            class="w-full bg-white border border-gray-400 text-sm rounded-lg pl-10 p-2.5">
-
+                        <input type="text" id="date_end"
+                            class="w-full bg-white border border-gray-400 text-sm rounded-lg pl-10 p-2.5"
+                            placeholder="ถึงวันที่">
+                        <button type="button" id="clear_end"
+                            class="absolute inset-y-0 right-2 flex items-center text-gray-400 hover:text-red-500">
+                            ✕
+                        </button>
                     </div>
                 </div>
             </div>
@@ -207,7 +219,7 @@
     <br>
 
 
-    <script>
+    {{-- <script>
         const searchInput = document.getElementById('search');
         const startInput = document.getElementById('date_start');
         const endInput = document.getElementById('date_end');
@@ -245,5 +257,107 @@
         searchInput.addEventListener('keyup', fetchSessions);
         startInput.addEventListener('change', fetchSessions);
         endInput.addEventListener('change', fetchSessions);
+    </script> --}}
+    <script>
+        const searchInput = document.getElementById('search');
+        const startInput = document.getElementById('date_start');
+        const endInput = document.getElementById('date_end');
+
+        let startPicker, endPicker;
+
+        function initThaiPicker(input) {
+            return flatpickr(input, {
+                locale: 'th',
+                dateFormat: "Y-m-d", // ส่ง backend = ค.ศ.
+                altInput: true,
+                altFormat: "d F", // ❗ ไม่ให้ Flatpickr ใส่ปี
+                allowInput: true,
+
+                onReady: function(_, __, instance) {
+                    updateThaiYear(instance);
+                    updateAltInputToThaiYear(instance);
+                },
+                onChange: function(_, __, instance) {
+                    updateThaiYear(instance);
+                    updateAltInputToThaiYear(instance);
+                    fetchSessions();
+                },
+                onMonthChange: function(_, __, instance) {
+                    updateThaiYear(instance);
+                },
+                onYearChange: function(_, __, instance) {
+                    updateThaiYear(instance);
+                }
+            });
+        }
+
+        // 🔹 แปลงปีหัวปฏิทินเป็น พ.ศ.
+        function updateThaiYear(instance) {
+            const yearEl = instance.calendarContainer.querySelector(
+                ".flatpickr-current-month input.cur-year"
+            );
+            if (yearEl) {
+                yearEl.value = instance.currentYear + 543;
+            }
+        }
+
+        // 🔹 แปลงปีในช่อง input เป็น พ.ศ. (แค่รอบเดียว!)
+        function updateAltInputToThaiYear(instance) {
+            if (!instance.selectedDates[0]) return;
+
+            const d = instance.selectedDates[0];
+            const day = d.getDate();
+            const month = d.toLocaleString('th-TH', {
+                month: 'long'
+            });
+            const year = d.getFullYear() + 543;
+
+            instance.altInput.value = `${day} ${month} ${year}`;
+        }
+
+        startPicker = initThaiPicker(startInput);
+        endPicker = initThaiPicker(endInput);
+
+        // ปุ่มล้าง
+        document.getElementById('clear_start').addEventListener('click', () => {
+            startPicker.clear();
+            fetchSessions();
+        });
+
+        document.getElementById('clear_end').addEventListener('click', () => {
+            endPicker.clear();
+            fetchSessions();
+        });
+
+        function fetchSessions() {
+            const search = searchInput.value;
+            const start = startInput.value;
+            const end = endInput.value;
+
+            const params = new URLSearchParams({
+                search: search,
+                start_date: start,
+                end_date: end
+            });
+
+            fetch(`/?${params.toString()}`, {
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                })
+                .then(res => res.text())
+                .then(html => {
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(html, 'text/html');
+
+                    document.getElementById('session-list').innerHTML =
+                        doc.getElementById('session-list').innerHTML;
+
+                    document.getElementById('pagination').innerHTML =
+                        doc.getElementById('pagination').innerHTML;
+                });
+        }
+
+        searchInput.addEventListener('keyup', fetchSessions);
     </script>
 @endsection
