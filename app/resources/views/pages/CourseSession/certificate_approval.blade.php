@@ -146,14 +146,16 @@
 
                             {{-- วันที่อนุมัติ --}}
                             <td class="px-4 py-4 whitespace-nowrap text-center">
-                            @php
-                                $cer_date = \Carbon\Carbon::parse($enrollment->certificate_date)->locale('th');
-                                $cer_date = $cer_date->translatedFormat('d F Y');
-                                $cer_date = $cer_date->translatedFormat('H:i น.');
-                            @endphp
-                            
-                            {{ $cer_date }}
-                            <p class="mt-1 text-sm text-gray-700">{{ $cer_date }}</p>
+                                @if($enrollment->certificate_date)
+                                    @php
+                                        $cer_datetime = \Carbon\Carbon::parse($enrollment->certificate_date)->locale('th');
+                                        $cer_date = $cer_datetime->translatedFormat('d F Y');
+                                    @endphp
+                                    
+                                    {{ $cer_date }}
+                                @else
+                                    <span class="text-gray-400">-</span>
+                                @endif
                             </td>
 
                             <td class="px-6 py-4 text-center">
