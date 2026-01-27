@@ -11,11 +11,12 @@
     <div id="content-header" class="bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 flex-shrink-0 mt-4">
         <div class="text-md font-medium text-white">
             <span class="text-gray-400">การจัดการ / </span>
-            <a href="{{ route('course-session.index') }}" class="text-gray-400 hover:text-white transition">รอบการอบรม /
+            <a href="{{ route('course-session.index') }}" class="text-gray-400 hover:text-white transition">การอบรม /
             </a>
             <a href="{{ route('course-session.show', $session->course_session_id) }}"
-                class="text-gray-400 hover:text-white transition">รายละเอียดรอบการอบรม / </a>
-            <span class="text-white">เช็คชื่อ</span>
+                class="text-gray-400 hover:text-white transition">รายละเอียดการอบรม / </a>
+            <a href="{{ route('course-session.attendance-check', $session->course_session_id) }}"
+                class="text-white">เช็คชื่อผู้เข้าอบรม</a>
         </div>
     </div>
 

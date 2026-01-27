@@ -5,7 +5,7 @@
     class="bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 flex-shrink-0 mt-4">
     <div class="text-md font-medium text-white">
         <span class="text-gray-400">การจัดการ / </span>
-        <a href="{{ route('course-session.index') }}" class="text-white">รอบการอบรม</a>
+        <a href="{{ route('course-session.index') }}" class="text-white">การอบรม</a>
     </div>
 </div>
 

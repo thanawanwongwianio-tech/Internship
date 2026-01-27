@@ -5,8 +5,8 @@
         class="fixed top-16 left-4 lg:left-64 right-0 z-30 bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 mt-4">
         <div class="text-md font-medium text-white">
             <span class="text-gray-400">การจัดการ / </span>
-            <a href="{{ route('course-session.index') }}" class="text-gray-400 hover:text-white transition">รอบการอบรม / </a>
-            <span class="text-white">แก้ไขรอบการอบรม</span>
+            <a href="{{ route('course-session.index') }}" class="text-gray-400 hover:text-white transition">การอบรม / </a>
+            <a href="{{ route('course-session.edit', $courseSession->course_session_id) }}" class="text-white">แก้ไขการอบรม</a>
         </div>
     </div>
 

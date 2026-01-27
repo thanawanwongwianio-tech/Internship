@@ -4,7 +4,9 @@
 <div id="content-header"
     class="bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 flex-shrink-0 mt-4">
     <div class="text-md font-medium text-white">
-        <a href="#" class="text-white">รายงาน</a>
+        <span class="text-gray-400">รายงาน /</span> 
+        <a href="{{ route('report.index') }}" class="text-gray-400 hover:text-white transition">รายงานการอบรมทั้งหมด /</a>
+        <a href="{{ route('report.show', $courseSession->course_session_id) }}" class="text-white"> รายงานการอบรม</a>
     </div>
 </div>
 
