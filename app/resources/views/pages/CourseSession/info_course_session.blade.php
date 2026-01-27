@@ -23,7 +23,7 @@
 
 @section('content')
     <div id="content-header"
-        class="fixed top-16 left-4 lg:left-64 right-0 z-30 bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 mt-4">
+        class="bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 flex-shrink-0 mt-4">
         <div class="text-md font-medium text-white">
             <span class="text-gray-400">การจัดการ / </span>
             <a href="{{ route('course-session.index') }}" class="text-gray-400 hover:text-white transition">การอบรม / </a>
@@ -32,7 +32,7 @@
         </div>
     </div>
 
-    <div class="mt-20 px-4 lg:px-6 pb-8">
+    <div class="px-4 lg:px-6 pb-8">
         <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-4 mt-6">
             <a href="{{ route('course-session.index') }}"
                 class="flex items-center gap-2 bg-white border border-red-500 text-red-500 hover:bg-red-50 font-medium rounded-lg text-sm px-4 py-2 transition shadow-sm">

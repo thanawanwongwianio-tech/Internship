@@ -2,7 +2,7 @@
 
 @section('content')
     <div id="content-header"
-        class="fixed top-16 left-4 lg:left-64 right-0 z-30 bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 mt-4">
+        class="bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 flex-shrink-0 mt-4">
         <div class="text-md font-medium text-white">
             <span class="text-gray-400">การจัดการ / </span>
             <a href="{{ route('course-session.index') }}" class="text-gray-400 hover:text-white transition">รอบการอบรม / </a>
@@ -11,7 +11,7 @@
     </div>
 
     {{-- ส่วนของการ์ด เพิ่มรอบการอบรม --}}
-    <div class="mt-20 px-4 lg:px-6 pb-8">
+    <div class="mt-4 px-4 lg:px-6 pb-8">
         <div class="bg-gray-200 p-8 rounded-lg mt-1">
             <div class="border-b px-1 -mt-3 mb-4 flex justify-between items-end">
                 <div class="text-xl font-semibold text-gray-800">เพิ่มรอบการอบรม</div>
