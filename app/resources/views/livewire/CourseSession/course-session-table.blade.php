@@ -179,8 +179,10 @@
                         <td class="px-4 py-4 whitespace-nowrap text-center">
                             @php
                                 $start_datetime = \Carbon\Carbon::parse($courseSession->session_start_datetime)->locale('th');
-                                $start_date = $start_datetime->translatedFormat('d F Y');
+                                // แยกข้อมูล วัน เวลา แปลง ค.ศ. เป็น พ.ศ. โดยเพิ่ม 543 ปี
+                                $start_date = ($start_datetime->copy()->addYears(543))->translatedFormat('d F Y');
                                 $start_time = $start_datetime->translatedFormat('H:i น.');
+                                
                             @endphp
                             
                             {{ $start_date }}
@@ -189,7 +191,8 @@
                         <td class="px-4 py-4 whitespace-nowrap text-center">
                             @php
                                 $end_datetime = \Carbon\Carbon::parse($courseSession->session_end_datetime)->locale('th');
-                                $end_date = $end_datetime->translatedFormat('d F Y');
+                                // แยกข้อมูล วัน เวลา แปลง ค.ศ. เป็น พ.ศ. โดยเพิ่ม 543 ปี
+                                $end_date = ($end_datetime->copy()->addYears(543))->translatedFormat('d F Y');
                                 $end_time = $end_datetime->translatedFormat('H:i น.');
                             @endphp
                             {{ $end_date }}

@@ -62,16 +62,30 @@
                 <div class="flex flex-col sm:flex-row sm:items-start gap-2">
                     <span class="font-bold text-gray-700 min-w-[140px]">วันที่อบรม :</span>
                     <span class="text-gray-600">
-                        {{ \Carbon\Carbon::parse($courseSession->session_start_datetime)->translatedFormat('d F Y H:i') }} น. - <br>
-                        {{ \Carbon\Carbon::parse($courseSession->session_end_datetime)->translatedFormat('d F Y H:i') }} น.
+                        @php
+                            $start_datetime = \Carbon\Carbon::parse($courseSession->session_start_datetime)->locale('th');
+                            $end_datetime = \Carbon\Carbon::parse($courseSession->session_end_datetime)->locale('th');
+                            $start_date = ($start_datetime->copy()->addYears(543))->translatedFormat('d F Y');
+                            $start_time = $start_datetime->translatedFormat('H:i น.');
+                            $end_date = ($end_datetime->copy()->addYears(543))->translatedFormat('d F Y');
+                            $end_time = $end_datetime->translatedFormat('H:i น.');
+                        @endphp
+                        {{ $start_date }} {{ $start_time }} - {{ $end_date }} {{ $end_time }}
                     </span>
                 </div>
 
                 <div class="flex flex-col sm:flex-row sm:items-start gap-2">
                     <span class="font-bold text-gray-700 min-w-[140px]">วันที่เปิดลงทะเบียน :</span>
                     <span class="text-gray-600">
-                        {{ \Carbon\Carbon::parse($courseSession->registration_start_datetime)->translatedFormat('d F Y H:i') }} น. - <br>
-                        {{ \Carbon\Carbon::parse($courseSession->registration_end_datetime)->translatedFormat('d F Y H:i') }} น.
+                        @php
+                            $reg_start_datetime = \Carbon\Carbon::parse($courseSession->registration_start_datetime)->locale('th');
+                            $reg_end_datetime = \Carbon\Carbon::parse($courseSession->registration_end_datetime)->locale('th');
+                            $reg_start_date = ($reg_start_datetime->copy()->addYears(543))->translatedFormat('d F Y');
+                            $reg_start_time = $reg_start_datetime->translatedFormat('H:i น.');
+                            $reg_end_date = ($reg_end_datetime->copy()->addYears(543))->translatedFormat('d F Y');
+                            $reg_end_time = $reg_end_datetime->translatedFormat('H:i น.');
+                        @endphp
+                        {{ $reg_start_date }} {{ $reg_start_time }} - {{ $reg_end_date }} {{ $reg_end_time }}
                     </span>
                 </div>
 
