@@ -22,10 +22,10 @@
     <div class="px-4 mb-4 bg-gray-100 rounded-lg">
         <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
             <div class="flex flex-col w-full gap-4 md:flex-row md:w-auto">
-                <div class="relative w-full md:w-64">
+                <div class="relative w-full md:w-96">
                     <input type="text" wire:model.live.debounce.300ms="search" name="search"
                             class="bg-white border border-gray-400 text-sm rounded-lg block w-full pl-4 p-2.5"
-                            placeholder="ค้นหาการอบรม">
+                            placeholder="ค้นหาการอบรม (ชื่อหลักสูตร, วิทยากร, สถานที่)">
                     <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
                         <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                             xmlns="http://www.w3.org/2000/svg">
@@ -125,7 +125,7 @@
                 <tbody>
                     @forelse ($courseSessions as $courseSession)
                     {{-- 3. เพิ่มสีพื้นหลังแถวที่รออนุมัติให้เด่นขึ้น --}}
-                    <tr class="cursor-pointer bg-neutral-primary-soft border-b border-default hover:bg-gray-50 transition-colors {{ $courseSession->pending_enrollments_count > 0 ? 'bg-orange-50' : '' }}"
+                    <tr class="cursor-pointer bg-neutral-primary-soft border-b border-default hover:bg-gray-50 hover:text-heading hover:font-medium transition-colors {{ $courseSession->pending_enrollments_count > 0 ? 'bg-orange-50' : '' }}"
                     x-data
                     @click="window.location.href = '{{ route('course-session.show', $courseSession->course_session_id) }}'">  
                     <td scope="row" class="px-4 py-4 font-medium text-heading whitespace-nowrap text-center">

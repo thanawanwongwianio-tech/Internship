@@ -104,7 +104,7 @@
                                             {{ request()->routeIs('course-session.*')
                         ? 'bg-yellow-100 text-yellow-800'
                         : 'text-body hover:bg-neutral-tertiary hover:text-fg-brand' }}">
-                                        รอบการอบรม
+                                        การอบรม
                                     </a>
                                 </li>
                             </ul>
