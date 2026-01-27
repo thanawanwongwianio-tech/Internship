@@ -26,6 +26,7 @@ class GoogleAuthController extends Controller
         try {
             // ใช้ stateless() เพื่อลดปัญหา Session Mismatch
             $googleUser = Socialite::driver('google')->stateless()->user();
+            // dd($googleUser);
         } catch (Exception $e) {
             return redirect()->route('login')->with('error', 'Google Login Failed');
         }

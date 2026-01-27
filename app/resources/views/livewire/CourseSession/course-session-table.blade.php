@@ -125,10 +125,12 @@
                 <tbody>
                     @forelse ($courseSessions as $courseSession)
                     {{-- 3. เพิ่มสีพื้นหลังแถวที่รออนุมัติให้เด่นขึ้น --}}
-                    <tr class="bg-neutral-primary-soft border-b border-default hover:bg-gray-50 transition-colors {{ $courseSession->pending_enrollments_count > 0 ? 'bg-orange-50' : '' }}">
-                        <th scope="row" class="px-4 py-4 font-medium text-heading whitespace-nowrap text-center">
+                    <tr class="cursor-pointer bg-neutral-primary-soft border-b border-default hover:bg-gray-50 transition-colors {{ $courseSession->pending_enrollments_count > 0 ? 'bg-orange-50' : '' }}"
+                    x-data
+                    @click="window.location.href = '{{ route('course-session.show', $courseSession->course_session_id) }}'">  
+                    <td scope="row" class="px-4 py-4 font-medium text-heading whitespace-nowrap text-center">
                             {{ $courseSessions->firstItem() + $loop->index }}
-                        </th>
+                        </td>
                         <td class="px-4 py-4 font-medium text-heading text-left">
                             <div class="flex flex-col gap-0.5">
                                 <div class="flex items-center gap-2">
@@ -212,7 +214,7 @@
                             @endif
                         </td>
                         <td class="text-left px-4 py-2">
-                            <div class="flex flex-col items-left gap-2 shrink-0">
+                            <div class="flex flex-col items-left gap-2 shrink-0" @click.stop>
                                 <a href="{{ route('course-session.show', $courseSession->course_session_id) }}" 
                                 class="text-blue-600 font-medium  hover:underline text-sm p-2 inline-flex transition-colors whitespace-nowrap">
                                     <svg class="w-6 h-6 text-blue-600" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
@@ -235,6 +237,7 @@
                             </div>
                         </td>
                     </tr>
+                    
                     @empty
                     <tr>
                         <td colspan="8" class="px-4 py-4 text-center text-body">
