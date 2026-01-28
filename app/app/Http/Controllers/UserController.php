@@ -148,12 +148,6 @@ class UserController extends Controller
     public function edit($username)
     {
         $user = User::findOrFail($username);
-        //return view('pages.User_Management.edit_user', compact('user'));
-        
-        //  ถ้า is_google = 1 ให้ไปหน้า edit_info (หน้า ข้อมูลส่วนตัว)
-        if ($user->is_google == 1) {
-            return redirect()->route('user.edit_info', ['username' => $user->username]);
-        }
         return view('pages.User_Management.edit_user', compact('user'));
     }
 
