@@ -228,7 +228,7 @@
                     </div>
 
                     <div class="flex flex-col md:flex-row bg-white border-b border-gray-200">
-                        x <div class="flex-1 flex">
+                        <div class="flex-1 flex">
                             <div
                                 class="w-[120px] md:w-[200px] p-3 text-right font-bold text-gray-700 border-r border-gray-200 flex items-center justify-end">
                                 การเช็คชื่อ :
@@ -284,9 +284,9 @@
                         @endif
 
                         <!-- <button
-                                                                                                                                                                                                                                                                                                                                                                                    class="bg-green-500 hover:bg-green-600 text-white font-bold py-2.5 px-10 rounded-lg shadow-lg">
-                                                                                                                                                                                                                                                                                                                                                                                    ลงทะเบียน
-                                                                                                                                                                                                                                                                                                                                                                                </button> -->
+                                                                                                                                                                                                                                                                                                                                                                                class="bg-green-500 hover:bg-green-600 text-white font-bold py-2.5 px-10 rounded-lg shadow-lg">
+                                                                                                                                                                                                                                                                                                                                                                                ลงทะเบียน
+                                                                                                                                                                                                                                                                                                                                                                            </button> -->
                     </form>
 
                 </div>
