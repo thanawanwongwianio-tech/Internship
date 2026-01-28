@@ -49,6 +49,8 @@
                 <div> 
                     <h3 class="text-lg font-bold text-gray-800 mb-2">อีเมล (Email) และชื่อผู้ใช้ (Username)</h3>
                     
+                    {{-- ถ้า Login ด้วย Google = แก้ Email ไม่ได้ --}}
+                    @if($user->is_google == 0)
                     <div class="border border-gray-200 rounded-sm flex flex-col md:flex-row">
                         <div class="w-full md:w-[150px] p-3 flex items-center justify-start border-r border-gray-200 bg-gray-50">
                             <label for="email" class="font-bold text-gray-600 text-sm">อีเมล :</label>
@@ -59,8 +61,10 @@
                                 placeholder="name@example.com" required disabled>
                         </div>
                     </div>
+                    @else
+                        <input type="hidden" name="email" value="{{ $user->email }}">
+                    @endif
 
-                    @if(Auth::user()->status !== 'external') 
                         <div class="border border-gray-200 rounded-sm flex flex-col md:flex-row">
                             <div class="w-full md:w-[150px] p-3 flex items-center justify-start border-r border-gray-200 bg-gray-50">
                                 <label for="username" class="font-bold text-gray-600 text-sm">ชื่อผู้ใช้ :</label>
@@ -71,9 +75,6 @@
                                     placeholder="กรอกชื่อผู้ใช้" required disabled>
                             </div>
                         </div>
-                    @else
-                        <input type="hidden" name="username" value="{{ $user->username }}">
-                    @endif
                 </div>
 
                 <div>

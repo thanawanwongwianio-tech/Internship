@@ -135,6 +135,7 @@ class GoogleAuthController extends Controller
             'password' => bcrypt(Str::random(16)), // สุ่มรหัสผ่าน
             'status' => $status,
             'role_id' => 3, // Default User Role
+            'is_google' => 1,
             'created_at' => now(),
         ]);
 
@@ -163,7 +164,7 @@ class GoogleAuthController extends Controller
 
         return redirect()->route('home')->with('success', 'สมัครสมาชิกสำเร็จ');
     }
-    
+
 }
 
 /* namespace App\Http\Controllers;
