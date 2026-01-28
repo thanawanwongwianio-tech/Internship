@@ -247,7 +247,13 @@ class ReportController extends Controller
                 ];
             });
 
-        $fileName = "รายงานหลักสูตรอบรม_" . date('Ymd_His') . ".xlsx";
+        $fileName = ($year === 'all' && $month === 'all') 
+            ? "รายงานหลักสูตรอบรม_ทั้งหมด.xlsx"
+            : ($month === 'all' 
+                ? "รายงานหลักสูตรอบรม_ปี_" . ($year + 543) . ".xlsx"
+                : "รายงานหลักสูตรอบรม_" . $month . "_" . ($year + 543) . ".xlsx"
+            );
+
         return \Maatwebsite\Excel\Facades\Excel::download(new \App\Exports\CourseSessionReportExport($exportData, "รายงานหลักสูตรอบรม"), $fileName);
     }   
-}                                   
+}
