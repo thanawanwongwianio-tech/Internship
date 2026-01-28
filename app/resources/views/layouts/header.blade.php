@@ -16,9 +16,13 @@
             </div>
 
             <div class="flex flex-col justify-center leading-none -mt-1">
-                <h1 class="text-gray-800 text-xl md:text-2xl lg:text-3xl font-bold uppercase tracking-tight leading-none">BUU LIB
+                <h1
+                    class="text-gray-800 text-xl md:text-2xl lg:text-3xl font-bold uppercase tracking-tight leading-none leading-tight">
+                    BUU LIB
                 </h1>
-                <p class="text-gray-700 text-[10px] md:text-sm lg:text-lg font-semibold tracking-wider uppercase hidden sm:block">Burapha University Library</p>
+                <p
+                    class="text-gray-700 text-[10px] md:text-sm lg:text-base font-semibold tracking-wider uppercase hidden sm:block -mt-1.5">
+                    Burapha University Library</p>
             </div>
         </a>
 
