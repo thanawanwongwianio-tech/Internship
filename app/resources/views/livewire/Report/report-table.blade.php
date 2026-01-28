@@ -33,7 +33,7 @@
 
             <div class="flex flex-col items-center justify-end gap-2 shrink-0 md:ml-auto">
                 {{-- ปุ่ม export รายงานทั้งหมด --}}
-                <a href="#"
+                <a href="{{ route('report.export.all', ['year' => $filterYear, 'month' => $filterMonth]) }}"
                     class="text-blue-600 bg-white border border-blue-600 hover:bg-blue-400 hover:text-white font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center transition-colors">
                     <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 10V4a1 1 0 0 0-1-1H9.914a1 1 0 0 0-.707.293L5.293 7.207A1 1 0 0 0 5 7.914V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2M10 3v4a1 1 0 0 1-1 1H5m5 6h9m0 0-2-2m2 2-2 2"/>
@@ -64,6 +64,11 @@
                         <th scope="col" class="px-4 py-3 font-medium text-heading text-center min-w-[200px]">
                             <div class="flex cursor-pointer" wire:click="sortBy('course_name_th')">
                                 ชื่อหลักสูตรอบรม @if($sortColumn == 'course_name_th') {{ $sortDirection == 'asc' ? '↑' : '↓' }} @endif
+                            </div>
+                        </th>
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center">
+                            <div class="flex cursor-pointer" wire:click="sortBy('lecturer_name')">
+                                วิทยากร @if($sortColumn == 'lecturer_name') {{ $sortDirection == 'asc' ? '↑' : '↓' }} @endif
                             </div>
                         </th>
                         <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
@@ -106,6 +111,9 @@
                             <span class="text-xs text-gray-500">{{ $courseSession->course->course_name_en }}</span>
                         </td>
                         <td class="px-4 py-4 whitespace-nowrap text-left">
+                            {{ $courseSession->lecturer_name }}
+                        </td>
+                        <td class="px-4 py-4 text-left">
                             {{-- วนลูปผ่าน Locations ที่เกี่ยวข้อง --}}
                             @forelse ($courseSession->locations as $location)
                                 <span class="block text-sm">

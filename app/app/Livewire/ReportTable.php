@@ -76,6 +76,8 @@ class ReportTable extends Component
         // Sorting Logic (เหมือนเดิม)
         if ($this->sortColumn == 'course_name_th') {
             $query->orderByRaw("MIN(Course.course_name_th) {$this->sortDirection}");
+        } elseif ($this->sortColumn == 'lecturer_name') {
+            $query->orderBy('lecturer_name', $this->sortDirection);
         } elseif ($this->sortColumn == 'room_name') {
             $query->orderByRaw("MIN(Location.room_name) {$this->sortDirection}");
         } else {

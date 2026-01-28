@@ -186,7 +186,7 @@ class ReportController extends Controller
         $startDate = \Carbon\Carbon::createFromDate($year, $month, 1)->startOfMonth();
         $endDate = \Carbon\Carbon::createFromDate($year, $month, 1)->endOfMonth();
 
-        $exportData = \App\Models\Course::whereHas('sessions', function($q) use ($startDate, $endDate) {
+        $exportData = Course::whereHas('sessions', function($q) use ($startDate, $endDate) {
                 $q->where('session_start_datetime', '<=', $endDate)
                 ->where('session_end_datetime', '>=', $startDate)
                 ->whereNull('deleted_at');
@@ -214,4 +214,40 @@ class ReportController extends Controller
         $fileName = "รายงานสรุปการอบรม_" . $month . "_" . ($year + 543) . ".xlsx";
         return \Maatwebsite\Excel\Facades\Excel::download(new \App\Exports\MonthlyReportExport($exportData, "สรุปรายเดือน"), $fileName);
     }
+
+    public function exportCourseSession(Request $request)
+    {   
+        $year = $request->get('year', 'all');
+        $month = $request->get('month', 'all');
+
+        $exportData = CourseSession::with(['course', 'enrollments', 'locations'])
+            ->when($year !== 'all', function ($q) use ($year) {
+                return $q->whereYear('session_start_datetime', $year);
+            })
+            ->when($month !== 'all', function ($q) use ($month) {
+                return $q->whereMonth('session_start_datetime', $month);
+            })
+            ->whereNull('deleted_at')
+            ->get()
+            ->map(function($session) {
+                $approvedCount = $session->enrollments->where('registration_status', 1)->count();
+                $totalSeats = $session->seats_total;
+                $fillRate = $totalSeats > 0 ? number_format(($approvedCount / $totalSeats) * 100, 2) : '0.00';
+                return [
+                    'session_id' => $session->course_session_id,
+                    'course_name_th' => $session->course->course_name_th,
+                    'course_name_en' => $session->course->course_name_en,
+                    'lecturer_name' => $session->lecturer_name,
+                    'locations' => $session->locations->pluck('room_name')->join(', '),
+                    'session_start_datetime' => $session->session_start_datetime,
+                    'session_end_datetime' => $session->session_end_datetime,
+                    'seats_total' => $session->seats_total,
+                    'approved_count' => $approvedCount,
+                    'fill_rate' => $fillRate,
+                ];
+            });
+
+        $fileName = "รายงานหลักสูตรอบรม_" . date('Ymd_His') . ".xlsx";
+        return \Maatwebsite\Excel\Facades\Excel::download(new \App\Exports\CourseSessionReportExport($exportData, "รายงานหลักสูตรอบรม"), $fileName);
+    }   
 }                                   
