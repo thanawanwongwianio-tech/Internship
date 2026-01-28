@@ -46,40 +46,60 @@
 
             <div class="space-y-3 max-w-4xl mx-auto flex flex-col items-center"> 
                 
+                @if($user->is_google == 1)
+                    <div class="w-full mb-2 p-3 bg-red-100 border border-red-400 text-red-700 rounded text-center font-bold">
+                        บัญชีนี้เข้าสู่ระบบด้วย Google จึงไม่สามารถแก้ไขชื่อผู้ใช้และรหัสผ่านได้
+                    </div>
+                @endif
+
                 <div> 
                     <h3 class="text-lg font-bold text-gray-800 mb-2">อีเมล (Email) และชื่อผู้ใช้ (Username)</h3>
                     
                     {{-- ถ้า Login ด้วย Google = แก้ Email ไม่ได้ --}}
-                    @if($user->is_google == 0)
                     <div class="border border-gray-200 rounded-sm flex flex-col md:flex-row">
                         <div class="w-full md:w-[150px] p-3 flex items-center justify-start border-r border-gray-200 bg-gray-50">
                             <label for="email" class="font-bold text-gray-600 text-sm">อีเมล :</label>
                         </div>
                         <div class="p-2 bg-white flex items-center justify-start"> 
-                            <input type="email" id="email" name="email" value="{{ old('email', $user->email) }}"
-                                class="editable-input bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg w-80 p-2 cursor-not-allowed" 
+                            {{-- ใส่ class editable-input เมื่อ is_google = 0 --}}
+                            <input type="email" id="email" 
+                                @if($user->is_google == 0) name="email" @endif
+                                value="{{ old('email', $user->email) }}"
+                                class="{{ $user->is_google == 0 ? 'editable-input' : '' }} bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg w-80 p-2 cursor-not-allowed" 
                                 placeholder="name@example.com" required disabled>
+                            
+                            @if($user->is_google == 1)
+                                <input type="hidden" name="email" value="{{ $user->email }}">
+                            @endif
                         </div>
                     </div>
-                    @else                
-                        <input type="hidden" name="email" value="{{ $user->email }}">
-                    @endif
 
                         <div class="border border-gray-200 rounded-sm flex flex-col md:flex-row">
                             <div class="w-full md:w-[150px] p-3 flex items-center justify-start border-r border-gray-200 bg-gray-50">
                                 <label for="username" class="font-bold text-gray-600 text-sm">ชื่อผู้ใช้ :</label>
                             </div>
                             <div class="p-2 bg-white flex items-center justify-start"> 
-                                <input type="text" id="username" name="username" value="{{ old('username', $user->username) }}"
-                                    class="editable-input bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg w-80 p-2 cursor-not-allowed" 
-                                    placeholder="กรอกชื่อผู้ใช้" required disabled>
+                                {{-- ใส่ class editable-input เฉพาะเมื่อ is_google = 0 --}}
+                            <input type="text" id="username" 
+                                @if($user->is_google == 0) name="username" @endif
+                                value="{{ old('username', $user->username) }}"
+                                class="{{ $user->is_google == 0 ? 'editable-input' : '' }} bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg w-80 p-2 cursor-not-allowed" 
+                                placeholder="กรอกชื่อผู้ใช้" required disabled>
+
+                                {{-- ถ้า Login ด้วย Google ให้ส่งค่า Hidden ไปด้วย เพราะแก้ไม่ได้ --}}
+                                @if($user->is_google == 1)
+                                    <input type="hidden" name="username" value="{{ $user->username }}">
+                                @endif
                             </div>
                         </div>
                 </div>
 
                 <div>
                     <h3 class="text-lg font-bold text-gray-800 mb-2">รหัสผ่าน (Password)</h3>
-                    <p id="password-hint" class="text-sm text-gray-500 mb-2 hidden">*หากต้องการเปลี่ยนรหัสผ่าน ให้กรอกรหัสผ่านเดิมก่อน</p>
+                    {{-- แสดง Hint เฉพาะคนทั่วไป (ไม่ใช่ Google) --}}
+                    @if($user->is_google == 0)
+                        <p id="password-hint" class="text-sm text-gray-500 mb-2 hidden">*หากต้องการเปลี่ยนรหัสผ่าน ให้กรอกรหัสผ่านเดิมก่อน</p>
+                    @endif
                     
                     <div class="border border-gray-200 rounded-sm">
                         <div class="flex flex-col md:flex-row border-b border-gray-200">
@@ -87,8 +107,9 @@
                                 <label for="current_password" class="font-bold text-gray-600 text-sm">รหัสผ่านเดิม :</label>
                             </div>
                             <div class="p-2 bg-white relative flex items-center justify-start"> 
+                                {{-- ใส่เงื่อนไข editable-input --}}
                                 <input type="password" id="current_password" name="current_password" 
-                                    class="editable-input bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg w-80 p-2 cursor-not-allowed" 
+                                    class="{{ $user->is_google == 0 ? 'editable-input' : '' }} bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg w-80 p-2 cursor-not-allowed" 
                                     placeholder="กรอกเมื่อต้องการเปลี่ยนรหัสผ่าน" disabled>
                             </div>
                         </div>
@@ -97,8 +118,9 @@
                                 <label for="password" class="font-bold text-gray-600 text-sm">รหัสผ่านใหม่ :</label>
                             </div>
                             <div class="p-2 bg-white relative flex items-center justify-start"> 
+                                {{-- ใส่เงื่อนไข editable-input --}}
                                 <input type="password" id="password" name="password" 
-                                    class="editable-input bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg w-80 p-2 cursor-not-allowed" 
+                                    class="{{ $user->is_google == 0 ? 'editable-input' : '' }} bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg w-80 p-2 cursor-not-allowed" 
                                     placeholder="••••••••" disabled>
                             </div>
                         </div>
@@ -107,8 +129,9 @@
                                 <label for="password_confirmation" class="font-bold text-gray-600 text-sm">ยืนยันรหัสผ่าน :</label>
                             </div>
                             <div class="p-2 bg-white relative flex items-center justify-start"> 
+                                {{-- ใส่เงื่อนไข editable-input --}}
                                 <input type="password" id="password_confirmation" name="password_confirmation" 
-                                    class="editable-input bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg w-80 p-2 cursor-not-allowed" 
+                                    class="{{ $user->is_google == 0 ? 'editable-input' : '' }} bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg w-80 p-2 cursor-not-allowed" 
                                     placeholder="••••••••" disabled>
                             </div>
                         </div>
@@ -134,6 +157,12 @@
                     <input type="hidden" name="role" value="{{ $user->role_id }}">
                 @endif
 
+                {{-- 
+                    - แสดงปุ่ม ถ้าไม่ใช่ User + Login Google 
+                    - Admin SuperAdmin เห็นปุ่มเสมอ
+                    - User ที่ Login Google จะไม่เห็นปุ่มนี้
+                --}}
+                @if(!($user->is_google == 1 && Auth::user()->role_id == 3))
                 <div class="flex justify-center gap-4 pt-4 w-full">
                     <button type="button" id="editBtn" onclick="enableEditMode()"
                         class="flex items-center gap-2 text-blue-600 bg-white border border-blue-600 hover:bg-blue-50 font-bold rounded-lg text-lg px-8 py-2 text-center shadow-md transition-all">
@@ -155,6 +184,7 @@
                         </button>
                     </div>
                 </div>
+                @endif
 
             </div>
         </form>
@@ -163,13 +193,19 @@
 
 <script>
     function enableEditMode() {
+        // ซ่อนปุ่มแก้ไข / แสดงปุ่มบันทึก
         document.getElementById('editBtn').classList.add('hidden');
         const saveGroup = document.getElementById('saveCancelGroup');
         saveGroup.classList.remove('hidden');
         saveGroup.classList.add('flex');
 
-        document.getElementById('password-hint').classList.remove('hidden');
+        // เช็คก่อนว่ามี password-hint หรือไม่ กัน Error
+        const passwordHint = document.getElementById('password-hint');
+        if (passwordHint) {
+            passwordHint.classList.remove('hidden');
+        }
 
+        // ปลดล็อค input ทั้งหมดที่มี class 'editable-input'
         const inputs = document.querySelectorAll('.editable-input');
         inputs.forEach(input => {
             input.disabled = false;
