@@ -127,7 +127,7 @@
                     จาก
                     <span class="font-semibold text-heading">{{ $users->total() }}</span>
                 </span>
-                {{ $users->links('pagination::tailwind') }}
+                {{ $users->links() }}
             </nav>
         </div>
     </div>

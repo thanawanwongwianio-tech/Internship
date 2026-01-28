@@ -193,7 +193,7 @@ $locations = $enrollment->courseSession->locations
                 จาก
                 <span class="font-semibold text-heading">{{ $enrollments->total() }}</span>
             </span>
-            {{ $enrollments->links('pagination::tailwind') }}
+            {{ $enrollments->links() }}
         </nav>
     </div>
 </div>

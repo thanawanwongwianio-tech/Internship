@@ -171,7 +171,7 @@
                     จาก
                     <span class="font-semibold text-heading">{{ $courseSessions->total() }}</span>
                 </span>
-                {{ $courseSessions->links('pagination::tailwind') }}
+                {{ $courseSessions->links() }}
             </nav>
         </div>
     </div>

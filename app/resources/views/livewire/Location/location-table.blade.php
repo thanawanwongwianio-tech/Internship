@@ -163,7 +163,7 @@
                     จาก
                     <span class="font-semibold text-heading">{{ $locations->total() }}</span>
                 </span>
-                {{ $locations->links('pagination::tailwind') }}
+                {{ $locations->links() }}
             </nav>
         </div>
     </div>

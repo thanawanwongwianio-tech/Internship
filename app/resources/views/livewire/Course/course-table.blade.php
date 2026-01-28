@@ -149,7 +149,7 @@
                     <span class="font-semibold text-heading">{{ $courses->total() }}</span>
                 </span>
                 <div>
-                    {{ $courses->links('vendor.pagination.tailwind') }}
+                    {{ $courses->links() }}
                 </div>
             </nav>
         </div>

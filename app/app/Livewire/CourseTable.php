@@ -16,6 +16,8 @@ class CourseTable extends Component
     public $sortColumn = 'course_id';
     public $sortDirection = 'desc';
 
+    protected $paginationTheme = 'tailwind';
+
     // เมื่อค่า search เปลี่ยน ให้รีเซ็ตหน้า Pagination กลับไปหน้า 1
     public function updatedSearch() { $this->resetPage(); }
 
@@ -27,12 +29,6 @@ class CourseTable extends Component
             $this->sortColumn = $column;
             $this->sortDirection = 'asc';
         }
-    }
-
-    // เพิ่มฟังก์ชันนี้เพื่อบังคับให้ Livewire ไปอ่านไฟล์ที่เราแก้ไว้
-    public function paginationView()
-    {
-        return 'vendor.pagination.tailwind'; 
     }
 
     public function render()
