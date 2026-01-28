@@ -61,7 +61,7 @@
                                 placeholder="name@example.com" required disabled>
                         </div>
                     </div>
-                    @else
+                    @else                
                         <input type="hidden" name="email" value="{{ $user->email }}">
                     @endif
 
@@ -115,7 +115,7 @@
                     </div>
                 </div>
 
-                @if(Auth::user()->status !== 'external')
+                @if(Auth::user()->role_id == 1)
                     <div>
                         <div class="rounded-sm flex flex-col md:flex-row">
                             <div class="w-full md:w-[150px] p-3 flex justify-end"> <label for="role" class="font-bold text-gray-600 text-sm">สิทธิ์การใช้งาน :</label>
