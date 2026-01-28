@@ -305,7 +305,7 @@
                                     จำนวนครั้งที่เช็คชื่อ :
                                 </div>
                                 <div class="flex-1 p-2 flex items-center">
-                                    <input type="number" id="check_name_count" name="check_num"
+                                    <input type="number" id="check_name_count" name="check_num" min="1" max="3"
                                         value="{{ old('check_num', $courseSession->check_num ?? '') }}"
                                         class="bg-gray-200 border border-gray-300 text-gray-500 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 block w-full p-2.5 cursor-not-allowed"
                                         placeholder="ระบุจำนวนครั้ง" disabled>

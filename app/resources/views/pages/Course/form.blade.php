@@ -72,7 +72,7 @@
             <div class="flex items-center gap-4">
                 <button type="submit"
                     class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center">ยืนยัน</button>
-                <button type="button" onclick="window.location.href='{{ route('course.index') }}'"
+                <button type="button" onclick="window.location='{{ route('course.index') }}'"
                     class="text-gray-900 bg-white border border-gray-200 hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-gray-200 font-medium rounded-lg text-sm px-5 py-2.5 text-center">ยกเลิก</button>
             </div>
         </form>
