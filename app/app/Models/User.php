@@ -57,4 +57,60 @@ class User extends Authenticatable
     {
         return $this->belongsTo(Role::class, 'role_id', 'role_id');
     }
+
+    public static function API_Oauth2 ($API_PATH,$Scope,$ProvisionKey) {
+        // POST Request
+        $curl = curl_init();
+        $data = [
+            "client_secret"=> "3A6ieF4AUwZLySVb9aoZvXgF57n1hBFs",
+            "client_id"=> "cpf9mIFMWOBHB4NdUzLFhgcvHDhQoX0m",
+            "grant_type"=> "password",
+            "scope"=>$Scope,//Auth ตามเส้น API ที่เรียกใช้
+            "provision_key"=>$ProvisionKey,// Auth ตามเส้น API ที่เรียกใช้
+            "authenticated_userid"=>"library-training"
+        ];
+
+        curl_setopt_array($curl, [
+            CURLOPT_URL => "https://kong-dev.buu.ac.th/$API_PATH/oauth2/token",
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_POST => true,
+            CURLOPT_POSTFIELDS => json_encode($data),
+            CURLOPT_HTTPHEADER => [
+                'Content-Type: application/json',
+                'Accept: application/json'
+            ]
+        ]);
+
+        $response = curl_exec($curl);
+        $data = json_decode($response, true);
+        curl_close($curl);
+        return $data;
+    }
+
+    public static function APILoginBuu ($API_PATH,$username,$password,$token) {
+        // POST Request
+        $curl = curl_init();
+        $data = [
+            "username"=>$username,
+            "password"=>$password,
+            "secret"=>false
+        ];
+
+        curl_setopt_array($curl, [
+            CURLOPT_URL => "https://kong-dev.buu.ac.th/$API_PATH",
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_POST => true,
+            CURLOPT_POSTFIELDS => json_encode($data),
+            CURLOPT_HTTPHEADER => [
+                'Content-Type: application/json',
+                'Accept: application/json',
+                'Authorization: Bearer '.$token
+            ]
+        ]);
+
+        $response = curl_exec($curl);
+        $data = json_decode($response, true);
+        curl_close($curl);
+        return $data;
+    }
 }

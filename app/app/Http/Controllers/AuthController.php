@@ -27,6 +27,10 @@ class AuthController extends Controller
             'password' => 'required',
         ]);
 
+        // ================================== เช็ค Api ของ BUU ก่อน ว่ามีบัญชีนี้มั้ย =======================================
+        /* $Ldap = User::API_Oauth2('service-api/ldap.loginBuu','read','m4uWGFUSP39Wl7E0pRlEcvy4F75dCsJK');
+        $Ldap2 = User::APILoginBuu('service-api/ldap.loginBuu','65160204','New-030846',$Ldap['access_token']); */
+
         // ค้นหา User (ได้ทั้ง username และ email)
         $user = User::where('username', $request->username)
                     ->orWhere('email', $request->username)
@@ -62,6 +66,7 @@ class AuthController extends Controller
         }
 
         if ($passwordValid) {
+            $user->update(['is_google' => 0]); // 0 เมื่อ login ด้วยการกรอก password
             Auth::login($user);
             $request->session()->regenerate();
             return redirect()->route('home');
@@ -117,6 +122,7 @@ class AuthController extends Controller
                 'email'    => $request->email,
                 'role_id'  => 3, // กำหนด Default Role = 3 (User ทั่วไป)
                 'status' => $request->status,
+                'is_google' => 0,
             ]);
 
             // 2. สร้าง UserInformation (Personal Data)
@@ -134,4 +140,13 @@ class AuthController extends Controller
 
         return redirect()->route('login')->with('success', 'สมัครสมาชิกเรียบร้อยแล้ว กรุณาเข้าสู่ระบบ');
     }
+
+    public function loginTest()
+    {
+        $Ldap = User::API_Oauth2('service-api/ldap.loginBuu','read','m4uWGFUSP39Wl7E0pRlEcvy4F75dCsJK');
+        $Ldap2 = User::APILoginBuu('service-api/ldap.loginBuu','65160204','New-030846',$Ldap['access_token']);
+        dd($Ldap, $Ldap2);
+    }
+
+
 }
