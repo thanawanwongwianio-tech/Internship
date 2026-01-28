@@ -22,13 +22,14 @@
                 </h1>
                 <p
                     class="text-gray-700 text-[10px] md:text-sm lg:text-base font-semibold tracking-wider uppercase hidden sm:block -mt-1.5">
-                    Burapha University Library</p>
+                    {{ __('messages.training_system') }}</p>
             </div>
         </a>
 
-        <div class="h-8 w-px bg-gray-800/20 mx-2 hidden md:block ml-7"></div>
+        {{-- <div class="h-8 w-px bg-gray-800/20 mx-2 hidden md:block ml-7"></div>
 
-        <h2 class="text-gray-800 text-lg font-bold hidden md:block">ระบบลงทะเบียนเข้าร่วมฝึกอบรม</h2>
+        <h2 class="text-gray-800 text-lg font-bold hidden md:block"> {{ __('messages.training_system') }}
+        </h2> --}}
     </div>
     {{-- ปุ่มสลับภาษา --}}
     <div class="flex items-center gap-1 ml-auto mr-4">
@@ -44,6 +45,7 @@
             EN
         </a>
     </div>
+
 
 
     @auth
@@ -112,7 +114,7 @@
                     <li>
                         <a href="{{ route('user.edit_info', ['username' => Auth::user()->username]) }}"
                             class="block px-4 py-2 hover:bg-gray-100 transition-colors">
-                            ข้อมูลส่วนตัว
+                            {{ __('messages.edit_profile') }}
                         </a>
                     </li>
                 </ul>
@@ -123,7 +125,7 @@
                         @csrf
                         <button type="submit"
                             class="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100 font-medium transition-colors">
-                            ออกจากระบบ
+                            {{ __('messages.logout') }}
                         </button>
                     </form>
                 </div>
@@ -133,7 +135,7 @@
     @else
         <a href="{{ route('login') }}"
             class="bg-white border border-gray-300 text-gray-800 px-5 py-1.5 rounded hover:bg-gray-50 transition text-sm font-medium shadow-sm inline-block">
-            เข้าสู่ระบบ
+            {{ __('messages.login') }}
         </a>
     @endauth
 </header>

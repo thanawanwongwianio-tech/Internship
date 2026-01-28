@@ -32,13 +32,15 @@ use App\Http\Controllers\ReportController;
 Route::get('/', [TrainingController::class, 'index'])->name('home');
 
 Route::get('lang/{locale}', function ($locale) {
-    if (! in_array($locale, ['th', 'en'])) {
+    if (!in_array($locale, ['th', 'en'])) {
         abort(400);
     }
 
     session(['locale' => $locale]);
+
     return redirect()->back();
 })->name('lang.switch');
+
 
 Route::get('/calendar', function () {
     return view('pages.Homepage.calendar');

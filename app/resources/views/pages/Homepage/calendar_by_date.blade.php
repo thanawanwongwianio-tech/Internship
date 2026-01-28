@@ -3,9 +3,10 @@
 @section('content')
     <div id="content-header" class="bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 flex-shrink-0 mt-4">
         <div class="text-md font-medium text-white">
-            <a href="{{ route('home') }}" class="text-gray-400">หน้าแรก / </a>
-            <a href="{{ route('calendar') }}" class="text-gray-400 hover:text-white transition">ปฏิทินการอบรม /</a>
-            <span class="text-white">คอร์สที่เปิดในวันนี้</span>
+            <a href="{{ route('home') }}" class="text-gray-400">{{ __('messages.home') }} / </a>
+            <a href="{{ route('calendar') }}" class="text-gray-400 hover:text-white transition">{{ __('messages.calandar') }}
+                /</a>
+            <span class="text-white">{{ __('messages.courses_on_date') }}</span>
 
         </div>
     </div>
@@ -17,10 +18,17 @@
                     stroke="currentColor" class="w-5 h-5">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
                 </svg>
-                ย้อนกลับ
+                {{ __('messages.back') }}
             </a>
-            <h2 class="text-xl font-bold text-gray-900"> คอร์สที่เปิดในวันที่
-                {{ \Carbon\Carbon::parse($date)->locale('th')->addYears(543)->translatedFormat('j F Y') }}
+            <h2 class="text-xl font-bold text-gray-900"> {{ __('messages.courses_on_date') }}
+                @php
+                    $carbon = \Carbon\Carbon::parse($date)->locale(session('locale', 'th'));
+                    if (session('locale') === 'th') {
+                        $carbon->addYears(543);
+                    }
+                @endphp
+
+                {{ $carbon->translatedFormat('j F Y') }}
             </h2>
         </div>
         {{-- <h2 class="text-xl font-bold mb-4">

@@ -1,0 +1,27 @@
+<?php
+
+return [
+    'home' => 'หน้าแรก',
+    'status_enrollment' => 'สถานะการลงทะเบียน',
+    'history_enrollment' => 'ประวัติการลงทะเบียน',
+    'training_system' => 'ระบบลงทะเบียนเข้าร่วมฝึกอบรม',
+    'calandar' => 'ปฏิทินการอบรม',
+    'search_courses' => 'ค้นหาคอร์ส',
+        'today' => 'วันนี้',
+    'month' => 'เดือน',
+    'week' => 'สัปดาห์',
+    'day' => 'วัน',
+    'list' => 'รายการ',
+        'details' => 'ดูเพิ่มเติม',
+        'date' => 'เลือกวันที่อบรม',
+        'to' => 'ถึงวันที่',
+        'back' => 'ย้อนกลับ',
+        'upcoming_training' => 'การอบรมที่กำลังจะมีขึ้น',
+        'courses_on_date' => 'คอร์สที่เปิดในวันนี้',
+    'detail_of_course' => 'รายละเอียดการอบรม',
+    'information_course' => 'ข้อมูลการอบรม',
+    'logout' => 'ออกจากระบบ',
+    'login' => 'เข้าสู่ระบบ',
+    'login_with_google' => 'เข้าสู่ระบบด้วย Google',
+    'edit_profile' => 'ข้อมูลส่วนตัว',
+];

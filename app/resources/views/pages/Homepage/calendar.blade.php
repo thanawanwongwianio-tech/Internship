@@ -3,8 +3,8 @@
 @section('content')
     <div id="content-header" class="bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 flex-shrink-0 mt-4">
         <div class="text-md font-medium text-white">
-            <a href="{{ route('home') }}" class="text-gray-400">หน้าแรก / </a>
-            <a href="{{ route('calendar') }}" class="text-white">ปฏิทินการอบรม</a>
+            <a href="{{ route('home') }}" class="text-gray-400">{{ __('messages.home') }} / </a>
+            <a href="{{ route('calendar') }}" class="text-white">{{ __('messages.calandar') }}</a>
         </div>
     </div>
 
@@ -16,9 +16,9 @@
                     stroke="currentColor" class="w-5 h-5">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
                 </svg>
-                ย้อนกลับ
+                {{ __('messages.back') }}
             </a>
-            <h2 class="text-xl font-bold text-gray-900">การอบรมที่กำลังจะมีขึ้น</h2>
+            <h2 class="text-xl font-bold text-gray-900">{{ __('messages.upcoming_training') }}</h2>
         </div>
 
         <div class="bg-white p-4 rounded-lg">
@@ -86,9 +86,9 @@
 
             let calendar = new FullCalendar.Calendar(calendarEl, {
                 initialView: 'dayGridMonth',
-                locale: 'th',
+                locale: '{{ session('locale', 'th') }}',
                 buttonText: {
-                    today: 'วันนี้',
+                    today: '{{ __('messages.today') }}',
                     month: 'เดือน',
                     week: 'สัปดาห์',
                     day: 'วัน',

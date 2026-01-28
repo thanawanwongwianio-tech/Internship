@@ -3,8 +3,8 @@
 @section('content')
     <div id="content-header" class="bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 flex-shrink-0 mt-4">
         <div class="text-md font-medium text-white">
-            <a href="{{ route('home') }}" class="text-gray-400">หน้าแรก / </a>
-            <span class="text-white">รายละเอียดการอบรม</span>
+            <a href="{{ route('home') }}" class="text-gray-400">{{ __('messages.home') }} / </a>
+            <span class="text-white">{{ __('messages.detail_of_course') }}</span>
 
         </div>
     </div>
@@ -62,12 +62,12 @@
 
     <div class="mt-4 px-4 lg:px-6 pb-8">
         <div class="inline-block bg-gray-200 text-sm font-medium px-4 py-2 rounded-t-lg shadow-sm">
-            ข้อมูลการอบรม
+            {{ __('messages.information_course') }}
         </div>
 
         <div class="bg-gray-200 p-8 rounded-lg mt-1">
             <div class="border-b px-1 -mt-3 mb-4">
-                <div class="text-xl font-semibold text-gray-800">รายละเอียดการอบรม</div>
+                <div class="text-xl font-semibold text-gray-800">{{ __('messages.detail_of_course') }}</div>
             </div>
 
             <div class="bg-white rounded-lg shadow-sm border border-gray-200 text-sm text-gray-800 overflow-hidden">
@@ -284,9 +284,9 @@
                         @endif
 
                         <!-- <button
-                                                                                                                                                                                                                                                                                                                                                                                class="bg-green-500 hover:bg-green-600 text-white font-bold py-2.5 px-10 rounded-lg shadow-lg">
-                                                                                                                                                                                                                                                                                                                                                                                ลงทะเบียน
-                                                                                                                                                                                                                                                                                                                                                                            </button> -->
+                                                                                                                                                                                                                                                                                                                                                                                                class="bg-green-500 hover:bg-green-600 text-white font-bold py-2.5 px-10 rounded-lg shadow-lg">
+                                                                                                                                                                                                                                                                                                                                                                                                ลงทะเบียน
+                                                                                                                                                                                                                                                                                                                                                                                            </button> -->
                     </form>
 
                 </div>

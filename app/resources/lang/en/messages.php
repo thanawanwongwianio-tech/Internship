@@ -1,0 +1,27 @@
+<?php
+
+return [
+    'home' => 'Home',
+    'status_enrollment' => 'Enrollment Status',
+    'history_enrollment' => 'Enrollment History',
+    'training_system' => 'Training Enrollment System',
+    'calandar' => 'Calendar',
+'search_courses' => 'SearchCourses',
+    'today' => 'Today',
+    'month' => 'Month',
+    'week' => 'Week',
+    'day' => 'Day',
+    'list' => 'List',
+    'details' => 'Details',
+     'date' => 'Select Date',
+        'to' => 'To Date',
+                'back' => 'Back',
+                'upcoming_training' => 'Upcoming Training',
+                'courses_on_date' => 'Courses on Date',
+    'detail_of_course' => 'Detail of Course',
+    'information_course' => 'Information of Course',
+    'logout' => 'Logout',
+    'login' => 'Login',
+    'login_with_google' => 'Login with Google',
+    'edit_profile' => 'Edit Profile',
+];

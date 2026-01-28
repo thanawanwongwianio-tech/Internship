@@ -6,7 +6,7 @@
 @section('content')
     <div id="content-header" class="bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 flex-shrink-0 mt-4">
         <div class="text-md font-medium text-white">
-            <span class="text-white">หน้าแรก</span>
+            <span class="text-white">{{ __('messages.home') }}</span>
         </div>
     </div>
     <!-- ส่วนของ search botton -->
@@ -17,7 +17,7 @@
                     <form method="GET" action="{{ route('home') }}" class="relative w-full md:w-64">
                         <input type="text" id="search" name="search" value="{{ request('search') }}"
                             class="bg-white border border-gray-400 text-sm rounded-lg block w-full pl-4 p-2.5"
-                            placeholder="ค้นหาคอร์ส">
+                            placeholder="{{ __('messages.search_courses') }}">
                     </form>
                     <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
                         <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
@@ -29,7 +29,8 @@
                 </div>
 
                 <div class="flex items-center w-full gap-2 md:w-auto">
-                    <label class="text-sm font-medium text-gray-900 whitespace-nowrap sm:w-30">เลือกวันที่อบรม</label>
+                    <label
+                        class="text-sm font-medium text-gray-900 whitespace-nowrap sm:w-30">{{ __('messages.date') }}</label>
                     <div class="relative w-full md:w-40">
                         <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
                             <svg class="w-4 h-4 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
@@ -40,7 +41,7 @@
                         </div>
                         <input type="text" id="date_start"
                             class="w-full bg-white border border-gray-400 text-sm rounded-lg pl-10 p-2.5"
-                            placeholder="เลือกวันที่อบรม">
+                            placeholder="{{ __('messages.date') }}">
                         <!-- ปุ่มล้าง -->
                         <button type="button" id="clear_start"
                             class="absolute inset-y-0 right-2 flex items-center text-gray-400 hover:text-red-500">
@@ -50,7 +51,7 @@
                 </div>
 
                 <div class="flex items-center w-full gap-5 md:w-auto">
-                    <label class="text-sm font-medium text-gray-900 whitespace-nowrap">ถึงวันที่</label>
+                    <label class="text-sm font-medium text-gray-900 whitespace-nowrap">{{ __('messages.to') }}</label>
                     <div class="relative w-full md:w-40">
                         <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
                             <svg class="w-4 h-4 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
@@ -61,7 +62,7 @@
                         </div>
                         <input type="text" id="date_end"
                             class="w-full bg-white border border-gray-400 text-sm rounded-lg pl-10 p-2.5"
-                            placeholder="ถึงวันที่">
+                            placeholder="{{ __('messages.to') }}">
                         <button type="button" id="clear_end"
                             class="absolute inset-y-0 right-2 flex items-center text-gray-400 hover:text-red-500">
                             ✕
@@ -77,7 +78,7 @@
                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M4 10h16m-8-3V4M7 7V4m10 3V4M5 20h14a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Zm3-7h.01v.01H8V13Zm4 0h.01v.01H12V13Zm4 0h.01v.01H16V13Zm-8 4h.01v.01H8V17Zm4 0h.01v.01H12V17Zm4 0h.01v.01H16V17Z" />
                 </svg>
-                <span class="ml-2">ปฏิทินการอบรม</span>
+                <span class="ml-2">{{ __('messages.calandar') }}</span>
             </a>
         </div>
     </div>
@@ -202,7 +203,7 @@
                         class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full
           border border-blue-500 text-blue-600 text-sm font-medium
           hover:bg-blue-50 transition-colors">
-                        ดูเพิ่มเติม
+                        {{ __('messages.details') }}
                     </a>
 
                 </div>
