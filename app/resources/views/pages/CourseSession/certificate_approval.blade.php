@@ -101,9 +101,15 @@
                                 {{ $enrollments->firstItem() + $index }}
                             </td>
 
-                            {{-- รหัสนิสิต --}}
+                            {{-- ชื่อ --}}
                             <td class="px-6 py-4 text-center font-mono text-gray-600">
-                                {{ $enrollment->username }}
+                                @if ($enrollment->user->information->firstname || $enrollment->user->information->lastname)
+                                    {{ $enrollment->user->information->title->title_name ?? '' }}
+                                    {{ $enrollment->user->information->firstname }} {{ $enrollment->user->information->lastname }}
+                                @else 
+                                    {{ $enrollment->user->information->title->title_en ?? '' }}
+                                    {{ $enrollment->user->information->firstname_en }} {{ $enrollment->user->information->lastname_en }}
+                                @endif
                             </td>
 
                             {{-- สถานะการอบรม (completion_status) --}}

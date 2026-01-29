@@ -529,7 +529,7 @@ class CourseSessionController extends Controller
         // แต่ควรเอาเฉพาะคนที่ registration_status ไม่ใช่ 'ยกเลิก' เพื่อความถูกต้องของข้อมูล
         $query = Enrollment::with(['user.information.title'])
             ->where('course_session_id', $id)
-            ->where('registration_status', '!=', 'ยกเลิก');
+            ->where('registration_status', '1');
 
         if ($search) {
             $query->whereHas('user.information', function ($q) use ($search) {
