@@ -77,7 +77,7 @@
                     <div class="flex border-b border-gray-200 min-h-[50px] bg-white">
                         <div
                             class="w-[120px] md:w-[200px] p-3 text-right font-bold text-gray-700 border-r border-gray-200 flex items-center justify-end">
-                            ชื่อหลักสูตร :
+                            {{ __('messages.Course name') }} :
                         </div>
                         <div class="flex-1 p-3 flex items-center text-gray-900 font-medium">
                             {{ $course->course_name_th }}
@@ -92,7 +92,7 @@
                     <div class="flex border-b border-gray-200 min-h-[50px] bg-gray-50">
                         <div
                             class="w-[120px] md:w-[200px] p-3 text-right font-bold text-gray-700 border-r border-gray-200 flex items-center justify-end">
-                            รายละเอียด :
+                            {{ __('messages.Description') }} :
                         </div>
                         <div class="flex-1 p-3 flex items-center text-gray-900 font-medium">
                             {{ $course->description ?? '-' }}
@@ -102,7 +102,7 @@
                     <div class="flex border-b border-gray-200 min-h-[50px] bg-white">
                         <div
                             class="w-[120px] md:w-[200px] p-3 text-right font-bold text-gray-700 border-r border-gray-200 flex items-center justify-end">
-                            ชื่อวิทยากร :
+                            {{ __('messages.Instructor') }} :
                         </div>
                         <div class="flex-1 p-3 flex items-center text-gray-900 font-medium">
                             {{ $courseSession->lecturer_name ?? '-' }}
@@ -114,7 +114,7 @@
                         <div class="flex-1 flex">
                             <div
                                 class="w-[120px] md:w-[200px] p-3 text-right font-bold text-gray-700 border-r border-gray-200 flex items-center justify-end">
-                                สถานที่ :
+                                {{ __('messages.Location') }} :
                             </div>
                             <div class="flex-1 p-3 flex items-center text-gray-900 font-medium">
                                 <svg class="w-4 h-4 text-gray-800 mr-2" fill="none" stroke="currentColor"
@@ -131,7 +131,7 @@
                         <div class="flex-1 flex">
                             <div
                                 class="w-[120px] md:w-[200px] p-3 text-right font-bold text-gray-700 border-r border-gray-200 flex items-center justify-end">
-                                ลิงค์อบรม :
+                                {{ __('messages.Link') }} :
                             </div>
                             <div class="flex-1 p-3 flex items-center text-gray-900 font-medium">
                                 @if (!empty($courseSession->online_link))
@@ -153,7 +153,7 @@
                         <div class="flex-1 flex">
                             <div
                                 class="w-[120px] md:w-[200px] p-3 text-right font-bold text-gray-700 border-r border-gray-200 flex items-center justify-end">
-                                วันที่เริ่มต้น :
+                                {{ __('messages.DateStart') }} :
                             </div>
                             <div class="flex-1 p-3 flex items-center text-gray-900 font-medium">
                                 <svg class="w-4 h-4 text-gray-700 mr-2" fill="none" stroke="currentColor"
@@ -168,7 +168,7 @@
                         <div class="flex-1 flex">
                             <div
                                 class="w-[120px] md:w-[200px] p-3 text-right font-bold text-gray-700 border-r border-gray-200 flex items-center justify-end">
-                                วันที่สิ้นสุด :
+                                {{ __('messages.DateEnd') }} :
                             </div>
                             <div class="flex-1 p-3 flex items-center text-gray-900 font-medium">
                                 <svg class="w-4 h-4 text-gray-700 mr-2" fill="none" stroke="currentColor"
@@ -188,7 +188,7 @@
                         <div class="flex-1 flex">
                             <div
                                 class="w-[120px] md:w-[200px] p-3 text-right font-bold text-gray-700 border-r border-gray-200 flex items-center justify-end">
-                                วันที่เปิดลงทะเบียน :
+                                {{ __('messages.DateRegist') }} :
                             </div>
                             <div class="flex-1 p-3 flex items-center text-gray-900 font-medium">
                                 <svg class="w-4 h-4 text-gray-700 mr-2" fill="none" stroke="currentColor"
@@ -208,7 +208,7 @@
                         <div class="flex-1 flex">
                             <div
                                 class="w-[120px] md:w-[200px] p-3 text-right font-bold text-gray-700 border-r border-gray-200 flex items-center justify-end">
-                                วันที่ปิดลงทะเบียน :
+                                {{ __('messages.DateRegistEnd') }} :
                             </div>
                             <div class="flex-1 p-3 flex items-center text-gray-900 font-medium">
                                 <svg class="w-4 h-4 text-gray-700 mr-2" fill="none" stroke="currentColor"
@@ -231,7 +231,7 @@
                         <div class="flex-1 flex">
                             <div
                                 class="w-[120px] md:w-[200px] p-3 text-right font-bold text-gray-700 border-r border-gray-200 flex items-center justify-end">
-                                การเช็คชื่อ :
+                                {{ __('messages.Check') }} :
                             </div>
                             <div class="flex-1 p-3 flex items-center text-gray-900 font-medium">
                                 @if ($courseSession->attendance_check)
@@ -244,7 +244,7 @@
                         <div class="flex-1 flex">
                             <div
                                 class="w-[120px] md:w-[200px] p-3 text-right font-bold text-gray-700 border-r border-gray-200 flex items-center justify-end">
-                                จํานวนครั้งที่เช็คชื่อ :
+                                {{ __('messages.CountCheckIn') }} :
                             </div>
                             <div class="flex-1 p-3 flex items-center text-gray-900 font-medium">
                                 {{ $courseSession->check_num ?? '-' }}
@@ -255,7 +255,7 @@
                     <div class="flex border-b border-gray-200 min-h-[50px] bg-gray-50">
                         <div
                             class="w-[120px] md:w-[200px] p-3 text-right font-bold text-gray-700 border-r border-gray-200 flex items-center justify-end">
-                            จำนวนที่นั่ง/เหลือ :
+                            {{ __('messages.MaxEnroll') }} :
                         </div>
                         <div class="flex-1 p-3 flex items-center text-gray-900 font-medium">
                             {{ $total }} / {{ max(0, $total - $booked) }}
@@ -270,7 +270,7 @@
                         @if ($alreadyRegistered)
                             <button disabled
                                 class="bg-gray-400 cursor-not-allowed text-white font-bold py-2.5 px-10 rounded-lg">
-                                ลงทะเบียนแล้ว
+                                {{ __('messages.btnEnrolled') }}
                             </button>
                         @else
                             <form method="POST"
@@ -278,15 +278,15 @@
                                 @csrf
                                 <button
                                     class="bg-green-500 hover:bg-green-600 text-white font-bold py-2.5 px-10 rounded-lg">
-                                    ลงทะเบียน
+                                    {{ __('messages.btnEnroll') }}
                                 </button>
                             </form>
                         @endif
 
                         <!-- <button
-                                                                                                                                                                                                                                                                                                                                                                                                class="bg-green-500 hover:bg-green-600 text-white font-bold py-2.5 px-10 rounded-lg shadow-lg">
-                                                                                                                                                                                                                                                                                                                                                                                                ลงทะเบียน
-                                                                                                                                                                                                                                                                                                                                                                                            </button> -->
+                                                                                                                                                                                                                                                                                                                                                                                                                                        class="bg-green-500 hover:bg-green-600 text-white font-bold py-2.5 px-10 rounded-lg shadow-lg">
+                                                                                                                                                                                                                                                                                                                                                                                                                                        ลงทะเบียน
+                                                                                                                                                                                                                                                                                                                                                                                                                                    </button> -->
                     </form>
 
                 </div>

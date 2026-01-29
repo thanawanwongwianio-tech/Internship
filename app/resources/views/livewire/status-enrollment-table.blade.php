@@ -2,7 +2,7 @@
     <div class="relative w-full md:w-64 mb-4 -mt-4">
         <input type="text" wire:model.live.debounce.300ms="search"
             class="bg-white border border-gray-400 text-sm rounded-lg block w-full pl-4 p-2.5"
-            placeholder="ค้นหาหลักสูตรอบรม" />
+            placeholder="{{ __('messages.search_training') }}" />
         <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
             <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                 xmlns="http://www.w3.org/2000/svg">
@@ -19,24 +19,24 @@
                 <tr>
                     <th scope="col" class="px-4 py-3 font-medium text-heading text-center w-12">
                         <div class="flex items-center justify-center">
-                            ลำดับ
+                            {{ __('messages.No.') }}
                         </div>
                     </th>
                     <th scope="col" class="px-4 py-3 font-medium text-heading text-center min-w-[200px]">
                         <div class="flex items-center justify-center">
-                            ชื่อหลักสูตรอบรม
+                            {{ __('messages.Course Title') }}
                         </div>
                     </th>
                     <th scope="col" class="px-4 py-3 font-medium text-heading text-center min-w-[200px]">
                         <div class="flex items-center justify-center">
-                            สถานที่อบรม
+                            {{ __('messages.Location') }}
                         </div>
                     </th>
                     <th scope="col"
                         class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap cursor-pointer hover:bg-yellow-400"
                         wire:click="sortBy('registration_date')">
                         <div class="flex items-center justify-center">
-                            วันที่ลงทะเบียน
+                            {{ __('messages.Enrollment Date') }}
                             @if ($sortColumn === 'registration_date')
                                 {{ $sortDirection === 'asc' ? '↑' : '↓' }}
                             @endif
@@ -46,7 +46,7 @@
                         class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap cursor-pointer hover:bg-yellow-400"
                         wire:click="sortBy('seats_total')">
                         <div class="flex items-center justify-center">
-                            ที่นั่ง/เหลือ
+                            {{ __('messages.MaxEnroll') }}
                             @if ($sortColumn === 'seats_total')
                                 {{ $sortDirection === 'asc' ? '↑' : '↓' }}
                             @endif
@@ -56,14 +56,14 @@
                         class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap cursor-pointer hover:bg-yellow-400"
                         wire:click="sortBy('registration_status')">
                         <div class="flex items-center justify-center">
-                            ผลการยืนยัน
+                            {{ __('messages.Status') }}
                             @if ($sortColumn === 'registration_status')
                                 {{ $sortDirection === 'asc' ? '↑' : '↓' }}
                             @endif
                         </div>
                     </th>
                     <th scope="col" class="px-4 py-3 font-medium text-heading text-center">
-                        จัดการ
+                        {{ __('messages.manage') }}
                     </th>
                 </tr>
             </thead>
@@ -112,13 +112,13 @@
 
                             @if ($status == 1)
                                 <span
-                                    class="bg-[#CFFFD6] text-[#00A84D] text-xs font-bold px-4 py-1.5 rounded-full min-w-[80px] inline-block">สำเร็จ</span>
+                                    class="bg-[#CFFFD6] text-[#00A84D] text-xs font-bold px-4 py-1.5 rounded-full min-w-[80px] inline-block">{{ __('messages.success') }}</span>
                             @elseif ($status == 2)
                                 <span
-                                    class="bg-[#FFEBD2] text-[#B35A00] text-xs font-bold px-4 py-1.5 rounded-full min-w-[80px] inline-block">รอตรวจสอบ</span>
+                                    class="bg-[#FFEBD2] text-[#B35A00] text-xs font-bold px-4 py-1.5 rounded-full min-w-[80px] inline-block">{{ __('messages.pending') }}</span>
                             @elseif ($status == 3)
                                 <span
-                                    class="bg-red-100 text-red-600 text-xs font-bold px-4 py-1.5 rounded-full min-w-[80px] inline-block">ยกเลิก</span>
+                                    class="bg-red-100 text-red-600 text-xs font-bold px-4 py-1.5 rounded-full min-w-[80px] inline-block">{{ __('messages.rejected') }}</span>
                             @else
                                 <span
                                     class="bg-gray-100 text-gray-600 text-xs font-bold px-4 py-1.5 rounded-full min-w-[80px] inline-block">{{ $status ?: '-' }}</span>
@@ -156,7 +156,7 @@ $locations = $enrollment->courseSession->locations
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                             d="M15 12H9m12 0A9 9 0 11 3 12a9 9 0 0121 0z" />
                                     </svg>
-                                    ดูรายละเอียด
+                                    {{ __('messages.details') }}
                                 </button>
                                 @if ($enrollment->registration_status !== 3)
                                     <button data-modal-target="cancelcourse-dg" data-modal-toggle="cancelcourse-dg"
@@ -167,7 +167,7 @@ $locations = $enrollment->courseSession->locations
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
                                                 d="M6 18L18 6M6 6l12 12"></path>
                                         </svg>
-                                        ยกเลิก
+                                        {{ __('messages.cancel') }}
                                     </button>
                                 @endif
                             </div>
