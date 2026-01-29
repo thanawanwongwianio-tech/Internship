@@ -43,6 +43,7 @@
                    class="mt-1 block w-full bg-gray-200 border border-gray-300 rounded-md shadow-sm p-2 text-gray-500 cursor-not-allowed">
         </div>
 
+        {{-- ชื่อ ไทย --}}
         <div class="grid grid-cols-2 gap-4">
             <div>
                 <label class="block text-sm font-medium text-gray-700">ชื่อ</label>
@@ -53,6 +54,20 @@
                 <label class="block text-sm font-medium text-gray-700">นามสกุล</label>
                 <input type="text" value="{{ $googleData['lastname'] }}" disabled 
                        class="mt-1 block w-full bg-gray-200 border border-gray-300 rounded-md shadow-sm p-2 text-gray-500 cursor-not-allowed">
+            </div>
+        </div>
+
+        {{-- ชื่อ ENG ยังไม่ได้ทำเงื่อนไขเช็คว่า google ส่งมาเป็นชื่อ ไทยหรืออังกฤษ--}}
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700">ชื่อ (English)</label>
+                <input type="text" name="firstname_en" required
+                       class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700">นามสกุล (English)</label>
+                <input type="text" name="lastname_en" required
+                       class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">
             </div>
         </div>
 

@@ -146,6 +146,8 @@ class GoogleAuthController extends Controller
             'firstname' => $googleData['firstname'], 
             'lastname' => $googleData['lastname'],
             // ข้อมูลที่กรอกเพิ่ม
+            'firstname_en' => $request->firstname_en,  // รอแก้ Google
+            'lastname_en' => $request->lastname_en,  // รอแก้ Google
             'title_id' => $request->title_id,
             'phone_number' => $request->phone_number,
             'institute' => $request->institute,

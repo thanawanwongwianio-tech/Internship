@@ -92,7 +92,7 @@ class AuthController extends Controller
         return view('pages.Auth.register', compact('titles'));
     }
 
-    // 🟢 2. เพิ่มฟังก์ชันบันทึกข้อมูลสมาชิกใหม่
+    // นบันทึกข้อมูล Register
     public function register(Request $request)
     {
         // Validate ข้อมูล
@@ -103,6 +103,8 @@ class AuthController extends Controller
             'title_id' => 'required|exists:Title,title_id', // ต้องเลือกคำนำหน้าที่มีอยู่จริง
             'firstname'=> 'required|string|max:255',
             'lastname' => 'required|string|max:255',
+            'firstname_en' => 'required|string|max:255',
+            'lastname_en' => 'required|string|max:255', 
             'phone_number' => 'nullable|string|max:15',
             // เพิ่ม field อื่นๆ ตามต้องการ เช่น institute
         ], [
@@ -115,7 +117,7 @@ class AuthController extends Controller
         // ใช้ Transaction เพื่อความปลอดภัย (ถ้าตารางไหนพัง ให้ rollback ทั้งหมด)
         DB::transaction(function () use ($request) {
             
-            // 1. สร้าง User (Login Data)
+            // สร้าง User Login Data
             User::create([
                 'username' => $request->username,
                 'password' => Hash::make($request->password), // เข้ารหัสรหัสผ่าน
@@ -125,15 +127,18 @@ class AuthController extends Controller
                 'is_google' => 0,
             ]);
 
-            // 2. สร้าง UserInformation (Personal Data)
+            // สร้าง UserInformation 
             UserInformation::create([
                 'username'  => $request->username, // FK เชื่อมกับ User
                 'title_id'  => $request->title_id,
                 'firstname' => $request->firstname,
                 'lastname'  => $request->lastname,
+                'firstname_en' => $request->firstname_en,
+                'lastname_en' => $request->lastname,
                 'phone_number' => $request->phone_number,
                 'institute' => $request->institute, // รับค่าจากฟอร์ม (ถ้ามี)
                 'contact_address' => $request->contact_address, // รับค่าจากฟอร์ม (ถ้ามี)
+                'created_at' => now(),
                 // faculty_id, department_id ปล่อย null ไปก่อน หรือรับค่าถ้ามี dropdrown
             ]);
         });
