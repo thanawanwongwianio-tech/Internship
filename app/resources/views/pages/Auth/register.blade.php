@@ -135,10 +135,10 @@
                     </div>
                 </div>
 
-                <div class="text-left">
+{{--                 <div class="text-left">
                     <p class="text-sm text-gray-600 font-medium pl-1">นิสิตและบุคลากร มหาวิทยาลัยบูรพา (@go.buu.ac.th)
                     </p>
-                </div>
+                </div> --}}
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div class="relative">
@@ -200,20 +200,8 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
                     <div class="relative">
-                        <div class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
-                            <svg class="w-4 h-4 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-                                fill="currentColor" viewBox="0 0 20 20">
-                                <path
-                                    d="M7 9a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm2 1H5a5.006 5.006 0 0 0-5 5v2a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2a5.006 5.006 0 0 0-5-5Z" />
-                            </svg>
-                        </div>
-                        <select id="status" name="status"
-                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 w-full p-2.5 pl-10"
-                            required>
-                            <option selected disabled>เลือกสถานะ</option>
-                            <option value="internal">บุคคลภายใน</option>
-                            <option value="external">บุคคลภายนอก</option>
-                        </select>
+                        
+                        
                     </div>
                 </div>
 
