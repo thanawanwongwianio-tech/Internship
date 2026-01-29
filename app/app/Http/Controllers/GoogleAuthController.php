@@ -94,7 +94,7 @@ class GoogleAuthController extends Controller
         return view('pages.Auth.google_continue', compact('googleData', 'titles', 'faculties'));
     }
 
-    // บันทึกข้อมูลจริงลง Database
+    // บันทึกข้อมูลที่กรอกใน google_continue(ขอ้มูลที่ขาดหลัง Register Google) ลง Database
     public function storeGoogleUser(Request $request)
     {
         $googleData = session('google_register_data');
@@ -107,9 +107,9 @@ class GoogleAuthController extends Controller
         $request->validate([
             'title_id' => 'required',
             'phone_number' => 'required',
-            'institute' => 'required',
-            'contact_address' => 'required',
-            'faculty_id' => 'nullable', // แล้วแต่ requirement ว่าบังคับไหม
+            'institute' => 'nullable',
+            'contact_address' => 'nullable',
+            'faculty_id' => 'nullable', // แล้วแต่  ว่าบังคับไหม
         ]);
 
         // สร้าง Username (Logic เดิม: ใช้ชื่อหน้า email + ตัวเลขรัน)

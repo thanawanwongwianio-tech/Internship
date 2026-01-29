@@ -87,8 +87,8 @@
         </div>
 
         <div>
-            <label class="block text-sm font-medium text-gray-700">หน่วยงาน/สถาบัน <span class="text-red-500">*</span></label>
-            <input type="text" name="institute" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">
+            <label class="block text-sm font-medium text-gray-700">หน่วยงาน/สถาบัน <span class="text-gray-500">(ไม่บังคับ)</span></label>
+            <input type="text" name="institute"  class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">
         </div>
 
         <div>
@@ -102,8 +102,8 @@
         </div>
 
         <div>
-            <label class="block text-sm font-medium text-gray-700">ที่อยู่ติดต่อ <span class="text-red-500">*</span></label>
-            <textarea name="contact_address" rows="3" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2"></textarea>
+            <label class="block text-sm font-medium text-gray-700">ที่อยู่ติดต่อ <span class="text-gray-500">(ไม่บังคับ)</span></label>
+            <textarea name="contact_address" rows="3" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2"></textarea>
         </div>
 
         <div class="flex items-center justify-center gap-4 border-t pt-4 mt-6">
