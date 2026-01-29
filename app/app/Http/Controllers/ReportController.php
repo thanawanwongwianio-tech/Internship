@@ -8,6 +8,8 @@ use App\Models\CourseSession;
 use App\Models\Course;
 use App\Models\Enrollment;
 use App\Models\User;
+use App\Exports\CourseParticipantExport;
+use Maatwebsite\Excel\Facades\Excel;
 
 class ReportController extends Controller
 {   
@@ -212,7 +214,7 @@ class ReportController extends Controller
             });
 
         $fileName = "รายงานสรุปการอบรม_" . $month . "_" . ($year + 543) . ".xlsx";
-        return \Maatwebsite\Excel\Facades\Excel::download(new \App\Exports\MonthlyReportExport($exportData, "สรุปรายเดือน"), $fileName);
+        return Excel::download(new \App\Exports\MonthlyReportExport($exportData, "สรุปรายเดือน"), $fileName);
     }
 
     public function exportCourseSession(Request $request)
@@ -254,6 +256,16 @@ class ReportController extends Controller
                 : "รายงานหลักสูตรอบรม_" . $month . "_" . ($year + 543) . ".xlsx"
             );
 
-        return \Maatwebsite\Excel\Facades\Excel::download(new \App\Exports\CourseSessionReportExport($exportData, "รายงานหลักสูตรอบรม"), $fileName);
-    }   
+        return Excel::download(new \App\Exports\CourseSessionReportExport($exportData, "รายงานหลักสูตรอบรม"), $fileName);
+    } 
+
+    public function exportParticipants(Request $request)
+    {
+        $session = CourseSession::with('course')->findOrFail($request->course_session_id);
+    
+        // ตั้งชื่อไฟล์: รายชื่อผู้สมัคร_ชื่อหลักสูตร_วันที่.xlsx
+        $fileName = 'Participants_' . str_replace(' ', '_', $session->course->course_name_th) . '_' . date('Ymd') . '.xlsx';
+
+        return Excel::download(new CourseParticipantExport($request->course_session_id), $fileName);
+    }
 }
