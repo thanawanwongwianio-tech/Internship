@@ -18,6 +18,8 @@ class UserInformation extends Model
         'title_id', 
         'firstname',
         'lastname',
+        'firstname_en',
+        'lastname_en',
         'phone_number',
         'institute',
         'contact_address',

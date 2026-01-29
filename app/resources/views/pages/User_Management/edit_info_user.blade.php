@@ -72,6 +72,7 @@
                                 </div>
                             </div>
 
+                            {{-- ชื่อไทย --}}
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
                                 <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row">
                                     <div class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center border-r border-gray-200">
@@ -94,6 +95,30 @@
                                     </div>
                                 </div>
                             </div>
+                                {{-- ชื่อ ENG --}}
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
+                                <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row">
+                                    <div class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center border-r border-gray-200">
+                                        <label for="firstname_en" class="font-bold text-gray-600 text-sm pl-2">ชื่อ(English) :</label>
+                                    </div>
+                                    <div class="p-2 bg-white flex items-center flex-1">
+                                        <input type="text" id="firstname_en" name="firstname_en" value="{{ old('firstname_en', $user->information->firstname_en ?? '') }}"
+                                            class="editable-input bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg w-full p-2 cursor-not-allowed" 
+                                            placeholder="ระบุชื่อ (English)" required disabled>
+                                    </div>
+                                </div>
+                                <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row">
+                                    <div class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center border-r border-gray-200">
+                                        <label for="lastname_en" class="font-bold text-gray-600 text-sm pl-2">นามสกุล(English) :</label>
+                                    </div>
+                                    <div class="p-2 bg-white flex items-center flex-1">
+                                        <input type="text" id="lastname_en" name="lastname_en" value="{{ old('lastname_en', $user->information->lastname_en ?? '') }}"
+                                            class="editable-input bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg w-full p-2 cursor-not-allowed" 
+                                            placeholder="ระบุนามสกุล (English)" required disabled>
+                                    </div>
+                                </div>
+                            </div>
+
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row h-fit">
