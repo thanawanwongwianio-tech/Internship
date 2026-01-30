@@ -64,7 +64,7 @@
                                             @foreach($titles as $title)
                                                 <option value="{{ $title->title_id }}" 
                                                     {{ (old('title_id', $user->information->title_id ?? '') == $title->title_id) ? 'selected' : '' }}>
-                                                    {{ $title->title_name }}
+                                                    {{ $title->title_name }} - {{ $title->title_en }}
                                                 </option>
                                             @endforeach
                                         </select>
