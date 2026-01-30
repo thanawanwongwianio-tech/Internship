@@ -126,7 +126,7 @@
                                         <label for="phone_number" class="font-bold text-gray-600 text-sm pl-2">เบอร์โทรศัพท์ :</label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center flex-1">
-                                        <input type="tel" id="phone_number" name="phone" value="{{ old('phone', $user->information->phone_number ?? '') }}"
+                                        <input type="tel" id="phone_number" name="phone_number" value="{{ old('phone_number', $user->information->phone_number ?? '') }}"
                                             class="editable-input bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg w-full p-2 cursor-not-allowed" 
                                             placeholder="08xxxxxxxx" required disabled>
                                     </div>
