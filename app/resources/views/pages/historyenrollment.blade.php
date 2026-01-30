@@ -2,13 +2,13 @@
 @section('content')
     <div id="content-header" class="bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 flex-shrink-0 mt-4">
         <div class="text-md font-medium text-white">
-            <span class="text-white">ประวัติการอบรม</span>
+            <span class="text-white">{{ __('messages.history_enrollment') }}</span>
         </div>
     </div>
 
     <div class="p-4">
         <div class="px-4 py-3 bg-white rounded-lg shadow-md flex items-center justify-between">
-            <h2 class="text-gray-800 text-base md:text-lg font-bold truncate">การอบรมที่เคยเข้าร่วม</h2>
+            <h2 class="text-gray-800 text-base md:text-lg font-bold truncate">{{ __('messages.enrollmented_training') }}</h2>
         </div>
     </div>
 
@@ -34,37 +34,37 @@
             <div class="space-y-3 text-sm text-gray-800">
 
                 <div class="flex gap-4">
-                    <span class="w-32 text-gray-500">รายละเอียด :</span>
+                    <span class="w-32 text-gray-500">{{ __('messages.Description') }} :</span>
                     <span id="dg-detail">-</span>
                 </div>
 
                 <div class="flex gap-4">
-                    <span class="w-32 text-gray-500">ชื่อผู้บรรยาย :</span>
+                    <span class="w-32 text-gray-500">{{ __('messages.Instructor') }} :</span>
                     <span id="dg-speaker">-</span>
                 </div>
 
                 <div class="flex gap-4">
-                    <span class="w-32 text-gray-500">สถานที่ :</span>
+                    <span class="w-32 text-gray-500">{{ __('messages.Location') }} :</span>
                     <span id="dg-location">-</span>
                 </div>
 
                 <div class="flex gap-4">
-                    <span class="w-32 text-gray-500">วันที่เริ่ม :</span>
+                    <span class="w-32 text-gray-500">{{ __('messages.DateStart') }} :</span>
                     <span id="dg-start">-</span>
                 </div>
 
                 <div class="flex gap-4">
-                    <span class="w-32 text-gray-500">วันที่สิ้นสุด :</span>
+                    <span class="w-32 text-gray-500">{{ __('messages.DateEnd') }} :</span>
                     <span id="dg-end">-</span>
                 </div>
 
                 <div class="flex gap-4">
-                    <span class="w-32 text-gray-500">ผลการอบรม :</span>
+                    <span class="w-32 text-gray-500">{{ __('messages.Results_enrollment') }} :</span>
                     <span id="dg-result" class="text-green-500 font-medium">-</span>
                 </div>
 
                 <div class="flex gap-4">
-                    <span class="w-32 text-gray-500">สถานะการประเมิน :</span>
+                    <span class="w-32 text-gray-500">{{ __('messages.Evaluation_status') }} :</span>
                     <span id="dg-eval" class="text-green-500 font-medium">-</span>
                 </div>
 

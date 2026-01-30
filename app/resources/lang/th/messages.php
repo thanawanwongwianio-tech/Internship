@@ -57,4 +57,8 @@ return [
     'No' => 'ไม่',
     'confirm_cancel_enrollment' => 'ต้องการยกเลิกการลงทะเบียนใช่หรือไม่?',
     'note_placeholder' => 'กรุณาระบุเหตุผลการยกเลิก',
+    'max' => 'เต็ม',
+    'free' => 'ว่าง',
+    'enrollmented_training' => 'การอบรมที่เคยเข้าร่วม',
+    'Results_enrollment' => 'ผลการลงทะเบียน',
 ];

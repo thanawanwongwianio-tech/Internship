@@ -2,7 +2,7 @@
     <div class="relative w-full md:w-64 mb-4 -mt-4">
         <input type="text" wire:model.live.debounce.300ms="search"
             class="bg-white border border-gray-400 text-sm rounded-lg block w-full pl-4 p-2.5"
-            placeholder="ค้นหาหลักสูตรอบรม" />
+            placeholder="{{ __('messages.search_training') }}" />
         <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
             <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                 xmlns="http://www.w3.org/2000/svg">
@@ -19,24 +19,24 @@
                 <tr>
                     <th scope="col" class="px-4 py-3 font-medium text-heading text-center w-12">
                         <div class="flex items-center justify-center">
-                            ลำดับ
+                            {{ __('messages.No') }}
                         </div>
                     </th>
                     <th scope="col" class="px-4 py-3 font-medium text-heading text-center min-w-[200px]">
                         <div class="flex items-center justify-center">
-                            ชื่อหลักสูตรอบรม
+                            {{ __('messages.Course Title') }}
                         </div>
                     </th>
                     <th scope="col" class="px-4 py-3 font-medium text-heading text-center min-w-[200px]">
                         <div class="flex items-center justify-center">
-                            สถานที่อบรม
+                            {{ __('messages.Location') }}
                         </div>
                     </th>
                     <th scope="col"
                         class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap cursor-pointer hover:bg-yellow-400"
                         wire:click="sortBy('session_start_datetime')">
                         <div class="flex items-center justify-center">
-                            วันที่เริ่ม
+                            {{ __('messages.DateStart') }}
                             @if ($sortColumn === 'session_start_datetime')
                                 <span class="ms-1">{{ $sortDirection === 'asc' ? '↑' : '↓' }}</span>
                             @endif
@@ -47,7 +47,7 @@
                         class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap cursor-pointer hover:bg-yellow-400"
                         wire:click="sortBy('session_end_datetime')">
                         <div class="flex items-center justify-center">
-                            วันที่สิ้นสุด
+                            {{ __('messages.DateEnd') }}
                             @if ($sortColumn === 'session_end_datetime')
                                 <span class="ms-1">{{ $sortDirection === 'asc' ? '↑' : '↓' }}</span>
                             @endif
@@ -58,7 +58,7 @@
                         class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap cursor-pointer hover:bg-yellow-400"
                         wire:click="sortBy('completion_status')">
                         <div class="flex items-center justify-center">
-                            ผลการอบรม
+                            {{ __('messages.Results_enrollment') }}
                             @if ($sortColumn === 'completion_status')
                                 <span class="ms-1">{{ $sortDirection === 'asc' ? '↑' : '↓' }}</span>
                             @endif
@@ -66,7 +66,7 @@
                         </div>
                     </th>
                     <th scope="col" class="px-4 py-3 font-medium text-heading text-center">
-                        จัดการ
+                        {{ __('messages.manage') }}
                     </th>
                 </tr>
             </thead>
@@ -220,7 +220,7 @@
                                                 d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                                         </svg>
                                     </span>
-                                    <span class="text-xs mt-1">ดูเพิ่มเติม</span>
+                                    <span class="text-xs mt-1">{{ __('messages.details') }}</span>
                                 </button>
 
                             </div>

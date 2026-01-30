@@ -57,4 +57,8 @@ return [
     'No' => 'No',
     'confirm_cancel_enrollment' => 'Confirm cancel enrollment?',
     'note_placeholder' => 'Please provide a reason for cancellation',
+    'max' => 'Max',
+    'free' => 'Free',
+    'enrollmented_training' => 'Enrollmented Training',
+    'Results_enrollment' => 'Enrollment Results',
 ];
