@@ -108,32 +108,32 @@
 
             <div class="space-y-3 text-sm">
                 <div class="flex">
-                    <span class="w-28 font-medium">รายละเอียด :</span>
+                    <span class="w-28 font-medium">{{ __('messages.Description') }} :</span>
                     <span id="dc-desc">-</span>
                 </div>
 
                 <div class="flex">
-                    <span class="w-28 font-medium">ชื่อวิทยากร :</span>
+                    <span class="w-28 font-medium">{{ __('messages.Instructor') }} :</span>
                     <span id="dc-instructor">-</span>
                 </div>
 
                 <div class="flex">
-                    <span class="w-28 font-medium">สถานที่ :</span>
+                    <span class="w-28 font-medium">{{ __('messages.Location') }} :</span>
                     <span id="dc-location">-</span>
                 </div>
 
                 <div class="flex">
-                    <span class="w-28 font-medium">ลิงก์อบรม :</span>
+                    <span class="w-28 font-medium">{{ __('messages.Link') }} :</span>
                     <a id="dc-link" href="#" target="_blank" class="text-blue-600 hover:underline">-</a>
                 </div>
 
                 <div class="flex">
-                    <span class="w-28 font-medium">วันที่เริ่ม :</span>
+                    <span class="w-28 font-medium">{{ __('messages.DateStart') }} :</span>
                     <span id="dc-start">-</span>
                 </div>
 
                 <div class="flex">
-                    <span class="w-28 font-medium">วันที่สิ้นสุด :</span>
+                    <span class="w-28 font-medium">{{ __('messages.DateEnd') }} :</span>
                     <span id="dc-end">-</span>
                 </div>
 

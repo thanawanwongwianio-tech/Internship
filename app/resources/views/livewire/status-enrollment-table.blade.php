@@ -84,12 +84,36 @@
                             {{ $locations ?: '-' }}
                         </td>
                         <td class="px-6 py-4 text-center">
-                            {{-- registration_date: format with Carbon --}}
+                            {{-- registration_date: format with Carbon
                             {{ \Carbon\Carbon::parse($enrollment->registration_date)->locale('th')->addYears(543)->translatedFormat('j F Y') }}
                             <br>
                             <span
                                 class="text-gray-500">{{ $enrollment->registration_date ? \Carbon\Carbon::parse($enrollment->registration_date)->translatedFormat('H:i') : '-' }}
-                                น.</span>
+                                น.</span> --}}
+                            @php
+                                $date = $enrollment->registration_date
+                                    ? \Carbon\Carbon::parse($enrollment->registration_date)
+                                    : null;
+
+                                if ($date) {
+                                    if (app()->getLocale() === 'th') {
+                                        $date->locale('th')->addYears(543);
+                                    } else {
+                                        $date->locale('en'); // ค.ศ. ปกติ
+                                    }
+                                }
+                            @endphp
+
+                            @if ($date)
+                                {{ $date->translatedFormat('j F Y') }}
+                                <br>
+                                <span class="text-gray-500">
+                                    {{ $date->translatedFormat('H:i') }} น.
+                                </span>
+                            @else
+                                -
+                            @endif
+
                         </td>
                         <td class="px-6 py-4 text-center">
                             {{-- seats_total / booked should come from related session/course, placeholder if missing --}}
