@@ -48,7 +48,7 @@
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M10 11V6m0 8h.01M19 10a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                     </svg>
-                    <h3 class="mb-5 text-lg font-normal text-gray-500">ต้องการยกเลิกการลงทะเบียนใช่หรือไม่?</h3>
+                    <h3 class="mb-5 text-lg font-normal text-gray-500">{{ __('messages.confirm_cancel_enrollment') }}</h3>
 
 
                     <form id="cancel-form" method="POST">
@@ -57,11 +57,11 @@
                         {{-- เหตุผลการยกเลิก --}}
                         <div class="mb-4 text-left">
                             <label class="block text-sm font-medium text-gray-700 mb-1">
-                                เหตุผลในการยกเลิก <span class="text-red-500">*</span>
+                                {{ __('messages.note') }} <span class="text-red-500">*</span>
                             </label>
                             <textarea name="note" rows="3" required
                                 class="w-full rounded-lg border border-gray-300 text-sm p-2.5 focus:ring-blue-500 focus:border-blue-500"
-                                placeholder="กรุณาระบุเหตุผลในการยกเลิก"></textarea>
+                                placeholder="{{ __('messages.note_placeholder') }}"></textarea>
                         </div>
 
                         {{-- ใครเป็นคนยกเลิก --}}
@@ -69,11 +69,11 @@
                         <div class="flex items-center justify-center gap-4">
                             <button type="submit"
                                 class="text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-300 font-bold rounded-lg text-sm px-8 py-2.5 text-center shadow-md">
-                                ใช่
+                                {{ __('messages.Yes') }}
                             </button>
                             <button type="button" data-modal-hide="cancelcourse-dg"
                                 class="text-white bg-red-500 hover:bg-red-600 focus:ring-4 focus:outline-none focus:ring-red-300 font-bold rounded-lg text-sm px-8 py-2.5 text-center shadow-md">
-                                ไม่
+                                {{ __('messages.No') }}
                             </button>
                         </div>
                     </form>
@@ -139,7 +139,7 @@
 
                 <div id="cancel-wrapper" class="hidden">
                     <div class="mb-2">
-                        <span class="font-medium text-red-700">เหตุผลการยกเลิก :</span>
+                        <span class="font-medium text-red-700">{{ __('messages.note') }} :</span>
                         <span id="cancel-note" class="text-gray-700"></span>
                         <span class="font-medium text-red-700">By : </span>
                         <span id="cancel-by"></span>

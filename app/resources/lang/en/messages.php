@@ -52,4 +52,9 @@ return [
     'success' => 'Success',
     'pending' => 'Pending',
     'rejected' => 'Rejected',
+    'note' => 'Note',
+    'Yes' => 'Yes',
+    'No' => 'No',
+    'confirm_cancel_enrollment' => 'Confirm cancel enrollment?',
+    'note_placeholder' => 'Please provide a reason for cancellation',
 ];
