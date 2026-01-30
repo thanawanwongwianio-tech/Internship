@@ -151,6 +151,7 @@
                             <h3 class="text-base font-bold text-gray-800 mb-2 w-full text-left">ข้อมูลสังกัด</h3>
                             
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
+                                @if(Auth::user()->role_id == 1 )
                                 <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row">
                                     <div class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center justify-start border-r border-gray-200">
                                         <label for="status" class="font-bold text-gray-600 text-sm pl-2">สถานะผู้เข้าร่วม :</label>
@@ -164,6 +165,7 @@
                                         </select>
                                     </div>
                                 </div>
+                                @endif
                                 <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row">
                                     <div class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center justify-start border-r border-gray-200">
                                         <label for="faculty" class="font-bold text-gray-600 text-xs pl-2">คณะ/หน่วยงาน :<br><span class="font-normal text-[10px]">(สำหรับนิสิต/บุคลากร)</span></label>
