@@ -109,7 +109,9 @@ class UserController extends Controller
             'firstname_en' => 'required',
             'lastname_en' => 'required',   
             'status' => 'required',      
-            'phone' => 'nullable',   
+            'phone_number' => 'required',
+            'contact_address' => 'nullable',
+            'institute' => 'nullable',
         ]);
 
         // ถ้าจุดไหนพัง ให้ยกเลิกการบันทึกทั้งหมด
@@ -120,17 +122,18 @@ class UserController extends Controller
             ]);
 
             UserInformation::create([
-                'username' => $user->username,      // FK User
-                'title_id' => $request->title_id,        
+                'username'  => $request->username, // FK เชื่อมกับ User
+                'title_id'  => $request->title_id,
                 'firstname' => $request->firstname,
-                'lastname' => $request->lastname,
+                'lastname'  => $request->lastname,
                 'firstname_en' => $request->firstname_en,
-                'lastname_en' => $request->lastname_en,  
-                'phone_number' => $request->phone,
-                'contact_address' => $request->address,
-                'institute' => $request->institute, 
-                'faculty_id' => $request->faculty,   
-                'department_id' => $request->department, 
+                'lastname_en' => $request->lastname_en,
+                'phone_number' => $request->phone_number,
+                'institute' => $request->institute, // รับค่าจากฟอร์ม (ถ้ามี)
+                'contact_address' => $request->contact_address, // รับค่าจากฟอร์ม (ถ้ามี)
+                'faculty_id' => $request->faculty_id,
+                'created_at' => now(),   
+                
             ]);
         });
 
@@ -245,8 +248,9 @@ class UserController extends Controller
             'firstname_en' => 'required',
             'lastname_en' => 'required',
             'status' => 'required',
-            'phone' => 'nullable',
-            'address' => 'nullable',
+            'phone_number' => 'required',
+            'contact_address' => 'nullable',
+            'institute' => 'nullable',
         ]);
 
         DB::transaction(function () use ($request, $user) {
@@ -257,15 +261,15 @@ class UserController extends Controller
             UserInformation::updateOrCreate(
                 ['username' => $user->username], 
                 [
-                    'title_id' => $request->title_id,
+                    'title_id'  => $request->title_id,
                     'firstname' => $request->firstname,
-                    'lastname' => $request->lastname,
+                    'lastname'  => $request->lastname,
                     'firstname_en' => $request->firstname_en,
                     'lastname_en' => $request->lastname_en,
-                    'phone_number' => $request->phone,
-                    'contact_address' => $request->address,
-                    'institute' => $request->institute,
-                    'faculty_id' => $request->faculty,
+                    'phone_number' => $request->phone_number,
+                    'institute' => $request->institute, // รับค่าจากฟอร์ม (ถ้ามี)
+                    'contact_address' => $request->contact_address, // รับค่าจากฟอร์ม (ถ้ามี)
+                    'faculty_id' => $request->faculty_id,
                     'department_id' => $request->department,
                 ]
             );

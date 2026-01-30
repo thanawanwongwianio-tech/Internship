@@ -9,6 +9,7 @@ use App\Models\Title;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use App\Models\Faculty;
 
 class AuthController extends Controller
 {
@@ -89,7 +90,8 @@ class AuthController extends Controller
     public function showRegister()
     {
         $titles = Title::all(); // ดึงคำนำหน้าทั้งหมด
-        return view('pages.Auth.register', compact('titles'));
+        $faculties = Faculty::all();
+        return view('pages.Auth.register', compact('titles', 'faculties'));
     }
 
     // นบันทึกข้อมูล Register
@@ -105,8 +107,12 @@ class AuthController extends Controller
             'lastname' => 'required|string|max:255',
             'firstname_en' => 'required|string|max:255',
             'lastname_en' => 'required|string|max:255', 
-            'phone_number' => 'nullable|string|max:15',
-            // เพิ่ม field อื่นๆ ตามต้องการ เช่น institute
+            'phone_number' => 'required|string|max:10',
+            'contact_address' => 'nullable|string|max:255',
+            'institute' => 'nullable|string|max:255',
+            'faculty_id' => 'nullable|exists:Faculty,faculty_id',
+            
+            // เพิ่ม field อื่นๆ 
         ], [
             'username.unique' => 'ชื่อผู้ใช้งานนี้ถูกใช้ไปแล้ว',
             'email.unique' => 'อีเมลนี้ถูกใช้ไปแล้ว',
@@ -134,10 +140,11 @@ class AuthController extends Controller
                 'firstname' => $request->firstname,
                 'lastname'  => $request->lastname,
                 'firstname_en' => $request->firstname_en,
-                'lastname_en' => $request->lastname,
+                'lastname_en' => $request->lastname_en,
                 'phone_number' => $request->phone_number,
                 'institute' => $request->institute, // รับค่าจากฟอร์ม (ถ้ามี)
                 'contact_address' => $request->contact_address, // รับค่าจากฟอร์ม (ถ้ามี)
+                'faculty_id' => $request->faculty_id,
                 'created_at' => now(),
                 // faculty_id, department_id ปล่อย null ไปก่อน หรือรับค่าถ้ามี dropdrown
             ]);
