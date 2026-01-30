@@ -587,4 +587,11 @@ class CourseSessionController extends Controller
 
         return redirect()->back()->with('success', 'อนุมัติวุฒิบัตรทั้งหมดเรียบร้อยแล้ว');
     }
+
+    public function completionApproval($id)
+    {
+        $courseSession = CourseSession::findOrFail($id);
+
+        return view('pages.CourseSession.completion-approval', compact('courseSession'));
+    }
 }

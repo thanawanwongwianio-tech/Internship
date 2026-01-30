@@ -156,6 +156,8 @@ Route::middleware(['auth'])->group(function () {
             Route::post('/{id}/approve-all-certificates', [CourseSessionController::class, 'approveAllCertificates'])->name('course-session.approve-all-certificates');
             // อนุมัติรายบุคคล
             Route::post('/enrollment/{id}/update-certificate', [CourseSessionController::class, 'updateCertificateStatus'])->name('enrollment.update-certificate');
+            // อนุมัติผลการอบรม
+            Route::get('/{id}/completion-approval', [CourseSessionController::class, 'completionApproval'])->name('course-session.completion-approval');
         });
 
         // AJAX/API Routes ที่ใช้ในหน้า Admin
