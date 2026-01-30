@@ -76,7 +76,7 @@
             <select name="title_id" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">
                 <option value="">เลือกคำนำหน้า</option>
                 @foreach($titles as $title)
-                    <option value="{{ $title->title_id }}">{{ $title->title_name }}</option>
+                    <option value="{{ $title->title_id }}">{{ $title->title_name }} - {{ $title->title_en }}</option>
                 @endforeach
             </select>
         </div>

@@ -69,7 +69,7 @@
                             required>
                             <option selected disabled>เลือกคำนำหน้า</option>
                             @foreach($titles as $title)
-                                <option value="{{ $title->title_id }}">{{ $title->title_name }}</option>
+                                <option value="{{ $title->title_id }}">{{ $title->title_name }} - {{ $title->title_en }} </option>
                             @endforeach
                         </select>
                     </div>
