@@ -264,7 +264,7 @@
                 </div>
 
                 {{-- ปุ่มลงทะเบียน --}}
-                <div class="flex justify-center mt-5 mb-4">
+                {{-- <div class="flex justify-center mt-5 mb-4">
                     <form method="POST" action="{{ route('training.register', $courseSession->course_session_id) }}">
                         @csrf
                         @if ($alreadyRegistered)
@@ -284,12 +284,30 @@
                         @endif
 
                         <!-- <button
-                                                                                                                                                                                                                                                                                                                                                                                                                                        class="bg-green-500 hover:bg-green-600 text-white font-bold py-2.5 px-10 rounded-lg shadow-lg">
-                                                                                                                                                                                                                                                                                                                                                                                                                                        ลงทะเบียน
-                                                                                                                                                                                                                                                                                                                                                                                                                                    </button> -->
+                                                                                                                                                                                                                                                                                                                                                                                                                                            class="bg-green-500 hover:bg-green-600 text-white font-bold py-2.5 px-10 rounded-lg shadow-lg">
+                                                                                                                                                                                                                                                                                                                                                                                                                                            ลงทะเบียน
+                                                                                                                                                                                                                                                                                                                                                                                                                                        </button> -->
                     </form>
 
+                </div> --}}
+                <div class="flex justify-center mt-5 mb-4">
+                    <form method="POST" action="{{ route('training.register', $courseSession->course_session_id) }}">
+                        @csrf
+
+                        @if ($alreadyRegistered)
+                            <button disabled
+                                class="bg-gray-400 cursor-not-allowed text-white font-bold py-2.5 px-10 rounded-lg">
+                                {{ __('messages.btnEnrolled') }}
+                            </button>
+                        @else
+                            <button class="bg-green-500 hover:bg-green-600 text-white font-bold py-2.5 px-10 rounded-lg">
+                                {{ __('messages.btnEnroll') }}
+                            </button>
+                        @endif
+
+                    </form>
                 </div>
+
 
             </div>
         </div>

@@ -61,4 +61,5 @@ return [
     'free' => 'ว่าง',
     'enrollmented_training' => 'การอบรมที่เคยเข้าร่วม',
     'Results_enrollment' => 'ผลการลงทะเบียน',
+    'Evaluation_status' => 'สถานะการประเมิน',
 ];

@@ -61,4 +61,5 @@ return [
     'free' => 'Free',
     'enrollmented_training' => 'Enrollmented Training',
     'Results_enrollment' => 'Enrollment Results',
+    'Evaluation_status' => 'Evaluation Status',
 ];
