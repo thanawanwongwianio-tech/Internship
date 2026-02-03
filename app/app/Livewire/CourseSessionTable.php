@@ -71,7 +71,7 @@ class CourseSessionTable extends Component
             $query->whereHas('course', function ($q) use ($searchTerm) {
                 $q->where('course_name_th', 'LIKE', $searchTerm)
                   ->orWhere('course_name_en', 'LIKE', $searchTerm)
-                  ->orWhere('lecturer', 'LIKE', $searchTerm);
+                  ->orWhere('lecturer_name', 'LIKE', $searchTerm);
             })->orWhereHas('locations', function ($q) use ($searchTerm) {
                 $q->where('room_name', 'LIKE', $searchTerm);
             });

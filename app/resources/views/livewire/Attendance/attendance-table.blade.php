@@ -1,4 +1,7 @@
 <div>
+    <div class="p-2 bg-black text-white">
+        กำลังค้นหา: {{ $search }}
+    </div>
     <div class="mb-4 bg-gray-100 rounded-lg">
         <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
             <div class="flex flex-col w-full gap-4 md:flex-row md:w-auto">
@@ -30,7 +33,7 @@
                     </tr>
                 </thead>
 
-                @forelse($session->enrollments as $enrollment)
+                @forelse($enrollments as $enrollment)
                     <tbody x-data="{ expanded: false, checkedCount: {{ $enrollment->attendances->count() }} }" class="border-b border-gray-200">
                         {{-- 1. แถวข้อมูลหลัก --}}
                         <tr class="hover:bg-gray-50 transition-colors bg-white">
@@ -48,7 +51,7 @@
                                 <div class="flex flex-col">
                                     <span class="text-sm">
                                         {{ $enrollment->user->information->title->title_name ?? '' }}
-                                        {{ $enrollment->user->information->firstname ?? $enrollment->user->username }}
+                                        {{ $enrollment->user->information->firstname ?? '' }}
                                         {{ $enrollment->user->information->lastname ?? '' }}</span>
                                     <span class="text-[10px] text-gray-500">{{ $enrollment->username }}</span>
                                 </div>
@@ -130,6 +133,10 @@
                     </tbody>
                 @endforelse
             </table>
+            {{-- อย่าลืมเพิ่มส่วนแสดงเลขหน้าด้านล่างตาราง --}}
+            <div class="mt-4">
+                {{ $enrollments->links() }}
+            </div>
         </div>
     </div>
 </div>
