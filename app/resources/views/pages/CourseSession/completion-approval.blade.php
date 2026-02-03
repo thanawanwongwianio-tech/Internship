@@ -12,8 +12,8 @@
         </div>
     </div>
 
-    <div class="p-4">
-        <div class="mb-4 flex flex-col items-start gap-4">
+    <div class="px-4 lg:px-6">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-4 mt-4">
             <a href="{{ route('course-session.show', $courseSession->course_session_id) }}"
                 class="flex items-center gap-2 bg-white border border-red-500 text-red-500 hover:bg-red-50 font-medium rounded-lg text-sm px-4 py-2 transition shadow-sm">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -23,14 +23,16 @@
                 ย้อนกลับ
             </a>
         </div>
-        <div class="px-4 py-3 bg-white rounded-lg shadow-md flex items-center justify-between">
+
+        <div class="px-4 py-3 mb-4 bg-white rounded-lg shadow-md flex items-center justify-between">
             <h2 class="text-gray-800 text-base md:text-lg font-bold truncate">อนุมัติผลการอบรม หลักสูตร
                 {{ $courseSession->course->course_name_th }}
             </h2>
         </div>
-    </div>
 
-
-
+        <!-- Livewire Component -->
+        <div>
+            <livewire:completion-approval-table :courseSessionId="$courseSession->course_session_id" />
+        </div>
     </div>
 @endsection

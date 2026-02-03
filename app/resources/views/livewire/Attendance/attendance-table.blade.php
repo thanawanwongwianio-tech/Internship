@@ -1,7 +1,4 @@
 <div>
-    <div class="p-2 bg-black text-white">
-        กำลังค้นหา: {{ $search }}
-    </div>
     <div class="mb-4 bg-gray-100 rounded-lg">
         <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
             <div class="flex flex-col w-full gap-4 md:flex-row md:w-auto">
