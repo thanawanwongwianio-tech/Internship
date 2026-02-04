@@ -136,7 +136,7 @@
                                         <label for="contact_address" class="font-bold text-gray-600 text-sm pl-2">ที่อยู่ติดต่อได้ :</label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center flex-1">
-                                        <input type="text" id="contact_address" name="address" value="{{ old('address', $user->information->contact_address ?? '') }}"
+                                        <input type="text" id="contact_address" name="contact_address" value="{{ old('contect_address', $user->information->contact_address ?? '') }}"
                                             class="editable-input bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg w-full p-2 cursor-not-allowed" 
                                             placeholder="ระบุที่อยู่ที่สามารถติดต่อได้" disabled>
                                     </div>
@@ -165,17 +165,19 @@
                                         </select>
                                     </div>
                                 </div>
+                                @else
+                                    <input type="hidden" name="status" value="{{ $user->status }}">
                                 @endif
                                 <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row">
                                     <div class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center justify-start border-r border-gray-200">
-                                        <label for="faculty" class="font-bold text-gray-600 text-xs pl-2">คณะ/หน่วยงาน :<br><span class="font-normal text-[10px]">(สำหรับนิสิต/บุคลากร)</span></label>
+                                        <label for="faculty_id" class="font-bold text-gray-600 text-xs pl-2">คณะ/หน่วยงาน :<br><span class="font-normal text-[10px]">(สำหรับนิสิต/บุคลากร)</span></label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center justify-start flex-1">
-                                        <select id="faculty" name="faculty" class="editable-input bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg w-full p-2 cursor-not-allowed" disabled>
+                                        <select id="faculty_id" name="faculty_id" class="editable-input bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg w-full p-2 cursor-not-allowed" disabled>
                                             <option selected disabled value="">เลือกคณะ</option>
                                             @foreach($faculties as $faculty)
                                                 <option value="{{ $faculty->faculty_id }}" 
-                                                    {{ (old('faculty', $user->information->faculty_id ?? '') == $faculty->faculty_id) ? 'selected' : '' }}>
+                                                    {{ (old('faculty_id', $user->information->faculty_id ?? '') == $faculty->faculty_id) ? 'selected' : '' }}>
                                                     {{ $faculty->faculty_name }}
                                                 </option>
                                             @endforeach

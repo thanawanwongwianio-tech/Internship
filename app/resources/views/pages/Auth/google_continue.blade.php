@@ -43,7 +43,7 @@
 
                 <div>
                     <label class="block text-sm font-medium text-gray-700">อีเมล</label>
-                    <input type="text" name="email" value="{{ session('google_register_data')['email'] }}" disabled
+                    <input type="text" name="email" value="{{ $googleData['email'] }}" disabled
                         class="mt-1 block w-full bg-gray-200 border border-gray-300 rounded-md shadow-sm p-2 text-gray-500 cursor-not-allowed">
                 </div>
 
