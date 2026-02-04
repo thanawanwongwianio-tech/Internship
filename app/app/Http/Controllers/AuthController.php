@@ -99,9 +99,22 @@ class AuthController extends Controller
     {
         // Validate ข้อมูล
         $request->validate([
+            // เปลี่ยน email เป็น Array 
+            'email' => [
+                'required',
+                'email',
+                'max:255',
+                'unique:User,email',
+                
+                // ถ้าลงท้ายด้วย @go.buu.ac.th ให้ error แดง
+                function ($attribute, $value, $fail) {
+                    if (str_ends_with($value, '@go.buu.ac.th')) {
+                        $fail('บัญชีของบุคลากรภายในมหาวิทยาลัยบูรพา สามารถลงชื่อเข้าใช้ได้เลย');
+                    }
+                },
+            ],
             'username' => 'required|string|max:255|unique:User,username', // เช็ค Username ซ้ำ
             'password' => 'required|string|min:1|confirmed', // เช็ค Password ตรงกัน (ต้องมี input name="password_confirmation")
-            'email'    => 'required|email|max:255|unique:User,email',
             'title_id' => 'required|exists:Title,title_id', // ต้องเลือกคำนำหน้าที่มีอยู่จริง
             'firstname'=> 'required|string|max:255',
             'lastname' => 'required|string|max:255',
@@ -121,36 +134,38 @@ class AuthController extends Controller
         ]);
 
         // ใช้ Transaction เพื่อความปลอดภัย (ถ้าตารางไหนพัง ให้ rollback ทั้งหมด)
-        DB::transaction(function () use ($request) {
+        $user = DB::transaction(function () use ($request) {
             
-            // สร้าง User Login Data
-            User::create([
+            // 1. สร้าง User Login Data
+            $newUser = User::create([
                 'username' => $request->username,
-                'password' => Hash::make($request->password), // เข้ารหัสรหัสผ่าน
+                'password' => Hash::make($request->password),
                 'email'    => $request->email,
-                'role_id'  => 3, // กำหนด Default Role = 3 (User ทั่วไป)
-                'status' => $request->status,
+                'role_id'  => 3,
+                'status' => 'external', // หรือกำหนดตามเงื่อนไข
                 'is_google' => 0,
             ]);
 
-            // สร้าง UserInformation 
+            // 2. สร้าง UserInformation 
             UserInformation::create([
-                'username'  => $request->username, // FK เชื่อมกับ User
+                'username'  => $request->username,
                 'title_id'  => $request->title_id,
                 'firstname' => $request->firstname,
                 'lastname'  => $request->lastname,
                 'firstname_en' => $request->firstname_en,
                 'lastname_en' => $request->lastname_en,
                 'phone_number' => $request->phone_number,
-                'institute' => $request->institute, // รับค่าจากฟอร์ม (ถ้ามี)
-                'contact_address' => $request->contact_address, // รับค่าจากฟอร์ม (ถ้ามี)
+                'institute' => $request->institute,
+                'contact_address' => $request->contact_address,
                 'faculty_id' => $request->faculty_id,
                 'created_at' => now(),
-                // faculty_id, department_id ปล่อย null ไปก่อน หรือรับค่าถ้ามี dropdrown
             ]);
-        });
 
-        return redirect()->route('login')->with('success', 'สมัครสมาชิกเรียบร้อยแล้ว กรุณาเข้าสู่ระบบ');
+            return $newUser; // ส่งคืน User object ออกมา
+        });
+        
+        Auth::login($user);
+        return redirect()->route('home')->with('success', 'สมัครสมาชิกเรียบร้อย ยินดีต้อนรับเข้าสู่ระบบ');
     }
 
     public function loginTest()
