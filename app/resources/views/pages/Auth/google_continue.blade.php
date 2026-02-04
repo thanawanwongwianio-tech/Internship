@@ -65,13 +65,13 @@
                 {{-- ชื่อ ENG ยังไม่ได้ทำเงื่อนไขเช็คว่า google ส่งมาเป็นชื่อ ไทยหรืออังกฤษ--}}
                 <div class="grid grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700">ชื่อ (English)</label>
+                        <label class="block text-sm font-medium text-gray-700">First Name (English)</label>
                         <input type="text" name="firstname_en"
                             value="{{ old('firstname_en', $googleData['firstname_en']) }}" {{ $googleData['firstname_en'] ? 'disabled' : '' }}
                             class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 text-gray-500 {{ $googleData['firstname_en'] ? 'cursor-not-allowed bg-gray-200' : '' }}">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700">นามสกุล (English)</label>
+                        <label class="block text-sm font-medium text-gray-700">Last Name (English)</label>
                         <input type="text" name="lastname_en"
                             value="{{ old('lastname_en', $googleData['lastname_en']) }}" {{ $googleData['lastname_en'] ? 'disabled' : '' }}
                             class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 text-gray-500 {{ $googleData['lastname_en'] ? 'cursor-not-allowed bg-gray-200' : '' }}">

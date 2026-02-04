@@ -66,8 +66,30 @@
 
                 <div class="hidden md:flex flex-col items-end text-right">
                     <span class="text-sm font-semibold text-gray-900">
-                        {{ Auth::user()->information->firstname ?? Auth::user()->username }}
-                        {{ Auth::user()->information->lastname ?? '' }}
+                        {{-- {{ Auth::user()->information->firstname ?? Auth::user()->username }}
+                        {{ Auth::user()->information->lastname ?? '' }} --}}
+                        @php
+                            $locale = app()->getLocale();
+                            $info = Auth::user()->information;
+
+                            // Firstname
+                            if ($locale === 'en') {
+                                $firstName = $info->firstname_en ?: ($info->firstname ?: Auth::user()->username);
+                            } else {
+                                $firstName = $info->firstname ?: ($info->firstname_en ?: Auth::user()->username);
+                            }
+
+                            // Lastname
+                            if ($locale === 'en') {
+                                $lastName = $info->lastname_en ?: ($info->lastname ?: '');
+                            } else {
+                                $lastName = $info->lastname ?: ($info->lastname_en ?: '');
+                            }
+                        @endphp
+
+                        {{ $firstName }} {{ $lastName }}
+
+
                     </span>
                     <span class="text-xs text-gray-700">
                         @if (Auth::user()->role_id == 1)

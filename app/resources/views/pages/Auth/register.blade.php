@@ -69,7 +69,8 @@
                             required>
                             <option selected disabled>เลือกคำนำหน้า</option>
                             @foreach($titles as $title)
-                                <option value="{{ $title->title_id }}">{{ $title->title_name }} - {{ $title->title_en }} </option>
+                                <option value="{{ $title->title_id }}">{{ $title->title_name }} - {{ $title->title_en }}
+                                </option>
                             @endforeach
                         </select>
                     </div>
@@ -118,7 +119,7 @@
                         </div>
                         <input type="text" name="firstname_en" value="{{ old('firstname_en') }}"
                             class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 block w-full ps-10 p-2.5"
-                            placeholder="ชื่อ (English)" required>
+                            placeholder="First Name (English)" required>
                     </div>
 
                     <div class="relative">
@@ -131,11 +132,11 @@
                         </div>
                         <input type="text" name="lastname_en" value="{{ old('lastname_en') }}"
                             class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 block w-full ps-10 p-2.5"
-                            placeholder="นามสกุล (English)" required>
+                            placeholder="Last Name (English)" required>
                     </div>
                 </div>
 
-{{--                 <div class="text-left">
+                {{-- <div class="text-left">
                     <p class="text-sm text-gray-600 font-medium pl-1">นิสิตและบุคลากร มหาวิทยาลัยบูรพา (@go.buu.ac.th)
                     </p>
                 </div> --}}
@@ -204,8 +205,9 @@
                             <svg class="w-4 h-4 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
                                 fill="currentColor" viewBox="0 0 20 20">
                                 <path
-                                    d="m6 10.5237-2.27075.6386C3.29797 11.2836 3 11.677 3 12.125V20c0 .5523.44772 1 1 1h2V10.5237Zm12 0 2.2707.6386c.4313.1213.7293.5147.7293.9627V20c0 .5523-.4477 1-1 1h-2V10.5237Z"/>
-                                <path fill-rule="evenodd" d="M12.5547 3.16795c-.3359-.22393-.7735-.22393-1.1094 0l-6.00002 4c-.45952.30635-.5837.92722-.27735 1.38675.30636.45953.92723.5837 1.38675.27735L8 7.86853V21h8V7.86853l1.4453.96352c.0143.00957.0289.01873.0435.02746.1597.09514.3364.14076.5112.1406.3228-.0003.6395-.15664.832-.44541.3064-.45953.1822-1.0804-.2773-1.38675l-6-4ZM10 12c0-.5523.4477-1 1-1h2c.5523 0 1 .4477 1 1s-.4477 1-1 1h-2c-.5523 0-1-.4477-1-1Zm1-4c-.5523 0-1 .44772-1 1s.4477 1 1 1h2c.5523 0 1-.44772 1-1s-.4477-1-1-1h-2Z" />
+                                    d="m6 10.5237-2.27075.6386C3.29797 11.2836 3 11.677 3 12.125V20c0 .5523.44772 1 1 1h2V10.5237Zm12 0 2.2707.6386c.4313.1213.7293.5147.7293.9627V20c0 .5523-.4477 1-1 1h-2V10.5237Z" />
+                                <path fill-rule="evenodd"
+                                    d="M12.5547 3.16795c-.3359-.22393-.7735-.22393-1.1094 0l-6.00002 4c-.45952.30635-.5837.92722-.27735 1.38675.30636.45953.92723.5837 1.38675.27735L8 7.86853V21h8V7.86853l1.4453.96352c.0143.00957.0289.01873.0435.02746.1597.09514.3364.14076.5112.1406.3228-.0003.6395-.15664.832-.44541.3064-.45953.1822-1.0804-.2773-1.38675l-6-4ZM10 12c0-.5523.4477-1 1-1h2c.5523 0 1 .4477 1 1s-.4477 1-1 1h-2c-.5523 0-1-.4477-1-1Zm1-4c-.5523 0-1 .44772-1 1s.4477 1 1 1h2c.5523 0 1-.44772 1-1s-.4477-1-1-1h-2Z" />
                             </svg>
                         </div>
                         <input type="text" name="institute" value="{{ old('institute') }}"
@@ -228,7 +230,7 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div>
+                    <div>
                         <select id="faculty_id" name="faculty_id"
                             class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 w-full p-2.5"
                             required>
@@ -253,7 +255,8 @@
 
                     <a href="{{ route('auth.google.redirect', ['type' => 'register']) }}"
                         class="inline-flex items-center justify-center w-64 px-5 py-2.5 text-sm font-medium  bg-white border border-gray-300 rounded-lg hover:bg-gray-50 focus:ring-4 focus:ring-gray-200 shadow-sm">
-                        <img src="https://www.svgrepo.com/show/475656/google-color.svg" class="w-6 h-6 mr-3" alt="Google">
+                        <img src="https://www.svgrepo.com/show/475656/google-color.svg" class="w-6 h-6 mr-3"
+                            alt="Google">
                         สมัครสมาชิกด้วย Google
                     </a>
                 </div>

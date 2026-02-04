@@ -81,10 +81,22 @@
                             {{ __('messages.Course name') }} :
                         </div>
                         <div class="flex-1 p-3 flex items-center text-gray-900 font-medium">
-                            {{ $course->course_name_th }}
+                            {{-- {{ $course->course_name_th }}
                             @if ($course->course_name_en)
                                 <span class="text-gray-500 ml-1">({{ $course->course_name_en }})</span>
-                            @endif
+                            @endif --}}
+                            @php
+                                $locale = app()->getLocale();
+
+                                if ($locale === 'th') {
+                                    $courseName = $course->course_name_th ?: $course->course_name_en ?? '-';
+                                } else {
+                                    $courseName = $course->course_name_en ?: $course->course_name_th ?? '-';
+                                }
+                            @endphp
+
+                            {{ $courseName }}
+
                         </div>
                     </div>
 

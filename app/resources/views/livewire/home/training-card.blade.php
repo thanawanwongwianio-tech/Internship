@@ -101,7 +101,11 @@
                 <div class="space-y-4 mt-4 flex-grow">
                     <div class="flex items-start gap-3">
                         <p class="text-gray-900 font-semibold leading-snug">
-                            {{ $course->course_name_th ?? ($course->course_name_en ?? '-') }}
+                            @php $locale = app()->getLocale(); @endphp
+
+                            {{ $locale === 'en'
+                                ? $course->course_name_en ?? ($course->course_name_th ?? '-')
+                                : $course->course_name_th ?? ($course->course_name_en ?? '-') }}
                         </p>
                     </div>
 
