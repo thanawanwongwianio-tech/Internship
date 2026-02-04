@@ -37,10 +37,11 @@
 
     @php
         $course = $courseSession->course;
-        $start = \Carbon\Carbon::parse($courseSession->session_start_datetime)->locale('th');
-        $end = \Carbon\Carbon::parse($courseSession->session_end_datetime)->locale('th');
-        $regStart = \Carbon\Carbon::parse($courseSession->registration_start)->locale('th');
-        $regEnd = \Carbon\Carbon::parse($courseSession->registration_end)->locale('th');
+        $locale = app()->getLocale();
+        $start = \Carbon\Carbon::parse($courseSession->session_start_datetime)->locale($locale);
+        $end = \Carbon\Carbon::parse($courseSession->session_end_datetime)->locale($locale);
+        $regStart = \Carbon\Carbon::parse($courseSession->registration_start_datetime)->locale($locale);
+        $regEnd = \Carbon\Carbon::parse($courseSession->registration_end_datetime)->locale($locale);
 
         $booked = $courseSession->enrollments->where('registration_status', 1)->count();
 
@@ -162,7 +163,9 @@
                                         d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z">
                                     </path>
                                 </svg>
-                                {{ $start->copy()->addYears(543)->translatedFormat('j F Y H:i') }} น.
+                                {{ $locale === 'th'
+                                    ? $start->copy()->addYears(543)->translatedFormat('j F Y H:i') . ' น.'
+                                    : $start->translatedFormat('j F Y H:i') }}
                             </div>
                         </div>
                         <div class="flex-1 flex">
@@ -177,7 +180,9 @@
                                         d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z">
                                     </path>
                                 </svg>
-                                {{ $end->copy()->addYears(543)->translatedFormat('j F Y H:i') }} น.
+                                {{ $locale === 'th'
+                                    ? $end->copy()->addYears(543)->translatedFormat('j F Y H:i') . ' น.'
+                                    : $end->translatedFormat('j F Y H:i') }}
                             </div>
                         </div>
                     </div>
@@ -197,12 +202,9 @@
                                         d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z">
                                     </path>
                                 </svg>
-                                @php
-                                    $regisStart = \Carbon\Carbon::parse(
-                                        $courseSession->registration_start_datetime,
-                                    )->locale('th');
-                                @endphp
-                                {{ $regisStart->copy()->addYears(543)->translatedFormat('j F Y H:i น.') }}
+                                {{ $locale === 'th'
+                                    ? $regStart->copy()->addYears(543)->translatedFormat('j F Y H:i') . ' น.'
+                                    : $regStart->translatedFormat('j F Y H:i') }}
                             </div>
                         </div>
                         <div class="flex-1 flex">
@@ -217,12 +219,9 @@
                                         d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z">
                                     </path>
                                 </svg>
-                                @php
-                                    $regisEnd = \Carbon\Carbon::parse(
-                                        $courseSession->registration_end_datetime,
-                                    )->locale('th');
-                                @endphp
-                                {{ $regisEnd->copy()->addYears(543)->translatedFormat('j F Y H:i น.') }}
+                                {{ $locale === 'th'
+                                    ? $regEnd->copy()->addYears(543)->translatedFormat('j F Y H:i') . ' น.'
+                                    : $regEnd->translatedFormat('j F Y H:i') }}
                             </div>
                         </div>
                     </div>
@@ -235,9 +234,9 @@
                             </div>
                             <div class="flex-1 p-3 flex items-center text-gray-900 font-medium">
                                 @if ($courseSession->attendance_check)
-                                    <span class="text-gray-900">เช็คชื่อ</span>
+                                    <span class="text-gray-900">{{ __('messages.checkname') }}</span>
                                 @else
-                                    <span class="text-gray-500">ไม่เช็คชื่อ</span>
+                                    <span class="text-gray-500">{{ __('messages.notcheckname') }}</span>
                                 @endif
                             </div>
                         </div>

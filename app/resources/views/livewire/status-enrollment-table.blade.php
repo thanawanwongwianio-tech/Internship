@@ -153,12 +153,18 @@
                                 {{-- ปุ่มดูรายละเอียด --}}
                                 @php
                                     $course = $courseSession->course;
-                                    $start = \Carbon\Carbon::parse($courseSession->session_start_datetime)->locale(
-                                        'th',
-                                    );
-                                    $end = \Carbon\Carbon::parse($courseSession->session_end_datetime)->locale('th');
-                                    $regStart = \Carbon\Carbon::parse($courseSession->registration_start)->locale('th');
-                                    $regEnd = \Carbon\Carbon::parse($courseSession->registration_end)->locale('th');
+
+                                    $start = \Carbon\Carbon::parse($courseSession->session_start_datetime);
+                                    $end = \Carbon\Carbon::parse($courseSession->session_end_datetime);
+
+                                    if (app()->getLocale() === 'th') {
+                                        $start->locale('th')->addYears(543);
+                                        $end->locale('th')->addYears(543);
+                                    } else {
+                                        $start->locale('en');
+                                        $end->locale('en');
+                                    }
+
                                 @endphp
                                 <button data-modal-target="detailcourse-dg" data-modal-toggle="detailcourse-dg"
                                     data-course-name="{{ $enrollment->courseSession->course->course_name_th ?? '-' }}"
@@ -170,8 +176,8 @@ $locations = $enrollment->courseSession->locations
             ->join(', '); @endphp
         {{ $locations ?: '-' }}"
                                     data-link="{{ $courseSession->online_link }}"
-                                    data-start="{{ $start->copy()->addYears(543)->translatedFormat('j F Y H:i') }} น."
-                                    data-end="{{ $end->copy()->addYears(543)->translatedFormat('j F Y H:i') }} น."
+                                    data-start="{{ $start->translatedFormat('j F Y H:i') }} {{ app()->getLocale() === 'th' ? 'น.' : '' }}"
+                                    data-end="{{ $end->translatedFormat('j F Y H:i') }} {{ app()->getLocale() === 'th' ? 'น.' : '' }}"
                                     data-status="{{ $enrollment->registration_status }}"
                                     data-note="{{ $enrollment->note ?? '' }}"
                                     data-cancel-by="{{ $enrollment->cancel_by ?? '' }}"
@@ -210,11 +216,11 @@ $locations = $enrollment->courseSession->locations
         <!-- Pagination -->
         <nav class="flex items-center flex-wrap justify-between p-4 bg-white border-t border-gray-200">
             <span class="text-sm font-normal text-body mb-4 md:mb-0 block w-full md:inline md:w-auto">
-                กำลังแสดงผล
+                {{ __('messages.display') }}
                 <span class="font-semibold text-heading">{{ $enrollments->firstItem() }}</span>
                 -
                 <span class="font-semibold text-heading">{{ $enrollments->lastItem() }}</span>
-                จาก
+                {{ __('messages.jak') }}
                 <span class="font-semibold text-heading">{{ $enrollments->total() }}</span>
             </span>
             {{ $enrollments->links() }}

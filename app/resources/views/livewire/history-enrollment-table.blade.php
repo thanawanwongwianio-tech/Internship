@@ -132,7 +132,7 @@
                                                     d="M11 5h6M4 7v12a2 2 0 002 2h12a2 2 0 002-2V7M7 7l10 0M9 11l6 0M9 15l6 0" />
                                             </svg>
                                         </span>
-                                        <span class="text-xs mt-1">ประเมินแล้ว</span>
+                                        <span class="text-xs mt-1">{{ __('messages.assessed') }}</span>
                                     </button>
                                 @elseif($enrollment->completion_status != 1)
                                     <button disabled
@@ -144,7 +144,7 @@
                                                     d="M11 5h6M4 7v12a2 2 0 002 2h12a2 2 0 002-2V7M7 7l10 0M9 11l6 0M9 15l6 0" />
                                             </svg>
                                         </span>
-                                        <span class="text-xs mt-1">ยังไม่ผ่านการอบรม</span>
+                                        <span class="text-xs mt-1">{{ __('messages.not_pass') }}</span>
                                     </button>
                                 @else
                                     <form method="POST" action="{{ route('sendtoassess') }}" target="_blank">
@@ -165,7 +165,7 @@
                                                         d="M11 5h6M4 7v12a2 2 0 002 2h12a2 2 0 002-2V7M7 7l10 0M9 11l6 0M9 15l6 0" />
                                                 </svg>
                                             </span>
-                                            <span class="text-xs mt-1">ประเมิน</span>
+                                            <span class="text-xs mt-1">{{ __('messages.assess') }}</span>
                                         </button>
                                     </form>
                                 @endif
@@ -183,7 +183,7 @@
                                                     d="M12 8v8m0 0l3-3m-3 3l-3-3M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                             </svg>
                                         </span>
-                                        <span class="text-xs mt-1">วุฒิบัตร</span>
+                                        <span class="text-xs mt-1">{{ __('messages.certificate') }}</span>
                                     </a>
                                 @else
                                     <button type="button" disabled
@@ -197,7 +197,7 @@
                                                     d="M12 8v8m0 0l3-3m-3 3l-3-3M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                             </svg>
                                         </span>
-                                        <span class="text-xs mt-1">วุฒิบัตร</span>
+                                        <span class="text-xs mt-1">{{ __('messages.certificate') }}</span>
                                     </button>
                                 @endif
 
@@ -210,9 +210,9 @@
     document.getElementById('dg-location').innerText= '{{ addslashes($locations ?: '-') }}';
     document.getElementById('dg-start').innerText   = '{{ addslashes($start_date . ' ' . $start_time . ' น.') }}';
     document.getElementById('dg-end').innerText     = '{{ addslashes($end_date . ' ' . $end_time . ' น.') }}';
-    document.getElementById('dg-result').innerText  = '{{ $enrollment->completion_status == 1 ? 'ผ่าน' : 'ไม่ผ่าน' }}';
-    document.getElementById('dg-eval').innerText    = '{{ $enrollment->evaluation_status == 1 ? 'ประเมินแล้ว' : 'ยังไม่ประเมิน' }}';
-    document.getElementById('dg-cert').innerText    = '{{ $enrollment->certificate_status == 1 ? 'สามารถรับวุฒิบัตรได้' : 'ยังไม่สามารถรับวุฒิบัตรได้' }}';
+    document.getElementById('dg-result').innerText  = '{{ $enrollment->completion_status == 1 ? __('messages.pass') : __('messages.not_pass') }}';
+    document.getElementById('dg-eval').innerText    = '{{ $enrollment->evaluation_status == 1 ? __('messages.assessed') : __('messages.not_assessed') }}';
+    document.getElementById('dg-cert').innerText    = '{{ $enrollment->certificate_status == 1 ? __('messages.can_receive') : __('messages.cannot_receive') }}';
     document.getElementById('dg-download').href     = '{{ $enrollment->certificate_status == 1 ? route('enrollment.certificate', $enrollment->enrollment_id) : '#' }}';
 "
                                     data-modal-target="detailcourse-dg" data-modal-toggle="detailcourse-dg"
@@ -244,11 +244,11 @@
         </table>
         <nav class="flex items-center flex-wrap justify-between p-4 bg-white border-t border-gray-200">
             <span class="text-sm font-normal text-body mb-4 md:mb-0 block w-full md:inline md:w-auto">
-                กำลังแสดงผล
+                {{ __('messages.display') }}
                 <span class="font-semibold text-heading">{{ $enrollments->firstItem() ?? 0 }}</span>
                 -
                 <span class="font-semibold text-heading">{{ $enrollments->lastItem() ?? 0 }}</span>
-                จาก
+                {{ __('messages.jak') }}
                 <span class="font-semibold text-heading">{{ $enrollments->total() }}</span>
             </span>
             {{ $enrollments->links() }}
