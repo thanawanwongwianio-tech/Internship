@@ -69,7 +69,7 @@
                 </div>
 
                 <div class="flex gap-4">
-                    <span class="w-32 text-gray-500">การรับวุฒิบัตร :</span>
+                    <span class="w-32 text-gray-500">{{ __('messages.receive_certificate') }} :</span>
                     <span id="dg-cert" class="text-green-500 font-medium">-</span>
                 </div>
             </div>
@@ -77,11 +77,11 @@
             <!-- Actions -->
             <div class="flex gap-10 mt-6 text-sm">
                 <button class="flex items-center gap-1 text-gray-400 hover:text-black">
-                    📝 ประเมิน
+                    📝 {{ __('messages.assess') }}
                 </button>
 
                 <a id="dg-download" href="#" class="flex items-center gap-1 text-green-500 hover:underline">
-                    ⬇ วุฒิบัตร
+                    ⬇ {{ __('messages.certificate') }}
                 </a>
             </div>
 

@@ -109,7 +109,7 @@ class AuthController extends Controller
                 // ถ้าลงท้ายด้วย @go.buu.ac.th ให้ error แดง
                 function ($attribute, $value, $fail) {
                     if (str_ends_with($value, '@go.buu.ac.th')) {
-                        $fail('บัญชีของบุคลากรภายในมหาวิทยาลัยบูรพา สามารถลงชื่อเข้าใช้ได้เลย');
+                        $fail('บัญชีของบุคคลภายในมหาวิทยาลัยบูรพา สามารถลงชื่อเข้าใช้ได้เลย');
                     }
                 },
             ],

@@ -107,7 +107,8 @@
 
                 <div>
                     <label class="block text-sm font-medium text-gray-700">คณะ</label>
-                    <select name="faculty_id" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">
+                    <select name="faculty_id" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 {{ !str_ends_with($googleData['email'], '@go.buu.ac.th') ? 'text-gray-500 bg-gray-200 cursor-not-allowed' : '' }}"
+                    {{ !str_ends_with($googleData['email'], '@go.buu.ac.th') ? 'disabled' : '' }}>
                         <option value="">เลือกคณะ (ถ้ามี)</option>
                         @foreach($faculties as $faculty)
                             <option value="{{ $faculty->faculty_id }}">{{ $faculty->faculty_name }}</option>

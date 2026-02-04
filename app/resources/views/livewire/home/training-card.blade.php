@@ -105,7 +105,7 @@
                         </p>
                     </div>
 
-                    {{-- วันที่และเวลา (ปรับ พ.ศ. เรียบร้อย) --}}
+                    {{-- วันที่และเวลา (ปรับ พ.ศ. เรียบร้อย)
                     <div class="flex items-start gap-3">
                         <div class="flex-shrink-0 mt-0.5">
                             <svg class="w-5 h-5 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24"
@@ -124,7 +124,33 @@
                             {{ $end_dt->copy()->addYears(543)->translatedFormat('j F Y') }}
                             {{ $end_dt->format('H:i') }}
                         </p>
+                    </div> --}}
+                    {{-- วันที่และเวลา (รองรับ th / en อัตโนมัติ) --}}
+                    <div class="flex items-start gap-3">
+                        <div class="flex-shrink-0 mt-0.5">
+                            <svg class="w-5 h-5 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <p class="text-gray-700 text-sm">
+                            @php
+                                $locale = app()->getLocale();
+                                $start_dt = \Carbon\Carbon::parse($session->session_start_datetime)->locale($locale);
+                                $end_dt = \Carbon\Carbon::parse($session->session_end_datetime)->locale($locale);
+                            @endphp
+
+                            {{ $locale === 'th'
+                                ? $start_dt->copy()->addYears(543)->translatedFormat('j F Y') . ' ' . $start_dt->format('H:i')
+                                : $start_dt->translatedFormat('j F Y H:i') }}
+                            -
+                            {{ $locale === 'th'
+                                ? $end_dt->copy()->addYears(543)->translatedFormat('j F Y') . ' ' . $end_dt->format('H:i')
+                                : $end_dt->translatedFormat('j F Y H:i') }}
+                        </p>
                     </div>
+
 
                     {{-- สถานะที่นั่ง --}}
                     <div class="flex items-center gap-3">
