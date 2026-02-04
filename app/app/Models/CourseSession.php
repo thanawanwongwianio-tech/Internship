@@ -105,4 +105,13 @@ class CourseSession extends Model
         // 4. คืนค่าเป็นทศนิยม 2 ตำแหน่ง (หรือจะส่งกลับเป็น int ก็ได้)
         return number_format($percentage, 2); 
     }
+
+    public function updateRegistrationStatus()
+    {
+        // ตรวจสอบว่าวันนี้เลยวันสิ้นสุดการลงทะเบียน (registration_end_datetime) หรือยัง
+        // และสถานะปัจจุบันยังเปิดอยู่ (open) หรือไม่
+        if (now()->gt($this->registration_end_datetime) && $this->session_status == 'open') {
+            $this->update(['session_status' => 'close']);
+        }
+}
 }

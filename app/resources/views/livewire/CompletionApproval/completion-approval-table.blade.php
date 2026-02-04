@@ -4,7 +4,7 @@
         <div class="relative w-full md:w-80">
             <input type="text" wire:model.live.debounce.300ms="search" 
                 class="bg-white border border-gray-400 text-sm rounded-lg block w-full pl-4 p-2.5" 
-                placeholder="ค้นหาชื่อหรือรหัส...">
+                placeholder="ค้นหาชื่อหรือชื่อผู้ใช้...">
         </div>
 
         {{-- Bulk Action --}}

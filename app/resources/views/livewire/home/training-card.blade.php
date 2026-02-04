@@ -196,7 +196,7 @@
                 locale: 'th',
                 dateFormat: "Y-m-d", // ส่งไปที่ Livewire/Backend เป็น ค.ศ.
                 altInput: true,
-                allowInput: true,
+                allowInput: false,
                 // ฟังก์ชันจัดการตอนเปิดปฏิทินขึ้นมา
                 onReady: (selectedDates, dateStr, instance) => {
                     convertYearToThai(instance);
