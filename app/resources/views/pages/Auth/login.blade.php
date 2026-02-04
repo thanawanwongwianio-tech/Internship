@@ -91,7 +91,7 @@
 
                 <div class="relative flex py-2 items-center">
                     <div class="flex-grow border-t border-gray-300"></div>
-                    <span class="flex-shrink mx-4 text-gray-400 text-sm">หรือเข้าสู่ระบบด้วย</span>
+                    <span class="flex-shrink mx-4 text-gray-400 text-sm">{{ __('messages.or login with') }}</span>
                     <div class="flex-grow border-t border-gray-300"></div>
                 </div>
 

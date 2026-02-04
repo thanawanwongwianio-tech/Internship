@@ -75,4 +75,6 @@ return [
     'notcheckname' => 'Not Check Name',
     'display' => 'Displaying',
     'jak' => 'From',
+    'info' => 'UserInfo',
+    'or login with' => 'or Login with',
 ];
