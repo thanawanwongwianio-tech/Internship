@@ -22,7 +22,8 @@
                 </h1>
                 <p
                     class="text-gray-700 text-[10px] md:text-sm lg:text-base font-semibold tracking-wider uppercase hidden sm:block -mt-1.5">
-                    {{ __('messages.training_system') }}</p>
+                    {{ __('messages.training_system') }}
+                </p>
             </div>
         </a>
 
@@ -33,14 +34,12 @@
     </div>
     {{-- ปุ่มสลับภาษา --}}
     <div class="flex items-center gap-1 ml-auto mr-4">
-        <a href="{{ route('lang.switch', 'th') }}"
-            class="px-2 py-1 text-sm font-medium rounded
+        <a href="{{ route('lang.switch', 'th') }}" class="px-2 py-1 text-sm font-medium rounded
        {{ session('locale') === 'th' ? 'bg-gray-800 text-white' : 'text-gray-800 hover:bg-yellow-200' }}">
             ไทย
         </a>
         <span class="text-gray-600">|</span>
-        <a href="{{ route('lang.switch', 'en') }}"
-            class="px-2 py-1 text-sm font-medium rounded
+        <a href="{{ route('lang.switch', 'en') }}" class="px-2 py-1 text-sm font-medium rounded
        {{ session('locale') === 'en' ? 'bg-gray-800 text-white' : 'text-gray-800 hover:bg-yellow-200' }}">
             EN
         </a>
@@ -100,17 +99,13 @@
 
                 <ul class="py-2 text-sm text-gray-700" aria-labelledby="dropdownUserAvatarButton">
 
-                    {{-- 🟢 เงื่อนไข: ถ้าเป็น External ให้แสดงเมนู "ข้อมูลผู้ใช้งาน" --}}
-                    @if (Auth::user()->status === 'external')
-                        <li>
-                            <a href="{{ route('user.edit', ['username' => Auth::user()->username]) }}"
-                                class="block px-4 py-2 hover:bg-gray-100 transition-colors">
-                                ข้อมูลผู้ใช้งาน
-                            </a>
-                        </li>
-                    @endif
+                    <li>
+                        <a href="{{ route('user.edit', ['username' => Auth::user()->username]) }}"
+                            class="block px-4 py-2 hover:bg-gray-100 transition-colors">
+                            ข้อมูลผู้ใช้งาน
+                        </a>
+                    </li>
 
-                    {{-- แสดงเสมอสำหรับทุกคน --}}
                     <li>
                         <a href="{{ route('user.edit_info', ['username' => Auth::user()->username]) }}"
                             class="block px-4 py-2 hover:bg-gray-100 transition-colors">
