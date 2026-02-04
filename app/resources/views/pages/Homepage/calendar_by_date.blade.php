@@ -57,7 +57,7 @@
 
             $bgClass = $dayColors[$dayOfWeek] ?? 'bg-gray-200';
         @endphp
-        <div class="space-y-3">
+        {{-- <div class="space-y-3">
             @forelse($sessions as $s)
                 <a href="{{ route('training.detail', $s->course_session_id) }}"
                     class="inline-block {{ $bgClass }} px-4 py-2 rounded-full hover:opacity-80 transition text-gray-900">
@@ -66,6 +66,20 @@
             @empty
                 <div class="text-gray-500">ไม่มีคอร์สในวันนี้</div>
             @endforelse
+        </div> --}}
+        <div class="space-y-3">
+            @forelse($sessions as $s)
+                <a href="{{ route('training.detail', $s->course_session_id) }}"
+                    class="inline-block {{ $bgClass }} px-4 py-2 rounded-full hover:opacity-80 transition text-gray-900">
+                    ⭐
+                    {{ app()->getLocale() === 'en'
+                        ? $s->course->course_name_en ?? $s->course->course_name_th
+                        : $s->course->course_name_th }}
+                </a>
+            @empty
+                <div class="text-gray-500">ไม่มีคอร์สในวันนี้</div>
+            @endforelse
         </div>
+
     </div>
 @endsection

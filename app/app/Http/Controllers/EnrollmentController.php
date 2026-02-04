@@ -161,39 +161,70 @@ public function historyenrollment(Request $request)
 
     return view('pages.historyenrollment', compact('enrollments', 'search'));
     }
-    public function events()
-    {
-        $sessions = \App\Models\CourseSession::with('course')->get();
+//     public function events()
+//     {
+//         $sessions = \App\Models\CourseSession::with('course')->get();
+
+//     return response()->json(
+//         $sessions->map(fn ($s) => [
+//             'title' => $s->course->course_name_th,
+//             'start' => \Carbon\Carbon::parse($s->session_start_datetime)->toDateString(),
+//             'end'   => \Carbon\Carbon::parse($s->session_start_datetime)->addDay()->toDateString(),
+//             'allDay' => true,
+//         ])
+//     );
+// }
+public function events()
+{
+    $locale = app()->getLocale(); // th / en
+
+    $sessions = \App\Models\CourseSession::with('course')
+        ->where('session_status', 'open')   // ✅ เฉพาะที่เปิด
+        ->get();
 
     return response()->json(
         $sessions->map(fn ($s) => [
-            'title' => $s->course->course_name_th,
+            'title' => $locale === 'en'
+                ? ($s->course->course_name_en ?? $s->course->course_name_th)
+                : $s->course->course_name_th,
             'start' => \Carbon\Carbon::parse($s->session_start_datetime)->toDateString(),
             'end'   => \Carbon\Carbon::parse($s->session_start_datetime)->addDay()->toDateString(),
             'allDay' => true,
         ])
     );
 }
+
+// public function coursesByDate($date)
+// {
+//     $sessions = \App\Models\CourseSession::with('course', 'locations')
+//         ->whereDate('session_start_datetime', $date)
+//         ->get();
+
+//     return view('pages.Homepage.calendar_by_date', compact('sessions', 'date'));
+// }
 public function coursesByDate($date)
 {
+    $locale = app()->getLocale();
+
     $sessions = \App\Models\CourseSession::with('course', 'locations')
+        ->where('session_status', 'open')   // ✅ เฉพาะที่เปิด
         ->whereDate('session_start_datetime', $date)
         ->get();
 
-    return view('pages.Homepage.calendar_by_date', compact('sessions', 'date'));
+    return view('pages.Homepage.calendar_by_date', compact('sessions', 'date', 'locale'));
 }
 
     // วุฒิบัตร
     // วุฒิบัตร
     // [แก้จุดที่ 1] เพิ่ม Request $request เพื่อรับค่าจาก Modal
-    public function downloadCertificate(Request $request, $enrollment_id) 
+    public function downloadCertificate(Request $request, $enrollment_id)
     {
         $user = Auth::user();
 
         // ดึงข้อมูล
         $enrollment = Enrollment::with(['userInformation.title', 'courseSession.course'])
                         ->findOrFail($enrollment_id);
-        
+
         // 1. Check Permission
         if ($user->role_id == 3 && $enrollment->username !== $user->username) {
             abort(403, 'Unauthorized action.');
@@ -223,9 +254,9 @@ public function coursesByDate($date)
                     'lastname_en' => $request->lastname_en,
                 ]);
             }
-            
+
             // โหลดข้อมูลใหม่จาก DB เพื่อเอามาใช้ใน PDF
-            $enrollment->refresh(); 
+            $enrollment->refresh();
         }
 
         if (!defined('FPDF_FONTPATH')) {
@@ -240,7 +271,7 @@ public function coursesByDate($date)
         // แยก th, en
         $courseLang = $enrollment->courseSession->course->language; // 'th' หรือ 'en'
         $isEnglish = ($courseLang === 'en');
-        
+
         $templateFilename = $isEnglish ? 'eng_certificate_template.pdf' : 'certificate_template.pdf';
         $templatePath = public_path('asset/templates/' . $templateFilename);
 
@@ -260,8 +291,8 @@ public function coursesByDate($date)
         $reqLastname    = $request->lastname ?? $enrollment->userInformation->lastname;
         $reqFirstnameEn = $request->firstname_en ?? $enrollment->userInformation->firstname_en;
         $reqLastnameEn  = $request->lastname_en ?? $enrollment->userInformation->lastname_en; */
-        
-        // ดึงคำนำหน้า 
+
+        // ดึงคำนำหน้า
         $titleName = optional($enrollment->userInformation->title)->title_name ?? '';
 
         // ชื่อแสดงตามภาษา และข้อมูลที่ได้มา
