@@ -75,7 +75,18 @@
                             {{ $enrollments->firstItem() + $loop->index }}
                         </td>
                         <td class="px-6 py-4">
-                            {{ optional($enrollment->courseSession->course)->course_name_th ?? '-' }}
+                            @php
+                                $locale = app()->getLocale();
+
+                                $course = optional($enrollment->courseSession?->course);
+
+                                if ($locale === 'th') {
+                                    $courseTitle = $course->course_name_th ?: $course->course_name_en ?? '-';
+                                } else {
+                                    $courseTitle = $course->course_name_en ?: $course->course_name_th ?? '-';
+                                }
+                            @endphp
+                            {{ $courseTitle }}
                         </td>
                         <td class="px-6 py-4">
                             @php
@@ -167,7 +178,16 @@
 
                                 @endphp
                                 <button data-modal-target="detailcourse-dg" data-modal-toggle="detailcourse-dg"
-                                    data-course-name="{{ $enrollment->courseSession->course->course_name_th ?? '-' }}"
+                                    @php
+$course = optional($enrollment->courseSession?->course);
+    $locale = app()->getLocale();
+
+    if ($locale === 'en') {
+        $courseName = $course->course_name_en ?: ($course->course_name_th ?? '-');
+    } else {
+        $courseName = $course->course_name_th ?: ($course->course_name_en ?? '-');
+    } @endphp
+                                    data-course-name="{{ $courseName }}"
                                     data-course-desc="{{ $course->description ?? '-' }}"
                                     data-course-instructor="{{ $courseSession->lecturer_name ?? '-' }}"
                                     data-location=" @php
