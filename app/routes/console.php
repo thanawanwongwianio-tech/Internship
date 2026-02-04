@@ -9,4 +9,4 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 // ตั้งให้รันทุกนาที (เพื่อความแม่นยำ) หรือจะรัน .hourly() ก็ได้
-Schedule::command('registration:close-expired')->everyMinute();
+Schedule::command('registration:manage-status')->everyMinute();
