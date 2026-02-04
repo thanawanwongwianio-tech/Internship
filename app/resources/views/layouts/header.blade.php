@@ -71,18 +71,25 @@
                         @php
                             $locale = app()->getLocale();
                             $info = Auth::user()->information;
-                            $firstName =
-                                $locale === 'en'
-                                    ? $info->firstname_en ?? ($info->firstname ?? Auth::user()->username)
-                                    : $info->firstname ?? Auth::user()->username;
 
-                            $lastName =
-                                $locale === 'en'
-                                    ? $info->lastname_en ?? ($info->lastname ?? '')
-                                    : $info->lastname ?? '';
+                            // Firstname
+                            if ($locale === 'en') {
+                                $firstName = $info->firstname_en ?: ($info->firstname ?: Auth::user()->username);
+                            } else {
+                                $firstName = $info->firstname ?: ($info->firstname_en ?: Auth::user()->username);
+                            }
+
+                            // Lastname
+                            if ($locale === 'en') {
+                                $lastName = $info->lastname_en ?: ($info->lastname ?: '');
+                            } else {
+                                $lastName = $info->lastname ?: ($info->lastname_en ?: '');
+                            }
                         @endphp
 
                         {{ $firstName }} {{ $lastName }}
+
+
                     </span>
                     <span class="text-xs text-gray-700">
                         @if (Auth::user()->role_id == 1)
