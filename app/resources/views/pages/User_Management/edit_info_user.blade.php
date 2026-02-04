@@ -53,8 +53,8 @@
                         <div class="w-full">
                             <h3 class="text-base font-bold text-gray-800 mb-2 w-full text-left">ข้อมูลส่วนตัว ({{ $user->username }})</h3>
                             
-                            <div class="mb-4">
-                                <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row w-full md:w-1/2">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
+                                <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row">
                                     <div class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center justify-start border-r border-gray-200">
                                         <label for="title" class="font-bold text-gray-600 text-sm pl-2">คำนำหน้า :</label>
                                     </div>

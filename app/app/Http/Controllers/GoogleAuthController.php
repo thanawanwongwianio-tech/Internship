@@ -26,7 +26,7 @@ class GoogleAuthController extends Controller
         try {
             // ใช้ stateless() เพื่อลดปัญหา Session Mismatch
             $googleUser = Socialite::driver('google')->stateless()->user();
-            // dd($googleUser);
+            //dd($googleUser);
         } catch (Exception $e) {
             return redirect()->route('login')->with('error', 'Google Login Failed');
         }
@@ -57,19 +57,35 @@ class GoogleAuthController extends Controller
         // ---------------------------------------------------------
         if ($type == 'register') {
             if ($existingUser) {
-                // มีข้อมูลแล้ว -> แจ้งให้ไป Login
                 return redirect()->route('login')->with('error', 'อีเมลนี้เป็นสมาชิกอยู่แล้ว กรุณาเข้าสู่ระบบ');
             } else {
-                // เงื่อนไขข้อ 3: ยังไม่บันทึกลง Database
-                // เก็บข้อมูลจาก Google ลง Session แล้วพาไปหน้ากรอกข้อมูลเพิ่มเติม
-                session([
-                    'google_register_data' => [
-                        'email' => $email,
-                        'firstname' => $googleUser->user['given_name'] ?? '',
-                        'lastname' => $googleUser->user['family_name'] ?? '',
-                    ]
-                ]);
-                
+                // --- [ส่วนที่เพิ่ม Logic เช็คภาษา] ---
+                $givenName = $googleUser->user['given_name'] ?? '';
+                $familyName = $googleUser->user['family_name'] ?? '';
+
+                // ตั้งค่าเริ่มต้นให้ว่างไว้ก่อน
+                $data = [
+                    'email' => $email,
+                    'firstname' => '',      // ไทย
+                    'lastname' => '',       // ไทย
+                    'firstname_en' => '',   // Eng
+                    'lastname_en' => '',    // Eng
+                ];
+
+                // เช็คว่ามีตัวอักษรไทยหรือไม่ (ใช้ Regex \p{Thai})
+                $isThai = preg_match('/[\p{Thai}]/u', $givenName) || preg_match('/[\p{Thai}]/u', $familyName);
+
+                if ($isThai) {
+                    // ถ้ามีไทย ให้ลงช่องไทย
+                    $data['firstname'] = $givenName;
+                    $data['lastname'] = $familyName;
+                } else {
+                    // ถ้าไม่มีไทย (ตีว่าเป็น Eng) ให้ลงช่อง Eng
+                    $data['firstname_en'] = $givenName;
+                    $data['lastname_en'] = $familyName;
+                }
+
+                session(['google_register_data' => $data]);
                 return redirect()->route('auth.google.continue');
             }
         }
@@ -90,7 +106,7 @@ class GoogleAuthController extends Controller
 
         $titles = Title::all();
         $faculties = Faculty::all();
-
+        // dd($googleData);
         return view('pages.Auth.google_continue', compact('googleData', 'titles', 'faculties'));
     }
 
@@ -103,13 +119,20 @@ class GoogleAuthController extends Controller
             return redirect()->route('register')->with('error', 'เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง');
         }
 
+        //เช็คข้อมูล User, UserInformation ที่ได้จากการกรอก ก่อนบันทึกลง Database
+        //dd($request->all(),  $googleData);
+
         // Validate ข้อมูล
         $request->validate([
+            'firstname' => 'nullable|string',
+            'lastname' => 'nullable|string',
+            'firstname_en' => 'nullable|string',
+            'lastname_en' => 'nullable|string',
             'title_id' => 'required',
             'phone_number' => 'required',
             'institute' => 'nullable',
             'contact_address' => 'nullable',
-            'faculty_id' => 'nullable', // แล้วแต่  ว่าบังคับไหม
+            'faculty_id' => 'nullable', // แล้วแต่ requirement ว่าบังคับไหม
         ]);
 
         // สร้าง Username (Logic เดิม: ใช้ชื่อหน้า email + ตัวเลขรัน)
@@ -129,6 +152,7 @@ class GoogleAuthController extends Controller
         }
 
         // 1. บันทึก Table User
+        //dd($request->all());
         $newUser = User::create([
             'username' => $username,
             'email' => $email,
@@ -140,14 +164,15 @@ class GoogleAuthController extends Controller
         ]);
 
         // 2. บันทึก Table UserInformation
+        
         UserInformation::create([
             'username' => $username,
-            // ข้อมูลจาก Google (Readonly ในฟอร์ม)
-            'firstname' => $googleData['firstname'], 
-            'lastname' => $googleData['lastname'],
-            // ข้อมูลที่กรอกเพิ่ม
-            'firstname_en' => $request->firstname_en,  // รอแก้ Google
-            'lastname_en' => $request->lastname_en,  // รอแก้ Google
+            // ถ้า Google ให้มา (ไม่ NULL) ให้ใช้ข้อมูลใน session
+            // แต่ถ้า Google ให้มาเป็น NULL หรือ empty string ให้ใช้ค่าจาก $request ที่ผู้ใช้กรอก
+            'firstname' => !empty($googleData['firstname']) ? $googleData['firstname'] : $request->firstname, 
+            'lastname' => !empty($googleData['lastname']) ? $googleData['lastname'] : $request->lastname,
+            'firstname_en' => !empty($googleData['firstname_en']) ? $googleData['firstname_en'] : $request->firstname_en,
+            'lastname_en' => !empty($googleData['lastname_en']) ? $googleData['lastname_en'] : $request->lastname_en,
             'title_id' => $request->title_id,
             'phone_number' => $request->phone_number,
             'institute' => $request->institute,
