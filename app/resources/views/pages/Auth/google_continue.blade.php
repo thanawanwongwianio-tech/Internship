@@ -52,12 +52,12 @@
                     <div>
                         <label class="block text-sm font-medium text-gray-700">ชื่อ</label>
                         <input type="text" name="firstname" value="{{ old('firstname', $googleData['firstname']) }}"
-                            {{ $googleData['firstname'] ? 'disabled' : 'required' }}
+                            {{ $googleData['firstname'] ? 'disabled' : '' }}
                             class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 text-gray-500 {{ $googleData['firstname'] ? 'cursor-not-allowed bg-gray-200' : '' }}">
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700">นามสกุล</label>
-                        <input type="text" name="lastname" value="{{ old('lastname', $googleData['lastname']) }}" {{ $googleData['lastname'] ? 'disabled' : 'required' }}
+                        <input type="text" name="lastname" value="{{ old('lastname', $googleData['lastname']) }}" {{ $googleData['lastname'] ? 'disabled' : '' }}
                             class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 text-gray-500 {{ $googleData['lastname'] ? 'cursor-not-allowed bg-gray-200' : '' }}">
                     </div>
                 </div>
@@ -67,13 +67,13 @@
                     <div>
                         <label class="block text-sm font-medium text-gray-700">ชื่อ (English)</label>
                         <input type="text" name="firstname_en"
-                            value="{{ old('firstname_en', $googleData['firstname_en']) }}" {{ $googleData['firstname_en'] ? 'disabled' : 'required' }}
+                            value="{{ old('firstname_en', $googleData['firstname_en']) }}" {{ $googleData['firstname_en'] ? 'disabled' : '' }}
                             class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 text-gray-500 {{ $googleData['firstname_en'] ? 'cursor-not-allowed bg-gray-200' : '' }}">
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700">นามสกุล (English)</label>
                         <input type="text" name="lastname_en"
-                            value="{{ old('lastname_en', $googleData['lastname_en']) }}" {{ $googleData['lastname_en'] ? 'disabled' : 'required' }}
+                            value="{{ old('lastname_en', $googleData['lastname_en']) }}" {{ $googleData['lastname_en'] ? 'disabled' : '' }}
                             class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 text-gray-500 {{ $googleData['lastname_en'] ? 'cursor-not-allowed bg-gray-200' : '' }}">
                     </div>
                 </div>

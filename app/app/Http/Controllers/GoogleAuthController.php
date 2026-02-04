@@ -124,10 +124,10 @@ class GoogleAuthController extends Controller
 
         // Validate ข้อมูล
         $request->validate([
-            'firstname' => 'nullable|string',
-            'lastname' => 'nullable|string',
-            'firstname_en' => 'nullable|string',
-            'lastname_en' => 'nullable|string',
+            'firstname' => 'nullable',
+            'lastname' => 'nullable',
+            'firstname_en' => 'nullable',
+            'lastname_en' => 'nullable',
             'title_id' => 'required',
             'phone_number' => 'required',
             'institute' => 'nullable',

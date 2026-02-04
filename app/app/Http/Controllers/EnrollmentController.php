@@ -272,13 +272,13 @@ public function coursesByDate($date)
         }
 
         // เขียนชื่อลง PDF
-        $pdf->SetFont('NotoSansThai', 'B', 18);
+        $pdf->SetFont('NotoSansThai', 'B', 20);
         $pdf->SetXY(0, 70);
         $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', $fullName), 0, 1, 'C');
 
         // 2. ชื่อหลักสูตร (เหมือนเดิม)
         $pdf->SetFont('NotoSansThai', 'B', 16);
-        $pdf->SetXY(0, 99);
+        $pdf->SetXY(0, 101);
         if ($isEnglish) {
             $courseName = $enrollment->courseSession->course->course_name_en ?? $enrollment->courseSession->course->course_name_th;
         } else {
