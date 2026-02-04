@@ -156,7 +156,7 @@ class GoogleAuthController extends Controller
         $newUser = User::create([
             'username' => $username,
             'email' => $email,
-            'password' => bcrypt(Str::random(16)), // สุ่มรหัสผ่าน
+            'password' => null, 
             'status' => $status,
             'role_id' => 3, // Default User Role
             'is_google' => 1,
