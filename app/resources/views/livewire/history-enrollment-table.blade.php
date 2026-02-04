@@ -19,7 +19,7 @@
                 <tr>
                     <th scope="col" class="px-4 py-3 font-medium text-heading text-center w-12">
                         <div class="flex items-center justify-center">
-                            {{ __('messages.No') }}
+                            {{ __('messages.No.') }}
                         </div>
                     </th>
                     <th scope="col" class="px-4 py-3 font-medium text-heading text-center min-w-[200px]">
@@ -74,15 +74,21 @@
             <tbody>
                 @forelse ($enrollments as $enrollment)
                     @php
-                        $start = \Carbon\Carbon::parse($enrollment->courseSession->session_start_datetime)->locale(
-                            'th',
-                        );
-                        $end = \Carbon\Carbon::parse($enrollment->courseSession->session_end_datetime)->locale('th');
+                        $start = \Carbon\Carbon::parse($enrollment->courseSession->session_start_datetime);
+                        $end = \Carbon\Carbon::parse($enrollment->courseSession->session_end_datetime);
 
-                        $start_date = $start->copy()->addYears(543)->translatedFormat('j F Y');
+                        if (app()->getLocale() === 'th') {
+                            $start->locale('th')->addYears(543);
+                            $end->locale('th')->addYears(543);
+                        } else {
+                            $start->locale('en');
+                            $end->locale('en');
+                        }
+
+                        $start_date = $start->translatedFormat('j F Y');
                         $start_time = $start->translatedFormat('H:i');
 
-                        $end_date = $end->copy()->addYears(543)->translatedFormat('j F Y');
+                        $end_date = $end->translatedFormat('j F Y');
                         $end_time = $end->translatedFormat('H:i');
 
                         $locations = $enrollment->courseSession->locations->pluck('room_name')->join(', ');
@@ -110,7 +116,7 @@
                         <td class="px-6 py-4 text-center">
                             <span
                                 class="px-3 py-1 rounded-full text-xs font-medium {{ $enrollment->completion_status == 1 ? 'bg-green-200 text-green-800' : 'bg-red-200 text-red-800' }}">
-                                {{ $enrollment->completion_status == 1 ? 'ผ่าน' : 'ไม่ผ่าน' }}
+                                {{ $enrollment->completion_status == 1 ? __('messages.pass') : __('messages.not_pass') }}
                             </span>
                         </td>
                         <td class="px-6 py-4 text-center">

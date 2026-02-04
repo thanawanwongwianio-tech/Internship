@@ -62,4 +62,7 @@ return [
     'enrollmented_training' => 'การอบรมที่เคยเข้าร่วม',
     'Results_enrollment' => 'ผลการลงทะเบียน',
     'Evaluation_status' => 'สถานะการประเมิน',
+    'pass' => 'ผ่าน',
+    'not_pass' => 'ไม่ผ่าน',
+    'not_evaluated' => 'ยังไม่ประเมิน',
 ];

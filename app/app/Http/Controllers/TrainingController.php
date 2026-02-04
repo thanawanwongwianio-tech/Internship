@@ -11,8 +11,9 @@ class TrainingController extends Controller
     public function index(Request $request)
     {
         $search = $request->get('search');
-        $startDate = $request->get('start_date');
-        $endDate   = $request->get('end_date');
+       $startDate = $request->get('startDate');
+$endDate   = $request->get('endDate');
+
 
         $sessions = CourseSession::with(['course', 'locations'])
             ->withCount([
@@ -28,12 +29,43 @@ class TrainingController extends Controller
                 });
             })
 
-                        ->when($startDate, fn ($q) =>
-                    $q->whereDate('session_start_datetime', '>=', $startDate)
-                )
-                ->when($endDate, fn ($q) =>
-                    $q->whereDate('session_start_datetime', '<=', $endDate)
-                )
+
+//                 ->when($startDate, fn ($q) =>
+//     $q->whereDate('session_start_datetime', '>=', $startDate)
+// )
+// ->when($endDate, fn ($q) =>
+//     $q->whereDate('session_end_datetime', '<=', $endDate) // ✅ ใช้วันจบคอร์ส
+// )
+->when($startDate || $endDate, function ($q) use ($startDate, $endDate) {
+    $q->where(function ($qq) use ($startDate, $endDate) {
+
+        // 📌 เลือกวันเดียว (Start อย่างเดียว)
+        if ($startDate && !$endDate) {
+            $qq->whereDate('session_end_datetime', '>=', $startDate);
+        }
+
+        // 📌 เลือกวันสิ้นสุดอย่างเดียว
+        elseif (!$startDate && $endDate) {
+            $qq->whereDate('session_start_datetime', '<=', $endDate);
+        }
+
+        // 📌 เลือกเป็นช่วง → เอาคอร์สที่ "ทับซ้อนช่วงนี้"
+        elseif ($startDate && $endDate) {
+            $qq->where(function ($q2) use ($startDate, $endDate) {
+                $q2->whereBetween('session_start_datetime', [$startDate, $endDate])
+                   ->orWhereBetween('session_end_datetime', [$startDate, $endDate])
+                   ->orWhere(function ($q3) use ($startDate, $endDate) {
+                       $q3->where('session_start_datetime', '<=', $startDate)
+                          ->where('session_end_datetime', '>=', $endDate);
+                   });
+            });
+        }
+
+    });
+})
+
+
+
 
                     ->orderByRaw('
         CASE

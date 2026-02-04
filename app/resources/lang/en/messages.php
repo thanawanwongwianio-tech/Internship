@@ -62,4 +62,7 @@ return [
     'enrollmented_training' => 'Enrollmented Training',
     'Results_enrollment' => 'Enrollment Results',
     'Evaluation_status' => 'Evaluation Status',
+    'pass' => 'Pass',
+    'not_pass' => 'Not Pass',
+    'not_evaluated' => 'Not Evaluated',
 ];

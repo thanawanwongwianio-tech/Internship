@@ -192,29 +192,27 @@
         });
 
         function initThaiPickers() {
+            if (startPicker && endPicker) return; // 👈 กันไม่ให้ init ซ้ำ
+
             const thaiConfig = {
                 locale: 'th',
-                dateFormat: "Y-m-d", // ส่งไปที่ Livewire/Backend เป็น ค.ศ.
+                dateFormat: "Y-m-d",
                 altInput: true,
-                allowInput: true,
-                // ฟังก์ชันจัดการตอนเปิดปฏิทินขึ้นมา
+                allowInput: false,
                 onReady: (selectedDates, dateStr, instance) => {
                     convertYearToThai(instance);
                     formatAltInputThai(instance);
                 },
-                // ฟังก์ชันจัดการตอนเปลี่ยนเดือนหรือปีในปฏิทิน
                 onMonthChange: (selectedDates, dateStr, instance) => {
                     setTimeout(() => convertYearToThai(instance), 0);
                 },
                 onYearChange: (selectedDates, dateStr, instance) => {
                     setTimeout(() => convertYearToThai(instance), 0);
                 },
-                // ฟังก์ชันจัดการตอนเลือกวันที่
                 onChange: (selectedDates, dateStr, instance) => {
                     convertYearToThai(instance);
                     formatAltInputThai(instance);
 
-                    // ส่งค่ากลับไปยัง Livewire Property
                     if (instance.input.id === 'date_start_picker') {
                         @this.set('startDate', dateStr);
                     } else {
@@ -226,6 +224,7 @@
             startPicker = flatpickr("#date_start_picker", thaiConfig);
             endPicker = flatpickr("#date_end_picker", thaiConfig);
         }
+
 
         // 🔹 ฟังก์ชันเปลี่ยนปีในหัวปฏิทินให้เป็น พ.ศ.
         function convertYearToThai(instance) {
