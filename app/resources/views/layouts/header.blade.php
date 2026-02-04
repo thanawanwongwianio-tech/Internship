@@ -34,12 +34,14 @@
     </div>
     {{-- ปุ่มสลับภาษา --}}
     <div class="flex items-center gap-1 ml-auto mr-4">
-        <a href="{{ route('lang.switch', 'th') }}" class="px-2 py-1 text-sm font-medium rounded
+        <a href="{{ route('lang.switch', 'th') }}"
+            class="px-2 py-1 text-sm font-medium rounded
        {{ session('locale') === 'th' ? 'bg-gray-800 text-white' : 'text-gray-800 hover:bg-yellow-200' }}">
             ไทย
         </a>
         <span class="text-gray-600">|</span>
-        <a href="{{ route('lang.switch', 'en') }}" class="px-2 py-1 text-sm font-medium rounded
+        <a href="{{ route('lang.switch', 'en') }}"
+            class="px-2 py-1 text-sm font-medium rounded
        {{ session('locale') === 'en' ? 'bg-gray-800 text-white' : 'text-gray-800 hover:bg-yellow-200' }}">
             EN
         </a>
@@ -102,7 +104,7 @@
                     <li>
                         <a href="{{ route('user.edit', ['username' => Auth::user()->username]) }}"
                             class="block px-4 py-2 hover:bg-gray-100 transition-colors">
-                            ข้อมูลผู้ใช้งาน
+                            {{ __('messages.info') }}
                         </a>
                     </li>
 

@@ -75,7 +75,7 @@
             </div>
 
             <!-- Actions -->
-            <div class="flex gap-10 mt-6 text-sm">
+            {{-- <div class="flex gap-10 mt-6 text-sm">
                 <button class="flex items-center gap-1 text-gray-400 hover:text-black">
                     📝 {{ __('messages.assess') }}
                 </button>
@@ -83,7 +83,7 @@
                 <a id="dg-download" href="#" class="flex items-center gap-1 text-green-500 hover:underline">
                     ⬇ {{ __('messages.certificate') }}
                 </a>
-            </div>
+            </div> --}}
 
         </div>
     </div>
