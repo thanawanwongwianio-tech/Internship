@@ -82,4 +82,10 @@ public function courseSession()
     {
         return $this->belongsTo(UserInformation::class, 'username', 'username');
     }
+
+    public function certificate()
+    {
+        // เชื่อมแบบ 1 ต่อ 1 
+        return $this->hasOne(Certificate::class, 'enrollment_id', 'enrollment_id');
+    }
 }
