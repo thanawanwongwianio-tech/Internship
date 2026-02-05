@@ -8,8 +8,7 @@
     <title>สมัครสมาชิก - ระบบลงทะเบียนเข้าร่วมฝึกอบรม</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Sarabun', sans-serif;
@@ -32,7 +31,7 @@
 
             <div class="text-center space-y-2">
                 <h1 class="text-2xl md:text-3xl font-bold text-gray-800">
-                    สมัครสมาชิกเพื่อลงทะเบียนฝึกอบรม
+                    {{ __('messages.regisfortraining') }}
                 </h1>
             </div>
 
@@ -68,7 +67,7 @@
                             class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 w-full p-2.5"
                             required>
                             <option selected disabled>เลือกคำนำหน้า</option>
-                            @foreach($titles as $title)
+                            @foreach ($titles as $title)
                                 <option value="{{ $title->title_id }}">{{ $title->title_name }} - {{ $title->title_en }}
                                 </option>
                             @endforeach
@@ -235,7 +234,7 @@
                             class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 w-full p-2.5"
                             required>
                             <option selected disabled>เลือกคณะ (ถ้ามี)</option>
-                            @foreach($faculties as $faculty)
+                            @foreach ($faculties as $faculty)
                                 <option value="{{ $faculty->faculty_id }}">{{ $faculty->faculty_name }}</option>
                             @endforeach
                         </select>
@@ -244,12 +243,12 @@
 
                 <div class="pt-2 text-center space-y-3"> <button type="submit"
                         class="w-48 text-gray-900 bg-yellow-300 hover:bg-yellow-400 focus:ring-4 focus:ring-yellow-100 font-bold rounded-lg text-lg px-5 py-2.5 shadow-md transition-all cursor-pointer border-none">
-                        สมัครสมาชิก
+                        {{ __('messages.register') }}
                     </button>
 
                     <div class="flex items-center justify-center w-full">
                         <div class="border-t border-gray-300 flex-grow mr-3"></div>
-                        <span class="text-gray-500 text-sm">หรือ</span>
+                        <span class="text-gray-500 text-sm">{{ __('messages.or') }}</span>
                         <div class="border-t border-gray-300 flex-grow ml-3"></div>
                     </div>
 
@@ -257,15 +256,15 @@
                         class="inline-flex items-center justify-center w-64 px-5 py-2.5 text-sm font-medium  bg-white border border-gray-300 rounded-lg hover:bg-gray-50 focus:ring-4 focus:ring-gray-200 shadow-sm">
                         <img src="https://www.svgrepo.com/show/475656/google-color.svg" class="w-6 h-6 mr-3"
                             alt="Google">
-                        สมัครสมาชิกด้วย Google
+                        {{ __('messages.registerwith') }} Google
                     </a>
                 </div>
 
                 <div class="text-center pt-2">
-                    <span class="text-sm text-gray-600 font-medium">คุณมีสมาชิกอยู่แล้ว?</span>
+                    <span class="text-sm text-gray-600 font-medium">{{ __('messages.haveaccount') }}</span>
                     <a href="{{ route('login') }}"
                         class="text-sm font-bold text-yellow-600 hover:text-yellow-700 hover:underline ml-1">
-                        เข้าสู่ระบบ
+                        {{ __('messages.login') }}
                     </a>
                 </div>
 

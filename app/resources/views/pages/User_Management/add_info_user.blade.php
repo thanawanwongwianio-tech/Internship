@@ -4,7 +4,7 @@
     <div id="content-header"
         class="fixed top-16 left-4 lg:left-64 right-0 z-30 bg-gray-900 px-4 py-2 shadow-md transition-all duration-300 mt-4">
         <div class="text-md font-medium text-white">
-            <span class="text-gray-400">การจัดการ / </span>
+            <span class="text-gray-400">{{ __('manages.manage') }} / </span>
             <a href="{{ route('user_manage') }}"
                 class="text-gray-400 hover:text-white transition">ข้อมูลผู้ใช้งานและสิทธิ์การใช้งาน / </a>
             <span class="text-white">เพิ่มข้อมูลส่วนตัว</span>
@@ -39,7 +39,7 @@
                 class="h-full flex flex-col">
                 @csrf
 
-                @if(session('success'))
+                @if (session('success'))
                     <div class="p-3 mb-4 text-green-700 bg-green-100 rounded-lg">{{ session('success') }}</div>
                 @endif
 
@@ -55,7 +55,8 @@
                                     class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row w-full md:w-1/2">
                                     <div
                                         class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center justify-start border-r border-gray-200">
-                                        <label for="title" class="font-bold text-gray-600 text-sm pl-2">คำนำหน้า :</label>
+                                        <label for="title" class="font-bold text-gray-600 text-sm pl-2">คำนำหน้า
+                                            :</label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center justify-start flex-1">
                                         <select id="title_id" name="title_id"
@@ -63,7 +64,7 @@
                                             required>
                                             <option selected disabled>เลือกคำนำหน้า</option>
                                             {{-- 🟢 วนลูปจากตัวแปร $titles --}}
-                                            @foreach($titles as $title)
+                                            @foreach ($titles as $title)
                                                 <option value="{{ $title->title_id }}">{{ $title->title_name }}</option>
                                             @endforeach
                                         </select>
@@ -158,8 +159,9 @@
                                         <select id="faculty" name="faculty"
                                             class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 w-full p-2">
                                             <option selected disabled value="">เลือกคณะ</option>
-                                            @foreach($faculties as $faculty)
-                                                <option value="{{ $faculty->faculty_id }}">{{ $faculty->faculty_name }}</option>
+                                            @foreach ($faculties as $faculty)
+                                                <option value="{{ $faculty->faculty_id }}">{{ $faculty->faculty_name }}
+                                                </option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -170,14 +172,15 @@
                                 <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row">
                                     <div
                                         class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center justify-start border-r border-gray-200">
-                                        <label for="department" class="font-bold text-gray-600 text-xs pl-2">แผนก :<br><span
+                                        <label for="department" class="font-bold text-gray-600 text-xs pl-2">แผนก
+                                            :<br><span
                                                 class="font-normal text-[10px]">(สำหรับบุคคลในสำนักหอสมุด)</span></label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center justify-start flex-1">
                                         <select id="department" name="department"
                                             class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 w-full p-2">
                                             <option selected disabled value="">เลือกแผนก</option>
-                                            @foreach($departments as $department)
+                                            @foreach ($departments as $department)
                                                 <option value="{{ $department->department_id }}">
                                                     {{ $department->department_name }}
                                                 </option>

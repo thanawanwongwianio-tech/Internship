@@ -77,4 +77,10 @@ return [
     'jak' => 'From',
     'info' => 'UserInfo',
     'or login with' => 'or Login with',
+    'donthavemember' => "Don't have a member? ",
+    'register' => 'Register',
+    'haveaccount' => 'Have an account? ',
+    'registerwith' => 'Register with',
+    'or' => 'or',
+    'regisfortraining' => 'Register to enroll for training',
 ];

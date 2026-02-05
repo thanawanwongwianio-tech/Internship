@@ -70,7 +70,8 @@
                                 <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
                             </svg>
-                            <span class="flex-1 ms-3 text-left rtl:text-right whitespace-nowrap">การจัดการ</span>
+                            <span
+                                class="flex-1 ms-3 text-left rtl:text-right whitespace-nowrap">{{ __('manages.manage') }}</span>
                             <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
                                 height="24" fill="none" viewBox="0 0 24 24">
                                 <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -87,7 +88,7 @@
                                                         {{ request()->is('user_manage*')
                                                             ? 'bg-yellow-100 text-yellow-800'
                                                             : 'text-body hover:bg-neutral-tertiary hover:text-fg-brand' }}">
-                                        ข้อมูลผู้ใช้งานและสิทธิ์การใช้งาน
+                                        {{ __('manages.manageuserandrole') }}
                                     </a>
                                 </li>
                                 <li>
@@ -96,7 +97,7 @@
                                                         {{ request()->routeIs('location')
                                                             ? 'bg-yellow-100 text-yellow-800'
                                                             : 'text-body hover:bg-neutral-tertiary hover:text-fg-brand' }}">
-                                        สถานที่อบรม
+                                        {{ __('manages.managelocation') }}
                                     </a>
                                 </li>
                                 <li>
@@ -105,7 +106,7 @@
                                                         {{ request()->routeIs('course.*')
                                                             ? 'bg-yellow-100 text-yellow-800'
                                                             : 'text-body hover:bg-neutral-tertiary hover:text-fg-brand' }}">
-                                        หลักสูตรอบรม
+                                        {{ __('manages.managecourses') }}
                                     </a>
                                 </li>
                             @endif
@@ -116,7 +117,7 @@
                                             {{ request()->routeIs('course-session.*')
                                                 ? 'bg-yellow-100 text-yellow-800'
                                                 : 'text-body hover:bg-neutral-tertiary hover:text-fg-brand' }}">
-                                    การอบรม
+                                    {{ __('manages.managecoursesession') }}
                                 </a>
                             </li>
                         </ul>
