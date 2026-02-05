@@ -18,4 +18,9 @@ class SessionCheckPoint extends Model
         'qr_start_time',
         'qr_end_time',
     ];
+
+    public function courseSession()
+    {
+        return $this->belongsTo(CourseSession::class, 'course_session_id', 'course_session_id');
+    }
 }

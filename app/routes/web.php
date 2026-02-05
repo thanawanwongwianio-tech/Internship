@@ -13,6 +13,13 @@ use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\TrainingController;
 use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\ReportController;
+use App\Livewire\Attendance\CheckIn;
+
+// Route นี้ต้องเข้าถึงได้โดยไม่ต้อง Login ก่อน (เพื่อเช็คและ Redirect)
+// แต่ในตัว Component เราจะบังคับ Login เองเพื่อให้ Laravel จำ Intended URL
+Route::get('/attendance/check-in/{secret}', CheckIn::class)
+    ->middleware('auth') // บังคับ Login ตรงนี้เลย Laravel จะจำ URL ให้อัตโนมัติ
+    ->name('attendance.check-in');
 
 //Guest ก็เข้าได้
 
