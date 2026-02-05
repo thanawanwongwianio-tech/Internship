@@ -47,9 +47,16 @@
                             <td class="px-6 py-4 font-medium text-gray-900">
                                 <div class="flex flex-col">
                                     <span class="text-sm">
-                                        {{ $enrollment->user->information->title->title_name ?? '' }}
-                                        {{ $enrollment->user->information->firstname ?? '' }}
-                                        {{ $enrollment->user->information->lastname ?? '' }}</span>
+                                        @if ($enrollment->user->information->firstname || $enrollment->user->information->lastname)
+                                            {{ $enrollment->user->information->title->title_name ?? '' }}
+                                            {{ $enrollment->user->information->firstname ?? '' }}
+                                            {{ $enrollment->user->information->lastname ?? '' }}
+                                        @else
+                                            {{ $enrollment->user->information->title->title_en ?? '' }}
+                                            {{ $enrollment->user->information->firstname_en ?? '' }}
+                                            {{ $enrollment->user->information->lastname_en ?? '' }}
+                                        @endif
+                                    </span>
                                     <span class="text-[10px] text-gray-500">{{ $enrollment->username }}</span>
                                 </div>
                             </td>
