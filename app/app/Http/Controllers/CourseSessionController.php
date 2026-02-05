@@ -547,7 +547,9 @@ class CourseSessionController extends Controller
     // อนุมัติ/ยกเลิก รายบุคคล
     public function updateCertificateStatus(Request $request, $enrollmentId)
     {
-        $enrollment = Enrollment::findOrFail($enrollmentId);
+        // Load Relation มาด้วยเพื่อใช้สร้าง Cert
+        $enrollment = Enrollment::with(['courseSession.course', 'userInformation.title'])->findOrFail($enrollmentId);
+        
         $status = $request->input('certificate_status'); // 1=อนุมัติ, 0=ไม่อนุมัติ
 
         // เตรียมข้อมูลที่จะอัปเดต
@@ -564,6 +566,11 @@ class CourseSessionController extends Controller
 
         $enrollment->update($dataToUpdate);
 
+        // [เพิ่ม] ถ้าสถานะเป็น 1 (อนุมัติ) ให้สร้าง record ในตาราง Certificate ทันที
+        if ($status == '1') {
+            $this->createCertificateRecord($enrollment);
+        }
+
         $msg = $status == '1' ? 'อนุมัติเรียบร้อยแล้ว' : 'ยกเลิกการอนุมัติเรียบร้อยแล้ว';
         return redirect()->back()->with('success', $msg);
     }
@@ -571,18 +578,22 @@ class CourseSessionController extends Controller
     // อนุมัติทั้งหมด (แก้ไขส่วนนี้)
     public function approveAllCertificates($id)
     {
-        // ดึง ID ของ Enrollment ที่เข้าเงื่อนไขออกมาก่อน
-        $enrollmentIds = Enrollment::where('course_session_id', $id)
-            ->where('registration_status', '!=', 'ยกเลิก')
-            ->pluck('enrollment_id');
+        // เปลี่ยนมาดึง Model พร้อม Relation แทนการดึงแค่ ID
+        // เพื่อนำข้อมูลไปสร้าง Certificate ได้เลย
+        $enrollments = Enrollment::where('course_session_id', $id)
+            ->where('registration_status', 1) // เอาเฉพาะคนที่ลงทะเบียนสำเร็จ (ไม่ใช่ยกเลิก หรือ รออนุมัติ)
+            ->with(['courseSession.course', 'userInformation.title'])
+            ->get();
 
-        // สั่งอัปเดตโดยใช้ ID ที่ได้มา
-        if ($enrollmentIds->isNotEmpty()) {
-            Enrollment::whereIn('enrollment_id', $enrollmentIds)
-                ->update([
-                    'certificate_status' => 1,
-                    'certificate_date' => Carbon::now() // เพิ่มบรรทัดนี้: บันทึกวันที่ให้ทุกคนที่ถูกเลือก
-                ]);
+        foreach ($enrollments as $enrollment) {
+            // อัปเดตสถานะใน Enrollment
+            $enrollment->update([
+                'certificate_status' => 1,
+                'certificate_date' => Carbon::now()
+            ]);
+
+            // [เพิ่ม] สร้าง Certificate Record ให้แต่ละคน
+            $this->createCertificateRecord($enrollment);
         }
 
         return redirect()->back()->with('success', 'อนุมัติวุฒิบัตรทั้งหมดเรียบร้อยแล้ว');
@@ -593,5 +604,41 @@ class CourseSessionController extends Controller
         $courseSession = CourseSession::findOrFail($id);
 
         return view('pages.CourseSession.completion-approval', compact('courseSession'));
+    }
+
+    private function createCertificateRecord($enrollment)
+    {
+        // ตรวจสอบว่ามี Model Certificate หรือยัง
+        // ถ้ายังไม่มีต้องสร้างไฟล์ app/Models/Certificate.php ก่อน
+        
+        // 1. เช็คว่ามีอยู่แล้วหรือไม่ (กันสร้างซ้ำ)
+        $exists = \App\Models\Certificate::where('enrollment_id', $enrollment->enrollment_id)->exists();
+        if ($exists) return;
+
+        // 2. ดึงภาษา
+        $lang = $enrollment->courseSession->course->language ?? 'th';
+        
+        // 3. เตรียมชื่อเริ่มต้น (Default Name)
+        $fullname = '';
+        if ($lang === 'en') {
+            $fullname = $enrollment->userInformation->firstname_en . ' ' . $enrollment->userInformation->lastname_en;
+        } else {
+            $title = $enrollment->userInformation->title->title_name ?? '';
+            $fullname = $title . ' ' . $enrollment->userInformation->firstname . ' ' . $enrollment->userInformation->lastname;
+        }
+
+        // 4. สร้างเลข Cert Number (สุ่ม 15 ตัวอักษรพิมพ์ใหญ่)
+        $certNumber = strtoupper(Str::random(15)); 
+
+        // 5. บันทึกลง Database
+        \App\Models\Certificate::create([
+            'enrollment_id' => $enrollment->enrollment_id,
+            'cert_number' => $certNumber,
+            'fullname_on_cert' => $fullname,
+            'issue_date' => now()->toDateString(),
+            'language' => $lang,
+            'is_change_name' => 0, // เริ่มต้นยังไม่ได้ยืนยัน
+            'created_at' => now(),
+        ]);
     }
 }

@@ -18,7 +18,7 @@
                 </button>
             </div>
 
-            {{-- onsubmit --}}
+            {{-- Form Submit --}}
             <form id="certificateForm" action="" method="POST" target="_blank" onsubmit="closeModalAfterSubmit()">
                 @csrf
 
@@ -74,20 +74,46 @@
 </div>
 
 <script>
+    // ฟังก์ชันเปิด Modal และใส่ข้อมูล (ถูกเรียกจากปุ่มในตาราง)
     function openCertificateModal(url, fname, lname, fnameEn, lnameEn) {
+        // 1. ตั้งค่า Action URL
         const form = document.getElementById('certificateForm');
         if (form) form.action = url;
 
+        // 2. ใส่ข้อมูลลง Input
         if (document.getElementById('modal_firstname')) document.getElementById('modal_firstname').value = fname;
         if (document.getElementById('modal_lastname')) document.getElementById('modal_lastname').value = lname;
         if (document.getElementById('modal_firstname_en')) document.getElementById('modal_firstname_en').value = fnameEn;
         if (document.getElementById('modal_lastname_en')) document.getElementById('modal_lastname_en').value = lnameEn;
+
+        // 3. สั่งเปิด Modal
+        const modalElement = document.getElementById('confirmName');
+        if (modalElement) {
+            modalElement.classList.remove('hidden');
+            modalElement.classList.add('flex'); // เพิ่ม flex เพื่อจัดกึ่งกลาง
+        }
     }
 
+    // ฟังก์ชันทำงานหลังกด Submit
     function closeModalAfterSubmit() {
+        // รอ 1.5 วินาที ให้ PDF เปิด Tab ใหม่เสร็จก่อน
         setTimeout(() => {
-            // รีเฟรชหน้าเว็บปัจจุบัน
+            // รีเฟรชหน้าเว็บปัจจุบัน (Modal จะหายไปเอง และปุ่มสถานะจะอัปเดต)
             window.location.reload();
-        }, 1000);
+        }, 1500);
     }
+
+    // Event Listener สำหรับปุ่มปิด (X และ ยกเลิก)
+    document.addEventListener('DOMContentLoaded', function () {
+        const closeBtns = document.querySelectorAll('[data-modal-hide="confirmName"]');
+        closeBtns.forEach(btn => {
+            btn.addEventListener('click', function () {
+                const modalElement = document.getElementById('confirmName');
+                if (modalElement) {
+                    modalElement.classList.add('hidden');
+                    modalElement.classList.remove('flex');
+                }
+            });
+        });
+    });
 </script>

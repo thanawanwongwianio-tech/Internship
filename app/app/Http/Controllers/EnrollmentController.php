@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Enrollment;
+use App\Models\Certificate;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
@@ -217,14 +218,15 @@ public function coursesByDate($date)
     // วุฒิบัตร
     // วุฒิบัตร
     // [แก้จุดที่ 1] เพิ่ม Request $request เพื่อรับค่าจาก Modal
-    public function downloadCertificate(Request $request, $enrollment_id)
+    public function downloadCertificate(Request $request, $enrollment_id) 
     {
         $user = Auth::user();
 
-        // ดึงข้อมูล
-        $enrollment = Enrollment::with(['userInformation.title', 'courseSession.course'])
+        // ดึงข้อมูล Enrollment พร้อม UserInformation และ Certificate
+        // ต้องตรวจสอบว่าใน Model Enrollment มี method certificate() แล้ว
+        $enrollment = Enrollment::with(['userInformation.title', 'courseSession.course', 'certificate'])
                         ->findOrFail($enrollment_id);
-
+        
         // 1. Check Permission
         if ($user->role_id == 3 && $enrollment->username !== $user->username) {
             abort(403, 'Unauthorized action.');
@@ -235,9 +237,20 @@ public function coursesByDate($date)
              return back()->with('error', 'วุฒิบัตรยังไม่ได้รับการอนุมัติ');
         }
 
-        // อัปเดตข้อมูลลง Database หากมีการกด Confirm (POST) ใน confirm_name_modal
-        if ($request->isMethod('post')) {
-            // Validate ข้อมูลเพื่อความปลอดภัย
+        // ดึงข้อมูล Cert จากตาราง (Admin ต้องอนุมัติก่อนถึงจะมี)
+        $cert = $enrollment->certificate;
+        
+        // กรณี Data เก่า หรือระบบผิดพลาดที่ Admin อนุมัติแต่ไม่มี Record ในตาราง Certificate
+        if (!$cert) {
+            return back()->with('error', 'ไม่พบข้อมูลใบรับรอง (กรุณาติดต่อเจ้าหน้าที่เพื่อตรวจสอบ)');
+        }
+
+        
+        // ชื่อที่จะใช้แสดงใน PDF (Default เอาจาก DB ที่เก็บไว้ใน Certificate)
+        $fullNameDisplay = $cert->fullname_on_cert; 
+
+        // กรณีที่ 1: มาจากการกด "ยืนยัน" ใน Modal (Method POST) และยังไม่เคยเปลี่ยนชื่อ (is_change_name == 0)
+        if ($request->isMethod('post') && $cert->is_change_name == 0) {
             $request->validate([
                 'firstname' => 'required|string',
                 'lastname' => 'required|string',
@@ -245,33 +258,39 @@ public function coursesByDate($date)
                 'lastname_en' => 'required|string',
             ]);
 
-            // อัปเดตข้อมูลลง UserInformation จริงๆ ใน Database
-            if ($enrollment->userInformation) {
-                $enrollment->userInformation->update([
-                    'firstname' => $request->firstname,
-                    'lastname' => $request->lastname,
-                    'firstname_en' => $request->firstname_en,
-                    'lastname_en' => $request->lastname_en,
-                ]);
+            // เตรียมชื่อที่จะบันทึกถาวร (เลือกตามภาษาของหลักสูตร หรือภาษาที่ระบุใน Cert)
+            // ใช้ภาษาจาก Cert Record เพื่อความแน่นอน
+            if ($cert->language === 'en') {
+                $fullNameToSave = $request->firstname_en . ' ' . $request->lastname_en;
+            } else {
+                // ภาษาไทยเอาคำนำหน้าเดิม (จาก UserInfo) + ชื่อที่แก้มา
+                $titleName = optional($enrollment->userInformation->title)->title_name ?? '';
+                $fullNameToSave = $titleName . ' ' . $request->firstname . ' ' . $request->lastname;
             }
 
-            // โหลดข้อมูลใหม่จาก DB เพื่อเอามาใช้ใน PDF
-            $enrollment->refresh();
+            // [อัปเดตลง DB และล็อค]
+            $cert->update([
+                'fullname_on_cert' => $fullNameToSave,
+                'is_change_name' => 1,      // ล็อคแล้ว
+                'updated_at' => now(),      // วันที่กดยืนยัน
+            ]);
+
+            // อัปเดตตัวแปรที่จะเอาไป Gen PDF ทันที เพื่อให้ User ได้ไฟล์ที่ถูกต้องเลยในรอบนี้
+            $fullNameDisplay = $fullNameToSave;
         }
 
+        // --- เริ่มสร้าง PDF ---
+        
         if (!defined('FPDF_FONTPATH')) {
             define('FPDF_FONTPATH', public_path('asset/fonts/'));
         }
 
-        // 3. เริ่มสร้าง PDF
         $pdf = new Fpdi();
         $pdf->AddFont('NotoSansThai', '', 'NotoSansThai-Regular.php');
         $pdf->AddFont('NotoSansThai', 'B', 'NotoSansThai-Bold.php');
 
-        // แยก th, en
-        $courseLang = $enrollment->courseSession->course->language; // 'th' หรือ 'en'
-        $isEnglish = ($courseLang === 'en');
-
+        // เลือก Template ตามภาษาใน Cert (ใช้ค่าจาก $cert->language)
+        $isEnglish = ($cert->language === 'en');
         $templateFilename = $isEnglish ? 'eng_certificate_template.pdf' : 'certificate_template.pdf';
         $templatePath = public_path('asset/templates/' . $templateFilename);
 
@@ -284,32 +303,18 @@ public function coursesByDate($date)
         $pdf->AddPage('L');
         $pdf->useTemplate($tplId, 0, 0, 297);
 
-        // --- ส่วนเขียนข้อมูล (จุดที่แก้ไข) ---
+        // --- ส่วนเขียนข้อมูล ---
 
-        // ชื่อ ถ้ามี Request จาก Modal ให้ใช้ Request, ถ้าไม่มีให้เอาจาก DB
-        /* $reqFirstname   = $request->firstname ?? $enrollment->userInformation->firstname;
-        $reqLastname    = $request->lastname ?? $enrollment->userInformation->lastname;
-        $reqFirstnameEn = $request->firstname_en ?? $enrollment->userInformation->firstname_en;
-        $reqLastnameEn  = $request->lastname_en ?? $enrollment->userInformation->lastname_en; */
-
-        // ดึงคำนำหน้า
-        $titleName = optional($enrollment->userInformation->title)->title_name ?? '';
-
-        // ชื่อแสดงตามภาษา และข้อมูลที่ได้มา
-        if ($isEnglish) {
-            $fullName = $enrollment->userInformation->firstname_en . '  ' . $enrollment->userInformation->lastname_en;
-        } else {
-            $fullName = $titleName . '  ' . $enrollment->userInformation->firstname . '  ' . $enrollment->userInformation->lastname;
-        }
-
-        // เขียนชื่อลง PDF
-        $pdf->SetFont('NotoSansThai', 'B', 20);
+        // 1. ชื่อ-นามสกุล (ใช้ตัวแปรที่เราเตรียมไว้จาก Logic ด้านบน)
+        $pdf->SetFont('NotoSansThai', 'B', 20); // ปรับขนาดตามความเหมาะสม
         $pdf->SetXY(0, 70);
-        $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', $fullName), 0, 1, 'C');
+        $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', $fullNameDisplay), 0, 1, 'C');
 
-        // 2. ชื่อหลักสูตร (เหมือนเดิม)
+        // 2. ชื่อหลักสูตร
         $pdf->SetFont('NotoSansThai', 'B', 16);
         $pdf->SetXY(0, 101);
+        
+        // ชื่อคอร์ส ดึงตามภาษา (ถ้าเป็น Eng ให้ลองดึงชื่อ Eng ก่อน ถ้าไม่มีใช้ชื่อไทย)
         if ($isEnglish) {
             $courseName = $enrollment->courseSession->course->course_name_en ?? $enrollment->courseSession->course->course_name_th;
         } else {
@@ -317,14 +322,18 @@ public function coursesByDate($date)
         }
         $pdf->MultiCell(297, 8, iconv('UTF-8', 'cp874', $courseName), 0, 'C');
 
-        // 3. วันที่อนุมัติ (เหมือนเดิม)
+        // 3. วันที่อนุมัติ
+        // ใช้วันที่จาก issue_date ใน Certificate Record เพื่อความถูกต้องและคงที่
         $pdf->SetFont('NotoSansThai', '', 16);
         $pdf->SetXY(10, 116.8);
-        $certDate = $enrollment->certificate_date ? Carbon::parse($enrollment->certificate_date) : Carbon::now();
-        $Date = $this->formatDate($certDate, $isEnglish);
-        $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', "$Date"), 0, 1, 'C');
+        
+        // $cert->issue_date เก็บเป็น Y-m-d
+        $issueDate = $cert->issue_date ? Carbon::parse($cert->issue_date) : Carbon::now();
+        $DateStr = $this->formatDate($issueDate, $isEnglish);
+        
+        $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', "$DateStr"), 0, 1, 'C');
 
-        // ลายเซ็น (เหมือนเดิม)
+        // ลายเซ็น
         $sigPath = public_path('asset/images/signature_certificate.png');
         if (file_exists($sigPath)) {
             $pdf->Image($sigPath, 115, 145, 0, 0);
