@@ -15,8 +15,14 @@ class SessionCheckPoint extends Model
         'sequence_number',
         'qr_secret_key',
         'qr_duration_minutes',
-        'qr_start_time',
-        'qr_end_time',
+        'qr_start_datetime',
+        'qr_end_datetime',
+    ];
+
+    // 👇 เพิ่มส่วนนี้เข้าไปครับ
+    protected $casts = [
+        'qr_start_datetime' => 'datetime',
+        'qr_end_datetime' => 'datetime',
     ];
 
     public function courseSession()

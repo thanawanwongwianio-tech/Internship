@@ -1,11 +1,15 @@
 @extends('layouts.main')
 
 @section('content')
-{{-- 1. ประกาศ x-data เพื่อคุม State ของ QR Code ทั้งหน้า --}}
+{{-- 1. อัปเดต x-data: รับข้อมูลจริงจาก Controller ผ่าน Blade --}}
 <div x-data="qrSystem({ 
-    sessionId: 'test-session', 
-    checkPoints: [], 
-    csrfToken: '' 
+    sessionId: '{{ $session->course_session_id }}', 
+    {{-- แปลง Collection PHP เป็น JSON Array ให้ JS ใช้ --}}
+    checkPoints: {{ $session->checkPoints->map(fn($cp) => [
+        'id' => $cp->check_point_id, 
+        'name' => 'จุดเช็คชื่อที่ ' . $cp->sequence_number
+    ])->toJson() }}, 
+    csrfToken: '{{ csrf_token() }}' 
 })" class="relative">
 
     <div id="content-header" class="bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 flex-shrink-0 mt-4">
@@ -127,7 +131,7 @@
         }
     </script>
 
-{{-- Script Logic ของ QR System --}}
+{{-- Script Logic ของ QR System (อัปเดตใหม่ให้ต่อ API) --}}
 <script>
     document.addEventListener('alpine:init', () => {
         Alpine.data('qrSystem', (config) => ({
@@ -135,13 +139,7 @@
             isLoading: false,
             hasActiveQR: false,
             
-            // --- [MOCK 1] จำลองข้อมูล Dropdown ---
-            // ของจริง: ใช้ config.checkPoints
-            checkPoints: [
-                { id: 1, name: 'เช็คชื่อช่วงเช้า (เข้าแถว)' },
-                { id: 2, name: 'เช็คชื่อก่อนเข้าเรียน' },
-                { id: 3, name: 'เช็คชื่อหลังเลิกเรียน' }
-            ], 
+            checkPoints: config.checkPoints, 
             
             form: {
                 minutes: 15,
@@ -157,65 +155,119 @@
             timerDisplay: '00:00',
             timerInterval: null,
 
+            init() {
+                // ✅ ฟังชั่นพิเศษของ Alpine: เฝ้าดูตัวแปร form.check_point_id
+                // ถ้ามีการเลือกค่าใหม่ ให้รันฟังก์ชัน checkActiveQR ทันที
+                this.$watch('form.check_point_id', (value) => {
+                    if (value) {
+                        this.checkActiveQR(value);
+                    } else {
+                        this.hasActiveQR = false; // ถ้าเลือกค่าว่าง ก็รีเซ็ต
+                    }
+                });
+            },
+
             openModal() {
                 this.isOpen = true;
-                // this.checkActiveSession(); // <--- [COMMENT OUT] ปิดการเช็ค Server ชั่วคราว
+                // ถ้าเคยเลือกค้างไว้ ให้เช็คใหม่อีกรอบตอนเปิด Modal
+                if (this.form.check_point_id) {
+                    this.checkActiveQR(this.form.check_point_id);
+                }
             },
 
             closeModal() {
                 this.isOpen = false;
             },
 
-            async checkActiveSession() {
-                // ข้ามไปก่อนตอน Test UI
+            // --- 🟢 ฟังก์ชันใหม่: กู้คืนสถานะ QR ---
+            async checkActiveQR(id) {
+                this.isLoading = true;
+                try {
+                    // ยิงไปถาม Server ว่าจุดนี้มี QR ค้างอยู่ไหม
+                    const url = "{{ route('attendance.qr.active', ':id') }}".replace(':id', id);
+                    const response = await fetch(url); // แก้ URL ให้ตรงกับ Route ของคุณถ้ามี Prefix
+                    const data = await response.json();
+
+                    if (data.active) {
+                        // ถ้ามี -> Restore สถานะกลับมาเลย
+                        this.form.minutes = data.minutes_setting; // คืนค่านาทีที่เคยตั้ง
+                        this.setupActiveState(data);
+                    } else {
+                        // ถ้าไม่มี -> เข้าสู่โหมดสร้างใหม่
+                        this.hasActiveQR = false;
+                        clearInterval(this.timerInterval);
+                    }
+                } catch (error) {
+                    console.error("Error checking active QR:", error);
+                } finally {
+                    this.isLoading = false;
+                }
             },
 
-            // --- [MOCK 2] จำลองการสร้าง QR Code ---
             async generateQR() {
-                if(!this.form.check_point_id) return alert('กรุณาเลือกครั้งที่เช็คชื่อ (Test Mode)');
+                if(!this.form.check_point_id) return alert('กรุณาเลือกรอบการเช็คชื่อ');
                 
                 this.isLoading = true;
 
-                // จำลอง Delay เหมือนโหลดจาก Server 1 วินาที
-                setTimeout(() => {
-                    
-                    // สร้าง Mock Data ตอบกลับมา
-                    const mockResponse = {
-                        qr_image: `
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200" fill="currentColor">
-                                <path d="M10 10h30v30h-30zM50 10h30v30h-30zM10 50h30v30h-30z" fill="black"/>
-                                <rect x="15" y="15" width="20" height="20" fill="white"/>
-                                <rect x="55" y="15" width="20" height="20" fill="white"/>
-                                <rect x="15" y="55" width="20" height="20" fill="white"/>
-                                <rect x="20" y="20" width="10" height="10" fill="black"/>
-                                <rect x="60" y="20" width="10" height="10" fill="black"/>
-                                <rect x="20" y="60" width="10" height="10" fill="black"/>
-                                <path d="M50 50h10v10h-10zM70 50h10v10h-10zM50 70h10v10h-10zM70 70h10v10h-10z" fill="black"/>
-                            </svg>
-                        `, // รูป QR ปลอมๆ
-                        check_point_name: this.checkPoints.find(c => c.id == this.form.check_point_id).name,
-                        expires_at: new Date(new Date().getTime() + (this.form.minutes * 60000)) // หมดอายุในอีก X นาทีตามที่เลือก
-                    };
+                try {
+                    const response = await fetch("{{ route('attendance.qr.generate') }}", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Accept": "application/json",
+                            "X-CSRF-TOKEN": config.csrfToken
+                        },
+                        body: JSON.stringify({
+                            check_point_id: this.form.check_point_id,
+                            minutes: this.form.minutes
+                        })
+                    });
 
-                    this.setupActiveState(mockResponse);
+                    const data = await response.json();
+
+                    if(data.success) {
+                        this.setupActiveState(data);
+                    } else {
+                        alert('เกิดข้อผิดพลาด: ' + (data.message || 'ไม่สามารถสร้าง QR Code ได้'));
+                    }
+
+                } catch (error) {
+                    console.error(error);
+                    alert('เกิดข้อผิดพลาดในการเชื่อมต่อ');
+                } finally {
                     this.isLoading = false;
-
-                }, 800); 
+                }
             },
 
-            // --- [MOCK 3] จำลองการกดจบ Session ---
             async stopSession() {
-                if(!confirm('ต้องการจบการเช็คชื่อนี้ใช่หรือไม่? (Test Mode)')) return;
+                if(!confirm('ต้องการปิดรับการเช็คชื่อด้วย QR Code นี้ใช่หรือไม่?')) return;
                 
-                // ไม่ต้องยิง API
+                try {
+                    await fetch("{{ route('attendance.qr.stop') }}", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-TOKEN": config.csrfToken
+                        },
+                        body: JSON.stringify({
+                            check_point_id: this.form.check_point_id
+                        })
+                    });
+                } catch (error) {
+                    console.error("Warning: Could not stop session on server", error);
+                }
+
                 this.hasActiveQR = false;
                 clearInterval(this.timerInterval);
                 this.timerDisplay = '00:00';
+                
+                // เช็คสถานะใหม่ทันที เพื่อความชัวร์
+                this.checkActiveQR(this.form.check_point_id);
             },
 
             setupActiveState(data) {
                 this.hasActiveQR = true;
-                this.activeData.qrImage = data.qr_image;
+                this.activeData.qrImage = data.qr_image; 
                 this.activeData.checkPointName = data.check_point_name;
                 this.activeData.expiryTime = new Date(data.expires_at).getTime();
                 
@@ -224,21 +276,26 @@
 
             startTimer() {
                 if (this.timerInterval) clearInterval(this.timerInterval);
-                
+                this.updateTime();
                 this.timerInterval = setInterval(() => {
-                    const now = new Date().getTime();
-                    const distance = this.activeData.expiryTime - now;
-
-                    if (distance < 0) {
-                        clearInterval(this.timerInterval);
-                        this.timerDisplay = "หมดเวลา";
-                        return;
-                    }
-
-                    const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-                    const s = Math.floor((distance % (1000 * 60)) / 1000);
-                    this.timerDisplay = `${m}:${s < 10 ? '0' + s : s}`;
+                    this.updateTime();
                 }, 1000);
+            },
+
+            updateTime() {
+                const now = new Date().getTime();
+                const distance = this.activeData.expiryTime - now;
+
+                if (distance < 0) {
+                    clearInterval(this.timerInterval);
+                    this.timerDisplay = "หมดเวลา";
+                    // อาจจะเพิ่ม logic ให้มันรีเฟรช UI อัตโนมัติว่า QR หมดอายุแล้ว
+                    return;
+                }
+
+                const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((distance % (1000 * 60)) / 1000);
+                this.timerDisplay = `${m}:${s < 10 ? '0' + s : s}`;
             }
         }));
     });

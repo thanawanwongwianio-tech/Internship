@@ -173,7 +173,6 @@ class CourseSessionController extends Controller
                 SessionCheckPoint::create([
                     'course_session_id' => $courseSession->course_session_id,
                     'sequence_number' => $i,
-                    'qr_secret_key' => bin2hex(random_bytes(16)), // สร้างคีย์สุ่ม
                     'qr_duration_minutes' => 10, // ค่าเริ่มต้น 10 นาที
                 ]);
             }
@@ -260,8 +259,8 @@ class CourseSessionController extends Controller
                 // กรณีจำนวนมากขึ้น: สร้างเพิ่มเฉพาะส่วนที่ยังไม่มี
                 for ($i = $currentCount + 1; $i <= $newCheckNum; $i++) {
                     $courseSession->checkPoints()->create([
+                        'course_session_id' => $courseSession->course_session_id,
                         'sequence_number' => $i,
-                        'qr_secret_key' => bin2hex(random_bytes(16)),
                         'qr_duration_minutes' => 10,
                     ]);
                 }
