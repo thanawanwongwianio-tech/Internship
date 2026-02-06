@@ -53,9 +53,9 @@
                     </div>
                 </div>
 
-                <div class="flex items-center space-x-4 border-t border-gray-200 pt-4 md:pt-6">
+                <div class="flex items-center justify-center space-x-4 border-t border-gray-200 pt-4 md:pt-6">
                     <button type="submit"
-                        class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center">
+                        class="text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 hover:bg-blue-800 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center">
                         <svg class="w-4 h-4 me-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
                             viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round"
@@ -64,7 +64,7 @@
                         ยืนยันและดาวน์โหลด
                     </button>
                     <button data-modal-hide="confirmName" type="button"
-                        class="text-gray-500 bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-blue-300 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10">
+                        class="text-white bg-red-500 hover:bg-red-600 focus:ring-4 focus:outline-none focus:ring-blue-300 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10">
                         ยกเลิก
                     </button>
                 </div>
