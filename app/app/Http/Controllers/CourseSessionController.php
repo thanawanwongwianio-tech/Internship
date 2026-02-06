@@ -547,8 +547,9 @@ class CourseSessionController extends Controller
     // อนุมัติ/ยกเลิก รายบุคคล
     public function updateCertificateStatus(Request $request, $enrollmentId)
     {
-        // Load Relation มาด้วยเพื่อใช้สร้าง Cert
-        $enrollment = Enrollment::with(['courseSession.course', 'userInformation.title'])->findOrFail($enrollmentId);
+        // 1. Load Relation certificate มาด้วยเพื่อใช้ตรวจสอบและลบ
+        $enrollment = Enrollment::with(['courseSession.course', 'userInformation.title', 'certificate'])
+                        ->findOrFail($enrollmentId);
         
         $status = $request->input('certificate_status'); // 1=อนุมัติ, 0=ไม่อนุมัติ
 
@@ -557,18 +558,24 @@ class CourseSessionController extends Controller
             'certificate_status' => $status
         ];
 
-        // เพิ่มเงื่อนไขการบันทึกวันที่
+        // จัดการวันที่ใน Enrollment
         if ($status == '1') {
-            $dataToUpdate['certificate_date'] = Carbon::now(); // ถ้าอนุมัติ ใส่วันที่ปัจจุบัน
+            $dataToUpdate['certificate_date'] = Carbon::now();
         } else {
-            $dataToUpdate['certificate_date'] = null; // ถ้าไม่อนุมัติ ให้ลบวันที่ทิ้ง
+            $dataToUpdate['certificate_date'] = null;
         }
 
         $enrollment->update($dataToUpdate);
 
-        // [เพิ่ม] ถ้าสถานะเป็น 1 (อนุมัติ) ให้สร้าง record ในตาราง Certificate ทันที
+        // --- Logic จัดการ Certificate ---
         if ($status == '1') {
+            // กรณีอนุมัติ: สร้าง Certificate (ถ้ายังไม่มี)
             $this->createCertificateRecord($enrollment);
+        } else {
+            // กรณีไม่อนุมัติ/ยกเลิก (status != 1): ลบ Certificate ทิ้ง
+            if ($enrollment->certificate) {
+                $enrollment->certificate->delete();
+            }
         }
 
         $msg = $status == '1' ? 'อนุมัติเรียบร้อยแล้ว' : 'ยกเลิกการอนุมัติเรียบร้อยแล้ว';
@@ -608,10 +615,12 @@ class CourseSessionController extends Controller
 
     private function createCertificateRecord($enrollment)
     {
-        // ตรวจสอบว่ามี Model Certificate หรือยัง
-        // ถ้ายังไม่มีต้องสร้างไฟล์ app/Models/Certificate.php ก่อน
-        
-        // 1. เช็คว่ามีอยู่แล้วหรือไม่ (กันสร้างซ้ำ)
+        // เช็คก่อนว่ามีข้อมูลอยู่แล้วหรือไม่ (ผ่าน Relation)
+        if ($enrollment->certificate) {
+            return; // ถ้ามีอยู่แล้ว ไม่ต้องสร้างใหม่
+        }
+
+        // ตรวจสอบผ่าน Query อีกครั้งเพื่อความชัวร์ (กรณี Relation ยังไม่อัปเดต)
         $exists = \App\Models\Certificate::where('enrollment_id', $enrollment->enrollment_id)->exists();
         if ($exists) return;
 

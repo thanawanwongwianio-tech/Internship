@@ -1,6 +1,7 @@
 {
     "require": {
         "setasign/fpdf": "*",
-        "setasign/fpdi": "*"
+        "setasign/fpdi": "*",
+        "setasign/fpdi-fpdf": "^2.3"
     }
 }
