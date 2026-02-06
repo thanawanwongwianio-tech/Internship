@@ -176,12 +176,12 @@
 
                                 <!-- วุฒิบัตร / ดาวน์โหลด -->
                                 @if ($enrollment->certificate_status == 1)
-                                    {{-- ตรวจสอบว่ายืนยันชื่อไปแล้วหรือยัง (ผ่าน Relation certificate) --}}
+                                    {{-- ตรวจสอบว่ามีข้อมูล Cert และ ยืนยันชื่อไปแล้วหรือยัง --}}
                                     @if($enrollment->certificate && $enrollment->certificate->is_change_name == 1)
 
-                                        {{-- CASE 1: ยืนยันแล้ว -> เป็น Link เปิด PDF ทันที (GET Request) --}}
-                                        <a href="{{ route('enrollment.certificate', $enrollment->enrollment_id) }}" target="_blank"
-                                            title="ดาวน์โหลดวุฒิบัตร"
+                                        {{-- ยืนยันแล้ว -> เป็น Link เปิด PDF ทันที (ส่ง cert_number) --}}
+                                        <a href="{{ route('enrollment.certificate', $enrollment->certificate->cert_number) }}"
+                                            target="_blank" title="ดาวน์โหลดวุฒิบัตร"
                                             class="flex flex-col items-center text-green-600 hover:text-green-800 cursor-pointer">
                                             <span
                                                 class="w-9 h-9 rounded-full bg-white hover:bg-gray-100 flex items-center justify-center shadow-sm">
@@ -195,26 +195,25 @@
 
                                     @else
 
-                                        {{-- CASE 2: ยังไม่ยืนยัน -> เป็นปุ่มเปิด Modal (เพื่อส่ง POST Request) --}}
+                                        {{-- CASE 2: ยังไม่ยืนยัน -> เป็นปุ่มเปิด Modal (ส่ง cert_number ไปที่ Modal Action) --}}
                                         <button type="button" data-modal-target="confirmName" data-modal-toggle="confirmName"
                                             title="ตรวจสอบข้อมูลและดาวน์โหลด" onclick="openCertificateModal(
-                                                                                        '{{ route('enrollment.certificate', $enrollment->enrollment_id) }}',
-                                                                                        '{{ $enrollment->userInformation->firstname ?? '' }}',
-                                                                                        '{{ $enrollment->userInformation->lastname ?? '' }}',
-                                                                                        '{{ $enrollment->userInformation->firstname_en ?? '' }}',
-                                                                                        '{{ $enrollment->userInformation->lastname_en ?? '' }}'
-                                                                                    )"
-                                            class="flex flex-col items-center text-yellow-600 hover:text-yellow-800 cursor-pointer bg-transparent border-none">
+                                                            '{{ route('enrollment.certificate', $enrollment->certificate->cert_number) }}',
+                                                            '{{ $enrollment->userInformation->firstname ?? '' }}',
+                                                            '{{ $enrollment->userInformation->lastname ?? '' }}',
+                                                            '{{ $enrollment->userInformation->firstname_en ?? '' }}',
+                                                            '{{ $enrollment->userInformation->lastname_en ?? '' }}'
+                                                        )"
+                                            class="flex flex-col items-center text-green-600 hover:text-green-800 cursor-pointer">
 
                                             <span
                                                 class="w-9 h-9 rounded-full bg-white hover:bg-gray-100 flex items-center justify-center shadow-sm">
-                                                {{-- ไอคอนตรวจสอบ/แก้ไข --}}
                                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                        d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                                                        d="M12 8v8m0 0l3-3m-3 3l-3-3M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                                 </svg>
                                             </span>
-                                            <span class="text-xs mt-1">ยืนยันชื่อ</span>
+                                            <span class="text-xs mt-1">{{ __('messages.certificate') }}</span>
                                         </button>
 
                                     @endif
@@ -236,26 +235,26 @@
 
                                 <!-- ดูเพิ่มเติม -->
                                 <button onclick="
-                                                            @php
-                                                                $course = optional($enrollment->courseSession?->course);
-                                                                $locale = app()->getLocale();
+                                                                            @php
+                                                                                $course = optional($enrollment->courseSession?->course);
+                                                                                $locale = app()->getLocale();
 
-                                                                if ($locale === 'en') {
-                                                                    $courseTitle = $course->course_name_en ?: ($course->course_name_th ?? '-');
-                                                                } else {
-                                                                    $courseTitle = $course->course_name_th ?: ($course->course_name_en ?? '-');
-                                                            } @endphp
-                        document.getElementById('dg-title').innerText = '{{ addslashes($courseTitle) }}';
-                                                                document.getElementById('dg-detail').innerText  = '{{ addslashes(optional($enrollment->courseSession?->course)->description ?? '-') }}';
-                                                                document.getElementById('dg-speaker').innerText = '{{ addslashes(optional($enrollment->courseSession?->course)->speaker ?? '-') }}';
-                                                                document.getElementById('dg-location').innerText= '{{ addslashes($locations ?: '-') }}';
-                                                                document.getElementById('dg-start').innerText   = '{{ addslashes($start_date . ' ' . $start_time . ' น.') }}';
-                                                                document.getElementById('dg-end').innerText     = '{{ addslashes($end_date . ' ' . $end_time . ' น.') }}';
-                                                                document.getElementById('dg-result').innerText  = '{{ $enrollment->completion_status == 1 ? __('messages.pass') : __('messages.not_pass') }}';
-                                                                document.getElementById('dg-eval').innerText    = '{{ $enrollment->evaluation_status == 1 ? __('messages.assessed') : __('messages.not_assessed') }}';
-                                                                document.getElementById('dg-cert').innerText    = '{{ $enrollment->certificate_status == 1 ? __('messages.can_receive') : __('messages.cannot_receive') }}';
-                                                                document.getElementById('dg-download').href     = '{{ $enrollment->certificate_status == 1 ? route('enrollment.certificate', $enrollment->enrollment_id) : '#' }}';
-                                                            " data-modal-target="detailcourse-dg"
+                                                                                if ($locale === 'en') {
+                                                                                    $courseTitle = $course->course_name_en ?: ($course->course_name_th ?? '-');
+                                                                                } else {
+                                                                                    $courseTitle = $course->course_name_th ?: ($course->course_name_en ?? '-');
+                                                                            } @endphp
+                                        document.getElementById('dg-title').innerText = '{{ addslashes($courseTitle) }}';
+                                                                                document.getElementById('dg-detail').innerText  = '{{ addslashes(optional($enrollment->courseSession?->course)->description ?? '-') }}';
+                                                                                document.getElementById('dg-speaker').innerText = '{{ addslashes(optional($enrollment->courseSession?->course)->speaker ?? '-') }}';
+                                                                                document.getElementById('dg-location').innerText= '{{ addslashes($locations ?: '-') }}';
+                                                                                document.getElementById('dg-start').innerText   = '{{ addslashes($start_date . ' ' . $start_time . ' น.') }}';
+                                                                                document.getElementById('dg-end').innerText     = '{{ addslashes($end_date . ' ' . $end_time . ' น.') }}';
+                                                                                document.getElementById('dg-result').innerText  = '{{ $enrollment->completion_status == 1 ? __('messages.pass') : __('messages.not_pass') }}';
+                                                                                document.getElementById('dg-eval').innerText    = '{{ $enrollment->evaluation_status == 1 ? __('messages.assessed') : __('messages.not_assessed') }}';
+                                                                                document.getElementById('dg-cert').innerText    = '{{ $enrollment->certificate_status == 1 ? __('messages.can_receive') : __('messages.cannot_receive') }}';
+                                                                                document.getElementById('dg-download').href     = '{{ $enrollment->certificate_status == 1 ? route('enrollment.certificate', $enrollment->enrollment_id) : '#' }}';
+                                                                            " data-modal-target="detailcourse-dg"
                                     data-modal-toggle="detailcourse-dg"
                                     class="flex flex-col items-center text-blue-600 hover:text-blue-800">
 

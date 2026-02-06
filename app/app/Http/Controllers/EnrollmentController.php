@@ -218,16 +218,30 @@ public function coursesByDate($date)
     // วุฒิบัตร
     // วุฒิบัตร
     // [แก้จุดที่ 1] เพิ่ม Request $request เพื่อรับค่าจาก Modal
-    public function downloadCertificate(Request $request, $enrollment_id) 
+    public function downloadCertificate(Request $request, $cert_number) 
     {
         $user = Auth::user();
 
-        // ดึงข้อมูล Enrollment พร้อม UserInformation และ Certificate
-        // ต้องตรวจสอบว่าใน Model Enrollment มี method certificate() แล้ว
-        $enrollment = Enrollment::with(['userInformation.title', 'courseSession.course', 'certificate'])
-                        ->findOrFail($enrollment_id);
+        // [แก้จุดที่ 1] ค้นหาข้อมูลจากตาราง Certificate โดยใช้ cert_number
+        $cert = \App\Models\Certificate::where('cert_number', $cert_number)->first();
+
+        // กรณีไม่พบเลขวุฒิบัตรนี้ในระบบ
+        if (!$cert) {
+            return back()->with('error', 'ไม่พบข้อมูลวุฒิบัตรนี้ในระบบ');
+        }
+
+        // [แก้จุดที่ 2] ดึงข้อมูล Enrollment ย้อนกลับมาจาก Certificate
+        // (ต้องมั่นใจว่าใน Model Certificate มีฟังก์ชัน enrollment() เชื่อมไว้แล้ว)
+        $enrollment = $cert->enrollment()
+                           ->with(['userInformation.title', 'courseSession.course'])
+                           ->first();
+
+        // กรณีข้อมูลไม่เชื่อมโยงกัน (เผื่อไว้กัน Error)
+        if (!$enrollment) {
+            return back()->with('error', 'ไม่พบข้อมูลการลงทะเบียนที่เกี่ยวข้อง');
+        }
         
-        // 1. Check Permission
+        // 1. Check Permission (ตรวจสอบว่าเป็นของตัวเอง หรือเป็น Admin)
         if ($user->role_id == 3 && $enrollment->username !== $user->username) {
             abort(403, 'Unauthorized action.');
         }
@@ -236,15 +250,6 @@ public function coursesByDate($date)
         if ($enrollment->certificate_status != 1) {
              return back()->with('error', 'วุฒิบัตรยังไม่ได้รับการอนุมัติ');
         }
-
-        // ดึงข้อมูล Cert จากตาราง (Admin ต้องอนุมัติก่อนถึงจะมี)
-        $cert = $enrollment->certificate;
-        
-        // กรณี Data เก่า หรือระบบผิดพลาดที่ Admin อนุมัติแต่ไม่มี Record ในตาราง Certificate
-        if (!$cert) {
-            return back()->with('error', 'ไม่พบข้อมูลใบรับรอง (กรุณาติดต่อเจ้าหน้าที่เพื่อตรวจสอบ)');
-        }
-
         
         // ชื่อที่จะใช้แสดงใน PDF (Default เอาจาก DB ที่เก็บไว้ใน Certificate)
         $fullNameDisplay = $cert->fullname_on_cert; 
@@ -259,7 +264,6 @@ public function coursesByDate($date)
             ]);
 
             // เตรียมชื่อที่จะบันทึกถาวร (เลือกตามภาษาของหลักสูตร หรือภาษาที่ระบุใน Cert)
-            // ใช้ภาษาจาก Cert Record เพื่อความแน่นอน
             if ($cert->language === 'en') {
                 $fullNameToSave = $request->firstname_en . ' ' . $request->lastname_en;
             } else {
@@ -305,8 +309,8 @@ public function coursesByDate($date)
 
         // --- ส่วนเขียนข้อมูล ---
 
-        // 1. ชื่อ-นามสกุล (ใช้ตัวแปรที่เราเตรียมไว้จาก Logic ด้านบน)
-        $pdf->SetFont('NotoSansThai', 'B', 20); // ปรับขนาดตามความเหมาะสม
+        // 1. ชื่อ-นามสกุล
+        $pdf->SetFont('NotoSansThai', 'B', 20); 
         $pdf->SetXY(0, 70);
         $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', $fullNameDisplay), 0, 1, 'C');
 
@@ -323,11 +327,10 @@ public function coursesByDate($date)
         $pdf->MultiCell(297, 8, iconv('UTF-8', 'cp874', $courseName), 0, 'C');
 
         // 3. วันที่อนุมัติ
-        // ใช้วันที่จาก issue_date ใน Certificate Record เพื่อความถูกต้องและคงที่
+        // ใช้วันที่จาก issue_date ใน Certificate Record
         $pdf->SetFont('NotoSansThai', '', 16);
-        $pdf->SetXY(10, 116.8);
+        $pdf->SetXY(11, 116.5);
         
-        // $cert->issue_date เก็บเป็น Y-m-d
         $issueDate = $cert->issue_date ? Carbon::parse($cert->issue_date) : Carbon::now();
         $DateStr = $this->formatDate($issueDate, $isEnglish);
         
@@ -342,7 +345,6 @@ public function coursesByDate($date)
         return response($pdf->Output('I', 'certificate.pdf'), 200)
             ->header('Content-Type', 'application/pdf');
     }
-
     // Helper แปลงวันที่ไทย
     private function formatDate($date, $isEnglish)
     {
