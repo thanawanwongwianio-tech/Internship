@@ -5,4 +5,5 @@ return[
 'managelocation' => 'Location',
 'managecourses' => 'Courses',
 'managecoursesession' => 'Course Sessions',
+'manageuserandrole_title' => 'User and Role Management',
 ];

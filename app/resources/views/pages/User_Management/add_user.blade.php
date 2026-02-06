@@ -6,7 +6,7 @@
         <div class="text-md font-medium text-white">
             <span class="text-gray-400">{{ __('manages.manage') }} / </span>
             <a href="{{ route('user_manage') }}"
-                class="text-gray-400 hover:text-white transition">ข้อมูลผู้ใช้งานและสิทธิ์การใช้งาน / </a>
+                class="text-gray-400 hover:text-white transition">{{ __('manages.manageuserandrole') }} / </a>
             <span class="text-white">เพิ่มข้อมูลผู้ใช้งาน</span>
         </div>
     </div>

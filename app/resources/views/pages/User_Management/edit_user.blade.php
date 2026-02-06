@@ -6,7 +6,7 @@
         <div class="text-md font-medium text-white">
             <span class="text-gray-400">{{ __('manages.manage') }} / </span>
             <a href="{{ route('user_manage') }}"
-                class="text-gray-400 hover:text-white transition">ข้อมูลผู้ใช้งานและสิทธิ์การใช้งาน / </a>
+                class="text-gray-400 hover:text-white transition">{{ __('manages.manageuserandrole') }} / </a>
             <span class="text-white">แก้ไขข้อมูลผู้ใช้งาน</span>
         </div>
     </div>
@@ -241,7 +241,7 @@
                 input.disabled = false;
                 input.classList.remove('bg-gray-100', 'text-gray-500', 'cursor-not-allowed');
                 input.classList.add('bg-white', 'text-gray-900', 'focus:ring-yellow-400',
-                'focus:border-yellow-400');
+                    'focus:border-yellow-400');
             });
         }
 
