@@ -70,7 +70,7 @@ class AuthController extends Controller
             $user->update(['is_google' => 0]); // 0 เมื่อ login ด้วยการกรอก password
             Auth::login($user);
             $request->session()->regenerate();
-            return redirect()->route('home');
+            return redirect()->intended(route('home'));
         }
 
         return back()->withErrors([
