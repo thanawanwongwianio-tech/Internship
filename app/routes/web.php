@@ -136,6 +136,16 @@ Route::middleware(['auth'])->group(function () {
     // Super และ Admin 1,2
     Route::middleware(['role:1,2'])->group(function () {
 
+        // Route สำหรับสร้าง QR Code (AJAX)
+            Route::post('/attendance/qr/generate', [AttendanceController::class, 'generateQrCode'])->name('attendance.qr.generate');
+            
+        // Route สำหรับยกเลิก QR Code (AJAX)
+        Route::post('/attendance/qr/stop', [AttendanceController::class, 'stopQrCode'])->name('attendance.qr.stop');
+
+        // ✅ เพิ่ม Route นี้: เอาไว้ดึง QR ล่าสุดที่ยังไม่หมดอายุ
+        Route::get('/attendance/qr/active/{check_point_id}', [AttendanceController::class, 'getActiveQrCode'])
+            ->name('attendance.qr.active');
+
         Route::prefix('course-session')->group(function () {
             Route::get('/', [CourseSessionController::class, 'index'])->name('course-session.index');
             Route::get('/create', [CourseSessionController::class, 'create'])->name('course-session.create');
