@@ -239,7 +239,22 @@
                                         required>
                                 </div>
                             </div>
-                            <div class="flex-1 hidden md:block border-l border-gray-100"></div>
+
+                            {{-- สำหรับประเมิน --}}
+                            <div class="flex-1 flex flex-col md:flex-row border-t md:border-t-0 md:border-l">
+                                <div
+                                    class="w-full md:w-[150px] p-3 md:text-right font-bold text-gray-600 flex items-center justify-start md:justify-end bg-gray-50">
+                                    แบบประเมิน :
+                                </div>
+                                <div class="flex-1 p-2 flex items-center gap-4">
+                                    <label class="flex items-center gap-2 hover:bg-gray-50 transition cursor-pointer">
+                                        <input type="checkbox" name="has_evaluation" id="has_evaluation" {{ $courseSession->uuid ? 'checked' : '' }}
+                                            class="w-4 h-4 rounded border-2 border-gray-400 checked:bg-blue-600 checked:border-blue-600"
+                                             />
+                                        <span>มีการทำแบบประเมิน</span>
+                                    </label>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="flex flex-col md:flex-row bg-white border-b border-gray-200">

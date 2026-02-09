@@ -239,6 +239,22 @@ class CourseSessionController extends Controller
             $courseSession->image_path = $path;
         }
 
+        if ($request->has('has_evaluation')) {
+            // กรณีติ๊กถูก: ให้สร้าง UUID ใหม่ "เฉพาะเมื่อของเดิมยังไม่มีค่า (null หรือ ว่าง)"
+            if (empty($courseSession->uuid)) {
+                $courseSession->uuid = substr(
+                    str_replace('-', '', Str::uuid()->toString()),
+                    0,
+                    16
+                );
+            }
+            // ถ้ามี uuid อยู่แล้ว ($courseSession->uuid ไม่ว่าง) ก็จะข้ามไปใช้ค่าเดิม ไม่สร้างใหม่
+        } else {
+            // กรณีไม่ได้ติ๊ก (เอาออก): ให้เคลียร์ค่า UUID เป็น null (ปิดแบบประเมิน)
+            $courseSession->uuid = null;
+        }
+
+        // Save
         $courseSession->save();
 
         // 3. [หัวใจสำคัญ] จัดการ SessionCheckPoint
