@@ -75,7 +75,7 @@ return [
     'notcheckname' => 'Not Check Name',
     'display' => 'Displaying',
     'jak' => 'From',
-    'info' => 'UserInfo',
+    'info' => 'User Info',
     'or login with' => 'or Login with',
     'donthavemember' => "Don't have a member? ",
     'register' => 'Register',

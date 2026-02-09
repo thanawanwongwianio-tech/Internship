@@ -16,4 +16,7 @@ return[
 'role' => 'Role',
 'status' => 'Status',
 'faculty' => 'Faculty/Department',
+'addinfo' => 'Add User Information',
+'editinfo' => 'Edit User Information',
+'emailandname' => 'Email / Username',
 ];
