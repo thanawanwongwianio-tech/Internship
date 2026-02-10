@@ -60,14 +60,16 @@
 
                     <div class="flex flex-col w-full space-y-4">
                         <div class="w-full">
-                            <h3 class="text-base font-bold text-gray-800 mb-2 w-full text-left">ข้อมูลส่วนตัว
+                            <h3 class="text-base font-bold text-gray-800 mb-2 w-full text-left">
+                                {{ __('messages.info') }}
                                 ({{ $user->username }})</h3>
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
                                 <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row">
                                     <div
                                         class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center justify-start border-r border-gray-200">
-                                        <label for="title" class="font-bold text-gray-600 text-sm pl-2">คำนำหน้า
+                                        <label for="title"
+                                            class="font-bold text-gray-600 text-sm pl-2">{{ __('manages.prefix') }}
                                             :</label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center justify-start flex-1">
@@ -91,7 +93,9 @@
                                 <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row">
                                     <div
                                         class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center border-r border-gray-200">
-                                        <label for="firstname" class="font-bold text-gray-600 text-sm pl-2">ชื่อ :</label>
+                                        <label for="firstname"
+                                            class="font-bold text-gray-600 text-sm pl-2">{{ __('manages.firstname') }}
+                                            :</label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center flex-1">
                                         <input type="text" id="firstname" name="firstname"
@@ -103,7 +107,9 @@
                                 <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row">
                                     <div
                                         class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center border-r border-gray-200">
-                                        <label for="lastname" class="font-bold text-gray-600 text-sm pl-2">นามสกุล :</label>
+                                        <label for="lastname"
+                                            class="font-bold text-gray-600 text-sm pl-2">{{ __('manages.lastname') }}
+                                            :</label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center flex-1">
                                         <input type="text" id="lastname" name="lastname"
@@ -118,7 +124,7 @@
                                 <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row">
                                     <div
                                         class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center border-r border-gray-200">
-                                        <label for="firstname_en" class="font-bold text-gray-600 text-sm pl-2">ชื่อ(English)
+                                        <label for="firstname_en" class="font-bold text-gray-600 text-sm pl-2">Name(English)
                                             :</label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center flex-1">
@@ -132,7 +138,8 @@
                                     <div
                                         class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center border-r border-gray-200">
                                         <label for="lastname_en"
-                                            class="font-bold text-gray-600 text-sm pl-2">นามสกุล(English) :</label>
+                                            class="font-bold text-gray-600 text-sm pl-2">Lastname(English)
+                                            :</label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center flex-1">
                                         <input type="text" id="lastname_en" name="lastname_en"
@@ -149,7 +156,8 @@
                                     class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row h-fit">
                                     <div
                                         class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center border-r border-gray-200">
-                                        <label for="phone_number" class="font-bold text-gray-600 text-sm pl-2">เบอร์โทรศัพท์
+                                        <label for="phone_number"
+                                            class="font-bold text-gray-600 text-sm pl-2">{{ __('manages.phone') }}
                                             :</label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center flex-1">
@@ -280,7 +288,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
                         </svg>
-                        แก้ไขข้อมูลส่วนตัว
+                        {{ __('manages.editinfo') }}
                     </button>
 
                     <div id="saveCancelGroup" class="hidden gap-4">
@@ -290,7 +298,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
                             </svg>
-                            บันทึก
+                            {{ __('manages.save') }}
                         </button>
 
                         <button type="button" onclick="cancelEditMode()"
@@ -299,7 +307,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M6 18L18 6M6 6l12 12" />
                             </svg>
-                            ยกเลิก
+                            {{ __('manages.cancel') }}
                         </button>
                     </div>
                 </div>

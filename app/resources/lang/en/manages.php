@@ -19,4 +19,21 @@ return[
 'addinfo' => 'Add User Information',
 'editinfo' => 'Edit User Information',
 'emailandname' => 'Email / Username',
+'user' => 'Username',
+// Passwordssss
+'password' => 'Password',
+'password_confirmation' => 'Confirm Password',
+'password_new' => 'New Password',
+'password_old' => 'Old Password',
+'ifchange' => '*If you want to change password, please fill in old password first',
+'pleasefill' => 'Fill in if you want to change password',
+'ok' => 'OK',
+'save' => 'Save',
+'cancel' => 'Cancel',
+// Personal Information
+'prefix' => 'Prefix',
+'firstname' => 'First Name',
+'lastname' => 'Last Name',
+'phone' => 'Phone Number',
+''
 ];

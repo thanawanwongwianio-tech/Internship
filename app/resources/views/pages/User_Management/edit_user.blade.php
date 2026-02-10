@@ -89,7 +89,8 @@
                         <div class="border border-gray-200 rounded-sm flex flex-col md:flex-row">
                             <div
                                 class="w-full md:w-[150px] p-3 flex items-center justify-start border-r border-gray-200 bg-gray-50">
-                                <label for="username" class="font-bold text-gray-600 text-sm">ชื่อผู้ใช้ :</label>
+                                <label for="username" class="font-bold text-gray-600 text-sm">{{ __('manages.user') }}
+                                    :</label>
                             </div>
                             <div class="p-2 bg-white flex items-center justify-start">
                                 {{-- ใส่ class editable-input เฉพาะเมื่อ is_google = 0 --}}
@@ -108,31 +109,33 @@
                     </div>
 
                     <div>
-                        <h3 class="text-lg font-bold text-gray-800 mb-2">รหัสผ่าน (Password)</h3>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">{{ __('manages.password') }}</h3>
                         {{-- แสดง Hint เฉพาะคนทั่วไป (ไม่ใช่ Google) --}}
                         @if ($user->is_google == 0)
-                            <p id="password-hint" class="text-sm text-gray-500 mb-2 hidden">*หากต้องการเปลี่ยนรหัสผ่าน
-                                ให้กรอกรหัสผ่านเดิมก่อน</p>
+                            <p id="password-hint" class="text-sm text-gray-500 mb-2 hidden">{{ __('manages.ifchange') }}
+                            </p>
                         @endif
 
                         <div class="border border-gray-200 rounded-sm">
                             <div class="flex flex-col md:flex-row border-b border-gray-200">
                                 <div
                                     class="w-full md:w-[150px] p-3 flex items-center justify-start border-r border-gray-200 bg-gray-50">
-                                    <label for="current_password" class="font-bold text-gray-600 text-sm">รหัสผ่านเดิม
+                                    <label for="current_password"
+                                        class="font-bold text-gray-600 text-sm">{{ __('manages.password_old') }}
                                         :</label>
                                 </div>
                                 <div class="p-2 bg-white relative flex items-center justify-start">
                                     {{-- ใส่เงื่อนไข editable-input --}}
                                     <input type="password" id="current_password" name="current_password"
                                         class="{{ $user->is_google == 0 ? 'editable-input' : '' }} bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg w-80 p-2 cursor-not-allowed"
-                                        placeholder="กรอกเมื่อต้องการเปลี่ยนรหัสผ่าน" disabled>
+                                        placeholder="{{ __('manages.pleasefill') }}" disabled>
                                 </div>
                             </div>
                             <div class="flex flex-col md:flex-row border-b border-gray-200">
                                 <div
                                     class="w-full md:w-[150px] p-3 flex items-center justify-start border-r border-gray-200 bg-gray-50">
-                                    <label for="password" class="font-bold text-gray-600 text-sm">รหัสผ่านใหม่ :</label>
+                                    <label for="password"
+                                        class="font-bold text-gray-600 text-sm">{{ __('manages.password_new') }} :</label>
                                 </div>
                                 <div class="p-2 bg-white relative flex items-center justify-start">
                                     {{-- ใส่เงื่อนไข editable-input --}}
@@ -145,7 +148,8 @@
                                 <div
                                     class="w-full md:w-[150px] p-3 flex items-center justify-start border-r border-gray-200 bg-gray-50">
                                     <label for="password_confirmation"
-                                        class="font-bold text-gray-600 text-sm">ยืนยันรหัสผ่าน :</label>
+                                        class="font-bold text-gray-600 text-sm">{{ __('manages.password_confirmation') }}
+                                        :</label>
                                 </div>
                                 <div class="p-2 bg-white relative flex items-center justify-start">
                                     {{-- ใส่เงื่อนไข editable-input --}}
@@ -192,7 +196,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
                                 </svg>
-                                แก้ไขข้อมูลผู้ใช้งาน
+                                {{ __('manages.editinfo') }}
                             </button>
 
                             <div id="saveCancelGroup" class="hidden gap-4">
@@ -202,7 +206,7 @@
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                             d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
                                     </svg>
-                                    บันทึก
+                                    {{ __('manages.save') }}
                                 </button>
 
                                 <button type="button" onclick="cancelEditMode()"
@@ -211,7 +215,7 @@
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                             d="M6 18L18 6M6 6l12 12" />
                                     </svg>
-                                    ยกเลิก
+                                    {{ __('manages.cancel') }}
                                 </button>
                             </div>
                         </div>

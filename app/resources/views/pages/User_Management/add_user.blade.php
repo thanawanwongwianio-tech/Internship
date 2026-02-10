@@ -64,7 +64,7 @@
                         </div>
                         <div class="border border-gray-200 rounded-sm flex flex-col md:flex-row">
                             <div class="w-full md:w-[150px] p-3 flex items-center justify-start border-r border-gray-200">
-                                <label for="username" class="font-bold text-gray-600 text-sm">ชื่อผู้ใช้ :</label>
+                                <label for="username" class="font-bold text-gray-600 text-sm">{{ __('manages.user') }}
                             </div>
                             <div class="p-2 bg-white flex items-center justify-start">
                                 <input type="text" id="username" name="username" value="{{ old('username') }}"
@@ -75,12 +75,13 @@
                     </div>
 
                     <div>
-                        <h3 class="text-lg font-bold text-gray-800 mb-2">รหัสผ่าน (Password)</h3>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">{{ __('manages.password') }}</h3>
                         <div class="border border-gray-200 rounded-sm">
                             <div class="flex flex-col md:flex-row border-b border-gray-200">
                                 <div
                                     class="w-full md:w-[150px] p-3 flex items-center justify-start border-r border-gray-200">
-                                    <label for="password" class="font-bold text-gray-600 text-sm">รหัสผ่าน :</label>
+                                    <label for="password"
+                                        class="font-bold text-gray-600 text-sm">{{ __('manages.password') }} :</label>
                                 </div>
                                 <div class="p-2 bg-white relative flex items-center justify-start">
                                     <input type="password" id="password" name="password"
