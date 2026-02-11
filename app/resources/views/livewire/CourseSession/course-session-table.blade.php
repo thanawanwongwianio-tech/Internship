@@ -77,34 +77,52 @@
             <table class="w-full text-sm text-left rtl:text-right text-body">
                 <thead class="text-sm text-body bg-yellow-300 border-b border-default-medium">
                     <tr>
-                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center">
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center cursor-pointer hover:bg-yellow-400">
                             <div class="flex items-center justify-center cursor-pointer" wire:click="sortBy('course_session_id')">
-                                ลำดับ @if($sortColumn == 'course_session_id') {{ $sortDirection == 'asc' ? '↑' : '↓' }} @endif
+                                ลำดับ
+                                <div class="text-lg ml-1">
+                                @if($sortColumn == 'course_session_id') {{ $sortDirection == 'asc' ? '↑' : '↓' }} @endif
+                                </div>
                             </div>
                         </th>
-                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center min-w-[200px]">
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center min-w-[200px] whitespace-nowrap cursor-pointer hover:bg-yellow-400">
                             <div class="flex cursor-pointer" wire:click="sortBy('course_name_th')">
-                                ชื่อหลักสูตรอบรม @if($sortColumn == 'course_name_th') {{ $sortDirection == 'asc' ? '↑' : '↓' }} @endif
+                                ชื่อหลักสูตรอบรม 
+                                <div class="text-lg ml-1">
+                                    @if($sortColumn == 'course_name_th') {{ $sortDirection == 'asc' ? '↑' : '↓' }} @endif
+                                </div>
                             </div>
                         </th>
-                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap cursor-pointer hover:bg-yellow-400">
                             <div class="flex cursor-pointer" wire:click="sortBy('lecturer_name')">
-                                วิทยากร @if($sortColumn == 'lecturer_name') {{ $sortDirection == 'asc' ? '↑' : '↓' }} @endif
+                                วิทยากร
+                                <div class="text-lg ml-1">
+                                    @if($sortColumn == 'lecturer_name') {{ $sortDirection == 'asc' ? '↑' : '↓' }} @endif
+                                </div>
                             </div>
                         </th>
-                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
-                            <div class="flex cursor-pointer" wire:click="sortBy('room_name')">
-                                สถานที่ @if($sortColumn == 'room_name') {{ $sortDirection == 'asc' ? '↑' : '↓' }} @endif
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap cursor-pointer hover:bg-yellow-400">
+                            <div class="flex" wire:click="sortBy('room_name')">
+                                สถานที่
+                                <div class="text-lg ml-1">
+                                    @if($sortColumn == 'room_name') {{ $sortDirection == 'asc' ? '↑' : '↓' }} @endif
+                                </div>
                             </div>
                         </th>
-                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
-                            <div class="flex items-center justify-center cursor-pointer" wire:click="sortBy('session_start_datetime')">
-                                วันที่เริ่ม @if($sortColumn == 'session_start_datetime') {{ $sortDirection == 'asc' ? '↑' : '↓' }} @endif
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap cursor-pointer hover:bg-yellow-400">
+                            <div class="flex items-center justify-center" wire:click="sortBy('session_start_datetime')">
+                                วันที่เริ่ม
+                                <div class="text-lg ml-1">
+                                @if($sortColumn == 'session_start_datetime') {{ $sortDirection == 'asc' ? '↑' : '↓' }} @endif
+                                </div>
                             </div>
                         </th>
-                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
-                            <div class="flex items-center justify-center cursor-pointer" wire:click="sortBy('session_end_datetime')">
-                                วันที่สิ้นสุด @if($sortColumn == 'session_end_datetime') {{ $sortDirection == 'asc' ? '↑' : '↓' }} @endif
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap cursor-pointer hover:bg-yellow-400">
+                            <div class="flex items-center justify-center" wire:click="sortBy('session_end_datetime')">
+                                วันที่สิ้นสุด 
+                                <div class="text-lg ml-1">
+                                @if($sortColumn == 'session_end_datetime') {{ $sortDirection == 'asc' ? '↑' : '↓' }} @endif
+                                </div>
                             </div>
                         </th>
                         <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">

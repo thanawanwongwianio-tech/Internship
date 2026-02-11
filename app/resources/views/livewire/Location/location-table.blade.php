@@ -53,33 +53,45 @@
             <table class="w-full text-sm text-left rtl:text-right text-body">
                 <thead class="text-sm text-body bg-yellow-300 border-b border-default-medium">
                     <tr>
-                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center w-12">
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center w-12 hover:bg-yellow-400 cursor-pointer">
                             <div class="flex items-center justify-center cursor-pointer"
                                 wire:click="sortBy('location_id')">
-                                ลำดับ @if ($sortColumn == 'location_id')
+                                ลำดับ 
+                                @if ($sortColumn == 'location_id')
+                                <div class="ml-1 text-lg">
                                     {{ $sortDirection == 'asc' ? '↑' : '↓' }}
+                                </div>
                                 @endif
                             </div>
                         </th>
-                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center min-w-[200px]">
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center min-w-[200px] hover:bg-yellow-400 cursor-pointer">
                             <div class="flex items-center justify-center cursor-pointer"
                                 wire:click="sortBy('location_type')">
-                                ประเภท/สถานที่ @if ($sortColumn == 'location_type')
+                                ประเภท/สถานที่ 
+                                @if ($sortColumn == 'location_type')
+                                <div class="ml-1 text-lg">
                                     {{ $sortDirection == 'asc' ? '↑' : '↓' }}
+                                </div>
                                 @endif
                             </div>
                         </th>
-                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap hover:bg-yellow-400 cursor-pointer">
                             <div class="flex items-center cursor-pointer" wire:click="sortBy('room_name')">
-                                ชื่อห้อง @if ($sortColumn == 'room_name')
+                                ชื่อห้อง 
+                                @if ($sortColumn == 'room_name')
+                                <div class="ml-1 text-lg">
                                     {{ $sortDirection == 'asc' ? '↑' : '↓' }}
+                                </div>
                                 @endif
                             </div>
                         </th>
-                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap hover:bg-yellow-400 cursor-pointer">
                             <div class="flex items-center justify-center cursor-pointer" wire:click="sortBy('floor')">
-                                ชั้น @if ($sortColumn == 'floor')
+                                ชั้น 
+                                @if ($sortColumn == 'floor')
+                                    <div class="ml-1 text-lg">
                                     {{ $sortDirection == 'asc' ? '↑' : '↓' }}
+                                    </div>
                                 @endif
                             </div>
                         </th>

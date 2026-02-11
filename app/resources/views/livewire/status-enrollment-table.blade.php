@@ -38,7 +38,9 @@
                         <div class="flex items-center justify-center">
                             {{ __('messages.Enrollment Date') }}
                             @if ($sortColumn === 'registration_date')
+                            <div class="text-lg ml-1">
                                 {{ $sortDirection === 'asc' ? '↑' : '↓' }}
+                            </div>
                             @endif
                         </div>
                     </th>

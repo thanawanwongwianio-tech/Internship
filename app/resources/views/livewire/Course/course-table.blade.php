@@ -53,25 +53,32 @@
             <table class="w-full text-sm text-left rtl:text-right text-body">
                 <thead class="text-sm text-body bg-yellow-300 border-b border-default-medium">
                     <tr>
-                        <th scope="col" class="px-6 py-3 font-medium text-heading">
+                        <th scope="col" class="px-6 py-3 font-medium text-heading hover:bg-yellow-400 cursor-pointer">
                             <div class="flex items-center cursor-pointer" wire:click="sortBy('course_id')">
-                                ลำดับ @if($sortColumn == 'course_id') {{ $sortDirection == 'asc' ? '↑' : '↓' }} @endif
+                                ลำดับ 
+                                @if($sortColumn == 'course_id') 
+                                <div class="ml-1 text-lg">
+                                    {{ $sortDirection == 'asc' ? '↑' : '↓' }}
+                                </div>
+                                @endif
                         </th>
                             </div>
                         </th>
-                        <th scope="col" class="px-6 py-3 font-medium text-heading">
+                        <th scope="col" class="px-6 py-3 font-medium text-heading hover:bg-yellow-400 cursor-pointer">
                             <div class="flex items-center cursor-pointer" wire:click="sortBy('course_name_th')">
-                                ชื่อหลักสูตร (ภาษาไทย) @if($sortColumn == 'course_name_th') {{ $sortDirection == 'asc' ? '↑' : '↓' }} @endif
+                                ชื่อหลักสูตร (ภาษาไทย) @if($sortColumn == 'course_name_th') <div class="ml-1 text-lg">{{ $sortDirection == 'asc' ? '↑' : '↓' }}</div> @endif
                             </div>
                         </th>
-                        <th scope="col" class="px-6 py-3 font-medium text-heading">
+                        <th scope="col" class="px-6 py-3 font-medium text-heading hover:bg-yellow-400 cursor-pointer">
                             <div class="flex items-center cursor-pointer" wire:click="sortBy('course_name_en')">
-                                ชื่อหลักสูตร (ภาษาอังกฤษ) @if($sortColumn == 'course_name_en') {{ $sortDirection == 'asc' ? '↑' : '↓' }} @endif
+                                ชื่อหลักสูตร (ภาษาอังกฤษ) 
+                                @if($sortColumn == 'course_name_en') <div class="ml-1 text-lg">{{ $sortDirection == 'asc' ? '↑' : '↓' }}</div> @endif
                             </div>
                         </th>
-                        <th scope="col" class="px-6 py-3 font-medium text-heading text-center">
+                        <th scope="col" class="px-6 py-3 font-medium text-heading text-center hover:bg-yellow-400 cursor-pointer">
                             <div class="flex items-center cursor-pointer" wire:click="sortBy('language')">
-                                ภาษา @if($sortColumn == 'language') {{ $sortDirection == 'asc' ? '↑' : '↓' }} @endif
+                                ภาษา 
+                                @if($sortColumn == 'language') <div class="ml-1 text-lg">{{ $sortDirection == 'asc' ? '↑' : '↓' }}</div> @endif
                             </div>
                         </th>
                         <th scope="col" class="px-6 py-3 font-medium text-heading text-center">

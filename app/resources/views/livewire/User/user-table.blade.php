@@ -34,50 +34,67 @@
 
                 <thead class="text-sm text-gray-800 bg-yellow-300 border-b border-default-medium">
                     <tr>
-                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center">
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center hover:bg-yellow-400 cursor-pointer whitespace-nowrap">
                             <div class="flex items-center justify-center cursor-pointer"
                                 wire:click="sortBy('created_at')">
-                                {{ __('messages.No.') }} @if ($sortColumn == 'created_at')
+                                {{ __('messages.No.') }} 
+                                @if ($sortColumn == 'created_at')
+                                <div class="ml-1 text-lg">
                                     {{ $sortDirection == 'asc' ? '↑' : '↓' }}
+                                </div>
                                 @endif
                             </div>
                         </th>
 
-                        <th scope="col" class="px-4 py-3 font-medium text-heading min-w-[150px]">
+                        <th scope="col" class="px-4 py-3 font-medium text-heading min-w-[150px] hover:bg-yellow-400 cursor-pointer">
                             <div class="flex items-center cursor-pointer" wire:click="sortBy('name')">
-                                {{ __('manages.namelastname') }} @if ($sortColumn == 'name')
+                                {{ __('manages.namelastname') }} 
+                                @if ($sortColumn == 'name')
+                                    <div class="ml-1 text-lg">
                                     {{ $sortDirection == 'asc' ? '↑' : '↓' }}
+                                </div>
                                 @endif
                             </div>
                         </th>
 
-                        <th scope="col" class="px-4 py-3 font-medium text-heading">
+                        <th scope="col" class="px-4 py-3 font-medium text-heading hover:bg-yellow-400 cursor-pointer">
                             <div class="flex items-center cursor-pointer" wire:click="sortBy('email')">
-                                {{ __('manages.email') }} @if ($sortColumn == 'email')
+                                {{ __('manages.email') }} 
+                                @if ($sortColumn == 'email')
+                                <div class="ml-1 text-lg">
                                     {{ $sortDirection == 'asc' ? '↑' : '↓' }}
+                                </div>
                                 @endif
                             </div>
                         </th>
 
-                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap hover:bg-yellow-400 cursor-pointer">
                             <div class="flex items-center justify-center cursor-pointer" wire:click="sortBy('faculty')">
-                                {{ __('manages.faculty') }} @if ($sortColumn == 'faculty')
+                                {{ __('manages.faculty') }} 
+                                @if ($sortColumn == 'faculty')
+                                <div class="ml-1 text-lg">
                                     {{ $sortDirection == 'asc' ? '↑' : '↓' }}
+                                </div>
                                 @endif
                             </div>
                         </th>
 
-                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap hover:bg-yellow-400 cursor-pointer">
                             <div class="flex items-center justify-center cursor-pointer" wire:click="sortBy('status')">
-                                {{ __('manages.status') }} @if ($sortColumn == 'status')
+                                {{ __('manages.status') }} 
+                                @if ($sortColumn == 'status')
+                                <div class="ml-1 text-lg">
                                     {{ $sortDirection == 'asc' ? '↑' : '↓' }}
+                                </div>
                                 @endif
                             </div>
                         </th>
 
-                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap hover:bg-yellow-400 cursor-pointer">
                             <div class="flex items-center justify-center cursor-pointer" wire:click="sortBy('role_id')">
-                                {{ __('manages.role') }} @if ($sortColumn == 'role_id')
+                                {{ __('manages.role') }} 
+                                @if ($sortColumn == 'role_id')
+                                <div class="ml-1 text-lg">
                                     {{ $sortDirection == 'asc' ? '↑' : '↓' }}
                                 @endif
                             </div>

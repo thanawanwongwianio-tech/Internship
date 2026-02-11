@@ -83,7 +83,7 @@
             <table class="w-full text-sm text-left text-gray-700">
                 <thead class="text-sm text-gray-700 bg-yellow-300 border-b border-gray-200 uppercase">
                     <tr>
-                        <th scope="col" class="px-6 py-3 font-bold text-center w-16">ลำดับที่</th>
+                        <th scope="col" class="px-6 py-3 font-bold text-center w-16">ลำดับ</th>
                         <th scope="col" class="px-6 py-3 font-bold text-center">ชื่อ-นามสกุล</th>
                         <th scope="col" class="px-6 py-3 font-bold text-center">สถานะการอบรม</th>
                         <th scope="col" class="px-6 py-3 font-bold text-center">สถานะการประเมิน</th>
@@ -102,7 +102,7 @@
                             </td>
 
                             {{-- ชื่อ --}}
-                            <td class="px-6 py-4 text-center font-mono text-gray-600">
+                            <td class="px-6 py-4 text-center font-bold text-gray-900">
                                 @if ($enrollment->user->information->firstname || $enrollment->user->information->lastname)
                                     {{ $enrollment->user->information->title->title_name ?? '' }}
                                     {{ $enrollment->user->information->firstname }} {{ $enrollment->user->information->lastname }}
