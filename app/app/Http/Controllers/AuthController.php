@@ -66,7 +66,7 @@ class AuthController extends Controller
             if (Hash::check($request->password, $user->password)) {
                 return $this->completeLogin($user,$request);
             } else {
-                throw ValidationException::withMessages(['msg' => 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง']);
+                throw ValidationException::withMessages(['msg' => 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง2']);
             }
         }
 
