@@ -61,13 +61,11 @@ class AuthController extends Controller
         $user = User::where('username', $request->username)
                     ->orWhere('email', $request->username)
                     ->first();
-
+        
         if ($user && !is_null($user->password)) {
             if (Hash::check($request->password, $user->password)) {
                 return $this->completeLogin($user,$request);
-            } else {
-                throw ValidationException::withMessages(['msg' => 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง2']);
-            }
+            } 
         }
 
         try {
@@ -110,7 +108,7 @@ class AuthController extends Controller
                         'email' => $apiData['email'],
                         'firstname_en' => $firstname_en,
                         'lastname_en' => $lastname_en,
-                        'is_google' => 2,
+                        'is_google' => 1,
                         'status'   => 'internal',
                         'password' => null, // ลบรหัสผ่านเก่าออก
                     ]);

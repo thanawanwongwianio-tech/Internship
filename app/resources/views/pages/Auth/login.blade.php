@@ -63,7 +63,7 @@
                                     d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
                             </svg>
                         </div>
-                        <input type="text" name="username" id="username"
+                        <input type="text" name="username" id="username" value="{{ old('username') }}"
                             class="bg-gray-100 border-none text-gray-900 text-base rounded-lg focus:ring-2 focus:ring-yellow-400 focus:bg-white block w-full pl-12 p-4 placeholder-gray-400 transition-colors shadow-inner"
                             placeholder="Username / Email" required>
                     </div>
