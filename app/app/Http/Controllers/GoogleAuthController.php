@@ -45,7 +45,7 @@ class GoogleAuthController extends Controller
                 // มีข้อมูล -> Login สำเร็จ
                 
                 Auth::login($existingUser);
-                return redirect()->intended(route('home'));
+                return redirect()->route('home');
             } else {
                 // เงื่อนไขข้อ 1: ไม่มีข้อมูล -> เด้งกลับหน้า Login แจ้งเตือน
                 return redirect()->route('login')->with('error', 'ไม่พบข้อมูลผู้ใช้นี้ในระบบ กรุณาสมัครสมาชิก');

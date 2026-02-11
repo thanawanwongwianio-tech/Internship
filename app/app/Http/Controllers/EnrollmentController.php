@@ -220,6 +220,13 @@ public function coursesByDate($date)
     // [แก้จุดที่ 1] เพิ่ม Request $request เพื่อรับค่าจาก Modal
     public function downloadCertificate(Request $request, $cert_number) 
     {
+        $request->validate([
+            'firstname' => 'required',
+            'lastname' => 'required',
+            'firstname_en' => 'required',
+            'lastname_en' => 'required',
+        ]);
+
         $user = Auth::user();
 
         // [แก้จุดที่ 1] ค้นหาข้อมูลจากตาราง Certificate โดยใช้ cert_number

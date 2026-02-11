@@ -59,7 +59,7 @@
                     @if ($user->is_google == 1)
                         <div
                             class="w-full mb-2 p-3 bg-red-100 border border-red-400 text-red-700 rounded text-center font-bold">
-                            บัญชีนี้เข้าสู่ระบบด้วย Google จึงไม่สามารถแก้ไขชื่อผู้ใช้และรหัสผ่านได้
+                            บัญชีนี้เข้าสู่ระบบด้วยบัญชีของมหาลัย หรือ Google จึงไม่สามารถแก้ไขชื่อผู้ใช้และรหัสผ่านได้
                         </div>
                     @endif
 
