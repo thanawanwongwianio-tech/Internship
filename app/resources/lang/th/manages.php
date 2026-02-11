@@ -35,5 +35,15 @@ return [
 'firstname' => 'ชื่อ',
 'lastname' => 'นามสกุล',
 'phone' => 'เบอร์โทรศัพท์',
-''
+'contact_address' => 'ที่อยู่ติดต่อ',
+'affiliation_information' => 'ข้อมูลสังกัด',
+'faculty/Unit' => 'คณะ/หน่วยงาน',
+'for_students/staff' => 'สำหรับนิสิต/บุคลากร',
+'Choose a faculty' => 'เลือกคณะ',
+'Choose a department' => 'เลือกแผนก',
+'department' => 'แผนก',
+'For personnel within the library.' => 'สำหรับบุคคลในสำนักหอสมุด',
+'Name of organization/institution' => 'ชื่อหน่วยงาน/สถาบัน',
+'For outsiders' => 'สำหรับบุคคลภายนอก',
+'Participant status' => 'สถานะผู้เข้าร่วม',
 ];

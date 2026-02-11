@@ -35,5 +35,15 @@ return[
 'firstname' => 'First Name',
 'lastname' => 'Last Name',
 'phone' => 'Phone Number',
-''
+'contact_address' => 'Contact Address',
+'affiliation_information' => 'Affiliation Information',
+'faculty/Unit' => 'Faculty/Unit',
+'for_students/staff' => 'For Students/Staff',
+'Choose a faculty' => 'Choose a Faculty',
+'department' => 'Department',
+'Choose a department' => 'Choose a Department',
+'For personnel within the library.' => 'personnel within library.',
+'Name of organization/institution' => 'Organization/Institution',
+'For outsiders' => 'For Outsiders',
+'Participant status' => 'Participant Status',
 ];

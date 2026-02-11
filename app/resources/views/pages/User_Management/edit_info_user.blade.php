@@ -171,7 +171,8 @@
                                     <div
                                         class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center border-r border-gray-200">
                                         <label for="contact_address"
-                                            class="font-bold text-gray-600 text-sm pl-2">ที่อยู่ติดต่อได้ :</label>
+                                            class="font-bold text-gray-600 text-sm pl-2">{{ __('manages.contact_address') }}
+                                            :</label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center flex-1">
                                         <input type="text" id="contact_address" name="contact_address"
@@ -187,7 +188,8 @@
 
                     <div class="flex flex-col w-full space-y-4 mt-6">
                         <div class="w-full">
-                            <h3 class="text-base font-bold text-gray-800 mb-2 w-full text-left">ข้อมูลสังกัด</h3>
+                            <h3 class="text-base font-bold text-gray-800 mb-2 w-full text-left">
+                                {{ __('manages.affiliation_information') }}</h3>
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
                                 @if (Auth::user()->role_id == 1)
@@ -196,7 +198,8 @@
                                         <div
                                             class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center justify-start border-r border-gray-200">
                                             <label for="status"
-                                                class="font-bold text-gray-600 text-sm pl-2">สถานะผู้เข้าร่วม :</label>
+                                                class="font-bold text-gray-600 text-sm pl-2">{{ __('manages.Participant status') }}
+                                                :</label>
                                         </div>
                                         <div class="p-2 bg-white flex items-center justify-start flex-1">
                                             <select id="status" name="status"
@@ -219,14 +222,17 @@
                                 <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row">
                                     <div
                                         class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center justify-start border-r border-gray-200">
-                                        <label for="faculty_id" class="font-bold text-gray-600 text-xs pl-2">คณะ/หน่วยงาน
-                                            :<br><span class="font-normal text-[10px]">(สำหรับนิสิต/บุคลากร)</span></label>
+                                        <label for="faculty_id"
+                                            class="font-bold text-gray-600 text-xs pl-2">{{ __('manages.faculty/Unit') }}
+                                            :<br><span
+                                                class="font-normal text-[10px]">({{ __('manages.for_students/staff') }})</span></label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center justify-start flex-1">
                                         <select id="faculty_id" name="faculty_id"
                                             class="editable-input bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg w-full p-2 cursor-not-allowed"
                                             disabled>
-                                            <option selected disabled value="">เลือกคณะ</option>
+                                            <option selected disabled value="">{{ __('manages.Choose a faculty') }}
+                                            </option>
                                             @foreach ($faculties as $faculty)
                                                 <option value="{{ $faculty->faculty_id }}"
                                                     {{ old('faculty_id', $user->information->faculty_id ?? '') == $faculty->faculty_id ? 'selected' : '' }}>
@@ -242,15 +248,17 @@
                                 <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row">
                                     <div
                                         class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center justify-start border-r border-gray-200">
-                                        <label for="department" class="font-bold text-gray-600 text-xs pl-2">แผนก
+                                        <label for="department"
+                                            class="font-bold text-gray-600 text-xs pl-2">{{ __('manages.department') }}
                                             :<br><span
-                                                class="font-normal text-[10px]">(สำหรับบุคคลในสำนักหอสมุด)</span></label>
+                                                class="font-normal text-[10px]">({{ __('manages.For personnel within the library.') }})</span></label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center justify-start flex-1">
                                         <select id="department" name="department"
                                             class="editable-input bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg w-full p-2 cursor-not-allowed"
                                             disabled>
-                                            <option selected disabled value="">เลือกแผนก</option>
+                                            <option selected disabled value="">
+                                                {{ __('manages.Choose a department') }}</option>
                                             @foreach ($departments as $department)
                                                 <option value="{{ $department->department_id }}"
                                                     {{ old('department', $user->information->department_id ?? '') == $department->department_id ? 'selected' : '' }}>
@@ -264,8 +272,9 @@
                                     <div
                                         class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center justify-start border-r border-gray-200">
                                         <label for="institute"
-                                            class="font-bold text-gray-600 text-xs pl-2">ชื่อองค์กร/สถาบัน :<br><span
-                                                class="font-normal text-[10px]">(สำหรับบุคคลภายนอก)</span></label>
+                                            class="font-bold text-gray-600 text-xs pl-2">{{ __('manages.Name of organization/institution') }}
+                                            :<br><span
+                                                class="font-normal text-[10px]">({{ __('manages.For outsiders') }})</span></label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center justify-start flex-1">
                                         <input type="text" id="institute" name="institute"
