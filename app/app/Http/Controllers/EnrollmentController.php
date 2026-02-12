@@ -216,53 +216,58 @@ public function coursesByDate($date)
 }
 
     // วุฒิบัตร
-    // วุฒิบัตร
-    // [แก้จุดที่ 1] เพิ่ม Request $request เพื่อรับค่าจาก Modal
     public function downloadCertificate(Request $request, $cert_number) 
     {
-        $request->validate([
-            'firstname' => 'required',
-            'lastname' => 'required',
-            'firstname_en' => 'required',
-            'lastname_en' => 'required',
-        ]);
-
-        $user = Auth::user();
-
-        // [แก้จุดที่ 1] ค้นหาข้อมูลจากตาราง Certificate โดยใช้ cert_number
+        // 1. ค้นหาข้อมูลจากตาราง Certificate โดยใช้ cert_number (ทำก่อนเช็ค Auth)
         $cert = \App\Models\Certificate::where('cert_number', $cert_number)->first();
 
-        // กรณีไม่พบเลขวุฒิบัตรนี้ในระบบ
         if (!$cert) {
-            return back()->with('error', 'ไม่พบข้อมูลวุฒิบัตรนี้ในระบบ');
+            return abort(404, 'ไม่พบข้อมูลวุฒิบัตรนี้ในระบบ');
         }
 
-        // [แก้จุดที่ 2] ดึงข้อมูล Enrollment ย้อนกลับมาจาก Certificate
-        // (ต้องมั่นใจว่าใน Model Certificate มีฟังก์ชัน enrollment() เชื่อมไว้แล้ว)
+        // 2. ดึงข้อมูล Enrollment
         $enrollment = $cert->enrollment()
                            ->with(['userInformation.title', 'courseSession.course'])
                            ->first();
 
-        // กรณีข้อมูลไม่เชื่อมโยงกัน (เผื่อไว้กัน Error)
         if (!$enrollment) {
-            return back()->with('error', 'ไม่พบข้อมูลการลงทะเบียนที่เกี่ยวข้อง');
-        }
-        
-        // 1. Check Permission (ตรวจสอบว่าเป็นของตัวเอง หรือเป็น Admin)
-        if ($user->role_id == 3 && $enrollment->username !== $user->username) {
-            abort(403, 'Unauthorized action.');
+            return abort(404, 'ไม่พบข้อมูลการลงทะเบียนที่เกี่ยวข้อง');
         }
 
-        // 2. Check Status
+        // 3. ตรวจสอบสถานะการอนุมัติ (ถ้าไม่อนุมัติ ใครก็ห้ามดู)
         if ($enrollment->certificate_status != 1) {
-             return back()->with('error', 'วุฒิบัตรยังไม่ได้รับการอนุมัติ');
+             return abort(403, 'วุฒิบัตรยังไม่ได้รับการอนุมัติ');
         }
         
-        // ชื่อที่จะใช้แสดงใน PDF (Default เอาจาก DB ที่เก็บไว้ใน Certificate)
+        $user = Auth::user(); // ดึง User (จะเป็น null ถ้าไม่ได้ Login)
+
+        // 4. Logic ตรวจสอบสิทธิ์ (Permission Check)
+        
+        // กรณี: ยังไม่ได้ยืนยันชื่อ (is_change_name = 0)
+        // -> บังคับต้องเป็นเจ้าของเท่านั้น (Guest ดูไม่ได้)
+        if ($cert->is_change_name == 0) {
+            if (!$user) {
+                // ถ้ายังไม่ Login ให้ไป Login ก่อน
+                return redirect()->route('login');
+            }
+            // ถ้า Login แล้ว แต่ไม่ใช่เจ้าของ (และไม่ใช่ Admin role 1,2) -> ห้ามเข้า
+            if ($user->role_id == 3 && $enrollment->username !== $user->username) {
+                abort(403, 'Unauthorized action.');
+            }
+        }
+        // กรณี: ยืนยันชื่อแล้ว (is_change_name = 1) 
+        // -> ปล่อยผ่านให้ Guest ดูได้เลย (Public Access)
+
+        
+        // --- ส่วนจัดการชื่อ (POST) ---
         $fullNameDisplay = $cert->fullname_on_cert; 
 
-        // กรณีที่ 1: มาจากการกด "ยืนยัน" ใน Modal (Method POST) และยังไม่เคยเปลี่ยนชื่อ (is_change_name == 0)
+        // การแก้ไขชื่อ (POST) ทำได้เฉพาะตอนยังไม่ยืนยัน และต้อง Login แล้วเท่านั้น
         if ($request->isMethod('post') && $cert->is_change_name == 0) {
+            
+            if (!$user) abort(403); // กัน Guest ยิง Post
+
+            // ย้าย Validate มาไว้ในนี้ (เพื่อไม่ให้กระทบตอน GET)
             $request->validate([
                 'firstname' => 'required|string',
                 'lastname' => 'required|string',
@@ -270,23 +275,19 @@ public function coursesByDate($date)
                 'lastname_en' => 'required|string',
             ]);
 
-            // เตรียมชื่อที่จะบันทึกถาวร (เลือกตามภาษาของหลักสูตร หรือภาษาที่ระบุใน Cert)
             if ($cert->language === 'en') {
                 $fullNameToSave = $request->firstname_en . ' ' . $request->lastname_en;
             } else {
-                // ภาษาไทยเอาคำนำหน้าเดิม (จาก UserInfo) + ชื่อที่แก้มา
                 $titleName = optional($enrollment->userInformation->title)->title_name ?? '';
                 $fullNameToSave = $titleName . ' ' . $request->firstname . ' ' . $request->lastname;
             }
 
-            // [อัปเดตลง DB และล็อค]
             $cert->update([
                 'fullname_on_cert' => $fullNameToSave,
-                'is_change_name' => 1,      // ล็อคแล้ว
-                'updated_at' => now(),      // วันที่กดยืนยัน
+                'is_change_name' => 1,
+                'updated_at' => now(),
             ]);
 
-            // อัปเดตตัวแปรที่จะเอาไป Gen PDF ทันที เพื่อให้ User ได้ไฟล์ที่ถูกต้องเลยในรอบนี้
             $fullNameDisplay = $fullNameToSave;
         }
 
@@ -300,7 +301,6 @@ public function coursesByDate($date)
         $pdf->AddFont('NotoSansThai', '', 'NotoSansThai-Regular.php');
         $pdf->AddFont('NotoSansThai', 'B', 'NotoSansThai-Bold.php');
 
-        // เลือก Template ตามภาษาใน Cert (ใช้ค่าจาก $cert->language)
         $isEnglish = ($cert->language === 'en');
         $templateFilename = $isEnglish ? 'eng_certificate_template.pdf' : 'certificate_template.pdf';
         $templatePath = public_path('asset/templates/' . $templateFilename);
@@ -314,18 +314,15 @@ public function coursesByDate($date)
         $pdf->AddPage('L');
         $pdf->useTemplate($tplId, 0, 0, 297);
 
-        // --- ส่วนเขียนข้อมูล ---
-
-        // 1. ชื่อ-นามสกุล
+        // ชื่อ-นามสกุล
         $pdf->SetFont('NotoSansThai', 'B', 20); 
         $pdf->SetXY(0, 70);
         $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', $fullNameDisplay), 0, 1, 'C');
 
-        // 2. ชื่อหลักสูตร
+        // ชื่อหลักสูตร
         $pdf->SetFont('NotoSansThai', 'B', 16);
         $pdf->SetXY(0, 101);
         
-        // ชื่อคอร์ส ดึงตามภาษา (ถ้าเป็น Eng ให้ลองดึงชื่อ Eng ก่อน ถ้าไม่มีใช้ชื่อไทย)
         if ($isEnglish) {
             $courseName = $enrollment->courseSession->course->course_name_en ?? $enrollment->courseSession->course->course_name_th;
         } else {
@@ -333,8 +330,7 @@ public function coursesByDate($date)
         }
         $pdf->MultiCell(297, 8, iconv('UTF-8', 'cp874', $courseName), 0, 'C');
 
-        // 3. วันที่อนุมัติ
-        // ใช้วันที่จาก issue_date ใน Certificate Record
+        // วันที่
         $pdf->SetFont('NotoSansThai', '', 16);
         $pdf->SetXY(11, 116.5);
         
@@ -370,6 +366,28 @@ public function coursesByDate($date)
             ];
             return $date->day . ' ' . $months[$date->month] . ' พ.ศ. ' . ($date->year + 543);
         }
+    }
+
+    // หน้าตรวจสอบวุฒิบัตร (ใครเข้าก็ได้)
+    public function verifyCertificate($cert_number)
+    {
+        $cert = \App\Models\Certificate::where('cert_number', $cert_number)->first();
+        // ถ้าไม่เจอ แสดง 404 หรือหน้า Error 
+        if (!$cert) {
+            abort(404, 'ไม่พบข้อมูลวุฒิบัตรนี้ในระบบ');
+        }
+
+        // โหลดความสัมพันธ์
+        $enrollment = $cert->enrollment()
+                           ->with(['courseSession.course'])
+                           ->first();
+
+        if (!$enrollment) {
+            abort(404, 'ข้อมูลไม่สมบูรณ์');
+        }
+
+        // ส่งข้อมูลไปที่ View
+        return view('pages.cert_verification', compact('cert', 'enrollment'));
     }
 
 }

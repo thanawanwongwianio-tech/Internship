@@ -65,6 +65,14 @@ Route::get('/detailcourse', function () {
     return view('pages.Homepage.detailcourse');
 })->name('detailcourse');
 
+//โหลด pdf วุฒิบัตร
+        Route::any('/enrollment/certificate/{cert_number}', [EnrollmentController::class, 'downloadCertificate'])
+            ->name('enrollment.certificate');
+
+// หน้าตรวจสอบวุฒิบัตร ()
+Route::get('/verification/{cert_number}', [EnrollmentController::class, 'verifyCertificate'])
+    ->name('certificate.verify');
+
 // Login & Auth Routes
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
@@ -106,9 +114,7 @@ Route::middleware(['auth'])->group(function () {
 
         Route::get('historyenrollment', [EnrollmentController::class, 'historyenrollment'])
             ->name('historyenrollment');
-        //โหลด pdf วุฒิบัตร
-        Route::any('/enrollment/certificate/{cert_number}', [EnrollmentController::class, 'downloadCertificate'])
-            ->name('enrollment.certificate');
+        
         // Route::get('/historyenrollment', function () {
         //     return view('pages.historyenrollment');
         // })->name('historyenrollment');
