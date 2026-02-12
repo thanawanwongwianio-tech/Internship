@@ -345,6 +345,20 @@ public function coursesByDate($date)
             $pdf->Image($sigPath, 115, 145, 0, 0);
         }
 
+        // สร้าง Link URL โดยใช้ Route certificate.verify
+        $verifyUrl = route('certificate.verify', ['cert_number' => $cert_number]);
+        
+        $pdf->SetXY(165, 175); 
+        $pdf->SetFont('NotoSansThai', '', 7);
+        
+        $verifyText = "Verify this certificate at:\n" . $verifyUrl;
+        
+        // สั่งพิมพ์ (MultiCell เพื่อให้ตัดบรรทัดได้ถ้า Url ยาว, Align R = ชิดขวา)
+        $pdf->MultiCell(110, 5, iconv('UTF-8', 'cp874', $verifyText), 0, 'R');
+        
+        // ให้คลิกได้ใน PDF
+        //$pdf->Link(180, 190, 110, 10, $verifyUrl);
+
         return response($pdf->Output('I', 'certificate.pdf'), 200)
             ->header('Content-Type', 'application/pdf');
     }
