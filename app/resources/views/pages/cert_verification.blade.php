@@ -84,9 +84,13 @@
                             วันที่มอบวุฒิบัตร (Issued Date)
                         </label>
                         <div class="text-base text-gray-700">
-                            {{ \Carbon\Carbon::parse($cert->issue_date)->locale($cert->language == 'en' ? 'en' : 'th')->translatedFormat('j F Y') }}
-                            @if($cert->language != 'en')
-                                ({{ \Carbon\Carbon::parse($cert->issue_date)->addYears(543)->year }})
+                            @if($cert->language == 'en')
+                                {{-- แบบ EN --}}
+                                {{ \Carbon\Carbon::parse($cert->issue_date)->locale('en')->isoFormat('D MMMM YYYY') }}
+                            @else
+                                {{-- แบบ TH --}}
+                                {{ \Carbon\Carbon::parse($cert->issue_date)->locale('th')->isoFormat('D MMMM') }} 
+                                พ.ศ. {{ \Carbon\Carbon::parse($cert->issue_date)->addYears(543)->year }}
                             @endif
                         </div>
                     </div>
