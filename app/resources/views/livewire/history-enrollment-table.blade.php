@@ -126,7 +126,7 @@
                         </td>
                         <td class="px-6 py-4 text-center">
                             <span
-                                class="px-3 py-1 rounded-full text-xs font-medium {{ $enrollment->completion_status == 1 ? 'bg-green-100 text-green-700' : ($enrollment->completion_status == 2 ? 'bg-red-100 text-red-700' : 'bg-gray-100 text-gray-500') }}">
+                                class="px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap {{ $enrollment->completion_status == 1 ? 'bg-green-100 text-green-700' : ($enrollment->completion_status == 2 ? 'bg-red-100 text-red-700' : 'bg-gray-100 text-gray-500') }}">
                                 {{ $enrollment->completion_status == 0 ? __('messages.no_status') : ($enrollment->completion_status == 1 ? __('messages.pass') : __('messages.not_pass')) }}
                             </span>
                         </td>
