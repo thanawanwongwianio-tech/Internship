@@ -26,19 +26,19 @@ class CompletionApprovalTable extends Component
     }
 
     // ฟังก์ชันตัดสินผลรายคน
-    public function togglePass($enrollmentId)
+    public function setStatus($enrollmentId, $status)
     {
         $enrollment = Enrollment::findOrFail($enrollmentId);
         
-        // สลับสถานะ 1=ผ่าน, 0=ไม่ผ่าน (ตาม ERD completion_status)
-        $newStatus = $enrollment->completion_status == 1 ? 0 : 1;
-        
+        // อัปเดตสถานะ (0 = ยังไม่ตัดสิน, 1 = ผ่าน, 2 = ไม่ผ่าน)
         $enrollment->update([
-            'completion_status' => $newStatus,
-            'certificate_status' => $newStatus // ถ้าผ่าน ก็ให้สิทธิ์รับวุฒิบัตรทันที
+            'completion_status' => $status,
+            // ถ้า status เป็น 1 (ผ่าน) ให้สิทธิ์รับวุฒิบัตร (1) แต่ถ้าเป็น 0 หรือ 2 ให้ยกเลิกสิทธิ์ (0)
+            'certificate_status' => $status == 1 ? 1 : 0 
         ]);
 
-        session()->flash('success', 'อัปเดตสถานะของ ' . $enrollment->username . ' เรียบร้อย');
+        $statusMessage = $status == 1 ? 'ผ่าน' : ($status == 2 ? 'ไม่ผ่าน' : 'ยังไม่ตัดสินผล');
+        session()->flash('success', 'เปลี่ยนสถานะเป็น "' . $statusMessage . '" เรียบร้อยแล้ว');
     }
 
     // ฟังก์ชันอนุมัติทุกคนที่เช็คชื่อครบ (Bulk Approve)

@@ -64,6 +64,7 @@ return [
     'Evaluation_status' => 'Evaluation Status',
     'pass' => 'Pass',
     'not_pass' => 'Not Pass',
+    'no_status' => '-',
     'certificate' => 'Certificate',
     'not_assessed' => 'Not Assessed',
     'assessed' => 'Assessed',

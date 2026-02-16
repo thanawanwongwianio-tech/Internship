@@ -41,21 +41,42 @@
                         <td class="px-6 py-4 text-center font-mono font-bold text-blue-600">
                             {{ $enroll->final_score ?? '-' }}
                         </td>
+                        {{-- 🟢 อัปเดตส่วนแสดงผลสถานะ --}}
                         <td class="px-6 py-4 text-center">
                             @if($enroll->completion_status == 1)
                                 <span class="text-green-600 flex items-center justify-center font-bold">
                                     <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
                                     ผ่าน
                                 </span>
+                            @elseif($enroll->completion_status == 2)
+                                <span class="text-red-500 flex items-center justify-center font-bold">
+                                    <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path></svg>
+                                    ไม่ผ่าน
+                                </span>
                             @else
                                 <span class="text-gray-400 font-medium">ยังไม่ตัดสินผล</span>
                             @endif
                         </td>
+
+                        {{-- 🟢 อัปเดตส่วนปุ่มจัดการ --}}
                         <td class="px-6 py-4 text-right">
-                            <button wire:click="togglePass({{ $enroll->enrollment_id }})" 
-                                class="text-xs font-bold px-3 py-1.5 rounded-lg border {{ $enroll->completion_status == 1 ? 'border-red-200 text-red-600 hover:bg-red-50' : 'border-green-200 text-green-600 hover:bg-green-50' }}">
-                                {{ $enroll->completion_status == 1 ? 'ยกเลิกผล' : 'ให้ผ่าน' }}
-                            </button>
+                            @if($enroll->completion_status == 0)
+                                <div class="flex justify-end gap-2">
+                                    <button wire:click="setStatus({{ $enroll->enrollment_id }}, 1)" 
+                                        class="text-xs font-bold px-3 py-1.5 rounded-lg border border-green-200 text-green-600 hover:bg-green-50 transition">
+                                        ให้ผ่าน
+                                    </button>
+                                    <button wire:click="setStatus({{ $enroll->enrollment_id }}, 2)" 
+                                        class="text-xs font-bold px-3 py-1.5 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 transition">
+                                        ไม่ผ่าน
+                                    </button>
+                                </div>
+                            @else
+                                <button wire:click="setStatus({{ $enroll->enrollment_id }}, 0)" 
+                                    class="text-xs font-bold px-3 py-1.5 rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-100 transition">
+                                    ยกเลิกสถานะ
+                                </button>
+                            @endif
                         </td>
                     </tr>
                 @empty
