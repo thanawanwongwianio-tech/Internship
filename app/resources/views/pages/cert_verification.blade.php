@@ -95,14 +95,23 @@
                         </div>
                     </div>
 
-                    <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">
+                            Certificate Number
+                        </label>
+                        <div class="text-base font-semibold text-gray-700 leading-relaxed">
+                            {{ $cert->cert_number }}
+                        </div>
+                    </div>
+
+                    {{-- <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
                         <label class="block text-xs font-medium text-gray-500 mb-1">
                             Certificate Number
                         </label>
                         <div class="text-sm font-mono font-medium text-gray-700 select-all break-all">
                             {{ $cert->cert_number }}
                         </div>
-                    </div>
+                    </div> --}}
                 </div>
 
             </div>
