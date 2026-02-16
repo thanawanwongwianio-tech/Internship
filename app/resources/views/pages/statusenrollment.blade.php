@@ -141,7 +141,7 @@
                     <div class="mb-2">
                         <span class="font-medium text-red-700">{{ __('messages.note') }} :</span>
                         <span id="cancel-note" class="text-gray-700"></span>
-                        <span class="font-medium text-red-700">By : </span>
+                        <span class="font-medium text-red-700">{{ __('status.by') }} : </span>
                         <span id="cancel-by"></span>
                     </div>
 

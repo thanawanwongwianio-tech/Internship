@@ -38,9 +38,9 @@
                         <div class="flex items-center justify-center">
                             {{ __('messages.Enrollment Date') }}
                             @if ($sortColumn === 'registration_date')
-                            <div class="text-lg ml-1">
-                                {{ $sortDirection === 'asc' ? '↑' : '↓' }}
-                            </div>
+                                <div class="text-lg ml-1">
+                                    {{ $sortDirection === 'asc' ? '↑' : '↓' }}
+                                </div>
                             @endif
                         </div>
                     </th>
@@ -181,18 +181,18 @@
                                     // --- 🟢 เพิ่ม Logic ตรวจสอบสิทธิ์การยกเลิก ---
                                     $deadlineDays = $courseSession->cancellation_deadline_days ?? 0;
                                     $sessionStartReal = \Carbon\Carbon::parse($courseSession->session_start_datetime);
-                                    
-                                    // สามารถยกเลิกได้เมื่อ: 
+
+                                    // สามารถยกเลิกได้เมื่อ:
                                     // 1. สถานะยังไม่ใช่ "ยกเลิกแล้ว" (3)
                                     // 2. เวลาปัจจุบัน + จำนวนวัน deadline ต้องน้อยกว่าหรือเท่ากับ เวลาที่เริ่มอบรม
-                                    $canCancel = ($enrollment->registration_status != 3) && 
-                                                 (now()->addDays($deadlineDays)->lte($sessionStartReal));
-
+                                    $canCancel =
+                                        $enrollment->registration_status != 3 &&
+                                        now()->addDays($deadlineDays)->lte($sessionStartReal);
                                 @endphp
-                                
+
                                 <button data-modal-target="detailcourse-dg" data-modal-toggle="detailcourse-dg"
                                     @php
-                                        $course = optional($enrollment->courseSession?->course);
+$course = optional($enrollment->courseSession?->course);
                                             $locale = app()->getLocale();
 
                                             if ($locale === 'en') {
@@ -200,25 +200,25 @@
                                             } else {
                                                 $courseName = $course->course_name_th ?: ($course->course_name_en ?? '-');
                                             } @endphp
-                                                                            data-course-name="{{ $courseName }}"
-                                                                            data-course-desc="{{ $course->description ?? '-' }}"
-                                                                            data-course-instructor="{{ $courseSession->lecturer_name ?? '-' }}"
-                                                                            data-location=" @php
-                                        $locations = $enrollment->courseSession->locations
+                                    data-course-name="{{ $courseName }}"
+                                    data-course-desc="{{ $course->description ?? '-' }}"
+                                    data-course-instructor="{{ $courseSession->lecturer_name ?? '-' }}"
+                                    data-location=" @php
+$locations = $enrollment->courseSession->locations
                                                     ->pluck('room_name')
                                                     ->join(', '); @endphp
                                                 {{ $locations ?: '-' }}"
-                                        data-link="{{ $courseSession->online_link }}"
-                                        data-start="{{ $start->translatedFormat('j F Y H:i') }} {{ app()->getLocale() === 'th' ? 'น.' : '' }}"
-                                        data-end="{{ $end->translatedFormat('j F Y H:i') }} {{ app()->getLocale() === 'th' ? 'น.' : '' }}"
-                                        data-status="{{ $enrollment->registration_status }}"
-                                        data-note="{{ $enrollment->note ?? '' }}"
-                                        data-cancel-by="{{ $enrollment->cancel_by ?? '' }}"
-                                        class="open-detail-modal flex items-center text-blue-600 hover:text-blue-800 font-medium text-xs">
-                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    data-link="{{ $courseSession->online_link }}"
+                                    data-start="{{ $start->translatedFormat('j F Y H:i') }} {{ app()->getLocale() === 'th' ? 'น.' : '' }}"
+                                    data-end="{{ $end->translatedFormat('j F Y H:i') }} {{ app()->getLocale() === 'th' ? 'น.' : '' }}"
+                                    data-status="{{ $enrollment->registration_status }}"
+                                    data-note="{{ $enrollment->note ?? '' }}"
+                                    data-cancel-by="{{ $enrollment->cancel_by_text }}"
+                                    class="open-detail-modal flex items-center text-blue-600 hover:text-blue-800 font-medium text-xs whitespace-nowrap">
+                                    {{-- <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                             d="M15 12H9m12 0A9 9 0 11 3 12a9 9 0 0121 0z" />
-                                    </svg>
+                                    </svg> --}}
                                     {{ __('messages.details') }}
                                 </button>
 

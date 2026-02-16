@@ -85,7 +85,21 @@ public function courseSession()
 
     public function certificate()
     {
-        // เชื่อมแบบ 1 ต่อ 1 
+        // เชื่อมแบบ 1 ต่อ 1
         return $this->hasOne(Certificate::class, 'enrollment_id', 'enrollment_id');
     }
+public function getCancelByTextAttribute()
+{
+    $locale = app()->getLocale();
+
+    $map = [
+        'user' => $locale === 'th' ? 'คุณ' : 'Me',
+        'admin' => $locale === 'th' ? 'อาจารย์' : 'Instructor ',
+        'system' => $locale === 'th' ? 'เจ้าหน้าที่' : 'Staff',
+    ];
+
+    return $map[$this->cancel_by] ?? $this->cancel_by ?? '-';
+}
+
+
 }
