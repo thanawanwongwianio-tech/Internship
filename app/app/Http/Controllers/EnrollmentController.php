@@ -227,7 +227,7 @@ public function coursesByDate($date)
 
         // 2. ดึงข้อมูล Enrollment
         $enrollment = $cert->enrollment()
-                           ->with(['userInformation.title', 'courseSession.course'])
+                           ->with(['userInformation.title', 'courseSession.course', 'courseSession.locations'])
                            ->first();
 
         if (!$enrollment) {
@@ -330,14 +330,30 @@ public function coursesByDate($date)
         }
         $pdf->MultiCell(297, 8, iconv('UTF-8', 'cp874', $courseName), 0, 'C');
 
-        // วันที่
+        // วันที่อนุมัติ
         $pdf->SetFont('NotoSansThai', '', 16);
-        $pdf->SetXY(11, 116.5);
+        $pdf->SetXY(0, 116.5);
         
         $issueDate = $cert->issue_date ? Carbon::parse($cert->issue_date) : Carbon::now();
         $DateStr = $this->formatDate($issueDate, $isEnglish);
         
-        $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', "$DateStr"), 0, 1, 'C');
+        $prefixDate = $isEnglish ? "Given on " : "ให้ไว้ ณ วันที่ ";
+        $fullDateStr = $prefixDate . $DateStr;
+        
+        $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', $fullDateStr), 0, 1, 'C');
+
+        // สถานที่อบรม
+        $locations = $enrollment->courseSession->locations->pluck('room_name')->filter()->implode(', ');
+        
+        if (!empty($locations)) {
+            $pdf->SetXY(0, 129); // ขยับลงมาจากวันที่ (116.5 + 10 โดยประมาณ)
+            $pdf->SetFont('NotoSansThai', '', 16); // ใช้ฟอนต์ขนาดเท่าวันที่ หรือปรับตามความเหมาะสม
+            
+            $prefixLoc = $isEnglish ? "at " : "ณ ";
+            $fullLocStr = $prefixLoc . $locations;
+            
+            $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', $fullLocStr), 0, 1, 'C');
+        }
 
         // ลายเซ็น
         $sigPath = public_path('asset/images/signature_certificate.png');

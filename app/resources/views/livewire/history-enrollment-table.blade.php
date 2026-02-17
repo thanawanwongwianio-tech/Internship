@@ -179,10 +179,8 @@
 
                                 <!-- วุฒิบัตร / ดาวน์โหลด -->
                             @if (isset($enrollment->certificate->cert_number))
-                                @if ($enrollment->certificate_status == 1)
-                                    {{-- ตรวจสอบว่ามีข้อมูล Cert และ ยืนยันชื่อไปแล้วหรือยัง --}}
-                                    @if($enrollment->certificate && $enrollment->certificate->is_change_name == 1)
-
+                                @if ($enrollment->certificate_status == 1)                                  
+                                    {{-- @if($enrollment->certificate && $enrollment->certificate->is_change_name == 1) --}}
                                         {{-- ยืนยันแล้ว -> เป็น Link เปิด PDF ทันที (ส่ง cert_number) --}}
                                         <a href="{{ route('enrollment.certificate', $enrollment->certificate->cert_number) }}"
                                             target="_blank" title="ดาวน์โหลดวุฒิบัตร"
@@ -195,33 +193,7 @@
                                                 </svg>
                                             </span>
                                             <span class="text-xs mt-1">{{ __('messages.certificate') }}</span>
-                                        </a>
-
-                                    @else
-
-                                        {{-- CASE 2: ยังไม่ยืนยัน -> เป็นปุ่มเปิด Modal (ส่ง cert_number ไปที่ Modal Action) --}}
-                                        <button type="button" data-modal-target="confirmName" data-modal-toggle="confirmName"
-                                            title="ตรวจสอบข้อมูลและดาวน์โหลด"
-                                            onclick="openCertificateModal('{{ route('enrollment.certificate', $enrollment->certificate->cert_number) }}',
-                                                '{{ $enrollment->userInformation->firstname ?? '' }}',
-                                                '{{ $enrollment->userInformation->lastname ?? '' }}',
-                                                '{{ $enrollment->userInformation->firstname_en ?? '' }}',
-                                                '{{ $enrollment->userInformation->lastname_en ?? '' }}'
-                                                )"
-                                            class="flex flex-col items-center text-green-600 hover:text-green-800 cursor-pointer">
-
-                                            <span
-                                                class="w-9 h-9 rounded-full bg-white hover:bg-gray-100 flex items-center justify-center shadow-sm">
-                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                        d="M12 8v8m0 0l3-3m-3 3l-3-3M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                                </svg>
-                                            </span>
-                                            <span class="text-xs mt-1">{{ __('messages.certificate') }}</span>
-                                        </button>
-
-                                    @endif
-
+                                        </a>                                   
                                 @else
                                     {{-- ปุ่ม Disabled (รออนุมัติ / ไม่อนุมัติ) --}}
                                     <button type="button" disabled
