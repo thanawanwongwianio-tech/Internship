@@ -645,7 +645,8 @@ class CourseSessionController extends Controller
         // 3. เตรียมชื่อเริ่มต้น (Default Name)
         $fullname = '';
         if ($lang === 'en') {
-            $fullname = $enrollment->userInformation->firstname_en . ' ' . $enrollment->userInformation->lastname_en;
+            $titleEN = $enrollment->userInformation->title->title_en ?? '';
+            $fullname = $titleEN . ' ' . $enrollment->userInformation->firstname_en . ' ' . $enrollment->userInformation->lastname_en;
         } else {
             $title = $enrollment->userInformation->title->title_name ?? '';
             $fullname = $title . ' ' . $enrollment->userInformation->firstname . ' ' . $enrollment->userInformation->lastname;

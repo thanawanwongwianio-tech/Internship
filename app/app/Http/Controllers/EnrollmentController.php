@@ -276,7 +276,8 @@ public function coursesByDate($date)
             ]);
 
             if ($cert->language === 'en') {
-                $fullNameToSave = $request->firstname_en . ' ' . $request->lastname_en;
+                $titleNameEN = optional($enrollment->userInformation->title)->title_en ?? '';
+                $fullNameToSave = $titleNameEN . '' . $request->firstname_en . ' ' . $request->lastname_en;
             } else {
                 $titleName = optional($enrollment->userInformation->title)->title_name ?? '';
                 $fullNameToSave = $titleName . ' ' . $request->firstname . ' ' . $request->lastname;
@@ -332,22 +333,35 @@ public function coursesByDate($date)
 
         // วันที่อนุมัติ
         $pdf->SetFont('NotoSansThai', '', 16);
-        $pdf->SetXY(0, 116.5);
+        $pdf->SetXY(0, 114);
         
         $issueDate = $cert->issue_date ? Carbon::parse($cert->issue_date) : Carbon::now();
         $DateStr = $this->formatDate($issueDate, $isEnglish);
         
-        $prefixDate = $isEnglish ? "Given on " : "ให้ไว้ ณ วันที่ ";
+        $prefixDate = $isEnglish ? "Given  " : "ให้ไว้ ณ วันที่ ";
         $fullDateStr = $prefixDate . $DateStr;
         
         $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', $fullDateStr), 0, 1, 'C');
 
-        // สถานที่อบรม
+        //วันที่อบรม
+       if ($enrollment->courseSession->session_start_datetime) {
+            $pdf->SetXY(0, 124); 
+            
+            $startDate = Carbon::parse($enrollment->courseSession->session_start_datetime);
+            $startDateStr = $this->formatDate($startDate, $isEnglish);
+            
+            $prefixStart = $isEnglish ? "Training Date  " : "ฝึกอบรมเมื่อวันที่ ";
+            $fullStartStr = $prefixStart . $startDateStr;
+            
+            $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', $fullStartStr), 0, 1, 'C');
+        }
+
+        // สถานที่อบรม (Location)
         $locations = $enrollment->courseSession->locations->pluck('room_name')->filter()->implode(', ');
         
         if (!empty($locations)) {
-            $pdf->SetXY(0, 129); // ขยับลงมาจากวันที่ (116.5 + 10 โดยประมาณ)
-            $pdf->SetFont('NotoSansThai', '', 16); // ใช้ฟอนต์ขนาดเท่าวันที่ หรือปรับตามความเหมาะสม
+            $pdf->SetXY(0, 134.5); 
+            $pdf->SetFont('NotoSansThai', '', 16);
             
             $prefixLoc = $isEnglish ? "at " : "ณ ";
             $fullLocStr = $prefixLoc . $locations;
@@ -361,19 +375,21 @@ public function coursesByDate($date)
             $pdf->Image($sigPath, 115, 145, 0, 0);
         }
 
-        // สร้าง Link URL โดยใช้ Route certificate.verify
+        // QR Code & Verify Link
         $verifyUrl = route('certificate.verify', ['cert_number' => $cert_number]);
         
-        $pdf->SetXY(165, 175); 
+        // สร้าง QR Code 
+        // ใช้ API สร้าง QR Code (ไม่ต้องลง Library เพิ่ม) 
+        $qrApiUrl = "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" . urlencode($verifyUrl);
+        
+        $pdf->Image($qrApiUrl, 245, 160, 25, 25, 'PNG');
+
+        //Link Text 
+        /* $pdf->SetXY(145, 175); // เริ่มเขียนจาก X=145
         $pdf->SetFont('NotoSansThai', '', 7);
         
         $verifyText = "Verify this certificate at:\n" . $verifyUrl;
-        
-        // สั่งพิมพ์ (MultiCell เพื่อให้ตัดบรรทัดได้ถ้า Url ยาว, Align R = ชิดขวา)
-        $pdf->MultiCell(110, 5, iconv('UTF-8', 'cp874', $verifyText), 0, 'R');
-        
-        // ให้คลิกได้ใน PDF
-        //$pdf->Link(180, 190, 110, 10, $verifyUrl);
+        $pdf->MultiCell(110, 5, iconv('UTF-8', 'cp874', $verifyText), 0, 'R'); */
 
         return response($pdf->Output('I', 'certificate.pdf'), 200)
             ->header('Content-Type', 'application/pdf');
