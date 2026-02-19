@@ -15,6 +15,9 @@ class CompletionApprovalTable extends Component
     public $search = '';
     protected $paginationTheme = 'tailwind';
 
+    // ตัวแปรเก็บ ID ที่ถูกเลือก
+    public $selected = [];
+
     public function mount($courseSessionId)
     {
         $this->courseSessionId = $courseSessionId;
@@ -65,6 +68,31 @@ class CompletionApprovalTable extends Component
 
         session()->flash('success', 'อนุมัติผู้ผ่านการอบรมจำนวน ' . $qualifiedEnrollments->count() . ' คน เรียบร้อยแล้ว');
     }
+
+    // ฟังก์ชันสำหรับอัปเดตสถานะของรายการที่เลือก (Bulk Update)
+    public function updateSelectedStatus($status)
+    {
+        if (empty($this->selected)) {
+            return;
+        }
+
+        // อัปเดตข้อมูลทั้งหมดที่มี ID อยู่ใน array $selected
+        Enrollment::whereIn('enrollment_id', $this->selected)
+            ->update([
+                'completion_status' => $status,
+                // 'certificate_status' => $status == 1 ? 1 : 0
+            ]);
+
+        // รีเซ็ตค่าที่เลือกและแจ้งเตือน
+        $count = count($this->selected);
+        $this->selected = [];
+        $statusText = $status == 1 ? 'ผ่าน' : 'ไม่ผ่าน';
+        
+        session()->flash('success', "อัปเดตสถานะเป็น \"$statusText\" จำนวน $count รายการเรียบร้อยแล้ว");
+    }
+    
+    public function updatingSearch() { $this->selected = []; }
+    public function updatingPage() { $this->selected = []; }
 
     public function render()
     {

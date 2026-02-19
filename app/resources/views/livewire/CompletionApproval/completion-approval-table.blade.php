@@ -1,4 +1,29 @@
 <div>
+    {{-- 🟢 ส่วนที่ 1: Action Bar (จะแสดงเมื่อมีการเลือก Checkbox อย่างน้อย 1 รายการ) --}}
+    @if(count($selected) > 0)
+        <div class="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 bg-gray-900 text-white px-6 py-3 rounded-full shadow-2xl flex items-center gap-4 animate-bounce-in">
+            <span class="font-medium text-sm">เลือกอยู่ <span class="text-yellow-400 font-bold text-lg">{{ count($selected) }}</span> รายการ</span>
+            
+            <div class="h-6 w-px bg-gray-600 mx-2"></div>
+
+            <button wire:click="updateSelectedStatus(1)" wire:confirm="ยืนยันให้สถานะ 'ผ่าน' กับรายการที่เลือกทั้งหมด?"
+                class="flex items-center gap-1 bg-green-600 hover:bg-green-500 text-white px-3 py-1.5 rounded-lg text-sm font-bold transition">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                ให้ผ่าน
+            </button>
+
+            <button wire:click="updateSelectedStatus(2)" wire:confirm="ยืนยันให้สถานะ 'ไม่ผ่าน' กับรายการที่เลือกทั้งหมด?"
+                class="flex items-center gap-1 bg-red-600 hover:bg-red-500 text-white px-3 py-1.5 rounded-lg text-sm font-bold transition">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                ไม่ผ่าน
+            </button>
+
+            <button wire:click="$set('selected', [])" class="ml-2 text-gray-400 hover:text-white text-xs underline">
+                ยกเลิก
+            </button>
+        </div>
+    @endif
+
     <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
         {{-- Search --}}
         <div class="relative w-full md:w-80">
@@ -7,7 +32,7 @@
                 placeholder="ค้นหาชื่อหรือชื่อผู้ใช้...">
         </div>
 
-        {{-- Bulk Action --}}
+        {{-- Bulk Action เดิม (อนุมัติคนเช็คชื่อครบ) --}}
         <button wire:click="approveAllQualified" wire:confirm="ยืนยันการอนุมัติทุกคนที่เช็คชื่อครบหรือไม่?"
             class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg font-bold text-sm transition shadow-sm flex items-center">
             <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
@@ -19,16 +44,31 @@
         <table class="w-full text-sm text-left text-gray-500">
             <thead class="text-sm text-body bg-yellow-300 border-b border-default-medium">
                 <tr>
+                    {{-- 🟢 เพิ่ม Column Checkbox หัวตาราง --}}
+                    <th class="px-6 py-4 w-4">
+                        <input type="checkbox" 
+                            class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 focus:ring-2"
+                            {{-- ทริค: ถ้าเลือกครบทุกตัวในหน้านี้ ให้ติ๊กถูก --}}
+                            @if(count($enrollments) > 0 && count(array_intersect($enrollments->pluck('enrollment_id')->toArray(), $selected)) === count($enrollments)) checked @endif
+                            {{-- กดแล้วเลือกทั้งหมดในหน้านี้ --}}
+                            wire:click="$set('selected', {{ json_encode($selected == $enrollments->pluck('enrollment_id')->toArray() ? [] : $enrollments->pluck('enrollment_id')->toArray()) }})"
+                        >
+                    </th>
                     <th class="px-6 py-4">ผู้เข้าร่วม</th>
                     <th class="px-6 py-4 text-center">การเช็คชื่อ</th>
-                    <th class="px-6 py-4 text-center">คะแนนสอบ</th>
                     <th class="px-6 py-4 text-center">ผลการอบรม</th>
                     <th class="px-6 py-4 text-right">จัดการ</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
                 @forelse($enrollments as $enroll)
-                    <tr wire:key="row-{{ $enroll->enrollment_id }}" class="hover:bg-gray-50 transition">
+                    <tr wire:key="row-{{ $enroll->enrollment_id }}" class="hover:bg-gray-50 transition {{ in_array($enroll->enrollment_id, $selected) ? 'bg-blue-50' : '' }}">
+                        {{-- 🟢 เพิ่ม Checkbox ในแต่ละแถว --}}
+                        <td class="px-6 py-4">
+                            <input type="checkbox" value="{{ $enroll->enrollment_id }}" wire:model.live="selected"
+                                class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 focus:ring-2 cursor-pointer">
+                        </td>
+                        
                         <td class="px-6 py-4">
                             <div class="font-bold text-gray-900">{{ optional($enroll->user->information)->firstname }} {{ optional($enroll->user->information)->lastname }}</div>
                             <div class="text-xs text-gray-500">{{ $enroll->username }}</div>
@@ -38,10 +78,6 @@
                                 {{ $enroll->attendances_count }} / {{ $totalCheckPoints }}
                             </span>
                         </td>
-                        <td class="px-6 py-4 text-center font-mono font-bold text-blue-600">
-                            {{ $enroll->final_score ?? '-' }}
-                        </td>
-                        {{-- 🟢 อัปเดตส่วนแสดงผลสถานะ --}}
                         <td class="px-6 py-4 text-center">
                             @if($enroll->completion_status == 1)
                                 <span class="text-green-600 flex items-center justify-center font-bold">
@@ -57,8 +93,6 @@
                                 <span class="text-gray-400 font-medium">ยังไม่ตัดสินผล</span>
                             @endif
                         </td>
-
-                        {{-- 🟢 อัปเดตส่วนปุ่มจัดการ --}}
                         <td class="px-6 py-4 text-right">
                             @if($enroll->completion_status == 0)
                                 <div class="flex justify-end gap-2">
@@ -80,7 +114,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="5" class="px-6 py-10 text-center text-gray-400">ไม่พบรายชื่อที่ต้องการจัดการ</td></tr>
+                    <tr><td colspan="6" class="px-6 py-10 text-center text-gray-400">ไม่พบรายชื่อที่ต้องการจัดการ</td></tr>
                 @endforelse
             </tbody>
         </table>
