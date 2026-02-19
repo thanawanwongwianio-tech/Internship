@@ -52,15 +52,7 @@
             </div>
 
             <div class="flex flex-col md:flex-row gap-2 w-full md:w-auto justify-end">
-                {{-- ปุ่ม Import คะแนน (Dummy) --}}
-                <button type="button"
-                    class="text-gray-900 bg-white border border-gray-300 hover:bg-gray-100 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center transition-colors">
-                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
-                    </svg>
-                    import คะแนน
-                </button>
+                
 
                 {{-- ปุ่มอนุมัติทั้งหมด --}}
                 <form action="{{ route('course-session.approve-all-certificates', $courseSession->course_session_id) }}"
@@ -90,7 +82,7 @@
                         <th scope="col" class="px-6 py-3 font-bold text-center">คะแนน</th>
                         <th scope="col" class="px-6 py-3 font-bold text-center">สถานะการอนุมัติ</th>
                         <th scope="col" class="px-6 py-3 font-bold text-center">วันที่อนุมัติ</th>
-                        <th scope="col" class="px-6 py-3 font-bold text-center w-32">จัดการ</th>
+                        <th scope="col" class="px-6 py-3 font-bold text-center min-w-[140px]">จัดการ</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -168,29 +160,48 @@
                                 @endif
                             </td>
 
+                            {{-- จุดที่แก้ไข: จัดกลุ่มปุ่มแก้ไขชื่อ และปุ่มสถานะ --}}
                             <td class="px-6 py-4 text-center">
-                                <div class="flex flex-col gap-2 items-center">
-                                    {{-- ปุ่มอนุมัติ (ซ่อนถ้าอนุมัติแล้ว) --}}
-                                    @if ($enrollment->certificate_status != '1')
-                                        <form action="{{ route('enrollment.update-certificate', $enrollment->enrollment_id) }}" method="POST" class="w-full">
-                                            @csrf
-                                            <input type="hidden" name="certificate_status" value="1">
-                                            <button type="submit" class="w-full text-white bg-green-500 hover:bg-green-600 font-medium rounded-lg text-xs px-3 py-1.5 text-center shadow-sm transition-colors">
-                                                อนุมัติ
-                                            </button>
-                                        </form>
-                                    @endif
+                                <div class="flex items-center justify-center gap-3">
+                                    
+                                    <button type="button" 
+                                        onclick="openChangeNameModal(
+                                            '{{ $enrollment->username }}',
+                                            '{{ $enrollment->enrollment_id }}',
+                                            '{{ addslashes($enrollment->user->information->firstname ?? '') }}',
+                                            '{{ addslashes($enrollment->user->information->lastname ?? '') }}',
+                                            '{{ addslashes($enrollment->user->information->firstname_en ?? '') }}',
+                                            '{{ addslashes($enrollment->user->information->lastname_en ?? '') }}'
+                                        )"
+                                        class="w-full text-white bg-orange-500 hover:bg-orange-600 font-medium rounded-lg text-xs px-3 py-1.5 text-center shadow-sm transition-colors" 
+                                        title="แก้ไขชื่อ-นามสกุล">
+                                        แก้ไขชื่อ
+                                    </button>
 
-                                    {{-- ปุ่มยกเลิก/ไม่อนุมัติ (ซ่อนถ้าไม่อนุมัติแล้ว) --}}
-                                    @if ($enrollment->certificate_status != '0')
-                                        <form action="{{ route('enrollment.update-certificate', $enrollment->enrollment_id) }}" method="POST" class="w-full">
-                                            @csrf
-                                            <input type="hidden" name="certificate_status" value="0">
-                                            <button type="submit" class="w-full text-white bg-red-500 hover:bg-red-600 font-medium rounded-lg text-xs px-3 py-1.5 text-center shadow-sm transition-colors">
-                                                {{ $enrollment->certificate_status == '1' ? 'ยกเลิก' : 'ไม่อนุมัติ' }}
-                                            </button>
-                                        </form>
-                                    @endif
+                                    <div class="flex flex-col gap-2 items-center w-full max-w-[80px]">
+                                        {{-- ปุ่มอนุมัติ (ซ่อนถ้าอนุมัติแล้ว) --}}
+                                        @if ($enrollment->certificate_status != '1')
+                                            <form action="{{ route('enrollment.update-certificate', $enrollment->enrollment_id) }}" method="POST" class="w-full m-0">
+                                                @csrf
+                                                <input type="hidden" name="certificate_status" value="1">
+                                                <button type="submit" class="w-full text-white bg-green-500 hover:bg-green-600 font-medium rounded-lg text-xs px-3 py-1.5 text-center shadow-sm transition-colors">
+                                                    อนุมัติ
+                                                </button>
+                                            </form>
+                                        @endif
+
+                                        {{-- ปุ่มยกเลิก/ไม่อนุมัติ (ซ่อนถ้าไม่อนุมัติแล้ว) --}}
+                                        @if ($enrollment->certificate_status != '0')
+                                            <form action="{{ route('enrollment.update-certificate', $enrollment->enrollment_id) }}" method="POST" class="w-full m-0">
+                                                @csrf
+                                                <input type="hidden" name="certificate_status" value="0">
+                                                <button type="submit" class="w-full text-white bg-red-500 hover:bg-red-600 font-medium rounded-lg text-xs px-3 py-1.5 text-center shadow-sm transition-colors">
+                                                    {{ $enrollment->certificate_status == '1' ? 'ยกเลิก' : 'ไม่อนุมัติ' }}
+                                                </button>
+                                            </form>
+                                        @endif
+                                    </div>
+
                                 </div>
                             </td>
                         </tr>
@@ -209,4 +220,32 @@
             {{ $enrollments->links('pagination::tailwind') }}
         </div>
     </div>
+
+    {{-- จุดที่แก้ไข: Include Modal และเพิ่ม Script เรียกใช้งาน --}}
+    @include('components.CourseSession.change_name_modal')
+
+    <script>
+        function openChangeNameModal(username, enrollment_id, fname, lname, fname_en, lname_en) {
+            // เซ็ตค่าลงในฟอร์ม
+            document.getElementById('edit_username').value = username;
+            document.getElementById('edit_enrollment_id').value = enrollment_id;
+            document.getElementById('edit_firstname').value = fname;
+            document.getElementById('edit_lastname').value = lname;
+            document.getElementById('edit_firstname_en').value = fname_en;
+            document.getElementById('edit_lastname_en').value = lname_en;
+
+            // เปิด Modal ของ Flowbite
+            const modalElement = document.getElementById('changeNameModal');
+            const modal = new Modal(modalElement);
+            modal.show();
+
+            // จัดการปุ่มปิด Modal
+            const closeButtons = modalElement.querySelectorAll('[data-modal-hide="changeNameModal"]');
+            closeButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    modal.hide();
+                });
+            });
+        }
+    </script>
 @endsection

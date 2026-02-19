@@ -1,6 +1,6 @@
 @extends('layouts.main')
 @section('content')
-    @include('components.HistoryEnrollment.confirm_name_modal')
+
     <div id="content-header" class="bg-gray-900 px-4 py-3 shadow-md transition-all duration-300 flex-shrink-0 mt-4">
         <div class="text-md font-medium text-white">
             <span class="text-white">{{ __('messages.history_enrollment') }}</span>

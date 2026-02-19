@@ -12,6 +12,7 @@ use App\Models\SessionCheckPoint;
 use Illuminate\Support\Str;
 use Carbon\Carbon;
 
+
 class CourseSessionController extends Controller
 {
     /**
@@ -665,5 +666,58 @@ class CourseSessionController extends Controller
             'is_change_name' => 0, // เริ่มต้นยังไม่ได้ยืนยัน
             'created_at' => now(),
         ]);
+    }
+
+    public function updateParticipantName(Request $request)
+    {
+        // 1. Validate ข้อมูล
+        $request->validate([
+            'username' => 'required',
+            'enrollment_id' => 'required',
+            'firstname' => 'required|string|max:255',
+            'lastname' => 'required|string|max:255',
+            'firstname_en' => 'required|string|max:255',
+            'lastname_en' => 'required|string|max:255',
+        ]);
+
+        // 2. อัปเดตตาราง UserInformation เสมอ (ข้อ 4.3, 4.4)
+        $userInfo = \App\Models\UserInformation::where('username', $request->username)->first();
+        if ($userInfo) {
+            $userInfo->update([
+                'firstname' => $request->firstname,
+                'lastname' => $request->lastname,
+                'firstname_en' => $request->firstname_en,
+                'lastname_en' => $request->lastname_en,
+            ]);
+        }
+
+        // 3. ตรวจสอบว่าวุฒิบัตรถูกอนุมัติไปแล้วหรือยัง (ข้อ 4.5)
+        $enrollment = \App\Models\Enrollment::with('certificate')->find($request->enrollment_id);
+
+        // ถ้าสถานะเป็น 1 (อนุมัติแล้ว) และมีข้อมูลในตาราง Certificate แล้ว
+        if ($enrollment && $enrollment->certificate_status == 1 && $enrollment->certificate) {
+            $cert = $enrollment->certificate;
+            
+            // เตรียมชื่อให้ตรงกับภาษาของวุฒิบัตร
+            if ($cert->language === 'en') {
+                $titleEN = optional($userInfo->title)->title_en ?? '';
+                $fullName = trim("{$titleEN} {$request->firstname_en} {$request->lastname_en}");
+            } else {
+                $titleTH = optional($userInfo->title)->title_name ?? '';
+                $fullName = trim("{$titleTH} {$request->firstname} {$request->lastname}");
+            }
+
+            // Generate รหัสใบประกาศใหม่ 15 หลัก
+            $newCertNumber = strtoupper(Str::random(15));
+
+            // อัปเดตข้อมูลในตาราง Certificate (จะทำให้ QR Code และ Link เก่าเข้าไม่ได้ทันที)
+            $cert->update([
+                'cert_number' => $newCertNumber,
+                'fullname_on_cert' => $fullName,
+                'updated_at' => now(),
+            ]);
+        }
+
+        return back()->with('success', 'แก้ไขชื่อ-นามสกุลเรียบร้อยแล้ว');
     }
 }

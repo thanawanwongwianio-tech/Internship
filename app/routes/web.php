@@ -179,6 +179,8 @@ Route::middleware(['auth'])->group(function () {
             Route::post('/{id}/approve-all-certificates', [CourseSessionController::class, 'approveAllCertificates'])->name('course-session.approve-all-certificates');
             // อนุมัติรายบุคคล
             Route::post('/enrollment/{id}/update-certificate', [CourseSessionController::class, 'updateCertificateStatus'])->name('enrollment.update-certificate');
+            //แก้ไขชื่อ-นามสกุล ในวุฒิบัตร
+            Route::post('/update-participant-name', [CourseSessionController::class, 'updateParticipantName'])->name('course-session.update_participant_name');
             // อนุมัติผลการอบรม
             Route::get('/{id}/completion-approval', [CourseSessionController::class, 'completionApproval'])->name('course-session.completion-approval');
         });
