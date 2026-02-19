@@ -420,7 +420,7 @@ public function coursesByDate($date)
         $cert = \App\Models\Certificate::where('cert_number', $cert_number)->first();
         // ถ้าไม่เจอ แสดง 404 หรือหน้า Error 
         if (!$cert) {
-            abort(404, 'ไม่พบข้อมูลวุฒิบัตรนี้ในระบบ');
+            return view('pages.cert_not_found');
         }
 
         // โหลดความสัมพันธ์
