@@ -333,7 +333,7 @@ public function coursesByDate($date)
 
         // วันที่อนุมัติ
         $pdf->SetFont('NotoSansThai', '', 16);
-        $pdf->SetXY(0, 114);
+        $pdf->SetXY(0, 115);
         
         $issueDate = $cert->issue_date ? Carbon::parse($cert->issue_date) : Carbon::now();
         $DateStr = $this->formatDate($issueDate, $isEnglish);
@@ -344,7 +344,7 @@ public function coursesByDate($date)
         $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', $fullDateStr), 0, 1, 'C');
 
         //วันที่อบรม
-       if ($enrollment->courseSession->session_start_datetime) {
+       /* if ($enrollment->courseSession->session_start_datetime) {
             $pdf->SetXY(0, 124); 
             
             $startDate = Carbon::parse($enrollment->courseSession->session_start_datetime);
@@ -354,10 +354,10 @@ public function coursesByDate($date)
             $fullStartStr = $prefixStart . $startDateStr;
             
             $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', $fullStartStr), 0, 1, 'C');
-        }
+        } */
 
         // สถานที่อบรม (Location)
-        $locations = $enrollment->courseSession->locations->pluck('room_name')->filter()->implode(', ');
+        /* $locations = $enrollment->courseSession->locations->pluck('room_name')->filter()->implode(', ');
         
         if (!empty($locations)) {
             $pdf->SetXY(0, 134.5); 
@@ -367,12 +367,26 @@ public function coursesByDate($date)
             $fullLocStr = $prefixLoc . $locations;
             
             $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', $fullLocStr), 0, 1, 'C');
+        } */
+       // สถานที่อบรม (Location) แบบ Fix 
+        $pdf->SetXY(0, 128); // ขยับตำแหน่ง Y ลงมาจากวันที่อนุมัติ
+        $pdf->SetFont('NotoSansThai', '', 16);
+        
+        if ($isEnglish) {
+            $fullLocStr = "at Burapha University Library";
+        } else {
+            $fullLocStr = "ณ สำนักหอสมุด มหาวิทยาลัยบูรพา";
         }
+        
+        $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', $fullLocStr), 0, 1, 'C');
+
+        // ลายเซ็น
+        $sigPath = public_path('asset/images/signature_certificate.png');
 
         // ลายเซ็น
         $sigPath = public_path('asset/images/signature_certificate.png');
         if (file_exists($sigPath)) {
-            $pdf->Image($sigPath, 115, 145, 0, 0);
+            $pdf->Image($sigPath, 118, 144, 60, 0);
         }
 
         // QR Code & Verify Link
