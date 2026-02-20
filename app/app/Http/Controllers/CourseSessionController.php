@@ -367,8 +367,10 @@ class CourseSessionController extends Controller
     // }
     public function getLocationSchedule($id)
     {
+        // ดึงข้อมูลการใช้ห้องจากตาราง CourseSession ที่เชื่อมกับ Location นี้
         $location = Location::with(['courseSessions' => function ($q) {
-            $q->whereNull('CourseSession.deleted_at')
+            $q->where('session_end_datetime', '>=', now())
+            ->whereNull('CourseSession.deleted_at')
                 ->with('course')
                 ->orderBy('session_start_datetime', 'asc');
         }])->findOrFail($id);
