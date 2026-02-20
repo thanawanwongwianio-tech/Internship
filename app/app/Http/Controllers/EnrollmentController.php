@@ -386,7 +386,7 @@ public function coursesByDate($date)
         // ลายเซ็น
         $sigPath = public_path('asset/images/signature_certificate.png');
         if (file_exists($sigPath)) {
-            $pdf->Image($sigPath, 115, 145, 0, 0);
+            $pdf->Image($sigPath, 118, 144, 60, 0);
         }
 
         // QR Code & Verify Link
