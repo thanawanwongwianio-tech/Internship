@@ -52,7 +52,7 @@
             </div>
 
             <div class="flex flex-col md:flex-row gap-2 w-full md:w-auto justify-end">
-                
+
 
                 {{-- ปุ่มอนุมัติทั้งหมด --}}
                 <form action="{{ route('course-session.approve-all-certificates', $courseSession->course_session_id) }}"
@@ -98,9 +98,10 @@
                                 @if ($enrollment->user->information->firstname || $enrollment->user->information->lastname)
                                     {{ $enrollment->user->information->title->title_name ?? '' }}
                                     {{ $enrollment->user->information->firstname }} {{ $enrollment->user->information->lastname }}
-                                @else 
+                                @else
                                     {{ $enrollment->user->information->title->title_en ?? '' }}
-                                    {{ $enrollment->user->information->firstname_en }} {{ $enrollment->user->information->lastname_en }}
+                                    {{ $enrollment->user->information->firstname_en }}
+                                    {{ $enrollment->user->information->lastname_en }}
                                 @endif
                             </td>
 
@@ -134,11 +135,13 @@
                             {{-- สถานะการอนุมัติ (certificate_status) --}}
                             <td class="px-6 py-4 text-center">
                                 @if ($enrollment->certificate_status == '1')
-                                    <span class="bg-green-100 text-green-800 text-xs font-bold px-2.5 py-0.5 rounded border border-green-400">
+                                    <span
+                                        class="bg-green-100 text-green-800 text-xs font-bold px-2.5 py-0.5 rounded border border-green-400">
                                         อนุมัติ
                                     </span>
                                 @elseif ($enrollment->certificate_status == '0')
-                                    <span class="bg-red-100 text-red-800 text-xs font-bold px-2.5 py-0.5 rounded border border-red-400">
+                                    <span
+                                        class="bg-red-100 text-red-800 text-xs font-bold px-2.5 py-0.5 rounded border border-red-400">
                                         ไม่อนุมัติ
                                     </span>
                                 @else
@@ -153,7 +156,7 @@
                                         $cer_datetime = \Carbon\Carbon::parse($enrollment->certificate_date)->locale('th');
                                         $cer_date = $cer_datetime->translatedFormat('d F Y');
                                     @endphp
-                                    
+
                                     {{ $cer_date }}
                                 @else
                                     <span class="text-gray-400">-</span>
@@ -163,17 +166,16 @@
                             {{-- จุดที่แก้ไข: จัดกลุ่มปุ่มแก้ไขชื่อ และปุ่มสถานะ --}}
                             <td class="px-6 py-4 text-center">
                                 <div class="flex items-center justify-center gap-3">
-                                    
-                                    <button type="button" 
-                                        onclick="openChangeNameModal(
-                                            '{{ $enrollment->username }}',
-                                            '{{ $enrollment->enrollment_id }}',
-                                            '{{ addslashes($enrollment->user->information->firstname ?? '') }}',
-                                            '{{ addslashes($enrollment->user->information->lastname ?? '') }}',
-                                            '{{ addslashes($enrollment->user->information->firstname_en ?? '') }}',
-                                            '{{ addslashes($enrollment->user->information->lastname_en ?? '') }}'
-                                        )"
-                                        class="w-full text-white bg-orange-500 hover:bg-orange-600 font-medium rounded-lg text-xs px-3 py-1.5 text-center shadow-sm transition-colors" 
+
+                                    <button type="button" onclick="openChangeNameModal(
+                                                                            '{{ $enrollment->username }}',
+                                                                            '{{ $enrollment->enrollment_id }}',
+                                                                            '{{ addslashes($enrollment->user->information->firstname ?? '') }}',
+                                                                            '{{ addslashes($enrollment->user->information->lastname ?? '') }}',
+                                                                            '{{ addslashes($enrollment->user->information->firstname_en ?? '') }}',
+                                                                            '{{ addslashes($enrollment->user->information->lastname_en ?? '') }}'
+                                                                        )"
+                                        class="w-full text-white bg-orange-500 hover:bg-orange-600 font-medium rounded-lg text-xs px-3 py-1.5 text-center shadow-sm transition-colors"
                                         title="แก้ไขชื่อ-นามสกุล">
                                         แก้ไขชื่อ
                                     </button>
@@ -181,10 +183,12 @@
                                     <div class="flex flex-col gap-2 items-center w-full max-w-[80px]">
                                         {{-- ปุ่มอนุมัติ (ซ่อนถ้าอนุมัติแล้ว) --}}
                                         @if ($enrollment->certificate_status != '1')
-                                            <form action="{{ route('enrollment.update-certificate', $enrollment->enrollment_id) }}" method="POST" class="w-full m-0">
+                                            <form action="{{ route('enrollment.update-certificate', $enrollment->enrollment_id) }}"
+                                                method="POST" class="w-full m-0">
                                                 @csrf
                                                 <input type="hidden" name="certificate_status" value="1">
-                                                <button type="submit" class="w-full text-white bg-green-500 hover:bg-green-600 font-medium rounded-lg text-xs px-3 py-1.5 text-center shadow-sm transition-colors">
+                                                <button type="submit"
+                                                    class="w-full text-white bg-green-500 hover:bg-green-600 font-medium rounded-lg text-xs px-3 py-1.5 text-center shadow-sm transition-colors">
                                                     อนุมัติ
                                                 </button>
                                             </form>
@@ -192,10 +196,12 @@
 
                                         {{-- ปุ่มยกเลิก/ไม่อนุมัติ (ซ่อนถ้าไม่อนุมัติแล้ว) --}}
                                         @if ($enrollment->certificate_status != '0')
-                                            <form action="{{ route('enrollment.update-certificate', $enrollment->enrollment_id) }}" method="POST" class="w-full m-0">
+                                            <form action="{{ route('enrollment.update-certificate', $enrollment->enrollment_id) }}"
+                                                method="POST" class="w-full m-0">
                                                 @csrf
                                                 <input type="hidden" name="certificate_status" value="0">
-                                                <button type="submit" class="w-full text-white bg-red-500 hover:bg-red-600 font-medium rounded-lg text-xs px-3 py-1.5 text-center shadow-sm transition-colors">
+                                                <button type="submit"
+                                                    class="w-full text-white bg-red-500 hover:bg-red-600 font-medium rounded-lg text-xs px-3 py-1.5 text-center shadow-sm transition-colors">
                                                     {{ $enrollment->certificate_status == '1' ? 'ยกเลิก' : 'ไม่อนุมัติ' }}
                                                 </button>
                                             </form>
