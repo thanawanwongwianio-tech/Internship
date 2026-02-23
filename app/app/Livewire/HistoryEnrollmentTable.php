@@ -50,7 +50,7 @@ class HistoryEnrollmentTable extends Component
             ->where('username', $user->username)
             // เคยลงทะเบียนสำเร็จ
             ->where('registration_status', 1)
-            ->where('completion_status', 1, 2); // แสดงทั้ง "ผ่าน" และ "ไม่ผ่าน" ในประวัติ
+            ->whereIn('completion_status', [1, 2]); // แสดงทั้ง "ผ่าน" และ "ไม่ผ่าน" ในประวัติ
 
         // 🔍 Search
         if ($this->search) {
