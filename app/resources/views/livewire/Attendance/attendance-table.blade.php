@@ -46,18 +46,19 @@
                             </td>
                             <td class="px-6 py-4 font-medium text-gray-900">
                                 <div class="flex flex-col">
-                                    <span class="text-sm">
-                                        @if ($enrollment->user->information->firstname || $enrollment->user->information->lastname)
-                                            {{ $enrollment->user->information->title->title_name ?? '' }}
-                                            {{ $enrollment->user->information->firstname ?? '' }}
-                                            {{ $enrollment->user->information->lastname ?? '' }}
-                                        @else
-                                            {{ $enrollment->user->information->title->title_en ?? '' }}
-                                            {{ $enrollment->user->information->firstname_en ?? '' }}
-                                            {{ $enrollment->user->information->lastname_en ?? '' }}
-                                        @endif
-                                    </span>
-                                    <span class="text-[10px] text-gray-500">{{ $enrollment->username }}</span>
+                                    @php
+                                        $userInfo = $enrollment->user->information;
+                                        
+                                        if ($userInfo->firstname || $userInfo->lastname) {
+                                            $fullName = trim($userInfo->firstname . ' ' . $userInfo->lastname);
+                                        } elseif ($userInfo->firstname_en || $userInfo->lastname_en) {
+                                            $fullName = trim($userInfo->firstname_en . ' ' . $userInfo->lastname_en);
+                                        } else {
+                                            $fullName = $enrollment->username; // fallback เป็น username ถ้าไม่มีชื่อจริง
+                                        }
+                                    @endphp
+                                    <div class="font-bold text-gray-900">{{ $fullName }}</div>
+                                    <div class="text-xs text-gray-500">{{ $enrollment->username }}</div>
                                 </div>
                             </td>
                             <td class="px-6 py-4 text-center">

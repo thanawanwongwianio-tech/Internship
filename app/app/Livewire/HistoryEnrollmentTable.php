@@ -50,11 +50,7 @@ class HistoryEnrollmentTable extends Component
             ->where('username', $user->username)
             // เคยลงทะเบียนสำเร็จ
             ->where('registration_status', 1)
-            // session จบแล้ว
-            ->whereHas('courseSession', function ($q) use ($now) {
-                $q->whereNotNull('session_end_datetime')
-                  ->where('session_end_datetime', '<', $now);
-            });
+            ->where('completion_status', 1, 2); // แสดงทั้ง "ผ่าน" และ "ไม่ผ่าน" ในประวัติ
 
         // 🔍 Search
         if ($this->search) {
