@@ -100,6 +100,10 @@ Route::post('/auth/google/store', [GoogleAuthController::class, 'storeGoogleUser
 Route::post('/send', [ValidateFormController::class, 'sendSigned'])->name('sendtoassess');
 Route::get('/status/check', [ValidateFormController::class, 'checkStatus'])->name('checkStatus');
 
+        Route::get(
+            '/training/{courseSession}',
+            [TrainingController::class, 'detail']
+        )->name('training.detail');
 //Authen
 Route::middleware(['auth'])->group(function () {
 
@@ -114,7 +118,7 @@ Route::middleware(['auth'])->group(function () {
 
         Route::get('historyenrollment', [EnrollmentController::class, 'historyenrollment'])
             ->name('historyenrollment');
-        
+
         // Route::get('/historyenrollment', function () {
         //     return view('pages.historyenrollment');
         // })->name('historyenrollment');
@@ -128,10 +132,10 @@ Route::middleware(['auth'])->group(function () {
             Route::put('/{username}/info', [UserController::class, 'updateInfo'])->name('user.update_info');
         });
 
-        Route::get(
-            '/training/{courseSession}',
-            [TrainingController::class, 'detail']
-        )->name('training.detail');
+        // Route::get(
+        //     '/training/{courseSession}',
+        //     [TrainingController::class, 'detail']
+        // )->name('training.detail');
 
         Route::post(
             '/training/{courseSession}/register',
@@ -144,7 +148,7 @@ Route::middleware(['auth'])->group(function () {
 
         // Route สำหรับสร้าง QR Code (AJAX)
             Route::post('/attendance/qr/generate', [AttendanceController::class, 'generateQrCode'])->name('attendance.qr.generate');
-            
+
         // Route สำหรับยกเลิก QR Code (AJAX)
         Route::post('/attendance/qr/stop', [AttendanceController::class, 'stopQrCode'])->name('attendance.qr.stop');
 

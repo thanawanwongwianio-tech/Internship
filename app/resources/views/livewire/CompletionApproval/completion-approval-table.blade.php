@@ -70,7 +70,18 @@
                         </td>
                         
                         <td class="px-6 py-4">
-                            <div class="font-bold text-gray-900">{{ optional($enroll->user->information)->firstname }} {{ optional($enroll->user->information)->lastname }}</div>
+                            @php
+                                $userInfo = $enroll->user->information;
+                                
+                                if ($userInfo->firstname || $userInfo->lastname) {
+                                    $fullName = trim($userInfo->firstname . ' ' . $userInfo->lastname);
+                                } elseif ($userInfo->firstname_en || $userInfo->lastname_en) {
+                                    $fullName = trim($userInfo->firstname_en . ' ' . $userInfo->lastname_en);
+                                } else {
+                                    $fullName = $enroll->username; // fallback เป็น username ถ้าไม่มีชื่อจริง
+                                }
+                            @endphp
+                            <div class="font-bold text-gray-900">{{ $fullName }}</div>
                             <div class="text-xs text-gray-500">{{ $enroll->username }}</div>
                         </td>
                         <td class="px-6 py-4 text-center">

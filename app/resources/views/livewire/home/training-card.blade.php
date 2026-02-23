@@ -86,9 +86,40 @@
 
             <div wire:key="session-item-{{ $session->course_session_id }}"
                 class="bg-white rounded-xl border border-gray-200 drop-shadow p-5 w-full max-w-sm mx-auto h-full flex flex-col hover:shadow-md transition-shadow duration-300">
+<div class="relative h-40 bg-gray-200 overflow-hidden rounded-lg">
+    {{-- ปุ่มแชร์ --}}
+    <button
+        class="absolute top-2 right-2 z-10 flex items-center gap-1 px-3 py-1.5
+               text-xs text-white bg-black/60 rounded-full hover:bg-black/80 transition">
+             <!-- icon -->
+
+        <!-- text (mobile only) -->
+        {{-- <span class="md:hidden">แชร์</span> --}}
+    แชร์
+    </button>
+
+    {{-- รูป --}}
+    @if ($session->image_path)
+        <img src="{{ asset('storage/' . $session->image_path) }}"
+            class="w-full h-full object-cover" alt="รูปคอร์ส">
+    @else
+        <img src="{{ asset('asset/images/default.jpg') }}"
+            class="w-full h-full object-cover" alt="default">
+    @endif
+</div>
+                {{-- <div class="flex justify-end mt-6 gap-2">
+    <button
+        class="flex items-center gap-1 px-3 py-1.5 text-sm text-blue-600 border border-blue-600 rounded-full hover:bg-blue-50 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 12v.01M12 4v.01M20 12v.01M12 20v.01M16.24 7.76l-8.48 8.48" />
+        </svg>
+        แชร์
+    </button>
+</div>
 
                 {{-- รูป --}}
-                <div class="h-40 bg-gray-200 overflow-hidden rounded-lg">
+                {{-- <div class="h-40 bg-gray-200 overflow-hidden rounded-lg">
                     @if ($session->image_path)
                         <img src="{{ asset('storage/' . $session->image_path) }}" class="w-full h-full object-cover"
                             alt="รูปคอร์ส">
@@ -96,7 +127,7 @@
                         <img src="{{ asset('asset/images/default.jpg') }}" class="w-full h-full object-cover"
                             alt="default">
                     @endif
-                </div>
+                </div> --}}
 
                 <div class="space-y-4 mt-4 flex-grow">
                     <div class="flex items-start gap-3">

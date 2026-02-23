@@ -126,8 +126,7 @@
                                 </a>
                                 <span class="text-gray-300">|</span>
                                 <button 
-                                    data-modal-target="popup-modal" 
-                                    data-modal-toggle="popup-modal" 
+                                    onclick="document.getElementById('delete-course-modal').classList.remove('hidden')"
                                     type="button"
                                     data-course-id="{{ $course->course_id }}" 
                                     class="delete-btn text-red-600 hover:underline flex items-center gap-1">

@@ -145,7 +145,8 @@
                                             </span>
                                             <span class="text-xs mt-1">{{ __('messages.assessed') }}</span>
                                         </button>
-                                    @elseif($enrollment->completion_status != 1)
+                                    <!-- ตัดเงื่อนไขที่ต้องผ่านการอบรมออก -->
+                                    {{-- @elseif($enrollment->completion_status != 1)
                                         <button disabled class="flex flex-col items-center text-gray-400  cursor-not-allowed">
                                             <span class="w-9 h-9 rounded-full  flex items-center justify-center shadow-sm">
                                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -154,7 +155,7 @@
                                                 </svg>
                                             </span>
                                             <span class="text-xs mt-1">{{ __('messages.not_pass') }}</span>
-                                        </button>
+                                        </button> --}}
                                     @else
                                         <form method="POST" action="{{ route('sendtoassess') }}" target="_blank">
                                             @csrf

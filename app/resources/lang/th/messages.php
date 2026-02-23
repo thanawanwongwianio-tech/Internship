@@ -64,7 +64,7 @@ return [
     'Evaluation_status' => 'สถานะการประเมิน',
     'pass' => 'ผ่าน',
     'not_pass' => 'ไม่ผ่าน',
-    'no_status' => '-',
+    'no_status' => 'รอตรวจสอบ',
     'certificate' => 'วุฒิบัตร',
     'not_assessed' => 'ยังไม่ประเมิน',
     'assessed' => 'ประเมินแล้ว',

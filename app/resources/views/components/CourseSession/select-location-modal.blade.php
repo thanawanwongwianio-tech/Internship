@@ -47,14 +47,14 @@
         // แสดงชื่อห้องที่กำลังโหลด
         const selectedText = document.getElementById('location_select').options[document.getElementById('location_select').selectedIndex].text;
         displayRoom.innerText = selectedText;
-        tableBody.innerHTML = '<tr><td colspan="2" class="text-center py-4">กำลังดึงข้อมูลตาราง...</td></tr>';
+        tableBody.innerHTML = '<tr><td colspan="2" class="text-center py-4">กำลังดึงข้อมูลการใช้งาน...</td></tr>';
 
         try {
             const response = await fetch(`/course-session/location/schedule/${locationId}`);
             const sessions = await response.json();
 
             if (sessions.length === 0) {
-                tableBody.innerHTML = '<tr><td colspan="2" class="text-center py-4 text-green-600 font-medium">ห้องว่าง (ไม่มีการใช้งานในช่วงนี้)</td></tr>';
+                tableBody.innerHTML = '<tr><td colspan="2" class="text-center py-4 text-green-600 font-medium">สถานที่ว่าง (ไม่มีการใช้งานในช่วงนี้)</td></tr>';
                 return;
             }
 
@@ -198,23 +198,24 @@
                 </div>
                 <div class="col-span-1 border border-default rounded-base p-4 md:p-6 bg-white flex flex-col">
                     <div class="mb-4">
-                        <h4 class="text-base font-semibold text-heading">ตารางการใช้ห้อง</h4>
-                        <p class="text-sm text-body">ห้อง: <span id="display_room_name" class="font-bold">-</span></p>
+                        <h4 class="text-lg font-semibold text-heading">ตารางการใช้สถานที่</h4>
+                        <p class="text-md text-body">สถานที่: <span id="display_room_name" class="font-bold">-</span></p>
+                        <p class="text-sm text-body">* แสดงการจองสถานที่ในอนาคต (เฉพาะที่ยังไม่สิ้นสุด)</p>
                     </div>
                     <div class="overflow-x-auto">
-                    <table class="pt-2 w-full text-sm text-left border border-default">
-                        <thead class="bg-neutral-secondary-soft">
-                            <tr>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">วันที่</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">ถึงวันที่</th>
-                            </tr>
-                        </thead>
-                        <tbody id="schedule_table_body">
-                            <tr>
-                                <td colspan="2" class="px-6 py-4 text-center text-body">กรุณาเลือกสถานที่เพื่อดูตาราง</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                        <table class="pt-2 w-full text-sm text-left border border-default">
+                            <thead class="bg-neutral-secondary-soft">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">วันที่</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">ถึงวันที่</th>
+                                </tr>
+                            </thead>
+                            <tbody id="schedule_table_body">
+                                <tr>
+                                    <td colspan="2" class="px-6 py-4 text-center text-body">กรุณาเลือกสถานที่เพื่อดูตาราง</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     <div>
                 </div>
             </div>

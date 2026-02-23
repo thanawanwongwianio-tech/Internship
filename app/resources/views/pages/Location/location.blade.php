@@ -91,13 +91,15 @@
         });
     });
 </script>
-<div id="scheduleModal" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center">
-    <div class="bg-white w-full max-w-3xl rounded-lg p-6">
+<div id="scheduleModal" class="hidden fixed inset-0 z-50 flex items-center justify-center">
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" onclick="closeScheduleModal()"></div>
+
+    <div class="relative bg-white w-full max-w-3xl rounded-lg p-6 shadow-xl">
         <div class="flex justify-between mb-4">
             <h3 class="text-lg font-semibold">
-                ตารางการใช้ห้อง: <span id="roomName"></span>
+                ตารางการใช้สถานที่: <span id="roomName"></span>
             </h3>
-            <button onclick="closeScheduleModal()">✖</button>
+            <button onclick="closeScheduleModal()" class="text-gray-500 hover:text-gray-800 transition">✖</button>
         </div>
 
         <table class="w-full text-sm border">
@@ -111,7 +113,7 @@
             <tbody id="scheduleBody">
                 <tr>
                     <td colspan="3" class="text-center py-6 text-gray-500">
-                        กรุณาเลือกห้อง
+                        กรุณาเลือกสถานที่เพื่อดูตารางการใช้งาน
                     </td>
                 </tr>
             </tbody>

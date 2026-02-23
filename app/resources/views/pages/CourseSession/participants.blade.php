@@ -98,13 +98,19 @@
                                 {{ $enrollments->firstItem() + $index }}
                             </td>
                             <td class="px-6 py-4 font-medium text-gray-900">
-                                @if($enrollment->user && $enrollment->user->information)
-                                    {{-- 🟢 แก้ไขตรงนี้ --}}
-                                    {{ $enrollment->user->information->title->title_name ?? '' }}
-                                    {{ $enrollment->user->information->firstname }} {{ $enrollment->user->information->lastname }}
-                                @else
-                                    {{ $enrollment->username }}
-                                @endif
+                                @php
+                                    $userInfo = $enrollment->user->information;
+                                    
+                                    if ($userInfo->firstname || $userInfo->lastname) {
+                                        $fullName = trim($userInfo->firstname . ' ' . $userInfo->lastname);
+                                    } elseif ($userInfo->firstname_en || $userInfo->lastname_en) {
+                                        $fullName = trim($userInfo->firstname_en . ' ' . $userInfo->lastname_en);
+                                    } else {
+                                        $fullName = $enrollment->username; // fallback เป็น username ถ้าไม่มีชื่อจริง
+                                    }
+                                @endphp
+                                <div class="font-bold text-gray-900">{{ $fullName }}</div>
+                                <div class="text-xs text-gray-500">{{ $enrollment->username }}</div>
                             </td>
                             <td class="px-6 py-4 text-center">
                                 @php

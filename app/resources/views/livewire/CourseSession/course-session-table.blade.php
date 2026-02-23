@@ -245,8 +245,7 @@
                                 </a>
 
                                 <button 
-                                    data-modal-target="delete-course-session-modal" 
-                                    data-modal-toggle="delete-course-session-modal" 
+                                    onclick="document.getElementById('delete-course-session-modal').classList.remove('hidden')"
                                     type="button"
                                     data-course-id="{{ $courseSession->course_session_id }}" 
                                     class="delete-btn text-red-600 hover:underline font-medium rounded-lg text-sm p-2 inline-flex whitespace-nowrap">

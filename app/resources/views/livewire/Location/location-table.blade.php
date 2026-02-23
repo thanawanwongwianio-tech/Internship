@@ -77,7 +77,7 @@
                         </th>
                         <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap hover:bg-yellow-400 cursor-pointer">
                             <div class="flex items-center cursor-pointer" wire:click="sortBy('room_name')">
-                                ชื่อห้อง 
+                                ชื่อสถานที่
                                 @if ($sortColumn == 'room_name')
                                 <div class="ml-1 text-lg">
                                     {{ $sortDirection == 'asc' ? '↑' : '↓' }}
@@ -97,7 +97,7 @@
                         </th>
                         <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
                             <div class="flex items-center justify-center">
-                                ตารางการใช้ห้อง
+                                ตารางการใช้สถานที่
                             </div>
                         </th>
                         <th scope="col" class="px-4 py-3 font-medium text-heading text-center">
@@ -142,8 +142,7 @@
                                         </div>
                                     </label>
 
-                                    <button data-modal-target="popup-location-modal"
-                                        data-modal-toggle="popup-location-modal" type="button"
+                                    <button onclick="document.getElementById('delete-location-modal').classList.remove('hidden')"
                                         data-location-id="{{ $loc->location_id }}"
                                         class="delete-btn text-red-600 hover:underline flex items-center gap-1">
                                         <svg class="w-6 h-6 text-red-600" aria-hidden="true"
