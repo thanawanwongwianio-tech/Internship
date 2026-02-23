@@ -541,6 +541,7 @@ class CourseSessionController extends Controller
     {
         $courseSession = CourseSession::with('course')->findOrFail($id);
         $search = $request->get('search');
+        $titles = \App\Models\Title::all();
 
         // ดึงข้อมูล Enrollment ของ CourseSession นี้ทั้งหมด
         // เงื่อนไขข้อ 1: ไม่กรอง completion หรือ evaluation (ดึงมาหมด)
@@ -559,7 +560,7 @@ class CourseSessionController extends Controller
 
         $enrollments = $query->paginate(20)->withQueryString();
 
-        return view('pages.CourseSession.certificate_approval', compact('courseSession', 'enrollments', 'search'));
+        return view('pages.CourseSession.certificate_approval', compact('courseSession', 'enrollments', 'search', 'titles'));
     }
 
     // อนุมัติ/ยกเลิก รายบุคคล
@@ -675,6 +676,7 @@ class CourseSessionController extends Controller
         // 1. Validate ข้อมูล
         $request->validate([
             'username' => 'required',
+            'title_id' => 'required',
             'enrollment_id' => 'required',
             'firstname' => 'required|string|max:255',
             'lastname' => 'required|string|max:255',
@@ -686,6 +688,7 @@ class CourseSessionController extends Controller
         $userInfo = \App\Models\UserInformation::where('username', $request->username)->first();
         if ($userInfo) {
             $userInfo->update([
+                'title_id' => $request->title_id,
                 'firstname' => $request->firstname,
                 'lastname' => $request->lastname,
                 'firstname_en' => $request->firstname_en,
@@ -699,13 +702,15 @@ class CourseSessionController extends Controller
         // ถ้าสถานะเป็น 1 (อนุมัติแล้ว) และมีข้อมูลในตาราง Certificate แล้ว
         if ($enrollment && $enrollment->certificate_status == 1 && $enrollment->certificate) {
             $cert = $enrollment->certificate;
+            // ดึงคำนำหน้าใหม่ที่เพิ่งเลือกมาใช้ประกอบชื่อ
+            $titleInfo = \App\Models\Title::find($request->title_id);
             
             // เตรียมชื่อให้ตรงกับภาษาของวุฒิบัตร
             if ($cert->language === 'en') {
-                $titleEN = optional($userInfo->title)->title_en ?? '';
+                $titleEN = $titleInfo ? $titleInfo->title_en : '';
                 $fullName = trim("{$titleEN} {$request->firstname_en} {$request->lastname_en}");
             } else {
-                $titleTH = optional($userInfo->title)->title_name ?? '';
+                $titleTH = $titleInfo ? $titleInfo->title_name : '';
                 $fullName = trim("{$titleTH} {$request->firstname} {$request->lastname}");
             }
 
@@ -721,5 +726,25 @@ class CourseSessionController extends Controller
         }
 
         return back()->with('success', 'แก้ไขชื่อ-นามสกุลเรียบร้อยแล้ว');
+    }
+    
+    // บันทึกคำนำหน้าผ่าน AJAX
+    public function storeTitleAjax(Request $request)
+    {
+        $request->validate([
+            'title_name' => 'required|string|max:255',
+            'title_en' => 'required|string|max:255',
+        ]);
+
+        // ค้นหาว่ามีคำนำหน้านี้อยู่แล้วหรือไม่ ถ้าไม่มีให้สร้างใหม่
+        $title = \App\Models\Title::firstOrCreate(
+            ['title_name' => trim($request->title_name)],
+            ['title_en' => trim($request->title_en)]
+        );
+
+        return response()->json([
+            'success' => true,
+            'title' => $title
+        ]);
     }
 }

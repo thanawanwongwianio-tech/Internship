@@ -168,13 +168,14 @@
                                 <div class="flex items-center justify-center gap-3">
 
                                     <button type="button" onclick="openChangeNameModal(
-                                                                            '{{ $enrollment->username }}',
-                                                                            '{{ $enrollment->enrollment_id }}',
-                                                                            '{{ addslashes($enrollment->user->information->firstname ?? '') }}',
-                                                                            '{{ addslashes($enrollment->user->information->lastname ?? '') }}',
-                                                                            '{{ addslashes($enrollment->user->information->firstname_en ?? '') }}',
-                                                                            '{{ addslashes($enrollment->user->information->lastname_en ?? '') }}'
-                                                                        )"
+                                        '{{ $enrollment->username }}',
+                                        '{{ $enrollment->enrollment_id }}',
+                                        '{{ $enrollment->user->information->title_id ?? '' }}',  {{-- เพิ่มบรรทัดนี้ --}}
+                                        '{{ addslashes($enrollment->user->information->firstname ?? '') }}',
+                                        '{{ addslashes($enrollment->user->information->lastname ?? '') }}',
+                                        '{{ addslashes($enrollment->user->information->firstname_en ?? '') }}',
+                                        '{{ addslashes($enrollment->user->information->lastname_en ?? '') }}'
+                                    )"
                                         class="w-full text-white bg-orange-500 hover:bg-orange-600 font-medium rounded-lg text-xs px-3 py-1.5 text-center shadow-sm transition-colors"
                                         title="แก้ไขชื่อ-นามสกุล">
                                         แก้ไขชื่อ
@@ -231,10 +232,11 @@
     @include('components.CourseSession.change_name_modal')
 
     <script>
-        function openChangeNameModal(username, enrollment_id, fname, lname, fname_en, lname_en) {
+        function openChangeNameModal(username, enrollment_id, title_id, fname, lname, fname_en, lname_en){
             // เซ็ตค่าลงในฟอร์ม
             document.getElementById('edit_username').value = username;
             document.getElementById('edit_enrollment_id').value = enrollment_id;
+            document.getElementById('edit_title_id').value = title_id;
             document.getElementById('edit_firstname').value = fname;
             document.getElementById('edit_lastname').value = lname;
             document.getElementById('edit_firstname_en').value = fname_en;
