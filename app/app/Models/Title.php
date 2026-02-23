@@ -13,5 +13,8 @@ class Title extends Model
     protected $primaryKey = 'title_id';
     public $timestamps = false;
 
-    protected $fillable = ['title_name'];
+    protected $fillable = [
+        'title_name',
+        'title_en',
+    ];
 }

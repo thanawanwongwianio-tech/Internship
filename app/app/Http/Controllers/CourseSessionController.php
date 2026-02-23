@@ -731,20 +731,49 @@ class CourseSessionController extends Controller
     // บันทึกคำนำหน้าผ่าน AJAX
     public function storeTitleAjax(Request $request)
     {
-        $request->validate([
-            'title_name' => 'required|string|max:255',
-            'title_en' => 'required|string|max:255',
-        ]);
+        try {
+            // 1. ตรวจสอบข้อมูลที่ส่งเข้ามา
+            $request->validate([
+                'title_name' => 'required|string|max:255',
+                'title_en' => 'required|string|max:255',
+            ]);
 
-        // ค้นหาว่ามีคำนำหน้านี้อยู่แล้วหรือไม่ ถ้าไม่มีให้สร้างใหม่
-        $title = \App\Models\Title::firstOrCreate(
-            ['title_name' => trim($request->title_name)],
-            ['title_en' => trim($request->title_en)]
-        );
+            $titleName = trim($request->title_name);
+            $titleEn = trim($request->title_en);
 
-        return response()->json([
-            'success' => true,
-            'title' => $title
-        ]);
+            // 2. เช็คว่ามี title_name (ไทย) หรือ title_en (อังกฤษ) นี้ในระบบแล้วหรือยัง
+            $exists = \App\Models\Title::where('title_name', $titleName)
+                ->orWhere('title_en', $titleEn)
+                ->first();
+
+            // 3. ถ้ามีอยู่แล้ว ให้ส่ง response แจ้งกลับไปว่าซ้ำ (ไม่บันทึกลง Database)
+            if ($exists) {
+                return response()->json([
+                    'success' => false,
+                    'is_duplicate' => true,
+                    'message' => 'คำนำหน้านี้มีอยู่ในระบบแล้ว'
+                ]);
+            }
+
+            // 4. ถ้ายังไม่มี ให้สร้างและบันทึกใหม่
+            // (เนื่องจากคุณใส่ $fillable ไว้ใน Model Title แล้ว จึงใช้ create() ได้เลย)
+            $title = \App\Models\Title::create([
+                'title_name' => $titleName,
+                'title_en' => $titleEn
+            ]);
+
+            // ส่งข้อมูลกลับไปให้ Frontend วาด Dropdown
+            return response()->json([
+                'success' => true,
+                'title' => $title
+            ]);
+
+        } catch (\Exception $e) {
+            // ดักจับ Error อื่นๆ เพื่อไม่ให้หน้าเว็บพัง
+            return response()->json([
+                'success' => false,
+                'message' => 'เกิดข้อผิดพลาด: ' . $e->getMessage()
+            ], 500);
+        }
     }
 }

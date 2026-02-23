@@ -129,6 +129,10 @@
         const titleEn = document.getElementById('new_title_en').value.trim();
         const errorMsg = document.getElementById('addTitleError');
 
+        // 1. รีเซ็ตข้อความ Error เป็นค่าเริ่มต้นก่อน
+        errorMsg.innerText = 'กรุณากรอกข้อมูลให้ครบถ้วน';
+        errorMsg.classList.add('hidden');
+
         if (!titleTh || !titleEn) {
             errorMsg.classList.remove('hidden');
             return;
@@ -139,6 +143,7 @@
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
+                    "Accept": "application/json", // 2. เพิ่มบรรทัดนี้ เพื่อบังคับรับผลลัพธ์เป็น JSON
                     "X-CSRF-TOKEN": "{{ csrf_token() }}"
                 },
                 body: JSON.stringify({
@@ -149,7 +154,7 @@
 
             const data = await response.json();
 
-            if (data.success) {
+            if (response.ok && data.success) {
                 // เพิ่ม Option ใหม่เข้าไปใน Select
                 const selectElement = document.getElementById('edit_title_id');
                 const newOption = document.createElement('option');
@@ -163,11 +168,31 @@
 
                 closeAddTitleModal();
             } else {
-                alert('เกิดข้อผิดพลาดในการบันทึก กรุณาลองใหม่อีกครั้ง');
+                // 3. จัดการกรณี Error หรือ ข้อมูลซ้ำ
+                if (data.is_duplicate) {
+                    // เอาข้อความจาก Controller มาแสดงเป็นสีแดง ("คำนำหน้านี้มีอยู่ในระบบแล้ว")
+                    errorMsg.innerText = data.message; 
+                    errorMsg.classList.remove('hidden');
+                } else {
+                    alert('เกิดข้อผิดพลาด: ' + (data.message || 'ไม่สามารถบันทึกได้'));
+                }
             }
         } catch (error) {
             console.error('Error:', error);
             alert('เกิดข้อผิดพลาดในการเชื่อมต่อเซิร์ฟเวอร์');
         }
     }
+    
+    document.addEventListener('keyup', function(event) {
+        if (event.key === 'Escape') {
+            const addTitleModal = document.getElementById('addTitleModal');
+            
+            // ตรวจสอบว่า Modal เพิ่มคำนำหน้าเปิดอยู่หรือไม่
+            if (addTitleModal && !addTitleModal.classList.contains('hidden')) {
+                event.preventDefault();  
+                event.stopImmediatePropagation(); // [สำคัญมาก] สั่งหยุด Event ทันที ไม่ให้ทะลุไปถึง Flowbite
+                closeAddTitleModal();    // ปิดแค่ Modal ย่อย
+            }
+        }
+    }, true);
 </script>
