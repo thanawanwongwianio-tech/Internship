@@ -26,7 +26,7 @@
                 </div>
 
                 <div class="grid grid-cols-12 gap-4 items-center">
-                    <label class="col-span-3 text-right text-gray-700 text-sm">ชื่อห้อง :</label>
+                    <label class="col-span-3 text-right text-gray-700 text-sm">ชื่อสถานที่ :</label>
                     <div class="col-span-9">
                         <input name="room_name" type="text"
                             class="w-full rounded-md border-gray-300 shadow-sm text-sm focus:border-blue-500 focus:ring-blue-500 p-2">

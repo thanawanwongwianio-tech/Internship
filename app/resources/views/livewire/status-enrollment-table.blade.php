@@ -214,12 +214,15 @@ $locations = $enrollment->courseSession->locations
                                     data-status="{{ $enrollment->registration_status }}"
                                     data-note="{{ $enrollment->note ?? '' }}"
                                     data-cancel-by="{{ $enrollment->cancel_by_text }}"
-                                    class="open-detail-modal flex items-center text-blue-600 hover:text-blue-800 font-medium text-xs whitespace-nowrap">
-                                    {{-- <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M15 12H9m12 0A9 9 0 11 3 12a9 9 0 0121 0z" />
-                                    </svg> --}}
-                                    {{ __('messages.details') }}
+                                    class="open-detail-modal flex flex-col items-center text-blue-600 hover:text-blue-800 font-medium text-xs whitespace-nowrap">
+                                    <span
+                                        class="w-9 h-9 rounded-full bg-white hover:bg-gray-100 flex items-center justify-center shadow-sm">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                        </svg>
+                                    </span>
+                                    <span class="text-xs mt-1">{{ __('messages.details') }}</span>
                                 </button>
 
                                 {{-- 🟢 เปลี่ยนจากเช็คแค่ status มาใช้ตัวแปร $canCancel ที่เราตั้งไว้แทน --}}

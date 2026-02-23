@@ -17,6 +17,13 @@
         }
         [x-cloak] { display: none !important; }
     </style>
+    <style>
+        /* บังคับให้ฉากหลังของ Flowbite เบลอและสว่างกำลังดี */
+        div[modal-backdrop] {
+            backdrop-filter: blur(4px) !important;
+            background-color: rgba(0, 0, 0, 0.4) !important;
+        }
+    </style>
 </head>
 
 <body class="bg-gray-100 flex flex-col h-screen overflow-hidden">
