@@ -135,10 +135,10 @@ public function historyenrollment(Request $request)
         // เคยลงทะเบียนสำเร็จ
         ->where('registration_status', 1)
 
-        // session จบแล้ว
+        // session อยู่ระหวางที่เริ่มแล้ว (ไม่เอา session ที่ยังไม่เริ่ม)
         ->whereHas('courseSession', function ($q) use ($now) {
-            $q->whereNotNull('session_end_datetime')
-              ->where('session_end_datetime', '<', $now);
+            $q->whereNotNull('session_start_datetime')
+              ->where('session_start_datetime', '<', $now);
         });
 
     // 🔍 Search
@@ -216,7 +216,7 @@ public function coursesByDate($date)
 }
 
     // วุฒิบัตร
-    public function downloadCertificate(Request $request, $cert_number) 
+    public function downloadCertificate(Request $request, $cert_number)
     {
         // 1. ค้นหาข้อมูลจากตาราง Certificate โดยใช้ cert_number (ทำก่อนเช็ค Auth)
         $cert = \App\Models\Certificate::where('cert_number', $cert_number)->first();
@@ -238,11 +238,11 @@ public function coursesByDate($date)
         if ($enrollment->certificate_status != 1) {
              return abort(403, 'วุฒิบัตรยังไม่ได้รับการอนุมัติ');
         }
-        
+
         $user = Auth::user(); // ดึง User (จะเป็น null ถ้าไม่ได้ Login)
 
         // 4. Logic ตรวจสอบสิทธิ์ (Permission Check)
-        
+
         // กรณี: ยังไม่ได้ยืนยันชื่อ (is_change_name = 0)
         // -> บังคับต้องเป็นเจ้าของเท่านั้น (Guest ดูไม่ได้)
         if ($cert->is_change_name == 0) {
@@ -255,16 +255,16 @@ public function coursesByDate($date)
                 abort(403, 'Unauthorized action.');
             }
         }
-        // กรณี: ยืนยันชื่อแล้ว (is_change_name = 1) 
+        // กรณี: ยืนยันชื่อแล้ว (is_change_name = 1)
         // -> ปล่อยผ่านให้ Guest ดูได้เลย (Public Access)
 
-        
+
         // --- ส่วนจัดการชื่อ (POST) ---
-        $fullNameDisplay = $cert->fullname_on_cert; 
+        $fullNameDisplay = $cert->fullname_on_cert;
 
         // การแก้ไขชื่อ (POST) ทำได้เฉพาะตอนยังไม่ยืนยัน และต้อง Login แล้วเท่านั้น
         if ($request->isMethod('post') && $cert->is_change_name == 0) {
-            
+
             if (!$user) abort(403); // กัน Guest ยิง Post
 
             // ย้าย Validate มาไว้ในนี้ (เพื่อไม่ให้กระทบตอน GET)
@@ -293,7 +293,7 @@ public function coursesByDate($date)
         }
 
         // --- เริ่มสร้าง PDF ---
-        
+
         if (!defined('FPDF_FONTPATH')) {
             define('FPDF_FONTPATH', public_path('asset/fonts/'));
         }
@@ -316,14 +316,14 @@ public function coursesByDate($date)
         $pdf->useTemplate($tplId, 0, 0, 297);
 
         // ชื่อ-นามสกุล
-        $pdf->SetFont('NotoSansThai', 'B', 20); 
+        $pdf->SetFont('NotoSansThai', 'B', 20);
         $pdf->SetXY(0, 70);
         $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', $fullNameDisplay), 0, 1, 'C');
 
         // ชื่อหลักสูตร
         $pdf->SetFont('NotoSansThai', 'B', 16);
         $pdf->SetXY(0, 101);
-        
+
         if ($isEnglish) {
             $courseName = $enrollment->courseSession->course->course_name_en ?? $enrollment->courseSession->course->course_name_th;
         } else {
@@ -334,50 +334,50 @@ public function coursesByDate($date)
         // วันที่อนุมัติ
         $pdf->SetFont('NotoSansThai', '', 16);
         $pdf->SetXY(0, 115);
-        
+
         $issueDate = $cert->issue_date ? Carbon::parse($cert->issue_date) : Carbon::now();
         $DateStr = $this->formatDate($issueDate, $isEnglish);
-        
+
         $prefixDate = $isEnglish ? "Given  " : "ให้ไว้ ณ วันที่ ";
         $fullDateStr = $prefixDate . $DateStr;
-        
+
         $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', $fullDateStr), 0, 1, 'C');
 
         //วันที่อบรม
        /* if ($enrollment->courseSession->session_start_datetime) {
-            $pdf->SetXY(0, 124); 
-            
+            $pdf->SetXY(0, 124);
+
             $startDate = Carbon::parse($enrollment->courseSession->session_start_datetime);
             $startDateStr = $this->formatDate($startDate, $isEnglish);
-            
+
             $prefixStart = $isEnglish ? "Training Date  " : "ฝึกอบรมเมื่อวันที่ ";
             $fullStartStr = $prefixStart . $startDateStr;
-            
+
             $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', $fullStartStr), 0, 1, 'C');
         } */
 
         // สถานที่อบรม (Location)
         /* $locations = $enrollment->courseSession->locations->pluck('room_name')->filter()->implode(', ');
-        
+
         if (!empty($locations)) {
-            $pdf->SetXY(0, 134.5); 
+            $pdf->SetXY(0, 134.5);
             $pdf->SetFont('NotoSansThai', '', 16);
-            
+
             $prefixLoc = $isEnglish ? "at " : "ณ ";
             $fullLocStr = $prefixLoc . $locations;
-            
+
             $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', $fullLocStr), 0, 1, 'C');
         } */
-       // สถานที่อบรม (Location) แบบ Fix 
+       // สถานที่อบรม (Location) แบบ Fix
         $pdf->SetXY(0, 128); // ขยับตำแหน่ง Y ลงมาจากวันที่อนุมัติ
         $pdf->SetFont('NotoSansThai', '', 16);
-        
+
         if ($isEnglish) {
             $fullLocStr = "at Burapha University Library";
         } else {
             $fullLocStr = "ณ สำนักหอสมุด มหาวิทยาลัยบูรพา";
         }
-        
+
         $pdf->Cell(297, 10, iconv('UTF-8', 'cp874', $fullLocStr), 0, 1, 'C');
 
         // ลายเซ็น
@@ -391,17 +391,17 @@ public function coursesByDate($date)
 
         // QR Code & Verify Link
         $verifyUrl = route('certificate.verify', ['cert_number' => $cert_number]);
-        
-        // สร้าง QR Code 
-        // ใช้ API สร้าง QR Code (ไม่ต้องลง Library เพิ่ม) 
+
+        // สร้าง QR Code
+        // ใช้ API สร้าง QR Code (ไม่ต้องลง Library เพิ่ม)
         $qrApiUrl = "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" . urlencode($verifyUrl);
-        
+
         $pdf->Image($qrApiUrl, 245, 160, 25, 25, 'PNG');
 
-        //Link Text 
+        //Link Text
         /* $pdf->SetXY(145, 175); // เริ่มเขียนจาก X=145
         $pdf->SetFont('NotoSansThai', '', 7);
-        
+
         $verifyText = "Verify this certificate at:\n" . $verifyUrl;
         $pdf->MultiCell(110, 5, iconv('UTF-8', 'cp874', $verifyText), 0, 'R'); */
 
@@ -432,7 +432,7 @@ public function coursesByDate($date)
     public function verifyCertificate($cert_number)
     {
         $cert = \App\Models\Certificate::where('cert_number', $cert_number)->first();
-        // ถ้าไม่เจอ แสดง 404 หรือหน้า Error 
+        // ถ้าไม่เจอ แสดง 404 หรือหน้า Error
         if (!$cert) {
             return view('pages.cert_not_found');
         }

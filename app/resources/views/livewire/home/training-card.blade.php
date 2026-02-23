@@ -87,6 +87,17 @@
             <div wire:key="session-item-{{ $session->course_session_id }}"
                 class="bg-white rounded-xl border border-gray-200 drop-shadow p-5 w-full max-w-sm mx-auto h-full flex flex-col hover:shadow-md transition-shadow duration-300">
 
+                {{-- <div class="flex justify-end mt-6 gap-2">
+    <button
+        class="flex items-center gap-1 px-3 py-1.5 text-sm text-blue-600 border border-blue-600 rounded-full hover:bg-blue-50 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 12v.01M12 4v.01M20 12v.01M12 20v.01M16.24 7.76l-8.48 8.48" />
+        </svg>
+        แชร์
+    </button>
+</div> --}}
+
                 {{-- รูป --}}
                 <div class="h-40 bg-gray-200 overflow-hidden rounded-lg">
                     @if ($session->image_path)
