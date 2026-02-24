@@ -107,10 +107,10 @@ class CourseSessionController extends Controller
             'course_id' => 'required|exists:Course,course_id',
             'lecturer_name' => 'nullable|string|max:255',
             'online_link' => 'nullable|url|max:500',
-            'session_start_datetime' => 'required|date',
-            'session_end_datetime' => 'required|date|after:session_start_datetime',
             'registration_start_datetime' => 'required|date',
             'registration_end_datetime' => 'required|date|after:registration_start_datetime',
+            'session_start_datetime' => 'required|date:after:registration_end_datetime',
+            'session_end_datetime' => 'required|date|after:session_start_datetime',
             'seats_total' => 'required|integer|min:1',
             'check_num' => 'nullable|integer|min:1',
             // ตรวจสอบ location_id แค่ให้แน่ใจว่าส่งมา และมีอยู่ใน DB
@@ -131,10 +131,9 @@ class CourseSessionController extends Controller
             'registration_end_datetime' => $validated['registration_end_datetime'],
             'seats_total' => $validated['seats_total'],
             'check_num' => $validated['check_num'] ?? null,
-            'attendance_check' => $request->has('attendance_check') ? 1 : 0,
+            'attendance_check' => $request->has('is_check_name') ? 1 : 0,
             'auto_close_if_full' => $request->has('auto_close_if_full') ? 1 : 0,
             'auto_approve_registration' => $request->has('auto_approve_registration') ? 1 : 0,
-            'session_status' => 'open',
             'created_at' => now(),
         ];
         if ($request->hasFile('image')) {
@@ -149,6 +148,15 @@ class CourseSessionController extends Controller
                 0,
                 16
             );
+        }
+        // กำหนด session_status ตามวันที่ ปัจจุบันเทียบกับ registration_start_datetime และ registration_end_datetime
+        $now = Carbon::now();
+        if ($now->lt(Carbon::parse($validated['registration_start_datetime']))) {
+            $sessionData['session_status'] = 'close';
+        } elseif ($now->between(Carbon::parse($validated['registration_start_datetime']), Carbon::parse($validated['registration_end_datetime']))) {
+            $sessionData['session_status'] = 'open';
+        } elseif ($now->gt(Carbon::parse($validated['registration_end_datetime']))) {
+            $sessionData['session_status'] = 'close';
         }
 
         // echo '<script>console.log("Validated Data: ", ' . json_encode($validated) . ');</script>';
@@ -199,28 +207,29 @@ class CourseSessionController extends Controller
     {
         // 1. Validate ข้อมูล (เหมือนเดิม)
         $validated = $request->validate([
-            'course_name' => 'required|exists:Course,course_id',
+            'course_id' => 'required|exists:Course,course_id',
             'lecturer_name' => 'nullable|string|max:255',
             'location_id' => 'required|exists:Location,location_id',
             'online_link' => 'nullable|url|max:500',
-            'session_start_datetime' => 'required|date',
+            'registration_start_datetime' => 'required|date',
+            'registration_end_datetime' => 'required|date|after:registration_start_datetime',
+            'session_start_datetime' => 'required|date:after:registration_end_datetime',
             'session_end_datetime' => 'required|date|after:session_start_datetime',
-            'reg_start_date' => 'required|date',
-            'reg_end_date' => 'required|date|after:reg_start_date',
             'capacity' => 'required|integer|min:1',
             'check_num' => 'nullable|integer|min:0', // ปรับเป็น 0 ได้กรณียกเลิก
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
         $courseSession = CourseSession::findOrFail($id);
 
         // 2. อัปเดตข้อมูลหลัก (เหมือนเดิม)
-        $courseSession->course_id = $request->course_name;
+        $courseSession->course_id = $request->course_id;
         $courseSession->lecturer_name = $request->lecturer_name;
         $courseSession->online_link = $request->online_link;
         $courseSession->session_start_datetime = $request->session_start_datetime;
         $courseSession->session_end_datetime = $request->session_end_datetime;
-        $courseSession->registration_start_datetime = $request->reg_start_date;
-        $courseSession->registration_end_datetime = $request->reg_end_date;
+        $courseSession->registration_start_datetime = $request->registration_start_datetime;
+        $courseSession->registration_end_datetime = $request->registration_end_datetime;
         $courseSession->seats_total = $request->capacity;
 
         // เก็บค่าสถานะการเช็คชื่อไว้ตรวจสอบ
@@ -230,8 +239,8 @@ class CourseSessionController extends Controller
 
         $courseSession->check_num = $newCheckNum;
         $courseSession->attendance_check = $newAttendanceCheck;
-        $courseSession->auto_close_if_full = $request->has('auto_close') ? 1 : 0;
-        $courseSession->auto_approve_registration = $request->has('auto_approve') ? 1 : 0;
+        $courseSession->auto_close_if_full = $request->has('auto_close_if_full') ? 1 : 0;
+        $courseSession->auto_approve_registration = $request->has('auto_approve_registration') ? 1 : 0;
 
         if ($request->hasFile('image')) {
             $file = $request->file('image');

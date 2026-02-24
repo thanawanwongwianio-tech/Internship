@@ -115,8 +115,7 @@
                                     สถานที่ :
                                 </div>
                                 <div class="flex-1 p-2 flex items-center font-medium">
-                                    <button type="button" data-modal-target="select-location-modal"
-                                        data-modal-toggle="select-location-modal" class="w-full">
+                                    <button type="button" onclick="document.getElementById('select-location-modal').classList.remove('hidden')" class="w-full">
                                         <div id="display_selected_location"
                                             class="flex items-center w-full bg-gray-50 border border-gray-300 text-gray-500 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 p-2.5 hover:bg-gray-100 transition cursor-pointer">
                                             <svg class="w-4 h-4 mr-2 text-gray-500" aria-hidden="true"
@@ -285,7 +284,7 @@
                                 </div>
                                 <div class="flex-1 p-2 flex items-center">
                                     <label class="inline-flex items-center cursor-pointer">
-                                        <input type="checkbox" id="is_check_name" name="attendance_check" value="1"
+                                        <input type="checkbox" id="is_check_name" name="is_check_name" value="1"
                                             class="sr-only peer" onchange="toggleCheckName()">
                                         <div
                                             class="relative w-9 h-5 bg-gray-200 rounded-full peer dark:bg-gray-700

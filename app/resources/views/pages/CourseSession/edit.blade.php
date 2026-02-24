@@ -114,8 +114,7 @@
                                     สถานที่ :
                                 </div>
                                 <div class="flex-1 p-2 flex items-center font-medium">
-                                    <button type="button" data-modal-target="select-location-modal"
-                                        data-modal-toggle="select-location-modal" class="w-full">
+                                    <button type="button" onclick="document.getElementById('select-location-modal').classList.remove('hidden')" class="w-full">
                                         <div id="display_selected_location"
                                             class="flex items-center w-full bg-gray-50 border border-gray-300 text-gray-500 text-sm rounded-lg focus:ring-yellow-400 focus:border-yellow-400 p-2.5 hover:bg-gray-100 transition cursor-pointer">
                                             <svg class="w-4 h-4 mr-2 text-gray-500" aria-hidden="true"
@@ -208,9 +207,21 @@
                                     วันที่เปิดลงทะเบียน :
                                 </div>
                                 <div class="flex-1 p-2 flex items-center">
-                                    <input type="datetime-local" name="reg_start_date"
-                                        value="{{ \Carbon\Carbon::parse($courseSession->registration_start_datetime)->format('Y-m-d\TH:i') }}"
-                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                                    <div class="relative w-full">
+                                        <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                                            <svg class="w-4 h-4 text-gray-500" aria-hidden="true"
+                                                xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                                viewBox="0 0 20 20">
+                                                <path
+                                                    d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v2h20V4ZM0 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z" />
+                                            </svg>
+                                        </div>
+                                        <input type="datetime-local" name="registration_start_datetime"
+                                            id="reg_start_date"
+                                            value="{{ old('registration_start_datetime', $courseSession->registration_start_datetime ?? '') }}"
+                                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5"
+                                            placeholder="เลือกวันที่">
+                                    </div>
                                 </div>
                             </div>
                             <div
@@ -220,9 +231,20 @@
                                     วันที่ปิดลงทะเบียน :
                                 </div>
                                 <div class="flex-1 p-2 flex items-center">
-                                    <input type="datetime-local" name="reg_end_date"
-                                        value="{{ \Carbon\Carbon::parse($courseSession->registration_end_datetime)->format('Y-m-d\TH:i') }}"
-                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                                    <div class="relative w-full">
+                                        <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                                            <svg class="w-4 h-4 text-gray-500" aria-hidden="true"
+                                                xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                                viewBox="0 0 20 20">
+                                                <path
+                                                    d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v2h20V4ZM0 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z" />
+                                            </svg>
+                                        </div>
+                                        <input type="datetime-local" name="registration_end_datetime" id="reg_end_date"
+                                            value="{{ old('registration_end_datetime', $courseSession->registration_end_datetime ?? '') }}"
+                                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5"
+                                            placeholder="เลือกวันที่">
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -298,11 +320,11 @@
                         <div class="flex flex-col bg-white">
                             <div class="p-4 flex flex-col gap-2">
                                 <label class="inline-flex items-center cursor-pointer">
-                                    <input type="checkbox" name="auto_close" class="sr-only peer"
-                                        {{ $courseSession->auto_close_if_full ? 'checked' : '' }}>
+                                    <input type="checkbox" id="auto_close_check" name="auto_close_if_full"
+                                        value="1" class="sr-only peer" {{ $courseSession->auto_close_if_full ? 'checked' : '' }}>
                                     <div
                                         class="relative w-9 h-5 bg-gray-200 rounded-full peer dark:bg-gray-700
-                                                    peer-checked:after:translate-x-[50%] after:content-[''] after:absolute
+                                                    peer-checked:after:translate-x-[100%] after:content-[''] after:absolute
                                                     after:top-[2px] after:left-[2px] after:bg-white after:rounded-full
                                                     after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600">
                                     </div>
@@ -310,11 +332,11 @@
                                         class="ms-3 text-sm font-medium text-gray-900">ปิดรับลงทะเบียนอัตโนมัติเมื่อที่นั่งเต็ม</span>
                                 </label>
                                 <label class="inline-flex items-center cursor-pointer">
-                                    <input type="checkbox" name="auto_approve" class="sr-only peer"
-                                        {{ $courseSession->auto_approve_registration ? 'checked' : '' }}>
+                                    <input type="checkbox" id="auto_approve_check" name="auto_approve_registration"
+                                        value="1" class="sr-only peer" {{ $courseSession->auto_approve_registration ? 'checked' : '' }}>
                                     <div
                                         class="relative w-9 h-5 bg-gray-200 rounded-full peer dark:bg-gray-700
-                                                    peer-checked:after:translate-x-[50%] after:content-[''] after:absolute
+                                                    peer-checked:after:translate-x-[100%] after:content-[''] after:absolute
                                                     after:top-[2px] after:left-[2px] after:bg-white after:rounded-full
                                                     after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600">
                                     </div>
