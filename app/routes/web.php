@@ -185,6 +185,8 @@ Route::middleware(['auth'])->group(function () {
             Route::post('/enrollment/{id}/update-certificate', [CourseSessionController::class, 'updateCertificateStatus'])->name('enrollment.update-certificate');
             //แก้ไขชื่อ-นามสกุล ในวุฒิบัตร
             Route::post('/update-participant-name', [CourseSessionController::class, 'updateParticipantName'])->name('course-session.update_participant_name');
+            // เพิ่มคำนำหน้าใหม่ (AJAX)
+            Route::post('/title/ajax-store', [CourseSessionController::class, 'storeTitleAjax'])->name('course-session.store_title_ajax');
             // อนุมัติผลการอบรม
             Route::get('/{id}/completion-approval', [CourseSessionController::class, 'completionApproval'])->name('course-session.completion-approval');
         });
