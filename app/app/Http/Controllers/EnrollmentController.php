@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 use setasign\Fpdi\Fpdi; // Library FPDI จัดการไฟล์ PDF Template
+use Illuminate\Support\Facades\Mail;
+use App\Mail\EnrollmentStatusMail;
 
 class EnrollmentController extends Controller
 {
@@ -120,6 +122,14 @@ class EnrollmentController extends Controller
         'cancel_by' => $cancelBy,
         'note' => $request->note,
     ]);
+
+    // 🟢 เตรียมข้อมูลส่งเข้าอีเมล
+    $user = $enrollment->user;
+    $courseName = $enrollment->courseSession->course->course_name_th ?? $enrollment->courseSession->course->course_name_en ?? 'ไม่ระบุชื่อคอร์ส';
+    $note = $request->note; // ข้อความ note ที่ใส่ตอนยกเลิก (ถ้ามี)
+
+    // 🟢 สั่งส่งอีเมล! (ไม่ต้องกลัวเว็บค้าง เพราะเราใส่ ShouldQueue ไว้แล้ว ระบบจะเอาไปหย่อนลงตู้ไปรษณีย์ให้ทันที)
+    Mail::to($user->email)->send(new EnrollmentStatusMail($user, $courseName, 'canceled', $note));
 
     return back()->with('success', 'ยกเลิกการลงทะเบียนเรียบร้อยแล้ว');
 }

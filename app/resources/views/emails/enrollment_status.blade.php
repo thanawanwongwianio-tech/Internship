@@ -13,6 +13,7 @@
         {{ $statusType == 'approved' ? 'background-color: #d4edda; border: 1px solid #c3e6cb; color: #155724;' : '' }}
         {{ $statusType == 'rejected' ? 'background-color: #f8d7da; border: 1px solid #f5c6cb; color: #721c24;' : '' }}
         {{ $statusType == 'registered' ? 'background-color: #cce5ff; border: 1px solid #b8daff; color: #004085;' : '' }}
+        {{ $statusType == 'canceled' ? 'background-color: #fff3cd; border: 1px solid #ffeeba; color: #856404;' : '' }}
     ">
         <strong>สถานะปัจจุบัน: </strong>
         @if($statusType == 'approved')
@@ -21,11 +22,13 @@
             <span>❌ ไม่ได้รับการอนุมัติ</span>
         @elseif($statusType == 'registered')
             <span>⏳ ลงทะเบียนสำเร็จ (อยู่ระหว่างรอการอนุมัติ)</span>
+        @elseif($statusType == 'canceled')
+            <span>⚠️ ยกเลิกการลงทะเบียน</span>
         @endif
     </div>
 
-    @if($statusType == 'rejected' && $note)
-        <p><strong>หมายเหตุจากผู้ดูแลระบบ:</strong> {{ $note }}</p>
+    @if( ($statusType == 'rejected' || $statusType == 'canceled') && $note)
+        <p><strong>หมายเหตุ:</strong> {{ $note }}</p>
     @endif
 
     <p>ขอบคุณที่ใช้บริการระบบลงทะเบียนฝึกอบรม BUU LIB</p>

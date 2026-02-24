@@ -41,6 +41,10 @@ class EnrollmentStatusMail extends Mailable implements ShouldQueue
             $subject = '🎉 อนุมัติการลงทะเบียน: ' . $this->courseName;
         } elseif ($this->statusType == 'rejected') {
             $subject = 'แจ้งผลการลงทะเบียน: ' . $this->courseName;
+        } elseif ($this->statusType == 'registered') {
+            $subject = 'ลงทะเบียนสำเร็จ: ' . $this->courseName;
+        } elseif ($this->statusType == 'canceled') {
+            $subject = 'ยกเลิกการลงทะเบียน: ' . $this->courseName;
         }
 
         return new Envelope(
@@ -54,7 +58,7 @@ class EnrollmentStatusMail extends Mailable implements ShouldQueue
     public function content(): Content
     {
         return new Content(
-            view: 'emails.enrollment_status', // 5. เดี๋ยวเราจะไปสร้างไฟล์นี้กัน
+            view: 'emails.enrollment_status', // 👈 เปลี่ยนตรงนี้ให้ตรงกับชื่อไฟล์ view ของเรา
         );
     }
 
