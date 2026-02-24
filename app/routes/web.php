@@ -15,6 +15,20 @@ use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\ReportController;
 use App\Livewire\Attendance\CheckIn;
 
+use Illuminate\Support\Facades\Mail;
+use App\Mail\TestRegistrationMail;
+
+// สร้าง Route โง่ๆ ขึ้นมาอันนึงเพื่อกดยิงอีเมล
+Route::get('/test-email', function () {
+    // ระบุอีเมลปลายทาง (ใส่อะไรก็ได้ เพราะ Mailtrap ดักไว้หมด)
+    $targetEmail = 'user@example.com'; 
+
+    // สั่งส่งอีเมล!
+    Mail::to($targetEmail)->send(new TestRegistrationMail());
+
+    return 'ส่งอีเมลทดสอบสำเร็จแล้ว! 🎉 ลองเปิดเช็คในกล่อง Inbox ของ Mailtrap ดูครับ';
+});
+
 // Route นี้ต้องเข้าถึงได้โดยไม่ต้อง Login ก่อน (เพื่อเช็คและ Redirect)
 // แต่ในตัว Component เราจะบังคับ Login เองเพื่อให้ Laravel จำ Intended URL
 Route::get('/attendance/check-in/{secret}', CheckIn::class)

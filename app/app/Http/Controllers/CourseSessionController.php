@@ -11,7 +11,8 @@ use App\Models\User;
 use App\Models\SessionCheckPoint;
 use Illuminate\Support\Str;
 use Carbon\Carbon;
-
+use Illuminate\Support\Facades\Mail;
+use App\Mail\EnrollmentStatusMail;
 
 class CourseSessionController extends Controller
 {
@@ -470,7 +471,7 @@ class CourseSessionController extends Controller
     } */
     public function updateEnrollmentStatus(Request $request, $enrollment_id)
     {
-        $enrollment = Enrollment::findOrFail($enrollment_id);
+        $enrollment = Enrollment::with(['user', 'courseSession.course'])->find($enrollment_id);
         $newStatus = $request->input('status');
 
         if (in_array($newStatus, [1, 3, 2, 'สำเร็จ', 'ยกเลิก'])) {
@@ -495,6 +496,14 @@ class CourseSessionController extends Controller
 
             $enrollment->registration_status = $newStatus; // ตอนนี้จะเป็นเลข 3 แล้ว ไม่ใช่คำว่า 'ยกเลิก'
             $enrollment->save();
+
+            // 🟢 เตรียมข้อมูลส่งเข้าอีเมล
+            $user = $enrollment->user;
+            $courseName = $enrollment->courseSession->course->course_name_th ?? $enrollment->courseSession->course->course_name_en ?? 'ไม่ระบุชื่อคอร์ส';
+            $note = $enrollment->note; // ข้อความ note ที่ใส่ตอนยกเลิก (ถ้ามี)
+
+            // 🟢 สั่งส่งอีเมล! (ไม่ต้องกลัวเว็บค้าง เพราะเราใส่ ShouldQueue ไว้แล้ว ระบบจะเอาไปหย่อนลงตู้ไปรษณีย์ให้ทันที)
+            Mail::to($user->email)->send(new EnrollmentStatusMail($user, $courseName, $newStatus == 3 ? 'rejected' : 'approved', $note));
 
             return redirect()->back()->with('success', 'อัปเดตสถานะเรียบร้อยแล้ว');
         }
