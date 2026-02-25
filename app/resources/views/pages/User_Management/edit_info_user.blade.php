@@ -73,17 +73,29 @@
                                             :</label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center justify-start flex-1">
-                                        <select id="title_id" name="title_id"
-                                            class="editable-input bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg w-full p-2 cursor-not-allowed"
-                                            required disabled>
-                                            <option selected disabled>เลือกคำนำหน้า</option>
-                                            @foreach ($titles as $title)
-                                                <option value="{{ $title->title_id }}"
-                                                    {{ old('title_id', $user->information->title_id ?? '') == $title->title_id ? 'selected' : '' }}>
-                                                    {{ $title->title_name }} - {{ $title->title_en }}
-                                                </option>
-                                            @endforeach
-                                        </select>
+                                        {{-- คำนำหน้า --}}
+                                        <div class="flex-1">
+                                            <select id="title_id" name="title_id"
+                                                class="editable-input bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg w-full p-2 cursor-not-allowed"
+                                                required disabled>
+                                                <option selected disabled>เลือกคำนำหน้า</option>
+                                                @foreach ($titles as $title)
+                                                    <option value="{{ $title->title_id }}"
+                                                        {{ old('title_id', $user->information->title_id ?? '') == $title->title_id ? 'selected' : '' }}>
+                                                        {{ $title->title_name }} - {{ $title->title_en }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+
+                                        {{-- ปุ่มเพิ่มคำนำหน้า (แสดงเฉพาะ Super Admin) --}}
+                                        @if (Auth::check() && Auth::user()->role_id == 1)
+                                            <div id="addTitleBtnContainer" class="hidden w-auto shrink-0">
+                                                <button type="button" onclick="openAddTitleModal()" class="w-full text-white bg-green-500 hover:bg-green-600 font-medium rounded-lg text-sm px-3 py-2 transition-colors whitespace-nowrap shadow-sm h-full">
+                                                    + เพิ่มคำนำหน้า
+                                                </button>
+                                            </div>
+                                        @endif
                                     </div>
                                 </div>
                             </div>
@@ -324,6 +336,8 @@
             </form>
         </div>
     </div>
+    
+    @include('components.User_Management.add_title_modal')
 
     <script>
         function enableEditMode() {
@@ -339,6 +353,11 @@
                 input.classList.add('bg-white', 'text-gray-900', 'focus:ring-yellow-400',
                     'focus:border-yellow-400');
             });
+            //    แสดงปุ่มเพิ่มคำนำหน้า 
+            const addTitleBtn = document.getElementById('addTitleBtnContainer');
+            if (addTitleBtn) {
+                addTitleBtn.classList.remove('hidden');
+            }
         }
 
         function cancelEditMode() {
