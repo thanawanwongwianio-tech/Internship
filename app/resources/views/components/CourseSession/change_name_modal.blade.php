@@ -96,8 +96,8 @@
                     <input type="text" id="new_title_th" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="เช่น นาย, นางสาว, ดร.">
                 </div>
                 <div>
-                    <label class="block mb-2 text-sm font-medium text-gray-900">คำนำหน้า (English) <span class="text-red-500">*</span></label>
-                    <input type="text" id="new_title_en" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="เช่น Mr., Miss, Dr.">
+                    <label class="block mb-2 text-sm font-medium text-gray-900">คำนำหน้า (English)</label>
+                    <input type="text" id="new_title_en" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="เช่น Mr., Miss, Dr. (เว้นว่างได้)">
                 </div>
                 <div id="addTitleError" class="text-sm text-red-500 hidden mt-2">กรุณากรอกข้อมูลให้ครบถ้วน</div>
             </div>
@@ -126,14 +126,15 @@
 
     async function submitNewTitle() {
         const titleTh = document.getElementById('new_title_th').value.trim();
-        const titleEn = document.getElementById('new_title_en').value.trim();
+        // ถ้าค่าว่างให้เซ็ตเป็น null
+        const titleEn = document.getElementById('new_title_en').value.trim() || null; 
         const errorMsg = document.getElementById('addTitleError');
 
-        // 1. รีเซ็ตข้อความ Error เป็นค่าเริ่มต้นก่อน
-        errorMsg.innerText = 'กรุณากรอกข้อมูลให้ครบถ้วน';
+        errorMsg.innerText = 'กรุณากรอกคำนำหน้า (ภาษาไทย)';
         errorMsg.classList.add('hidden');
 
-        if (!titleTh || !titleEn) {
+        // บังคับเช็คเฉพาะภาษาไทย
+        if (!titleTh) {
             errorMsg.classList.remove('hidden');
             return;
         }
@@ -143,7 +144,7 @@
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
-                    "Accept": "application/json", // 2. เพิ่มบรรทัดนี้ เพื่อบังคับรับผลลัพธ์เป็น JSON
+                    "Accept": "application/json",
                     "X-CSRF-TOKEN": "{{ csrf_token() }}"
                 },
                 body: JSON.stringify({
@@ -155,22 +156,20 @@
             const data = await response.json();
 
             if (response.ok && data.success) {
-                // เพิ่ม Option ใหม่เข้าไปใน Select
                 const selectElement = document.getElementById('edit_title_id');
                 const newOption = document.createElement('option');
                 newOption.value = data.title.title_id;
-                newOption.text = `${data.title.title_name} (${data.title.title_en})`;
+                
+                // ถัามีภาษาอังกฤษ ให้แสดงวงเล็บ ถ้าไม่มีก็แสดงแค่ภาษาไทย
+                const enText = data.title.title_en ? ` (${data.title.title_en})` : '';
+                newOption.text = `${data.title.title_name}${enText}`;
                 
                 selectElement.appendChild(newOption);
-                
-                // เลือก Option ที่พึ่งสร้างทันที
                 selectElement.value = data.title.title_id;
 
                 closeAddTitleModal();
             } else {
-                // 3. จัดการกรณี Error หรือ ข้อมูลซ้ำ
                 if (data.is_duplicate) {
-                    // เอาข้อความจาก Controller มาแสดงเป็นสีแดง ("คำนำหน้านี้มีอยู่ในระบบแล้ว")
                     errorMsg.innerText = data.message; 
                     errorMsg.classList.remove('hidden');
                 } else {
@@ -186,12 +185,10 @@
     document.addEventListener('keyup', function(event) {
         if (event.key === 'Escape') {
             const addTitleModal = document.getElementById('addTitleModal');
-            
-            // ตรวจสอบว่า Modal เพิ่มคำนำหน้าเปิดอยู่หรือไม่
             if (addTitleModal && !addTitleModal.classList.contains('hidden')) {
                 event.preventDefault();  
-                event.stopImmediatePropagation(); // [สำคัญมาก] สั่งหยุด Event ทันที ไม่ให้ทะลุไปถึง Flowbite
-                closeAddTitleModal();    // ปิดแค่ Modal ย่อย
+                event.stopImmediatePropagation();
+                closeAddTitleModal();    
             }
         }
     }, true);
