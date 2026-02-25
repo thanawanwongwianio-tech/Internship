@@ -36,16 +36,10 @@ class EnrollmentStatusMail extends Mailable implements ShouldQueue
     public function envelope(): Envelope
     {
         // ตั้งชื่อหัวข้ออีเมลให้เปลี่ยนไปตามสถานะ
-        $subject = 'อัปเดตสถานะการลงทะเบียน: ' . $this->courseName;
-        if ($this->statusType == 'approved') {
-            $subject = '🎉 อนุมัติการลงทะเบียน: ' . $this->courseName;
-        } elseif ($this->statusType == 'rejected') {
-            $subject = 'แจ้งผลการลงทะเบียน: ' . $this->courseName;
-        } elseif ($this->statusType == 'registered') {
-            $subject = 'ลงทะเบียนสำเร็จ: ' . $this->courseName;
-        } elseif ($this->statusType == 'canceled') {
-            $subject = 'ยกเลิกการลงทะเบียน: ' . $this->courseName;
-        }
+        $subject = 'แจ้งสถานะการลงทะเบียน: ' . $this->courseName;
+        if ($this->statusType == 'canceled' || $this->statusType == 'rejected') {
+            $subject = 'อัพเดทสถานะการลงทะเบียน: ' . $this->courseName;
+        } 
 
         return new Envelope(
             subject: $subject,
