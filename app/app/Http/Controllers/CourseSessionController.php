@@ -750,21 +750,27 @@ class CourseSessionController extends Controller
     public function storeTitleAjax(Request $request)
     {
         try {
-            // 1. ตรวจสอบข้อมูลที่ส่งเข้ามา
+            // 1. ตรวจสอบข้อมูลที่ส่งเข้ามา (ให้ title_en เป็น nullable)
             $request->validate([
                 'title_name' => 'required|string|max:255',
-                'title_en' => 'required|string|max:255',
+                'title_en'   => 'nullable|string|max:255', 
             ]);
 
             $titleName = trim($request->title_name);
-            $titleEn = trim($request->title_en);
+            // 2. ถ้ากรอก title_en มาให้ลบช่องว่างหัวท้าย ถ้าไม่ได้กรอกให้เป็น null
+            $titleEn = $request->filled('title_en') ? trim($request->title_en) : null;
 
-            // 2. เช็คว่ามี title_name (ไทย) หรือ title_en (อังกฤษ) นี้ในระบบแล้วหรือยัง
-            $exists = \App\Models\Title::where('title_name', $titleName)
-                ->orWhere('title_en', $titleEn)
-                ->first();
+            // 3. ปรับการเช็คข้อมูลซ้ำ 
+            $query = \App\Models\Title::where('title_name', $titleName);
+            
+            // ถ้ามีการกรอก title_en มาด้วย ค่อยเอาไปเช็ค orWhere
+            if ($titleEn) {
+                $query->orWhere('title_en', $titleEn);
+            }
 
-            // 3. ถ้ามีอยู่แล้ว ให้ส่ง response แจ้งกลับไปว่าซ้ำ (ไม่บันทึกลง Database)
+            $exists = $query->first();
+
+            // 4. ถ้ามีอยู่แล้ว ให้ส่ง response แจ้งกลับไปว่าซ้ำ
             if ($exists) {
                 return response()->json([
                     'success' => false,
@@ -773,11 +779,10 @@ class CourseSessionController extends Controller
                 ]);
             }
 
-            // 4. ถ้ายังไม่มี ให้สร้างและบันทึกใหม่
-            // (เนื่องจากคุณใส่ $fillable ไว้ใน Model Title แล้ว จึงใช้ create() ได้เลย)
+            // 5. บันทึกข้อมูล (ถ้า $titleEn เป็น null Database ก็จะเก็บเป็น null ปกติ)
             $title = \App\Models\Title::create([
                 'title_name' => $titleName,
-                'title_en' => $titleEn
+                'title_en'   => $titleEn
             ]);
 
             // ส่งข้อมูลกลับไปให้ Frontend วาด Dropdown
