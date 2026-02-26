@@ -110,7 +110,25 @@ $endDate   = $request->get('endDate');
     {
         $user = Auth::user();
         $username = $user->username;
+    //26 กุมภาพันธ์ 2567 เพิ่มเช็ควันเปิด-ปิดรับสมัคร
+    $now = now();
 
+    // ❌ ยังไม่ถึงวันเปิดรับ
+    if (
+        $courseSession->registration_start_datetime &&
+        $now->lt($courseSession->registration_start_datetime)
+    ) {
+        return back()->with('error', 'ยังไม่ถึงวันเปิดรับสมัคร');
+    }
+
+    // ❌ เลยวันปิดรับสมัคร
+    if (
+        $courseSession->registration_end_datetime &&
+        $now->gt($courseSession->registration_end_datetime)
+    ) {
+        return back()->with('error', 'ปิดรับสมัครแล้ว');
+    }
+    //เพิ่มมาวันที่ทำ 26 กุมภาพันธ์ 2567
         // ❌ ห้ามลงทะเบียนซ้ำ (ยกเว้นเคยยกเลิก)
         $exists = Enrollment::where('course_session_id', $courseSession->course_session_id)
             ->where('username', $username)

@@ -34,7 +34,19 @@
                 ->count() > 0;
 
     @endphp
+@php
+    use Carbon\Carbon;
 
+    $now = Carbon::now();
+
+    $isBeforeRegister = $courseSession->registration_start_datetime
+        && $now->lt(Carbon::parse($courseSession->registration_start_datetime));
+
+    $isAfterRegister = $courseSession->registration_end_datetime
+        && $now->gt(Carbon::parse($courseSession->registration_end_datetime));
+
+    $canRegister = !$isBeforeRegister && !$isAfterRegister;
+@endphp
     @php
         $course = $courseSession->course;
         $locale = app()->getLocale();
@@ -274,34 +286,7 @@
                     </div>
                 </div>
 
-                {{-- ปุ่มลงทะเบียน --}}
                 {{-- <div class="flex justify-center mt-5 mb-4">
-                    <form method="POST" action="{{ route('training.register', $courseSession->course_session_id) }}">
-                        @csrf
-                        @if ($alreadyRegistered)
-                            <button disabled
-                                class="bg-gray-400 cursor-not-allowed text-white font-bold py-2.5 px-10 rounded-lg">
-                                {{ __('messages.btnEnrolled') }}
-                            </button>
-                        @else
-                            <form method="POST"
-                                action="{{ route('training.register', $courseSession->course_session_id) }}">
-                                @csrf
-                                <button
-                                    class="bg-green-500 hover:bg-green-600 text-white font-bold py-2.5 px-10 rounded-lg">
-                                    {{ __('messages.btnEnroll') }}
-                                </button>
-                            </form>
-                        @endif
-
-                        <!-- <button
-                                                                                                                                                                                                                                                                                                                                                                                                                                            class="bg-green-500 hover:bg-green-600 text-white font-bold py-2.5 px-10 rounded-lg shadow-lg">
-                                                                                                                                                                                                                                                                                                                                                                                                                                            ลงทะเบียน
-                                                                                                                                                                                                                                                                                                                                                                                                                                        </button> -->
-                    </form>
-
-                </div> --}}
-                <div class="flex justify-center mt-5 mb-4">
                     <form method="POST" action="{{ route('training.register', $courseSession->course_session_id) }}">
                         @csrf
 
@@ -317,8 +302,36 @@
                         @endif
 
                     </form>
-                </div>
+                </div> --}}
+<div class="flex justify-center mt-5 mb-4">
+    @if ($alreadyRegistered)
+        <button disabled
+            class="bg-gray-400 cursor-not-allowed text-white font-bold py-2.5 px-10 rounded-lg">
+            {{ __('messages.btnEnrolled') }}
+        </button>
 
+    @elseif ($isBeforeRegister)
+        <button disabled
+            class="bg-yellow-400 cursor-not-allowed text-white font-bold py-2.5 px-10 rounded-lg">
+            {{ __('enroll.not_open_register') }}
+        </button>
+
+    @elseif ($isAfterRegister)
+        <button disabled
+            class="bg-red-400 cursor-not-allowed text-white font-bold py-2.5 px-10 rounded-lg">
+            {{ __('enroll.register_closed') }}
+        </button>
+
+    @else
+        <form method="POST" action="{{ route('training.register', $courseSession->course_session_id) }}">
+            @csrf
+            <button
+                class="bg-green-500 hover:bg-green-600 text-white font-bold py-2.5 px-10 rounded-lg">
+                {{ __('messages.btnEnroll') }}
+            </button>
+        </form>
+    @endif
+</div>
 
             </div>
         </div>
