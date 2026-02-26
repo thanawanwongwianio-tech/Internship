@@ -6,6 +6,8 @@ use Livewire\Component;
 use Livewire\WithPagination;
 use App\Models\CourseSession;
 use App\Models\Enrollment;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\TrainingResultMail;
 
 class CompletionApprovalTable extends Component
 {
@@ -39,6 +41,16 @@ class CompletionApprovalTable extends Component
             // ถ้า status เป็น 1 (ผ่าน) ให้สิทธิ์รับวุฒิบัตร (1) แต่ถ้าเป็น 0 หรือ 2 ให้ยกเลิกสิทธิ์ (0)
             'certificate_status' => $status == 1 ? 1 : 0 
         ]);
+        
+        if ($status == 1 || $status == 2) {
+            // 🟢 เตรียมข้อมูลส่งเข้าอีเมล
+            $user = $enrollment->user;
+            $courseName = $enrollment->courseSession->course->course_name_th ?? $enrollment->courseSession->course->course_name_en ?? 'ไม่ระบุชื่อคอร์ส';
+            $note = $enrollment->note; // ข้อความ note ที่อาจมีเหตุผลประกอบการตัดสินผล (ถ้ามี)
+
+            // 🟢 สั่งส่งอีเมล! (ไม่ต้องกลัวเว็บค้าง เพราะเราใส่ ShouldQueue ไว้แล้ว ระบบจะเอาไปหย่อนลงตู้ไปรษณีย์ให้ทันที)
+            Mail::to($user->email)->send(new TrainingResultMail($user, $courseName, $status == 1 ? 'passed' : 'failed'));
+        }
 
         $statusMessage = $status == 1 ? 'ผ่าน' : ($status == 2 ? 'ไม่ผ่าน' : 'ยังไม่ตัดสินผล');
         session()->flash('success', 'เปลี่ยนสถานะเป็น "' . $statusMessage . '" เรียบร้อยแล้ว');
@@ -64,6 +76,14 @@ class CompletionApprovalTable extends Component
                 'completion_status' => 1,
                 'certificate_status' => 1
             ]);
+            
+            // 🟢 เตรียมข้อมูลส่งเข้าอีเมล
+            $user = $enroll->user;
+            $courseName = $enroll->courseSession->course->course_name_th ?? $enroll->courseSession->course->course_name_en ?? 'ไม่ระบุชื่อคอร์ส';
+            $note = $enroll->note; // ข้อความ note ที่อาจมีเหตุผลประกอบการตัดสินผล (ถ้ามี)
+
+            // 🟢 สั่งส่งอีเมล! (ไม่ต้องกลัวเว็บค้าง เพราะเราใส่ ShouldQueue ไว้แล้ว ระบบจะเอาไปหย่อนลงตู้ไปรษณีย์ให้ทันที)
+            Mail::to($user->email)->send(new TrainingResultMail($user, $courseName, 'passed'));
         }
 
         session()->flash('success', 'อนุมัติผู้ผ่านการอบรมจำนวน ' . $qualifiedEnrollments->count() . ' คน เรียบร้อยแล้ว');
@@ -82,6 +102,17 @@ class CompletionApprovalTable extends Component
                 'completion_status' => $status,
                 // 'certificate_status' => $status == 1 ? 1 : 0
             ]);
+
+        // 🟢 เตรียมข้อมูลส่งเข้าอีเมล
+        $enrollments = Enrollment::whereIn('enrollment_id', $this->selected)->get();
+        foreach ($enrollments as $enrollment) {
+            $user = $enrollment->user;
+            $courseName = $enrollment->courseSession->course->course_name_th ?? $enrollment->courseSession->course->course_name_en ?? 'ไม่ระบุชื่อคอร์ส';
+            $note = $enrollment->note; // ข้อความ note ที่อาจมีเหตุผลประกอบการตัดสินผล (ถ้ามี)
+
+            // 🟢 สั่งส่งอีเมล! (ไม่ต้องกลัวเว็บค้าง เพราะเราใส่ ShouldQueue ไว้แล้ว ระบบจะเอาไปหย่อนลงตู้ไปรษณีย์ให้ทันที)
+            Mail::to($user->email)->send(new TrainingResultMail($user, $courseName, $status == 1 ? 'passed' : 'failed'));
+        }
 
         // รีเซ็ตค่าที่เลือกและแจ้งเตือน
         $count = count($this->selected);

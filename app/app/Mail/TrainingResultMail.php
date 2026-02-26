@@ -13,12 +13,18 @@ class TrainingResultMail extends Mailable
 {
     use Queueable, SerializesModels;
 
+    public $user;
+    public $courseName;
+    public $statusType; // 'passed' (ผ่าน) หรือ 'failed' (ไม่ผ่าน)
+
     /**
      * Create a new message instance.
      */
-    public function __construct()
+    public function __construct($user, $courseName, $statusType)
     {
-        //
+        $this->user = $user;
+        $this->courseName = $courseName;
+        $this->statusType = $statusType;
     }
 
     /**
@@ -26,8 +32,11 @@ class TrainingResultMail extends Mailable
      */
     public function envelope(): Envelope
     {
+        // เปลี่ยนหัวข้ออีเมลตามผลลัพธ์
+        $subject = 'แจ้งผลการฝึกอบรม: ' . $this->courseName;
+
         return new Envelope(
-            subject: 'Training Result Mail',
+            subject: $subject,
         );
     }
 
@@ -37,7 +46,7 @@ class TrainingResultMail extends Mailable
     public function content(): Content
     {
         return new Content(
-            view: 'view.name',
+            view: 'emails.training_result', // 🟢 ชี้ไปที่ไฟล์ View ตัวใหม่
         );
     }
 
