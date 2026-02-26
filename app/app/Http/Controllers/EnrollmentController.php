@@ -190,17 +190,29 @@ public function events()
     $locale = app()->getLocale(); // th / en
 
     $sessions = \App\Models\CourseSession::with('course')
-        ->where('session_status', 'open')   // ✅ เฉพาะที่เปิด
+        ->where('session_status', 'open')
+        ->whereNotNull('session_start_datetime')
+        ->whereNotNull('session_end_datetime')
         ->get();
 
     return response()->json(
         $sessions->map(fn ($s) => [
+            'id'    => $s->course_session_id,
+
             'title' => $locale === 'en'
                 ? ($s->course->course_name_en ?? $s->course->course_name_th)
                 : $s->course->course_name_th,
-            'start' => \Carbon\Carbon::parse($s->session_start_datetime)->toDateString(),
-            'end'   => \Carbon\Carbon::parse($s->session_start_datetime)->addDay()->toDateString(),
-            'allDay' => true,
+
+            // ✅ ใช้ datetime เต็มรูปแบบ
+            'start' => Carbon::parse($s->session_start_datetime)->format('Y-m-d H:i:s'),
+            'end'   => Carbon::parse($s->session_end_datetime)->format('Y-m-d H:i:s'),
+
+            'allDay' => false,
+
+            // ส่ง date เผื่อใช้ตอนคลิก
+            'extendedProps' => [
+                'date' => Carbon::parse($s->session_start_datetime)->toDateString(),
+            ],
         ])
     );
 }

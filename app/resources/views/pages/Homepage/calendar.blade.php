@@ -31,56 +31,6 @@
     <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
     {{-- <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        var calendarEl = document.getElementById('calendar');
-
-        var calendar = new FullCalendar.Calendar(calendarEl, {
-            initialView: 'dayGridMonth',
-            locale: 'th',
-            headerToolbar: {
-                left: 'dayGridMonth,timeGridWeek',
-                center: 'title',
-                right: 'today prev,next'
-            },
-            buttonText: {
-                today: 'วันนี้',
-                month: 'เดือน',
-                week: 'สัปดาห์',
-                day: 'วัน',
-                list: 'รายการ'
-            },
-            height: 'auto',
-        events: {
-    url: '{{ route('calendar.events') }}',
-    method: 'GET',
-}
-                // แสดงหลาย event ต่อวัน
-    dayMaxEvents: true,
-
-    eventDisplay: 'block',   // ให้เป็นแท่งสี
-            dayCellClassNames: function(arg) {
-                if (arg.isToday) {
-                    return ['bg-yellow-50'];
-                }
-                return [];
-            }
-        });
-
-        // 1. บันทึก Instance ไปยังตัวแปร Global (globalCalendarInstance ถูกประกาศใน layouts/main.blade.php)
-        if (typeof globalCalendarInstance !== 'undefined') {
-            globalCalendarInstance = calendar;
-        }
-
-        // 2. สั่ง render
-        calendar.render();
-
-        // 3. ปรับขนาดเมื่อโหลดเสร็จ (เผื่อเหตุการณ์ที่ไม่คาดคิด)
-        setTimeout(() => {
-            calendar.updateSize();
-        }, 100);
-    });
-</script> --}}
-    <script>
         document.addEventListener('DOMContentLoaded', function() {
             let calendarEl = document.getElementById('calendar');
 
@@ -136,7 +86,96 @@
             }
 
         });
-    </script>
+    </script> --}}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    let calendarEl = document.getElementById('calendar');
+
+    let calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        locale: '{{ session('locale', 'th') }}',
+        height: 'auto',
+
+        headerToolbar: {
+            left: 'dayGridMonth,timeGridWeek',
+            center: 'title',
+            right: 'today prev,next'
+        },
+
+        buttonText: {
+            today: '{{ __('messages.today') }}',
+            month: 'เดือน',
+            week: 'สัปดาห์',
+            day: 'วัน',
+            list: 'รายการ'
+        },
+
+        /* ✅ ตั้งค่ามุมมองสัปดาห์ให้ตรงเวลา */
+        views: {
+            timeGridWeek: {
+                slotMinTime: '06:00:00',
+                slotMaxTime: '22:00:00',
+                slotDuration: '00:30:00'
+            }
+        },
+
+        eventTimeFormat: {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        },
+
+        /* 🔹 โหลด event (ใช้ session_start / session_end) */
+        events: {
+            url: '{{ route('calendar.events') }}',
+            method: 'GET'
+        },
+
+        /* กดช่องวันที่ */
+        dateClick: function (info) {
+            window.location.href = `/calendar/date/${info.dateStr}`;
+        },
+
+        /* กดแท่งคอร์ส */
+        eventClick: function (info) {
+            info.jsEvent.preventDefault();
+
+            const dateStr = info.event.startStr.substring(0, 10);
+            window.location.href = `/calendar/date/${dateStr}`;
+        },
+
+        /* 🎨 ตกแต่ง event */
+        eventDidMount: function (info) {
+            const day = info.event.start.getDay();
+            const colors = {
+                0: '#EF4444',
+                1: '#FACC15',
+                2: '#EC4899',
+                3: '#22C55E',
+                4: '#F97316',
+                5: '#3B82F6',
+                6: '#8B5CF6'
+            };
+
+            info.el.style.backgroundColor = colors[day];
+            info.el.style.color = '#000';
+            info.el.style.border = 'none';
+            info.el.style.cursor = 'pointer';
+            info.el.style.fontWeight = '500';
+        }
+    });
+
+    calendar.render();
+
+    setTimeout(() => {
+        calendar.updateSize();
+    }, 100);
+
+    if (typeof globalCalendarInstance !== 'undefined') {
+        globalCalendarInstance = calendar;
+    }
+});
+</script>
     <style>
         .fc-toolbar-title {
             font-size: 1.5rem !important;
