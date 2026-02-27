@@ -148,13 +148,13 @@ document.addEventListener('DOMContentLoaded', function () {
         eventDidMount: function (info) {
             const day = info.event.start.getDay();
             const colors = {
-                0: '#EF4444',
-                1: '#FACC15',
-                2: '#EC4899',
-                3: '#22C55E',
-                4: '#F97316',
-                5: '#3B82F6',
-                6: '#8B5CF6'
+                        0: '#EF4444', // อาทิตย์ - แดง
+                        1: '#FACC15', // จันทร์ - เหลือง
+                        2: '#EC4899', // อังคาร - ชมพู
+                        3: '#22C55E', // พุธ - เขียว
+                        4: '#F97316', // พฤหัส - ส้ม
+                        5: '#3B82F6', // ศุกร์ - ฟ้า
+                        6: '#8B5CF6' // เสาร์ - ม่วง
             };
 
             info.el.style.backgroundColor = colors[day];
