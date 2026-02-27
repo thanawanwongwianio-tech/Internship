@@ -88,15 +88,26 @@
                 class="bg-white rounded-xl border border-gray-200 drop-shadow p-5 w-full max-w-sm mx-auto h-full flex flex-col hover:shadow-md transition-shadow duration-300">
 <div class="relative h-40 bg-gray-200 overflow-hidden rounded-lg">
     {{-- ปุ่มแชร์ --}}
-    <button
+    {{-- <button
         class="absolute top-2 right-2 z-10 flex items-center gap-1 px-3 py-1.5
                text-xs text-white bg-black/60 rounded-full hover:bg-black/80 transition">
-             <!-- icon -->
-
-        <!-- text (mobile only) -->
-        {{-- <span class="md:hidden">แชร์</span> --}}
     แชร์
-    </button>
+    </button> --}}
+    @php
+    $locale = app()->currentLocale();
+@endphp
+<button
+    onclick="shareTraining(
+        '{{ route('training.detail', $session->course_session_id) }}',
+        '{{ $locale === 'th'
+            ? ($course->course_name_th ?? $course->course_name_en)
+            : ($course->course_name_en ?? $course->course_name_th) }}'
+    )"
+    class="absolute top-2 right-2 z-10 flex items-center gap-1
+           px-3 py-1.5 text-xs text-white
+           bg-black/60 rounded-full hover:bg-black/80 transition">
+    แชร์
+</button>
 
     {{-- รูป --}}
     @if ($session->image_path)
@@ -134,9 +145,9 @@
                         <p class="text-gray-900 font-semibold leading-snug">
                             @php $locale = app()->getLocale(); @endphp
 
-                            {{ $locale === 'en'
-                                ? $course->course_name_en ?? ($course->course_name_th ?? '-')
-                                : $course->course_name_th ?? ($course->course_name_en ?? '-') }}
+                            {{ $locale === 'th'
+                                ? $course->course_name_th ?? ($course->course_name_en ?? '-')
+                                : $course->course_name_en ?? ($course->course_name_th ?? '-') }}
                         </p>
                     </div>
 
@@ -239,7 +250,104 @@
     <div id="pagination" class="mt-8 mb-8 flex justify-center">
         {{ $sessions->links() }}
     </div>
+<dialog id="shareDialog"
+    class="rounded-xl p-0 w-[90%] max-w-sm
+           fixed inset-0 m-auto
+           backdrop:bg-black/50">
 
+    <!-- Header -->
+    <div class="flex items-center justify-between bg-yellow-400 px-4 py-3">
+      <h3 id="shareTitle"
+    class="text-lg font-semibold text-gray-900 text-center mb-4">
+    ชื่อคอร์สอบรม
+</h3>
+        <button onclick="closeShareDialog()"
+                class="text-gray-800 hover:text-red-600 text-xl leading-none">
+            ✕
+        </button>
+    </div>
+
+    <!-- Body -->
+    <div class="p-6 space-y-5 text-center">
+
+        <!-- QR Code -->
+        <div class="flex justify-center">
+            <img id="shareQr"
+                 class="w-40 h-40 border rounded-md"
+                 alt="QR Code">
+        </div>
+
+        <!-- Link + Copy -->
+        <div class="flex gap-2">
+            <input id="shareLink"
+                   readonly
+                   class="flex-1 text-sm border rounded-lg px-3 py-2 bg-gray-50">
+
+            <button onclick="copyShareLink()"
+                    class="px-4 py-2 text-sm rounded-lg
+                           bg-gray-800 text-white hover:bg-gray-900 transition">
+                Copy
+            </button>
+        </div>
+
+        <!-- Close -->
+        <button onclick="closeShareDialog()"
+                class="w-full py-2 text-sm rounded-lg
+                       bg-gray-200 hover:bg-gray-300 transition">
+            ปิด
+        </button>
+    </div>
+</dialog>
+<script>
+function shareTraining(url, title = 'คอร์สอบรม') {
+
+    const isMobile = /Android|iPhone|iPad/i.test(navigator.userAgent);
+
+    // 📱 Mobile → Native Share
+    if (isMobile && navigator.share) {
+        navigator.share({
+            title: title,
+            text: 'ขอเชิญเข้าร่วมอบรม',
+            url: url
+        }).catch(() => {});
+        return;
+    }
+
+    // 🖥 Desktop → Custom Dialog
+    const dialog = document.getElementById('shareDialog');
+
+    // 🔹 ใส่ชื่อคอร์สในหัว Dialog
+    const titleEl = document.getElementById('shareTitle');
+    if (titleEl) {
+        titleEl.innerText = title;
+    }
+
+    // 🔹 ใส่ลิงก์
+    document.getElementById('shareLink').value = url;
+
+    // 🔹 สร้าง QR Code
+    document.getElementById('shareQr').src =
+        'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data='
+        + encodeURIComponent(url);
+
+    dialog.showModal();
+}
+
+function closeShareDialog() {
+    document.getElementById('shareDialog').close();
+}
+
+function copyShareLink() {
+    const input = document.getElementById('shareLink');
+    input.select();
+    input.setSelectionRange(0, 99999);
+    document.execCommand('copy');
+
+    // UX แบบเว็บองค์กร (ไม่ใช้ alert ก็ได้)
+    input.classList.add('ring', 'ring-green-400');
+    setTimeout(() => input.classList.remove('ring', 'ring-green-400'), 800);
+}
+</script>
     {{-- Script สำหรับ Flatpickr ที่ทำงานร่วมกับ Livewire --}}
     <script>
         let startPicker, endPicker;
