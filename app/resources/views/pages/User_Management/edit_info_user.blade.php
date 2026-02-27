@@ -90,8 +90,10 @@
 
                                         {{-- ปุ่มเพิ่มคำนำหน้า (แสดงเฉพาะ Super Admin) --}}
                                         @if (Auth::check() && Auth::user()->role_id == 1)
-                                            <div id="addTitleBtnContainer" class="hidden w-auto shrink-0">
-                                                <button type="button" onclick="openAddTitleModal()" class="w-full text-white bg-green-500 hover:bg-green-600 font-medium rounded-lg text-sm px-3 py-2 transition-colors whitespace-nowrap shadow-sm h-full">
+                                            <div id="addTitleBtnContainer" class="w-auto shrink-0">
+                                                {{-- ใส่ ID ให้ปุ่ม, ปรับคลาสสีเทาตั้งต้น (bg-gray-300), และใส่ disabled ไว้ก่อน --}}
+                                                <button type="button" id="triggerAddTitleBtn" onclick="openAddTitleModal()" disabled 
+                                                    class="editable-button w-full text-white bg-gray-300 cursor-not-allowed font-medium rounded-lg text-sm px-3 py-2 transition-colors whitespace-nowrap shadow-sm h-full">
                                                     + เพิ่มคำนำหน้า
                                                 </button>
                                             </div>
@@ -354,9 +356,16 @@
                     'focus:border-yellow-400');
             });
             //    แสดงปุ่มเพิ่มคำนำหน้า 
-            const addTitleBtn = document.getElementById('addTitleBtnContainer');
+            const addTitleBtn = document.getElementById('triggerAddTitleBtn');
             if (addTitleBtn) {
-                addTitleBtn.classList.remove('hidden');
+                // ปลดล็อกให้กดได้
+                addTitleBtn.disabled = false;
+                
+                // ลบคลาสสีเทา และ cursor ห้ามกด
+                addTitleBtn.classList.remove('bg-gray-300', 'cursor-not-allowed');
+                
+                // เพิ่มคลาสสีเขียว
+                addTitleBtn.classList.add('bg-green-500', 'hover:bg-green-600');
             }
         }
 
