@@ -38,7 +38,7 @@ return [
     'DateRegistEnd' => 'DateRegistEnd',
     'Check' => 'Check',
     'CountCheckIn' => 'CountCheckIn',
-    'MaxEnroll' => 'MaxEnroll',
+    'MaxEnroll' => 'Seats Available/Total',
     //
     'No courses found' => 'No courses found',
     'registration_results' => 'Registration Results',

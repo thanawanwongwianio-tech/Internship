@@ -316,7 +316,7 @@
                             <div class="p-4 flex flex-col gap-2">
                                 <label class="inline-flex items-center cursor-pointer">
                                     <input type="checkbox" id="auto_close_check" name="auto_close_if_full"
-                                        value="1" class="sr-only peer" checked>
+                                        value="1" class="sr-only peer">
                                     <div
                                         class="relative w-9 h-5 bg-gray-200 rounded-full peer dark:bg-gray-700
                                                     peer-checked:after:translate-x-[100%] after:content-[''] after:absolute

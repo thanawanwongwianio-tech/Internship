@@ -250,14 +250,14 @@
                     <div class="flex-1 flex">
                         <div
                             class="w-1/3 md:w-[200px] p-3 text-right font-bold text-gray-700 border-r border-gray-200 flex items-center justify-end">
-                            จํานวนที่นั่ง/เหลือ :
+                            ที่นั่งว่าง/ทั้งหมด :
                         </div>
                         <div class="flex-1 p-3 flex items-center">
                             @php
                                 $usedSeats = $courseSession->enrollments->count();
                                 $remaining = $courseSession->seats_total - $usedSeats;
                             @endphp
-                            {{ $total }} / {{ max(0, $total - $booked) }}
+                            {{ $remaining }} / {{ $courseSession->seats_total ?? '-' }}
                         </div>
                     </div>
                     <div class="flex-1 flex">
