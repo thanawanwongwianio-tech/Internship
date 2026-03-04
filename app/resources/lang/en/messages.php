@@ -84,4 +84,5 @@ return [
     'registerwith' => 'Register with',
     'or' => 'or',
     'regisfortraining' => 'Register to enroll for training',
+    'report' => 'Training Report',
 ];

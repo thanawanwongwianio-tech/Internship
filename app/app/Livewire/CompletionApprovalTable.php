@@ -19,6 +19,10 @@ class CompletionApprovalTable extends Component
 
     // ตัวแปรเก็บ ID ที่ถูกเลือก
     public $selected = [];
+    // Modal state for failing reason
+    public $showFailModal = false;
+    public $failReason = '';
+    public $targetIds = [];
 
     public function mount($courseSessionId)
     {
@@ -34,14 +38,14 @@ class CompletionApprovalTable extends Component
     public function setStatus($enrollmentId, $status)
     {
         $enrollment = Enrollment::findOrFail($enrollmentId);
-        
+
         // อัปเดตสถานะ (0 = ยังไม่ตัดสิน, 1 = ผ่าน, 2 = ไม่ผ่าน)
         $enrollment->update([
             'completion_status' => $status,
             // ถ้า status เป็น 1 (ผ่าน) ให้สิทธิ์รับวุฒิบัตร (1) แต่ถ้าเป็น 0 หรือ 2 ให้ยกเลิกสิทธิ์ (0)
-            'certificate_status' => $status == 1 ? 1 : 0 
+            'certificate_status' => $status == 1 ? 1 : 0
         ]);
-        
+
         if ($status == 1 || $status == 2) {
             // 🟢 เตรียมข้อมูลส่งเข้าอีเมล
             $user = $enrollment->user;
@@ -76,7 +80,7 @@ class CompletionApprovalTable extends Component
                 'completion_status' => 1,
                 'certificate_status' => 1
             ]);
-            
+
             // 🟢 เตรียมข้อมูลส่งเข้าอีเมล
             $user = $enroll->user;
             $courseName = $enroll->courseSession->course->course_name_th ?? $enroll->courseSession->course->course_name_en ?? 'ไม่ระบุชื่อคอร์ส';
@@ -118,12 +122,44 @@ class CompletionApprovalTable extends Component
         $count = count($this->selected);
         $this->selected = [];
         $statusText = $status == 1 ? 'ผ่าน' : 'ไม่ผ่าน';
-        
+
         session()->flash('success', "อัปเดตสถานะเป็น \"$statusText\" จำนวน $count รายการเรียบร้อยแล้ว");
     }
-    
+
     public function updatingSearch() { $this->selected = []; }
     public function updatingPage() { $this->selected = []; }
+
+    // เปิด modal ใส่เหตุผลไม่ผ่าน (รับได้ทั้ง single id หรือ array)
+    public function openFailModal($ids)
+    {
+        $this->targetIds = (array) $ids;
+        $this->failReason = '';
+        $this->showFailModal = true;
+    }
+
+    public function confirmFail()
+    {
+        $this->validate([
+            'failReason' => 'required|min:5',
+        ]);
+
+        Enrollment::whereIn('enrollment_id', $this->targetIds)
+            ->update([
+                'completion_status' => 2,
+                'fail_reason' => $this->failReason,
+            ]);
+
+        // ส่งอีเมลแจ้งผลลัพธ์ให้ผู้เข้าอบรมด้วย (ตามรูปแบบอื่นๆ ในคลาสนี้)
+        $enrollments = Enrollment::whereIn('enrollment_id', $this->targetIds)->get();
+        foreach ($enrollments as $enrollment) {
+            $user = $enrollment->user;
+            $courseName = $enrollment->courseSession->course->course_name_th ?? $enrollment->courseSession->course->course_name_en ?? 'ไม่ระบุชื่อคอร์ส';
+            Mail::to($user->email)->send(new TrainingResultMail($user, $courseName, 'failed'));
+        }
+
+        $this->reset(['showFailModal', 'failReason', 'targetIds', 'selected']);
+        session()->flash('success', 'อัปเดตสถานะเป็น "ไม่ผ่าน" เรียบร้อยแล้ว');
+    }
 
     public function render()
     {

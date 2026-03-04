@@ -3,7 +3,7 @@
     @if(count($selected) > 0)
         <div class="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 bg-gray-900 text-white px-6 py-3 rounded-full shadow-2xl flex items-center gap-4 animate-bounce-in">
             <span class="font-medium text-sm">เลือกอยู่ <span class="text-yellow-400 font-bold text-lg">{{ count($selected) }}</span> รายการ</span>
-            
+
             <div class="h-6 w-px bg-gray-600 mx-2"></div>
 
             <button wire:click="updateSelectedStatus(1)" wire:confirm="ยืนยันให้สถานะ 'ผ่าน' กับรายการที่เลือกทั้งหมด?"
@@ -27,8 +27,8 @@
     <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
         {{-- Search --}}
         <div class="relative w-full md:w-80">
-            <input type="text" wire:model.live.debounce.300ms="search" 
-                class="bg-white border border-gray-400 text-sm rounded-lg block w-full pl-4 p-2.5" 
+            <input type="text" wire:model.live.debounce.300ms="search"
+                class="bg-white border border-gray-400 text-sm rounded-lg block w-full pl-4 p-2.5"
                 placeholder="ค้นหาชื่อหรือชื่อผู้ใช้...">
         </div>
 
@@ -46,7 +46,7 @@
                 <tr>
                     {{-- 🟢 เพิ่ม Column Checkbox หัวตาราง --}}
                     <th class="px-6 py-4 w-4">
-                        <input type="checkbox" 
+                        <input type="checkbox"
                             class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 focus:ring-2"
                             {{-- ทริค: ถ้าเลือกครบทุกตัวในหน้านี้ ให้ติ๊กถูก --}}
                             @if(count($enrollments) > 0 && count(array_intersect($enrollments->pluck('enrollment_id')->toArray(), $selected)) === count($enrollments)) checked @endif
@@ -68,11 +68,11 @@
                             <input type="checkbox" value="{{ $enroll->enrollment_id }}" wire:model.live="selected"
                                 class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 focus:ring-2 cursor-pointer">
                         </td>
-                        
+
                         <td class="px-6 py-4">
                             @php
                                 $userInfo = $enroll->user->information;
-                                
+
                                 if ($userInfo->firstname || $userInfo->lastname) {
                                     $fullName = trim($userInfo->firstname . ' ' . $userInfo->lastname);
                                 } elseif ($userInfo->firstname_en || $userInfo->lastname_en) {
@@ -107,17 +107,19 @@
                         <td class="px-6 py-4 text-right">
                             @if($enroll->completion_status == 0)
                                 <div class="flex justify-end gap-2">
-                                    <button wire:click="setStatus({{ $enroll->enrollment_id }}, 1)" 
+                                    <button wire:click="setStatus({{ $enroll->enrollment_id }}, 1)"
                                         class="text-xs font-bold px-3 py-1.5 rounded-lg border border-green-200 text-green-600 hover:bg-green-50 transition">
                                         ให้ผ่าน
                                     </button>
-                                    <button wire:click="setStatus({{ $enroll->enrollment_id }}, 2)" 
-                                        class="text-xs font-bold px-3 py-1.5 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 transition">
-                                        ไม่ผ่าน
-                                    </button>
+                                    <button
+    wire:click="openFailModal({{ $enroll->enrollment_id }})"
+    class="text-xs font-bold px-3 py-1.5 rounded-lg
+           border border-red-200 text-red-600 hover:bg-red-50 transition">
+    ไม่ผ่าน
+</button>
                                 </div>
                             @else
-                                <button wire:click="setStatus({{ $enroll->enrollment_id }}, 0)" 
+                                <button wire:click="setStatus({{ $enroll->enrollment_id }}, 0)"
                                     class="text-xs font-bold px-3 py-1.5 rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-100 transition">
                                     ยกเลิกสถานะ
                                 </button>
@@ -131,4 +133,37 @@
         </table>
     </div>
     <div class="mt-4">{{ $enrollments->links() }}</div>
+
+    @if($showFailModal)
+    <div class="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+    <div class="bg-white rounded-xl w-full max-w-md p-6">
+        <h3 class="text-lg font-bold mb-3">เหตุผลที่ไม่ให้ผ่าน</h3>
+
+        <textarea
+            wire:model.defer="failReason"
+            class="w-full border rounded-lg p-3"
+            rows="4"
+            placeholder="เช่น เช็คชื่อไม่ครบ / ไม่เข้าร่วมกิจกรรม">
+        </textarea>
+
+        @error('failReason')
+            <div class="text-red-500 text-xs mt-1">{{ $message }}</div>
+        @enderror
+
+        <div class="flex justify-end gap-2 mt-4">
+            <button
+                wire:click="$set('showFailModal', false)"
+                class="px-4 py-2 border rounded-lg">
+                ยกเลิก
+            </button>
+
+            <button
+                wire:click="confirmFail"
+                class="px-4 py-2 bg-red-600 text-white rounded-lg">
+                ยืนยันไม่ผ่าน
+            </button>
+        </div>
+    </div>
+</div>
+@endif
 </div>

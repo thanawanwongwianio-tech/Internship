@@ -136,17 +136,21 @@
                                 <div class="flex items-center justify-center gap-6">
                                     <!-- ประเมิน -->
                                     @if ($enrollment->evaluation_status == 1)
-                                        <button disabled class="flex flex-col items-center text-gray-600  cursor-not-allowed">
-                                            <span class="w-9 h-9 rounded-full  flex items-center justify-center shadow-sm">
-                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        <button disabled
+                                            class="flex flex-col items-center text-gray-600  cursor-not-allowed">
+                                            <span
+                                                class="w-9 h-9 rounded-full  flex items-center justify-center shadow-sm">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor"
+                                                    viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        stroke-width="2"
                                                         d="M11 5h6M4 7v12a2 2 0 002 2h12a2 2 0 002-2V7M7 7l10 0M9 11l6 0M9 15l6 0" />
                                                 </svg>
                                             </span>
                                             <span class="text-xs mt-1">{{ __('messages.assessed') }}</span>
                                         </button>
-                                    <!-- ตัดเงื่อนไขที่ต้องผ่านการอบรมออก -->
-                                    {{-- @elseif($enrollment->completion_status != 1)
+                                        <!-- ตัดเงื่อนไขที่ต้องผ่านการอบรมออก -->
+                                        {{-- @elseif($enrollment->completion_status != 1)
                                         <button disabled class="flex flex-col items-center text-gray-400  cursor-not-allowed">
                                             <span class="w-9 h-9 rounded-full  flex items-center justify-center shadow-sm">
                                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -159,7 +163,8 @@
                                     @else
                                         <form method="POST" action="{{ route('sendtoassess') }}" target="_blank">
                                             @csrf
-                                            <input type="hidden" name="enrollment_id" value="{{ $enrollment->enrollment_id }}">
+                                            <input type="hidden" name="enrollment_id"
+                                                value="{{ $enrollment->enrollment_id }}">
                                             <input type="hidden" name="course_session_uuid"
                                                 value="{{ $enrollment->courseSession->uuid }}">
 
@@ -167,8 +172,10 @@
                                                 class="flex flex-col items-center text-gray-600 hover:text-gray-900">
                                                 <span
                                                     class="w-9 h-9 rounded-full bg-white hover:bg-gray-100 flex items-center justify-center shadow-sm">
-                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor"
+                                                        viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                                            stroke-width="2"
                                                             d="M11 5h6M4 7v12a2 2 0 002 2h12a2 2 0 002-2V7M7 7l10 0M9 11l6 0M9 15l6 0" />
                                                     </svg>
                                                 </span>
@@ -178,30 +185,33 @@
                                     @endif
                             @endif
 
-                                <!-- วุฒิบัตร / ดาวน์โหลด -->
+                            <!-- วุฒิบัตร / ดาวน์โหลด -->
                             @if (isset($enrollment->certificate->cert_number))
-                                @if ($enrollment->certificate_status == 1)                                  
-                                    {{-- @if($enrollment->certificate && $enrollment->certificate->is_change_name == 1) --}}
-                                        {{-- ยืนยันแล้ว -> เป็น Link เปิด PDF ทันที (ส่ง cert_number) --}}
-                                        <a href="{{ route('enrollment.certificate', $enrollment->certificate->cert_number) }}"
-                                            target="_blank" title="ดาวน์โหลดวุฒิบัตร"
-                                            class="flex flex-col items-center text-green-600 hover:text-green-800 cursor-pointer">
-                                            <span
-                                                class="w-9 h-9 rounded-full bg-white hover:bg-gray-100 flex items-center justify-center shadow-sm">
-                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                        d="M12 8v8m0 0l3-3m-3 3l-3-3M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                                </svg>
-                                            </span>
-                                            <span class="text-xs mt-1">{{ __('messages.certificate') }}</span>
-                                        </a>                                   
+                                @if ($enrollment->certificate_status == 1)
+                                    {{-- @if ($enrollment->certificate && $enrollment->certificate->is_change_name == 1) --}}
+                                    {{-- ยืนยันแล้ว -> เป็น Link เปิด PDF ทันที (ส่ง cert_number) --}}
+                                    <a href="{{ route('enrollment.certificate', $enrollment->certificate->cert_number) }}"
+                                        target="_blank" title="ดาวน์โหลดวุฒิบัตร"
+                                        class="flex flex-col items-center text-green-600 hover:text-green-800 cursor-pointer">
+                                        <span
+                                            class="w-9 h-9 rounded-full bg-white hover:bg-gray-100 flex items-center justify-center shadow-sm">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor"
+                                                viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M12 8v8m0 0l3-3m-3 3l-3-3M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                            </svg>
+                                        </span>
+                                        <span class="text-xs mt-1">{{ __('messages.certificate') }}</span>
+                                    </a>
                                 @else
                                     {{-- ปุ่ม Disabled (รออนุมัติ / ไม่อนุมัติ) --}}
                                     <button type="button" disabled
                                         title="{{ $enrollment->certificate_status === 0 ? 'ไม่อนุมัติ' : 'รออนุมัติ' }}"
                                         class="flex flex-col items-center text-gray-400 cursor-not-allowed">
-                                        <span class="w-9 h-9 rounded-full bg-white flex items-center justify-center shadow-sm">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <span
+                                            class="w-9 h-9 rounded-full bg-white flex items-center justify-center shadow-sm">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor"
+                                                viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                     d="M12 8v8m0 0l3-3m-3 3l-3-3M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                             </svg>
@@ -210,65 +220,119 @@
                                     </button>
                                 @endif
                             @endif
-                                <!-- ดูเพิ่มเติม -->
-                                <button
-                                    onclick="
-                                                                                                                            @php
-                                                                                                                                $course = optional($enrollment->courseSession?->course);
-                                                                                                                                $locale = app()->getLocale();
+                            <!-- ดูเพิ่มเติม -->
+                            <button
+                                onclick="
+                                    @php
+    $course = optional($enrollment->courseSession?->course);
+    $locale = app()->getLocale();
 
-                                                                                                                                if ($locale === 'en') {
-                                                                                                                                    $courseTitle = $course->course_name_en ?: ($course->course_name_th ?? '-');
-                                                                                                                                } else {
-                                                                                                                                    $courseTitle = $course->course_name_th ?: ($course->course_name_en ?? '-');
-                                                                                                                            } @endphp
-                                                                                        document.getElementById('dg-title').innerText = '{{ addslashes($courseTitle) }}';
+    if ($locale === 'en') {
+        $courseTitle = $course->course_name_en ?: ($course->course_name_th ?? '-');
+    } else {
+        $courseTitle = $course->course_name_th ?: ($course->course_name_en ?? '-');
+    }
+
+    // ===== RESULT =====
+    if ($enrollment->completion_status == 1) {
+        $resultText  = __('messages.pass');
+        $resultColor = 'text-green-600 font-medium';
+    } elseif ($enrollment->completion_status == 2) {
+        $resultText  = __('messages.not_pass');
+        $resultColor = 'text-red-600 font-medium';
+    } else {
+        $resultText  = __('messages.pending');
+        $resultColor = 'text-gray-500 font-medium';
+    }
+
+    // ===== REPORT =====
+    $reportText = $enrollment->completion_status == 2
+        ? ($enrollment->fail_reason ?? '-')
+        : '-';
+
+    $reportColor = $enrollment->completion_status == 2
+        ? 'text-red-500 font-medium'
+        : 'text-gray-400';
+
+            // 👇 เพิ่มตัวนี้
+    $reportDisplay = $enrollment->completion_status == 2
+        ? 'inline'
+        : 'none';
+
+    // ===== EVALUATION =====
+    $evalText  = $enrollment->evaluation_status == 1
+        ? __('messages.assessed')
+        : __('messages.not_assessed');
+
+    $evalColor = $enrollment->evaluation_status == 1
+        ? 'text-green-600 font-medium'
+        : 'text-red-600 font-medium';
+
+    // ===== CERTIFICATE =====
+    $certText  = $enrollment->certificate_status == 1
+        ? __('messages.can_receive')
+        : __('messages.cannot_receive');
+
+    $certColor = $enrollment->certificate_status == 1
+        ? 'text-green-600 font-medium'
+        : 'text-red-600 font-medium';
+@endphp
+document.getElementById('dg-title').innerText   = '{{ addslashes($courseTitle) }}';
                                                                                                                                 document.getElementById('dg-detail').innerText  = '{{ addslashes(optional($enrollment->courseSession?->course)->description ?? '-') }}';
-                                                                                                                                document.getElementById('dg-speaker').innerText = '{{ addslashes(optional($enrollment->courseSession?->course)->speaker ?? '-') }}';
+                                                                                                                                document.getElementById('dg-speaker').innerText = '{{ addslashes($enrollment->courseSession->lecturer_name ?? '-') }}';
                                                                                                                                 document.getElementById('dg-location').innerText= '{{ addslashes($locations ?: '-') }}';
                                                                                                                                 document.getElementById('dg-start').innerText   = '{{ addslashes($start_date . ' ' . $start_time . ' น.') }}';
                                                                                                                                 document.getElementById('dg-end').innerText     = '{{ addslashes($end_date . ' ' . $end_time . ' น.') }}';
-                                                                                                                                document.getElementById('dg-result').innerText  = '{{ $enrollment->completion_status == 1 ? __('messages.pass') : __('messages.not_pass') }}';
-                                                                                                                                document.getElementById('dg-eval').innerText    = '{{ $enrollment->evaluation_status == 1 ? __('messages.assessed') : __('messages.not_assessed') }}';
-                                                                                                                                document.getElementById('dg-cert').innerText    = '{{ $enrollment->certificate_status == 1 ? __('messages.can_receive') : __('messages.cannot_receive') }}';
+document.getElementById('dg-result').innerText = '{{ addslashes($resultText) }}';
+document.getElementById('dg-result').className = '{{ $resultColor }}';
+
+document.getElementById('dg-report').innerText = '{{ addslashes($reportText) }}';
+document.getElementById('dg-report').className = '{{ $reportColor }}';
+document.getElementById('report-section').style.display = '{{ $reportDisplay }}';
+
+document.getElementById('dg-eval').innerText   = '{{ addslashes($evalText) }}';
+document.getElementById('dg-eval').className   = '{{ $evalColor }}';
+
+document.getElementById('dg-cert').innerText   = '{{ addslashes($certText) }}';
+document.getElementById('dg-cert').className   = '{{ $certColor }}';
                                                                                                                                 document.getElementById('dg-download').href     = '{{ $enrollment->certificate_status == 1 ? route('enrollment.certificate', $enrollment->enrollment_id) : '#' }}';
                                                                                                                             "
-                                    data-modal-target="detailcourse-dg" data-modal-toggle="detailcourse-dg"
-                                    class="flex flex-col items-center text-blue-600 hover:text-blue-800">
+                                data-modal-target="detailcourse-dg" data-modal-toggle="detailcourse-dg"
+                                class="flex flex-col items-center text-blue-600 hover:text-blue-800">
 
-                                    <span
-                                        class="w-9 h-9 rounded-full bg-white hover:bg-gray-100 flex items-center justify-center shadow-sm">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                                        </svg>
-                                    </span>
-                                    <span class="text-xs mt-1">{{ __('messages.details') }}</span>
-                                </button>
+                                <span
+                                    class="w-9 h-9 rounded-full bg-white hover:bg-gray-100 flex items-center justify-center shadow-sm">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                    </svg>
+                                </span>
+                                <span class="text-xs mt-1">{{ __('messages.details') }}</span>
+                            </button>
 
-                            </div>
-                        </td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="8" class="px-4 py-4 text-center text-body">
-                            ไม่มีรอบการอบรมที่เคยเข้าร่วม
-                        </td>
-                    </tr>
-                @endforelse
-
-            </tbody>
-        </table>
-        <nav class="flex items-center flex-wrap justify-between p-4 bg-white border-t border-gray-200">
-            <span class="text-sm font-normal text-body mb-4 md:mb-0 block w-full md:inline md:w-auto">
-                {{ __('messages.display') }}
-                <span class="font-semibold text-heading">{{ $enrollments->firstItem() ?? 0 }}</span>
-                -
-                <span class="font-semibold text-heading">{{ $enrollments->lastItem() ?? 0 }}</span>
-                {{ __('messages.jak') }}
-                <span class="font-semibold text-heading">{{ $enrollments->total() }}</span>
-            </span>
-            {{ $enrollments->links() }}
-        </nav>
     </div>
+    </td>
+    </tr>
+@empty
+    <tr>
+        <td colspan="8" class="px-4 py-4 text-center text-body">
+            ไม่มีรอบการอบรมที่เคยเข้าร่วม
+        </td>
+    </tr>
+    @endforelse
+
+    </tbody>
+    </table>
+    <nav class="flex items-center flex-wrap justify-between p-4 bg-white border-t border-gray-200">
+        <span class="text-sm font-normal text-body mb-4 md:mb-0 block w-full md:inline md:w-auto">
+            {{ __('messages.display') }}
+            <span class="font-semibold text-heading">{{ $enrollments->firstItem() ?? 0 }}</span>
+            -
+            <span class="font-semibold text-heading">{{ $enrollments->lastItem() ?? 0 }}</span>
+            {{ __('messages.jak') }}
+            <span class="font-semibold text-heading">{{ $enrollments->total() }}</span>
+        </span>
+        {{ $enrollments->links() }}
+    </nav>
+</div>
 </div>

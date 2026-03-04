@@ -471,5 +471,4 @@ public function coursesByDate($date)
         // ส่งข้อมูลไปที่ View
         return view('pages.cert_verification', compact('cert', 'enrollment'));
     }
-
 }

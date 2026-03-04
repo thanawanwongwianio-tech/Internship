@@ -60,10 +60,16 @@
                     <span id="dg-end">-</span>
                 </div>
 
-                <div class="flex gap-4">
-                    <span class="w-32 text-gray-500">{{ __('messages.Results_enrollment') }} :</span>
-                    <span id="dg-result" class="text-green-500 font-medium">-</span>
-                </div>
+                   <div class="flex gap-4">
+    <span class="w-32 text-gray-500">{{ __('messages.Results_enrollment') }} :</span>
+    <span id="dg-result" class="font-medium">-</span>
+
+    <!-- 👇 ครอบส่วน report ไว้ -->
+    <div id="report-section" class="flex gap-2">
+        <span class="w-32 text-gray-500">{{ __('messages.report') }} :</span>
+        <span id="dg-report">-</span>
+    </div>
+</div>
 
                 <div class="flex gap-4">
                     <span class="w-32 text-gray-500">{{ __('messages.Evaluation_status') }} :</span>

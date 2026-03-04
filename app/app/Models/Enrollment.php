@@ -15,6 +15,7 @@ class Enrollment extends Model
         'registration_date',
         'registration_status',
         'completion_status',
+        'fail_reason',
         'evaluation_status',
         'final_score',
         'cancel_by',
