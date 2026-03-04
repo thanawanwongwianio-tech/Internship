@@ -103,15 +103,17 @@ class UserController extends Controller
         $user = User::findOrFail($username);
 
         $request->validate([
-            'title_id' => 'required',    
-            'firstname' => 'required',  
-            'lastname' => 'required',
-            'firstname_en' => 'required',
-            'lastname_en' => 'required',   
-            'status' => 'required',      
-            'phone_number' => 'required',
-            'contact_address' => 'nullable',
-            'institute' => 'nullable',
+            'title_id' => 'required|exists:titles,title_id',
+            'firstname' => 'required|string|max:255',
+            'lastname' => 'required|string|max:255',
+            'firstname_en' => 'required|string|max:255', // เพิ่ม
+            'lastname_en' => 'required|string|max:255',  // เพิ่ม
+            'phone_number' => 'required|string|max:20',
+            'contact_address' => 'nullable|string',
+            // ... (เงื่อนไข required_if เดิมของ affiliation ปล่อยไว้เหมือนเดิม)
+            'faculty_id' => 'nullable|exists:faculties,faculty_id',
+            'department' => 'nullable|exists:departments,department_id',
+            'institute' => 'nullable|string|max:255',
         ]);
 
         // ถ้าจุดไหนพัง ให้ยกเลิกการบันทึกทั้งหมด
@@ -126,14 +128,14 @@ class UserController extends Controller
                 'title_id'  => $request->title_id,
                 'firstname' => $request->firstname,
                 'lastname'  => $request->lastname,
-                'firstname_en' => $request->firstname_en,
-                'lastname_en' => $request->lastname_en,
+                'firstname_en' => $request->firstname_en, 
+                'lastname_en' => $request->lastname_en,   
                 'phone_number' => $request->phone_number,
-                'institute' => $request->institute, // รับค่าจากฟอร์ม (ถ้ามี)
-                'contact_address' => $request->contact_address, // รับค่าจากฟอร์ม (ถ้ามี)
+                'institute' => $request->institute, 
+                'contact_address' => $request->contact_address, 
                 'faculty_id' => $request->faculty_id,
+                'department_id' => $request->department, // [แก้ไข] ระบุ department_id ให้ตรงกับ column
                 'created_at' => now(),   
-                
             ]);
         });
 
