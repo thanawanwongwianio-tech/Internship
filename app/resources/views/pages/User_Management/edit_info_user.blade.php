@@ -91,7 +91,6 @@
                                         {{-- ปุ่มเพิ่มคำนำหน้า (แสดงเฉพาะ Super Admin) --}}
                                         @if (Auth::check() && Auth::user()->role_id == 1)
                                             <div id="addTitleBtnContainer" class="w-auto shrink-0">
-                                                {{-- ใส่ ID ให้ปุ่ม, ปรับคลาสสีเทาตั้งต้น (bg-gray-300), และใส่ disabled ไว้ก่อน --}}
                                                 <button type="button" id="triggerAddTitleBtn" onclick="openAddTitleModal()" disabled 
                                                     class="editable-button w-full text-white bg-gray-300 cursor-not-allowed font-medium rounded-lg text-sm px-3 py-2 transition-colors whitespace-nowrap shadow-sm h-full">
                                                     + เพิ่มคำนำหน้า
@@ -316,7 +315,7 @@
 
                     <div id="saveCancelGroup" class="hidden gap-4">
                         <button type="submit"
-                            class="flex items-center gap-2 text-gray-900 bg-blue-400 hover:bg-blue-500 font-bold rounded-lg text-lg px-8 py-2 text-center shadow-md transition-all">
+                            class="flex items-center gap-2 text-white bg-blue-400 hover:bg-blue-500 font-bold rounded-lg text-lg px-8 py-2 text-center shadow-md transition-all">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
@@ -325,7 +324,7 @@
                         </button>
 
                         <button type="button" onclick="cancelEditMode()"
-                            class="flex items-center gap-2 text-gray-600 bg-red-400 hover:bg-red-500 font-bold rounded-lg text-lg px-8 py-2 text-center shadow-md transition-all">
+                            class="flex items-center gap-2 text-white bg-red-400 hover:bg-red-500 font-bold rounded-lg text-lg px-8 py-2 text-center shadow-md transition-all">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M6 18L18 6M6 6l12 12" />

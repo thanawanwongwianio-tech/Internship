@@ -281,4 +281,18 @@ class UserController extends Controller
         return redirect()->route('user.edit_info', ['username' => $user->username])
                          ->with('success', 'บันทึกข้อมูลส่วนตัวเรียบร้อยแล้ว');
     }
+    
+    // ยกเลิกและลบ User ที่เพิ่งสร้างค้างไว้
+    public function cancelCreation($username)
+    {
+        // ใช้ clear cache หรือค้นหาแบบดึงตัวที่ติด SoftDelete มาด้วย เผื่อในกรณีที่มันเผลอ soft delete ไปแล้ว
+        $user = User::withTrashed()->where('username', $username)->first();
+        
+        if ($user) {
+            // ใช้ forceDelete() แทน delete() เพื่อลบออกจาก Database อย่างถาวร
+            $user->forceDelete(); 
+        }
+
+        return redirect()->route('user_manage')->with('success', 'ยกเลิกการเพิ่มผู้ใช้งานเรียบร้อยแล้ว');
+    }
 }

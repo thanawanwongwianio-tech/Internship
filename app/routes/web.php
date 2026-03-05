@@ -253,6 +253,8 @@ Route::middleware(['auth'])->group(function () {
             Route::get('/{username}/info', [UserController::class, 'createInfo'])->name('user.create_info');
             Route::post('/{username}/info', [UserController::class, 'storeInfo'])->name('user.store_info');
             Route::delete('/{username}', [UserController::class, 'destroy'])->name('user.destroy');
+            // ยกเลิกการเพิ่มผู้ใช้และลบข้อมูลที่ค้างอยู่
+            Route::post('/{username}/cancel-creation', [UserController::class, 'cancelCreation'])->name('user.cancel_creation');
         });
     });
 });
