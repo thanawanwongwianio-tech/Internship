@@ -103,7 +103,7 @@ class UserController extends Controller
         $user = User::findOrFail($username);
 
         $request->validate([
-            'title_id' => 'required|exists:titles,title_id',
+            'title_id' => 'required|exists:Title,title_id',
             'firstname' => 'required|string|max:255',
             'lastname' => 'required|string|max:255',
             'firstname_en' => 'required|string|max:255', // เพิ่ม
@@ -111,8 +111,8 @@ class UserController extends Controller
             'phone_number' => 'required|string|max:20',
             'contact_address' => 'nullable|string',
             // ... (เงื่อนไข required_if เดิมของ affiliation ปล่อยไว้เหมือนเดิม)
-            'faculty_id' => 'nullable|exists:faculties,faculty_id',
-            'department' => 'nullable|exists:departments,department_id',
+            'faculty_id' => 'nullable|exists:Faculty,faculty_id',
+            'department' => 'nullable|exists:Department,department_id',
             'institute' => 'nullable|string|max:255',
         ]);
 

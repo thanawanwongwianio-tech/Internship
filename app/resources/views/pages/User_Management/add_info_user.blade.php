@@ -66,7 +66,8 @@
                                 <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row">
                                     <div
                                         class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center justify-start border-r border-gray-200">
-                                        <label for="title_id" class="font-bold text-gray-600 text-sm pl-2">{{ __('manages.prefix') }} :</label>
+                                        <label for="title_id" class="font-bold text-gray-600 text-sm pl-2">{{ __('manages.prefix') }}<span
+                            class="text-red-500">*</span> :</label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center justify-start flex-1 gap-2">
                                         <div class="flex-1">
@@ -99,7 +100,8 @@
                                 <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row">
                                     <div
                                         class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center border-r border-gray-200">
-                                        <label for="firstname" class="font-bold text-gray-600 text-sm pl-2">{{ __('manages.firstname') }} :</label>
+                                        <label for="firstname" class="font-bold text-gray-600 text-sm pl-2">{{ __('manages.firstname') }}<span
+                            class="text-red-500">*</span> :</label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center flex-1">
                                         <input type="text" id="firstname" name="firstname" value="{{ old('firstname') }}"
@@ -110,7 +112,8 @@
                                 <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row">
                                     <div
                                         class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center border-r border-gray-200">
-                                        <label for="lastname" class="font-bold text-gray-600 text-sm pl-2">{{ __('manages.lastname') }} :</label>
+                                        <label for="lastname" class="font-bold text-gray-600 text-sm pl-2">{{ __('manages.lastname') }}<span
+                            class="text-red-500">*</span> :</label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center flex-1">
                                         <input type="text" id="lastname" name="lastname" value="{{ old('lastname') }}"
@@ -125,7 +128,7 @@
                                 <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row">
                                     <div
                                         class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center border-r border-gray-200">
-                                        <label for="firstname_en" class="font-bold text-gray-600 text-sm pl-2">Name(English) :</label>
+                                        <label for="firstname_en" class="font-bold text-gray-600 text-sm pl-2">Name(English)<span class="text-red-500">*</span> :</label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center flex-1">
                                         <input type="text" id="firstname_en" name="firstname_en" value="{{ old('firstname_en') }}"
@@ -136,7 +139,7 @@
                                 <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row">
                                     <div
                                         class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center border-r border-gray-200">
-                                        <label for="lastname_en" class="font-bold text-gray-600 text-sm pl-2">Lastname(English) :</label>
+                                        <label for="lastname_en" class="font-bold text-gray-600 text-sm pl-2">Lastname(English)<span class="text-red-500">*</span> :</label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center flex-1">
                                         <input type="text" id="lastname_en" name="lastname_en" value="{{ old('lastname_en') }}"
@@ -151,7 +154,7 @@
                                 <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row h-fit">
                                     <div
                                         class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center border-r border-gray-200">
-                                        <label for="phone_number" class="font-bold text-gray-600 text-sm pl-2">{{ __('manages.phone') }} :</label>
+                                        <label for="phone_number" class="font-bold text-gray-600 text-sm pl-2">{{ __('manages.phone') }}<span class="text-red-500">*</span> :</label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center flex-1">
                                         <input type="tel" id="phone_number" name="phone_number" value="{{ old('phone_number') }}"
@@ -186,7 +189,7 @@
                                     <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row">
                                         <div
                                             class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center justify-start border-r border-gray-200">
-                                            <label for="status" class="font-bold text-gray-600 text-sm pl-2">{{ __('manages.Participant status') }} :</label>
+                                            <label for="status" class="font-bold text-gray-600 text-sm pl-2">{{ __('manages.Participant status') }}<span class="text-red-500">*</span> :</label>
                                         </div>
                                         <div class="p-2 bg-white flex items-center justify-start flex-1">
                                             <select id="status" name="status"

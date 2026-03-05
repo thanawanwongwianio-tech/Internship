@@ -69,7 +69,7 @@
                                     <div
                                         class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center justify-start border-r border-gray-200">
                                         <label for="title"
-                                            class="font-bold text-gray-600 text-sm pl-2">{{ __('manages.prefix') }}
+                                            class="font-bold text-gray-600 text-sm pl-2">{{ __('manages.prefix') }}<span class="text-red-500">*</span>
                                             :</label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center justify-start flex-1">
@@ -107,7 +107,7 @@
                                     <div
                                         class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center border-r border-gray-200">
                                         <label for="firstname"
-                                            class="font-bold text-gray-600 text-sm pl-2">{{ __('manages.firstname') }}
+                                            class="font-bold text-gray-600 text-sm pl-2">{{ __('manages.firstname') }}<span class="text-red-500">*</span>
                                             :</label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center flex-1">
@@ -121,7 +121,7 @@
                                     <div
                                         class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center border-r border-gray-200">
                                         <label for="lastname"
-                                            class="font-bold text-gray-600 text-sm pl-2">{{ __('manages.lastname') }}
+                                            class="font-bold text-gray-600 text-sm pl-2">{{ __('manages.lastname') }}<span class="text-red-500">*</span>
                                             :</label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center flex-1">
@@ -137,7 +137,7 @@
                                 <div class="border border-gray-200 rounded-sm overflow-hidden flex flex-col md:flex-row">
                                     <div
                                         class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center border-r border-gray-200">
-                                        <label for="firstname_en" class="font-bold text-gray-600 text-sm pl-2">Name(English)
+                                        <label for="firstname_en" class="font-bold text-gray-600 text-sm pl-2">Name(English)<span class="text-red-500">*</span>
                                             :</label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center flex-1">
@@ -151,7 +151,7 @@
                                     <div
                                         class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center border-r border-gray-200">
                                         <label for="lastname_en"
-                                            class="font-bold text-gray-600 text-sm pl-2">Lastname(English)
+                                            class="font-bold text-gray-600 text-sm pl-2">Lastname(English)<span class="text-red-500">*</span>
                                             :</label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center flex-1">
@@ -170,7 +170,7 @@
                                     <div
                                         class="w-full md:w-[150px] bg-gray-50 p-2 flex items-center border-r border-gray-200">
                                         <label for="phone_number"
-                                            class="font-bold text-gray-600 text-sm pl-2">{{ __('manages.phone') }}
+                                            class="font-bold text-gray-600 text-sm pl-2">{{ __('manages.phone') }}<span class="text-red-500">*</span>
                                             :</label>
                                     </div>
                                     <div class="p-2 bg-white flex items-center flex-1">
