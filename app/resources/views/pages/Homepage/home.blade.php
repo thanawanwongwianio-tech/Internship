@@ -15,46 +15,6 @@
         @livewire('home.training-card')
     </div>
 
-
-    {{-- <script>
-        const searchInput = document.getElementById('search');
-        const startInput = document.getElementById('date_start');
-        const endInput = document.getElementById('date_end');
-
-        function fetchSessions() {
-            const search = searchInput.value;
-            const start = startInput.value;
-            const end = endInput.value;
-
-            const params = new URLSearchParams({
-                search: search,
-                start_date: start,
-                end_date: end
-            });
-
-            fetch(`/?${params.toString()}`, {
-                    headers: {
-                        'X-Requested-With': 'XMLHttpRequest'
-                    }
-                })
-                .then(res => res.text())
-                .then(html => {
-                    const parser = new DOMParser();
-                    const doc = parser.parseFromString(html, 'text/html');
-
-                    document.getElementById('session-list').innerHTML =
-                        doc.getElementById('session-list').innerHTML;
-
-                    document.getElementById('pagination').innerHTML =
-                        doc.getElementById('pagination').innerHTML;
-                });
-
-        }
-
-        searchInput.addEventListener('keyup', fetchSessions);
-        startInput.addEventListener('change', fetchSessions);
-        endInput.addEventListener('change', fetchSessions);
-    </script> --}}
     <script>
         const searchInput = document.getElementById('search');
         const startInput = document.getElementById('date_start');

@@ -9,22 +9,24 @@ use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 
-class TrainingResultMail extends Mailable
+class TrainingResultMail extends Mailable implements ShouldQueue
 {
     use Queueable, SerializesModels;
 
     public $user;
     public $courseName;
     public $statusType; // 'passed' (ผ่าน) หรือ 'failed' (ไม่ผ่าน)
+    public $note;
 
     /**
      * Create a new message instance.
      */
-    public function __construct($user, $courseName, $statusType)
+    public function __construct($user, $courseName, $statusType, $note)
     {
         $this->user = $user;
         $this->courseName = $courseName;
         $this->statusType = $statusType;
+        $this->note = $note;
     }
 
     /**

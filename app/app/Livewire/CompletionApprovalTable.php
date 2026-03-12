@@ -53,7 +53,7 @@ class CompletionApprovalTable extends Component
             $note = $enrollment->note; // ข้อความ note ที่อาจมีเหตุผลประกอบการตัดสินผล (ถ้ามี)
 
             // 🟢 สั่งส่งอีเมล! (ไม่ต้องกลัวเว็บค้าง เพราะเราใส่ ShouldQueue ไว้แล้ว ระบบจะเอาไปหย่อนลงตู้ไปรษณีย์ให้ทันที)
-            Mail::to($user->email)->send(new TrainingResultMail($user, $courseName, $status == 1 ? 'passed' : 'failed'));
+            Mail::to($user->email)->send(new TrainingResultMail($user, $courseName, $status == 1 ? 'passed' : 'failed', $note));
         }
 
         $statusMessage = $status == 1 ? 'ผ่าน' : ($status == 2 ? 'ไม่ผ่าน' : 'ยังไม่ตัดสินผล');
@@ -87,7 +87,7 @@ class CompletionApprovalTable extends Component
             $note = $enroll->note; // ข้อความ note ที่อาจมีเหตุผลประกอบการตัดสินผล (ถ้ามี)
 
             // 🟢 สั่งส่งอีเมล! (ไม่ต้องกลัวเว็บค้าง เพราะเราใส่ ShouldQueue ไว้แล้ว ระบบจะเอาไปหย่อนลงตู้ไปรษณีย์ให้ทันที)
-            Mail::to($user->email)->send(new TrainingResultMail($user, $courseName, 'passed'));
+            Mail::to($user->email)->send(new TrainingResultMail($user, $courseName, 'passed', $note));
         }
 
         session()->flash('success', 'อนุมัติผู้ผ่านการอบรมจำนวน ' . $qualifiedEnrollments->count() . ' คน เรียบร้อยแล้ว');
@@ -115,7 +115,7 @@ class CompletionApprovalTable extends Component
             $note = $enrollment->note; // ข้อความ note ที่อาจมีเหตุผลประกอบการตัดสินผล (ถ้ามี)
 
             // 🟢 สั่งส่งอีเมล! (ไม่ต้องกลัวเว็บค้าง เพราะเราใส่ ShouldQueue ไว้แล้ว ระบบจะเอาไปหย่อนลงตู้ไปรษณีย์ให้ทันที)
-            Mail::to($user->email)->send(new TrainingResultMail($user, $courseName, $status == 1 ? 'passed' : 'failed'));
+            Mail::to($user->email)->send(new TrainingResultMail($user, $courseName, $status == 1 ? 'passed' : 'failed', $note));
         }
 
         // รีเซ็ตค่าที่เลือกและแจ้งเตือน
@@ -154,7 +154,7 @@ class CompletionApprovalTable extends Component
         foreach ($enrollments as $enrollment) {
             $user = $enrollment->user;
             $courseName = $enrollment->courseSession->course->course_name_th ?? $enrollment->courseSession->course->course_name_en ?? 'ไม่ระบุชื่อคอร์ส';
-            Mail::to($user->email)->send(new TrainingResultMail($user, $courseName, 'failed'));
+            Mail::to($user->email)->send(new TrainingResultMail($user, $courseName, 'failed', $this->failReason));
         }
 
         $this->reset(['showFailModal', 'failReason', 'targetIds', 'selected']);

@@ -382,10 +382,17 @@ function copyShareLink() {
                     convertYearToThai(instance);
                     formatAltInputThai(instance);
 
+                    // 🟢 โค้ดพระเอกของเรา: ดึง Object วันที่มาใช้งาน
+                    let dateObj = selectedDates[0] ? selectedDates[0] : null;
+
                     if (instance.input.id === 'date_start_picker') {
                         @this.set('startDate', dateStr);
+                        // 🟢 ถ้าเลือกวันเริ่มต้น ให้ล็อค minDate ของวันสิ้นสุด
+                        if (endPicker) endPicker.set('minDate', dateObj);
                     } else {
                         @this.set('endDate', dateStr);
+                        // 🟢 ถ้าเลือกวันสิ้นสุด ให้ล็อค maxDate ของวันเริ่มต้น
+                        if (startPicker) startPicker.set('maxDate', dateObj);
                     }
                 }
             };
@@ -393,7 +400,6 @@ function copyShareLink() {
             startPicker = flatpickr("#date_start_picker", thaiConfig);
             endPicker = flatpickr("#date_end_picker", thaiConfig);
         }
-
 
         // 🔹 ฟังก์ชันเปลี่ยนปีในหัวปฏิทินให้เป็น พ.ศ.
         function convertYearToThai(instance) {
@@ -408,9 +414,7 @@ function copyShareLink() {
             if (instance.selectedDates.length > 0) {
                 const date = instance.selectedDates[0];
                 const day = date.getDate();
-                const month = date.toLocaleString('th-TH', {
-                    month: 'long'
-                });
+                const month = date.toLocaleString('th-TH', { month: 'long' });
                 const year = date.getFullYear() + 543;
                 instance.altInput.value = `${day} ${month} ${year}`;
             }
@@ -420,9 +424,11 @@ function copyShareLink() {
         function clearPicker(type) {
             if (type === 'start') {
                 startPicker.clear();
+                if (endPicker) endPicker.set('minDate', null); // 🟢 ปลดล็อค
                 @this.set('startDate', '');
             } else {
                 endPicker.clear();
+                if (startPicker) startPicker.set('maxDate', null); // 🟢 ปลดล็อค
                 @this.set('endDate', '');
             }
         }

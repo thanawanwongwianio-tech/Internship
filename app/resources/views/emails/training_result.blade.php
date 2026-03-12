@@ -19,7 +19,8 @@
             <p style="margin-top: 10px; font-size: 14px;">คุณสามารถเข้าสู่ระบบเพื่อดาวน์โหลดวุฒิบัตร (หากมี) ได้ที่เมนู "ประวัติการลงทะเบียน"</p>
         @elseif($statusType == 'failed')
             <span style="font-size: 18px;">❌ <strong>ไม่ผ่านเกณฑ์การประเมิน</strong></span>
-            <p style="margin-top: 10px; font-size: 14px;">อาจเกิดจากเวลาเข้าร่วมไม่ครบตามเกณฑ์ที่กำหนด หรือไม่ผ่านการทำแบบทดสอบ หากมีข้อสงสัยกรุณาติดต่อเจ้าหน้าที่</p>
+            <p><strong>หมายเหตุ:</strong> {{ $note }}</p>
+            <p style="margin-top: 10px; font-size: 14px;">หากมีข้อสงสัยกรุณาติดต่อเจ้าหน้าที่</p>
         @endif
     </div>
 
