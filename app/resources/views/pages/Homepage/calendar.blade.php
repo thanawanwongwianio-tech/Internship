@@ -30,63 +30,6 @@
 @push('scripts')
     <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
-    {{-- <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            let calendarEl = document.getElementById('calendar');
-
-            let calendar = new FullCalendar.Calendar(calendarEl, {
-                initialView: 'dayGridMonth',
-                locale: '{{ session('locale', 'th') }}',
-                buttonText: {
-                    today: '{{ __('messages.today') }}',
-                    month: 'เดือน',
-                    week: 'สัปดาห์',
-                    day: 'วัน',
-                    list: 'รายการ'
-                },
-                height: 'auto',
-
-                events: {
-                    url: '{{ route('calendar.events') }}',
-                    method: 'GET'
-                },
-                dateClick: function(info) {
-                    window.location.href = `/calendar/date/${info.dateStr}`;
-                },
-
-
-                eventDidMount: function(info) {
-                    const day = info.event.start.getDay();
-
-                    const colors = {
-                        0: '#EF4444', // อาทิตย์ - แดง
-                        1: '#FACC15', // จันทร์ - เหลือง
-                        2: '#EC4899', // อังคาร - ชมพู
-                        3: '#22C55E', // พุธ - เขียว
-                        4: '#F97316', // พฤหัส - ส้ม
-                        5: '#3B82F6', // ศุกร์ - ฟ้า
-                        6: '#8B5CF6' // เสาร์ - ม่วง
-                    };
-
-                    info.el.style.backgroundColor = colors[day] || '#E5E7EB';
-                    info.el.style.color = '#000000'; // ตัวอักษรสีดำ
-                    info.el.style.fontWeight = '500';
-                    info.el.style.border = 'none'; // ❌ เอาเส้นขอบออก
-
-                }
-
-            });
-
-            calendar.render();
-            setTimeout(() => {
-                calendar.updateSize();
-            }, 100);
-            if (typeof globalCalendarInstance !== 'undefined') {
-                globalCalendarInstance = calendar;
-            }
-
-        });
-    </script> --}}
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     let calendarEl = document.getElementById('calendar');
@@ -126,11 +69,22 @@ document.addEventListener('DOMContentLoaded', function () {
         },
 
         /* 🔹 โหลด event (ใช้ session_start / session_end) */
-        events: {
-            url: '{{ route('calendar.events') }}',
-            method: 'GET'
-        },
+events: {
+    url: '{{ route('calendar.events') }}',
+    method: 'GET'
+},
 
+eventDataTransform: function(eventData) {
+    const start = new Date(eventData.start);
+
+    const end = new Date(start);
+    end.setHours(start.getHours() + 1);
+
+    eventData.end = end.toISOString();
+    eventData.allDay = false;
+
+    return eventData;
+},
         /* กดช่องวันที่ */
         dateClick: function (info) {
             window.location.href = `/calendar/date/${info.dateStr}`;
