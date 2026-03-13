@@ -112,10 +112,10 @@
     {{-- รูป --}}
     @if ($session->image_path)
         <img src="{{ asset('storage/' . $session->image_path) }}"
-            class="w-full h-full object-cover" alt="รูปคอร์ส">
+            class="w-full h-full object-cover object-center block" alt="รูปคอร์ส">
     @else
         <img src="{{ asset('asset/images/default.jpg') }}"
-            class="w-full h-full object-cover" alt="default">
+            class="w-full h-full object-cover object-center block" alt="default">
     @endif
 </div>
                 {{-- <div class="flex justify-end mt-6 gap-2">
