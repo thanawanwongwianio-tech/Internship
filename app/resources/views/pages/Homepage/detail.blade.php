@@ -281,7 +281,7 @@
                             {{ __('messages.MaxEnroll') }} :
                         </div>
                         <div class="flex-1 p-3 flex items-center text-gray-900 font-medium">
-                            {{ max(0, $total - $booked) }} / {{ $total }}
+                            {{ max(0, $booked) }} / {{ $total }}
                         </div>
                     </div>
                 </div>
@@ -308,6 +308,12 @@
         <button disabled
             class="bg-gray-400 cursor-not-allowed text-white font-bold py-2.5 px-10 rounded-lg">
             {{ __('messages.btnEnrolled') }}
+        </button>
+
+    @elseif ($availableSeats <= 0)
+        <button disabled
+            class="bg-gray-400 cursor-not-allowed text-white font-bold py-2.5 px-10 rounded-lg">
+            {{ __('enroll.full') }}
         </button>
 
     @elseif ($isBeforeRegister)

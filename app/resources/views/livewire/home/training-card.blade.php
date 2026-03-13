@@ -212,7 +212,7 @@
                                 class="px-2 py-0.5 text-xs font-semibold text-white {{ $remaining <= 0 ? 'bg-red-500' : 'bg-green-500' }} rounded-full">
                                 {{ $remaining <= 0 ? __('messages.max') : __('messages.free') }}
                             </span>
-                            <span class="text-gray-600">{{ $remaining }} / {{ $total }}</span>
+                            <span class="text-gray-600">{{ $booked }} / {{ $total }}</span>
                         </p>
                     </div>
 

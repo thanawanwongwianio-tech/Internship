@@ -51,14 +51,28 @@ class TrainingCard extends Component
         }
 
         // Logic การจัดลำดับ: เอาที่ยังไม่เต็มขึ้นก่อน -> เอาที่นั่งเหลือน้อยสุดขึ้นก่อน -> ตามด้วยวันที่เริ่ม
-        $sessions = $query->orderByRaw('
-                CASE 
-                    WHEN approved_enrollments_count >= seats_total THEN 1 
-                    ELSE 0 
-                END ASC
-            ')
-            ->orderByRaw('(seats_total - approved_enrollments_count) ASC')
-            ->orderBy('session_start_datetime', 'asc')
+        // $sessions = $query->orderByRaw('
+        //         CASE
+        //             WHEN approved_enrollments_count >= seats_total THEN 1
+        //             ELSE 0
+        //         END ASC
+        //     ')
+        //     ->orderByRaw('(seats_total - approved_enrollments_count) ASC')
+        //     ->orderBy('session_start_datetime', 'asc')
+        $sessions = $query
+    // 1️⃣ คอร์สเต็มไว้ล่างสุด
+    ->orderByRaw("
+        CASE
+            WHEN approved_enrollments_count >= seats_total THEN 1
+            ELSE 0
+        END ASC
+    ")
+
+    // 2️⃣ วันที่ใกล้ที่สุด
+    ->orderBy('session_start_datetime', 'asc')
+
+    // 3️⃣ ที่นั่งเหลือน้อย
+    ->orderByRaw('(seats_total - approved_enrollments_count) ASC')
             ->paginate(9);
 
         return view('livewire.home.training-card', [

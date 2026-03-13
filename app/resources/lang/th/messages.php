@@ -38,7 +38,7 @@ return [
     'DateRegistEnd' => 'วันที่ปิดลงทะเบียน',
     'Check' => 'การเช็คชื่อ',
     'CountCheckIn' => 'จํานวนครั้งที่เช็คชื่อ',
-    'MaxEnroll' => 'ที่นั่งว่าง/ทั้งหมด',
+    'MaxEnroll' => 'ลงทะเบียน/ทั้งหมด',
     //
     'No courses found' => 'ไม่พบคอร์สที่ค้นหา',
     'registration_results' => 'ผลการลงทะเบียนเข้าร่วมอบรม',
