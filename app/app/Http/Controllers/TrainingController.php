@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Enrollment;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\DB;
 use App\Mail\EnrollmentStatusMail;
 
 class TrainingController extends Controller
@@ -97,39 +98,47 @@ $endDate   = $request->get('endDate');
 
     public function detail(CourseSession $courseSession)
     {
+
         $courseSession->load([
             'course',
             'locations',
             'enrollments'
         ]);
 
-        return view('pages.Homepage.detail', compact('courseSession'));
+        $approvedCount = Enrollment::where('course_session_id', $courseSession->course_session_id)
+            ->where('registration_status', 1)
+            ->count();
+
+        $availableSeats = $courseSession->seats_total - $approvedCount;
+
+        return view('pages.Homepage.detail', compact('courseSession', 'availableSeats'));
     }
 
-    public function register(Request $request, CourseSession $courseSession)
+ public function register(Request $request, CourseSession $courseSession)
     {
+
         $user = Auth::user();
         $username = $user->username;
-    //26 กุมภาพันธ์ 2567 เพิ่มเช็ควันเปิด-ปิดรับสมัคร
-    $now = now();
 
-    // ❌ ยังไม่ถึงวันเปิดรับ
-    if (
-        $courseSession->registration_start_datetime &&
-        $now->lt($courseSession->registration_start_datetime)
-    ) {
-        return back()->with('error', 'ยังไม่ถึงวันเปิดรับสมัคร');
-    }
+        $now = now();
 
-    // ❌ เลยวันปิดรับสมัคร
-    if (
-        $courseSession->registration_end_datetime &&
-        $now->gt($courseSession->registration_end_datetime)
-    ) {
-        return back()->with('error', 'ปิดรับสมัครแล้ว');
-    }
-    //เพิ่มมาวันที่ทำ 26 กุมภาพันธ์ 2567
-        // ❌ ห้ามลงทะเบียนซ้ำ (ยกเว้นเคยยกเลิก)
+        // ❌ ยังไม่เปิดรับสมัคร
+        if (
+            $courseSession->registration_start_datetime &&
+            $now->lt($courseSession->registration_start_datetime)
+        ) {
+            return back()->with('error', 'ยังไม่ถึงวันเปิดรับสมัคร');
+        }
+
+        // ❌ ปิดรับสมัครแล้ว
+        if (
+            $courseSession->registration_end_datetime &&
+            $now->gt($courseSession->registration_end_datetime)
+        ) {
+            return back()->with('error', 'ปิดรับสมัครแล้ว');
+        }
+
+        // ❌ ห้ามลงทะเบียนซ้ำ
         $exists = Enrollment::where('course_session_id', $courseSession->course_session_id)
             ->where('username', $username)
             ->where('registration_status', '!=', 3)
@@ -140,30 +149,41 @@ $endDate   = $request->get('endDate');
                 ->with('error', 'คุณได้ลงทะเบียนรอบนี้แล้ว');
         }
 
-        // เช็คที่นั่ง (นับเฉพาะ สำเร็จ)
-        $approvedCount = Enrollment::where('course_session_id', $courseSession->course_session_id)
-            ->where('registration_status', 1)
-            ->count();
+        DB::beginTransaction();
 
-        if ($approvedCount >= $courseSession->seats_total) {
-            return back()->with('error', 'ที่นั่งเต็มแล้ว');
+        try {
+
+            // เช็คจำนวนที่นั่ง (Lock ป้องกันจองพร้อมกัน)
+            $approvedCount = Enrollment::where('course_session_id', $courseSession->course_session_id)
+                ->where('registration_status', 1)
+                ->lockForUpdate()
+                ->count();
+
+            if ($approvedCount >= $courseSession->seats_total) {
+                DB::rollBack();
+                return back()->with('error', 'ที่นั่งเต็มแล้ว');
+            }
+
+            // กำหนดสถานะ
+            $registrationStatus = $courseSession->auto_approve_registration == 1 ? 1 : 2;
+
+            Enrollment::create([
+                'course_session_id'   => $courseSession->course_session_id,
+                'username'            => $username,
+                'registration_date'   => now(),
+                'registration_status' => $registrationStatus,
+                'completion_status'   => 0,
+                'evaluation_status'   => 0,
+                'final_score'         => null,
+            ]);
+
+            DB::commit();
+
+        } catch (\Exception $e) {
+
+            DB::rollBack();
+            return back()->with('error', 'เกิดข้อผิดพลาด');
         }
-
-        // กำหนดสถานะการลงทะเบียนตามการตั้งค่า auto_approve_registration
-        $registrationStatus = 2; // ค่าเริ่มต้น
-        if($courseSession->auto_approve_registration == 1){
-            $registrationStatus = 1;
-        }
-
-        Enrollment::create([
-            'course_session_id'   => $courseSession->course_session_id,
-            'username'            => $username,
-            'registration_date'   => now(),
-            'registration_status' => $registrationStatus, // ✅ ยังไม่หักที่นั่ง
-            'completion_status'   => 0,
-            'evaluation_status'   => 0,
-            'final_score'         => null,
-        ]);
 
         // 🟢 เตรียมข้อมูลส่งเข้าอีเมล
         $user = $user;

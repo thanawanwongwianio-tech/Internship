@@ -310,6 +310,12 @@
             {{ __('messages.btnEnrolled') }}
         </button>
 
+    @elseif ($availableSeats <= 0)
+        <button disabled
+            class="bg-gray-400 cursor-not-allowed text-white font-bold py-2.5 px-10 rounded-lg">
+            {{ __('enroll.full') }}
+        </button>
+
     @elseif ($isBeforeRegister)
         <button disabled
             class="bg-yellow-400 cursor-not-allowed text-white font-bold py-2.5 px-10 rounded-lg">
