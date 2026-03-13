@@ -88,7 +88,7 @@
  @if ($courseSession->image_path)
     <div class="flex justify-center py-6 bg-gray-50 border-b">
         <img src="{{ asset('storage/' . $courseSession->image_path) }}"
-            class="w-full max-w-xl h-auto object-cover rounded-lg shadow-md">
+            class="w-full max-w-2xl max-h-96 aspect-video object-cover rounded-lg shadow-md">
     </div>
 @endif
                     {{-- ชื่อหลักสูตร --}}
