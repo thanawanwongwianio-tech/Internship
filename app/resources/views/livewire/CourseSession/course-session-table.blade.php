@@ -127,7 +127,7 @@
                         </th>
                         <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
                             <div class="flex items-center justify-center">
-                                ที่นั่งว่าง / ทั้งหมด
+                                จำนวนที่นั่ง
                             </div>
                         </th>
                         <th scope="col" class="px-4 py-3 font-medium text-heading text-center">
@@ -229,9 +229,9 @@
                         </td>
                         <td class="text-center">
                             @if ($courseSession->session_status == 'open')
-                            <span class="text-green-600 font-medium">เปิดลงทะเบียน</span>
+                            <span class="bg-green-200 text-green-800 text-xs font-medium px-2.5 py-1.5 rounded-full whitespace-nowrap">เปิดลงทะเบียน</span>
                             @else
-                            <span class="text-red-600 font-medium">ปิดลงทะเบียน</span>
+                            <span class="bg-red-200 text-red-800 text-xs font-medium px-2.5 py-1.5 rounded-full whitespace-nowrap">ปิดลงทะเบียน</span>
                             @endif
                         </td>
                         <td class="text-left px-4 py-2">

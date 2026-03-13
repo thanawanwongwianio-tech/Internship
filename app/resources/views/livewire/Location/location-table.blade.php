@@ -100,6 +100,11 @@
                                 ตารางการใช้สถานที่
                             </div>
                         </th>
+                        <th scope="col" class="px-4 py-3 font-medium text-heading text-center whitespace-nowrap">
+                            <div class="flex items-center justify-center">
+                                สถานะ
+                            </div>
+                        </th>
                         <th scope="col" class="px-4 py-3 font-medium text-heading text-center">
                             จัดการ
                         </th>
@@ -126,6 +131,13 @@
                                     class="text-blue-600 hover:underline">
                                     📅
                                 </button>
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                @if($loc->is_active)
+                                    <span class="bg-green-200 text-green-800 text-xs font-medium px-2.5 py-1.5 rounded-full whitespace-nowrap">เปิดใช้งาน</span>
+                                @else
+                                    <span class="bg-red-200 text-red-800 text-xs font-medium px-2.5 py-1.5 rounded-full whitespace-nowrap">ปิดใช้งาน</span>
+                                @endif
                             </td>
 
                             <td class="items-center px-6 py-4">
