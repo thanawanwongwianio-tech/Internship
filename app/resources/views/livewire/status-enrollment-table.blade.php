@@ -237,6 +237,15 @@ $locations = $enrollment->courseSession->locations
                                         </svg>
                                         {{ __('messages.cancel') }}
                                     </button>
+                                @else
+                                    <div class="flex items-center text-gray-400 font-medium text-xs cursor-not-allowed">
+                                        <svg class="w-4 h-4 mr-1 border border-gray-400 rounded-sm p-[1px]"
+                                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                                                d="M6 18L18 6M6 6l12 12"></path>
+                                        </svg>
+                                        {{ __('messages.cancel') }}
+                                    </div>
                                 @endif
                             </div>
                         </td>
