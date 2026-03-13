@@ -42,12 +42,17 @@
                                     รูปภาพประกอบ :
                                 </div>
                                 <div class="flex-1 p-2 flex items-center">
-                                    <input type="file" name="image"
-                                        class="block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 focus:outline-none">
+                                    <input type="file" name="image" id="image_input"
+                                        class="block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 focus:outline-none"
+                                        onchange="previewImage(event)">
                                 </div>
                                 @if ($courseSession->image_path)
                                     <img src="{{ asset('storage/' . $courseSession->image_path) }}"
+                                        id="image_preview"
                                         class="mt-3 w-40 h-40 object-cover rounded shadow">
+                                @else
+                                    <img src="" id="image_preview"
+                                        class="mt-3 w-40 h-40 object-cover rounded shadow hidden">
                                 @endif
 
                             </div>
@@ -57,7 +62,7 @@
                                 ชื่อหลักสูตร :
                             </div>
                             <div class="flex-1 p-2 flex items-center relative">
-                                <input type="hidden" name="course_name" id="course_name_input"
+                                <input type="hidden" name="course_id" id="course_name_input"
                                     value="{{ $courseSession->course_id }}">
 
                                 <button type="button" id="courseDropdownButton" onclick="toggleCourseDropdown()"
@@ -405,6 +410,21 @@
             document.getElementById('selected_course_text').classList.remove('text-gray-500');
             document.getElementById('selected_course_text').classList.add('text-gray-900');
             document.getElementById('courseDropdown').classList.add('hidden');
+        }
+
+        // Function สำหรับแสดงตัวอย่างรูปภาพทันที
+        function previewImage(event) {
+            const file = event.target.files[0];
+            const preview = document.getElementById('image_preview');
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
         }
 
         // 2. Logic สำหรับเช็คชื่อ

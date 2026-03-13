@@ -85,7 +85,12 @@
 
             <div class="bg-white rounded-lg shadow-sm border border-gray-200 text-sm text-gray-800 overflow-hidden">
                 <div class="flex flex-col text-sm text-gray-800 border border-gray-200 shadow-sm">
-
+ @if ($courseSession->image_path)
+    <div class="flex justify-center py-6 bg-gray-50 border-b">
+        <img src="{{ asset('storage/' . $courseSession->image_path) }}"
+            class="w-full max-w-2xl max-h-96 aspect-video object-cover rounded-lg shadow-md">
+    </div>
+@endif
                     {{-- ชื่อหลักสูตร --}}
                     <div class="flex border-b border-gray-200 min-h-[50px] bg-white">
                         <div
