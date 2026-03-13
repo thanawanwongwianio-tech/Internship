@@ -116,7 +116,7 @@ class CourseSessionController extends Controller
             'check_num' => 'nullable|integer|min:1',
             // ตรวจสอบ location_id แค่ให้แน่ใจว่าส่งมา และมีอยู่ใน DB
             'location_id' => 'required|exists:Location,location_id',
-            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:40960',
 
         ]);
 
@@ -218,7 +218,7 @@ class CourseSessionController extends Controller
             'session_end_datetime' => 'required|date|after:session_start_datetime',
             'capacity' => 'required|integer|min:1',
             'check_num' => 'nullable|integer|min:0', // ปรับเป็น 0 ได้กรณียกเลิก
-            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:40960',
         ]);
 
         $courseSession = CourseSession::findOrFail($id);
@@ -303,7 +303,7 @@ class CourseSessionController extends Controller
                 'end_datetime' => $request->session_end_datetime
             ]
         ]);
-        
+
         return redirect()->route('course-session.show', $id)->with('success', 'แก้ไขรอบการอบรมเรียบร้อยแล้ว');
     }
 
@@ -587,7 +587,7 @@ class CourseSessionController extends Controller
         // 1. Load Relation certificate มาด้วยเพื่อใช้ตรวจสอบและลบ
         $enrollment = Enrollment::with(['courseSession.course', 'userInformation.title', 'certificate'])
                         ->findOrFail($enrollmentId);
-        
+
         $status = $request->input('certificate_status'); // 1=อนุมัติ, 0=ไม่อนุมัติ
 
         // เตรียมข้อมูลที่จะอัปเดต
@@ -663,7 +663,7 @@ class CourseSessionController extends Controller
 
         // 2. ดึงภาษา
         $lang = $enrollment->courseSession->course->language ?? 'th';
-        
+
         // 3. เตรียมชื่อเริ่มต้น (Default Name)
         $fullname = '';
         if ($lang === 'en') {
@@ -675,7 +675,7 @@ class CourseSessionController extends Controller
         }
 
         // 4. สร้างเลข Cert Number (สุ่ม 15 ตัวอักษรพิมพ์ใหญ่)
-        $certNumber = strtoupper(Str::random(15)); 
+        $certNumber = strtoupper(Str::random(15));
 
         // 5. บันทึกลง Database
         \App\Models\Certificate::create([
@@ -722,7 +722,7 @@ class CourseSessionController extends Controller
             $cert = $enrollment->certificate;
             // ดึงคำนำหน้าใหม่ที่เพิ่งเลือกมาใช้ประกอบชื่อ
             $titleInfo = \App\Models\Title::find($request->title_id);
-            
+
             // เตรียมชื่อให้ตรงกับภาษาของวุฒิบัตร
             if ($cert->language === 'en') {
                 $titleEN = $titleInfo ? $titleInfo->title_en : '';
@@ -745,7 +745,7 @@ class CourseSessionController extends Controller
 
         return back()->with('success', 'แก้ไขชื่อ-นามสกุลเรียบร้อยแล้ว');
     }
-    
+
     // บันทึกคำนำหน้าผ่าน AJAX
     public function storeTitleAjax(Request $request)
     {
@@ -753,16 +753,16 @@ class CourseSessionController extends Controller
             // 1. ตรวจสอบข้อมูลที่ส่งเข้ามา (ให้ title_en เป็น nullable)
             $request->validate([
                 'title_name' => 'required|string|max:255',
-                'title_en'   => 'nullable|string|max:255', 
+                'title_en'   => 'nullable|string|max:255',
             ]);
 
             $titleName = trim($request->title_name);
             // 2. ถ้ากรอก title_en มาให้ลบช่องว่างหัวท้าย ถ้าไม่ได้กรอกให้เป็น null
             $titleEn = $request->filled('title_en') ? trim($request->title_en) : null;
 
-            // 3. ปรับการเช็คข้อมูลซ้ำ 
+            // 3. ปรับการเช็คข้อมูลซ้ำ
             $query = \App\Models\Title::where('title_name', $titleName);
-            
+
             // ถ้ามีการกรอก title_en มาด้วย ค่อยเอาไปเช็ค orWhere
             if ($titleEn) {
                 $query->orWhere('title_en', $titleEn);

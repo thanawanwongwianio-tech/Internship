@@ -57,7 +57,7 @@
                                 ชื่อหลักสูตร :
                             </div>
                             <div class="flex-1 p-2 flex items-center relative">
-                                <input type="hidden" name="course_name" id="course_name_input"
+                                <input type="hidden" name="course_id" id="course_name_input"
                                     value="{{ $courseSession->course_id }}">
 
                                 <button type="button" id="courseDropdownButton" onclick="toggleCourseDropdown()"
