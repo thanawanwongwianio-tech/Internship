@@ -35,6 +35,29 @@
     <!-- Sidebar -->
     @include('layouts.sidebar')
 
+    <script>
+        // เปิด Sidebar ให้ทันทีบนหน้าจอขนาดใหญ่ เพื่อให้ Sidebar ขึ้นก่อนเนื้อหาอื่น
+        (function() {
+            function forceOpenSidebarOnDesktop() {
+                const sidebar = document.getElementById('sidebar');
+                const mainContent = document.getElementById('main-content');
+                if (!sidebar || !mainContent) return;
+
+                if (window.innerWidth >= 1024) {
+                    sidebar.classList.remove('-translate-x-full');
+                    sidebar.classList.add('translate-x-0');
+                    mainContent.classList.add('lg:ml-64');
+                }
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', forceOpenSidebarOnDesktop);
+            } else {
+                forceOpenSidebarOnDesktop();
+            }
+        })();
+    </script>
+
     <!-- Main Content -->
     <div id="main-content" class="flex-1 overflow-y-auto bg-gray-100 relative">
         <div class="pt-16 transition-all duration-300">
