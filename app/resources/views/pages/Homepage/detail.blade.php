@@ -281,7 +281,7 @@
                             {{ __('messages.MaxEnroll') }} :
                         </div>
                         <div class="flex-1 p-3 flex items-center text-gray-900 font-medium">
-                            {{ max(0, $total - $booked) }} / {{ $total }}
+                            {{ max(0, $booked) }} / {{ $total }}
                         </div>
                     </div>
                 </div>
