@@ -136,8 +136,7 @@
                                 $enrolledCount = $courseSession->enrollments->where('registration_status', 1)->count();
 
                                 $seatsTotal = $courseSession->seats_total ?? 0;
-                                $seatsLeft = max(0, $seatsTotal - $enrolledCount);
-                                $seatsDisplay = $seatsTotal . '/' . $seatsLeft;
+                                $seatsDisplay = $enrolledCount . '/' . $seatsTotal;
 
                             @endphp
                             {{ $seatsDisplay }}

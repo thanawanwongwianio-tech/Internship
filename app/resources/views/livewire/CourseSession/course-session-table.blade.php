@@ -225,7 +225,7 @@
                                 $total = $courseSession->seats_total;
                             @endphp
 
-                            {{ max(0, $total - $booked) }} / {{ $total }}
+                            {{ max(0, $booked) }} / {{ $total }}
                         </td>
                         <td class="text-center">
                             @if ($courseSession->session_status == 'open')
