@@ -54,6 +54,62 @@ services:
       - training-net
     restart: always
 
+  # ----------------------------------------
+  # ร่างแยก: Queue Worker (สำหรับส่งอีเมล)
+  # ----------------------------------------
+  training-worker:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    image: training-laravel:${APP_TAG:-latest}
+    restart: always  # 🟢 สำคัญ: สั่งให้ตื่นมาทำงานเสมอถ้าเซิร์ฟเวอร์รีสตาร์ท
+    working_dir: /app  # 🟢 ตรงกับ app หลัก
+    volumes:
+      - ./app:/app     # 🟢 ตรงกับ app หลัก
+    environment:
+      APPLICATION_UID: "9999" # <-- แทนที่ 1000 ด้วย UID ของคุณ
+      APPLICATION_GID: "9999" # <-- แทนที่ 1000 ด้วย GID ของคุณ
+      DB_CONNECTION: mysql
+      DB_HOST: training-db
+      DB_PORT: 3306
+      DB_DATABASE: training_db
+      DB_USERNAME: training
+      DB_PASSWORD: "Training@2025"
+    networks:
+      - training-net
+    depends_on:
+      - training-db
+    # 🟢 คำสั่งให้ Container นี้ทำหน้าที่รันคิวเท่านั้น
+    command: php artisan queue:work --tries=3 --timeout=90
+
+  # ----------------------------------------
+  # ร่างแยก: Scheduler (สำหรับรัน Cron Job เช็คเวลาเปิด-ปิดอัตโนมัติ)
+  # ----------------------------------------
+  training-scheduler:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    image: training-laravel:${APP_TAG:-latest}
+    restart: always  # 🟢 สำคัญ: สั่งให้ตื่นมาทำงานเสมอ
+    working_dir: /app  # 🟢 ตรงกับ app หลัก
+    volumes:
+      - ./app:/app     # 🟢 ตรงกับ app หลัก
+    environment:
+      APPLICATION_UID: "9999" # <-- แทนที่ 1000 ด้วย UID ของคุณ
+      APPLICATION_GID: "9999" # <-- แทนที่ 1000 ด้วย GID ของคุณ
+      DB_CONNECTION: mysql
+      DB_HOST: training-db
+      DB_PORT: 3306
+      DB_DATABASE: training_db
+      DB_USERNAME: training
+      DB_PASSWORD: "Training@2025"
+    networks:
+      - training-net
+    depends_on:
+      - training-db
+    # 🟢 คำสั่งให้ Container นี้ทำหน้าที่เป็นนาฬิกาปลุก คอยเช็ค Schedule ทุกนาที
+    command: php artisan schedule:work
+
 networks:
   training-net:
     driver: bridge

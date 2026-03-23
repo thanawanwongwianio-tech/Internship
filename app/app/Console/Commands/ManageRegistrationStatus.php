@@ -40,5 +40,23 @@ class ManageRegistrationStatus extends Command
             $session->update(['session_status' => 'close']);
             $this->info("ปิดการลงทะเบียน");
         }
+
+        // --- CASE 3: ปิดการลงทะเบียนอัตโนมัติ (ที่นั่งเต็ม) ---
+        // ค้นหา Session ที่เปิดอยู่ และตั้งค่า auto_close_if_full = 1
+        $toCloseFull = CourseSession::where('session_status', 'open')
+            ->where('auto_close_if_full', 1)
+            ->withCount(['enrollments as approved_count' => function ($query) {
+                // 🟢 นับเฉพาะคนที่ลงทะเบียน "สำเร็จ" เท่านั้น (คนรออนุมัติไม่นับ)
+                $query->where('registration_status', '1');
+            }])
+            ->get();
+
+        foreach ($toCloseFull as $session) {
+            // เช็คว่าคนที่ลงทะเบียนสำเร็จ (approved_count) >= จำนวนที่นั่งทั้งหมด (seats_total) หรือไม่
+            if ($session->approved_count >= $session->seats_total) {
+                $session->update(['session_status' => 'close']);
+                $this->info("🔒 ปิดการลงทะเบียน (ที่นั่งเต็มแล้ว): ID {$session->course_session_id}");
+            }
+        }
     }
 }

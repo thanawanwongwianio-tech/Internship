@@ -19,7 +19,7 @@
         @if($statusType == 'approved')
             <span>✅ ได้รับการอนุมัติเรียบร้อยแล้ว</span>
         @elseif($statusType == 'rejected')
-            <span>❌ ไม่ได้รับการอนุมัติ</span>
+            <span>❌ เจ้าหน้าที่ยกเลิกการลงทะเบียน</span>
         @elseif($statusType == 'registered')
             <span>⏳ ลงทะเบียนสำเร็จ (อยู่ระหว่างรอการอนุมัติ)</span>
         @elseif($statusType == 'canceled')
