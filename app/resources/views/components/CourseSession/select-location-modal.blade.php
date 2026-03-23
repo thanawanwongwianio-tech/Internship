@@ -81,11 +81,11 @@
         const startDate = document.getElementById('modal_start_date').value;
         const endDate = document.getElementById('modal_end_date').value;
 
-        // // ตรวจสอบความถูกต้องเบื้องต้น
-        // if (!locationId || !startDate || !endDate) {
-        //     alert('กรุณากรอกข้อมูลให้ครบถ้วน (สถานที่ และวันที่)');
-        //     return;
-        // }
+        // ตรวจสอบความถูกต้องเบื้องต้น
+        if (!locationId || !startDate || !endDate) {
+            alert('กรุณากรอกข้อมูลให้ครบถ้วน (สถานที่ และวันที่)');
+            return;
+        }
 
         // ส่งค่าไปยัง Input ในฟอร์มหลัก (ต้องแน่ใจว่าฟอร์มหลักมี id เหล่านี้)
         // สมมติว่าหน้าหลักมี input ชื่อ location_id, session_start, session_end
@@ -106,7 +106,8 @@
         const modal = document.getElementById('select-location-modal');
         // ถ้าใช้ Flowbite data-modal-hide จะทำงานให้อยู่แล้ว แต่เราสั่งผ่าน JS ได้ถ้าจำเป็น
         // alert('บันทึกข้อมูลสถานที่เรียบร้อย');
-        document.querySelector('[data-modal-hide="select-location-modal"]').click(); 
+        // document.querySelector('[data-modal-hide="select-location-modal"]').click();
+        closeSelectLocationModal(); // ปิด modal และล้างค่า
     }
 
     // ฟังก์ชันล้างค่า

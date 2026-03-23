@@ -268,16 +268,16 @@ class EnrollmentController extends Controller
 
         // กรณี: ยังไม่ได้ยืนยันชื่อ (is_change_name = 0)
         // -> บังคับต้องเป็นเจ้าของเท่านั้น (Guest ดูไม่ได้)
-        if ($cert->is_change_name == 0) {
-            if (!$user) {
-                // ถ้ายังไม่ Login ให้ไป Login ก่อน
-                return redirect()->route('login');
-            }
-            // ถ้า Login แล้ว แต่ไม่ใช่เจ้าของ (และไม่ใช่ Admin role 1,2) -> ห้ามเข้า
-            if ($user->role_id == 3 && $enrollment->username !== $user->username) {
-                abort(403, 'Unauthorized action.');
-            }
-        }
+        // if ($cert->is_change_name == 0) {
+        //     if (!$user) {
+        //         // ถ้ายังไม่ Login ให้ไป Login ก่อน
+        //         return redirect()->route('login');
+        //     }
+        //     // ถ้า Login แล้ว แต่ไม่ใช่เจ้าของ (และไม่ใช่ Admin role 1,2) -> ห้ามเข้า
+        //     if ($user->role_id == 3 && $enrollment->username !== $user->username) {
+        //         abort(403, 'Unauthorized action.');
+        //     }
+        // }
         // กรณี: ยืนยันชื่อแล้ว (is_change_name = 1)
         // -> ปล่อยผ่านให้ Guest ดูได้เลย (Public Access)
 

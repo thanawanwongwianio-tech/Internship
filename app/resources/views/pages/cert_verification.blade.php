@@ -118,20 +118,22 @@
         </div>
 
         {{-- [ฝั่งขวา] PDF Viewer (เต็มพื้นที่ที่เหลือ) --}}
-        <div class="w-full md:w-7/12 lg:w-8/12 bg-gray-500 relative flex items-center justify-center h-full">
+        <div class="w-full md:w-7/12 lg:w-8/12 bg-gray-200 p-4 md:p-10 relative flex items-center justify-center h-full">
             
             {{-- Loading Spinner --}}
             <div class="absolute inset-0 flex items-center justify-center z-0">
-                <div class="animate-spin rounded-full h-12 w-12 border-4 border-gray-300 border-t-white"></div>
+                <div class="animate-spin rounded-full h-12 w-12 border-4 border-gray-400 border-t-transparent"></div>
             </div>
 
-            {{-- Iframe --}}
-            {{-- หมายเหตุ: หากยังขึ้น Login แสดงว่า Route enrollment.certificate ใน web.php ยังติด Middleware auth อยู่ --}}
-            <iframe 
-                src="{{ route('enrollment.certificate', $cert->cert_number) }}#view=FitH&toolbar=0&navpanes=0" 
-                class="w-full h-full relative z-10 shadow-inner bg-white"
-                title="Certificate PDF">
-            </iframe>
+            {{-- 🟢 กรอบคุมสัดส่วน A4 แนวนอน (297:210) --}}
+            <div class="relative w-full max-w-5xl aspect-[297/210] shadow-2xl overflow-hidden rounded-lg z-10 border border-gray-300">
+                {{-- เปลี่ยนจาก view=FitH เป็น view=Fit เพื่อให้มันจัดพอดีกล่อง --}}
+                <iframe 
+                    src="{{ route('enrollment.certificate', $cert->cert_number) }}#view=Fit&toolbar=0&navpanes=0" 
+                    class="absolute top-0 left-0 w-full h-full bg-white"
+                    title="Certificate PDF">
+                </iframe>
+            </div>
         </div>
 
     </main>
