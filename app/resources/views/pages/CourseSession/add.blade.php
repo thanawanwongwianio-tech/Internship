@@ -55,7 +55,7 @@
                             </div>
                             <div
                                 class="w-full md:w-[200px] p-3 md:text-right font-bold text-gray-600 flex items-center justify-start md:justify-end bg-gray-50">
-                                ชื่อหลักสูตร :
+                                <span class="text-red-500 ms-1">*</span>ชื่อหลักสูตร:
                             </div>
                             <div class="flex-1 p-2 flex items-center relative">
                                 <input type="hidden" name="course_id" id="course_name_input"
@@ -98,7 +98,7 @@
                         <div class="flex flex-col md:flex-row bg-white border-b border-gray-200">
                             <div
                                 class="w-full md:w-[200px] p-3 md:text-right font-bold text-gray-600 flex items-center justify-start md:justify-end bg-gray-50">
-                                ชื่อวิทยากร :
+                                <span class="text-red-500 ms-1">*</span>ชื่อวิทยากร :
                             </div>
                             <div class="flex-1 p-2 flex items-center">
                                 <input type="text" name="lecturer_name" id="lecturer_name"
@@ -112,7 +112,7 @@
                             <div class="flex-1 flex flex-col md:flex-row">
                                 <div
                                     class="w-full md:w-[200px] p-3 md:text-right font-bold text-gray-600 flex items-center justify-start md:justify-end bg-gray-50">
-                                    สถานที่ :
+                                    <span class="text-red-500 ms-1">*</span>สถานที่ :
                                 </div>
                                 <div class="flex-1 p-2 flex items-center font-medium">
                                     <button type="button" onclick="document.getElementById('select-location-modal').classList.remove('hidden')" class="w-full">
@@ -151,7 +151,7 @@
                             <div class="flex-1 flex flex-col md:flex-row">
                                 <div
                                     class="w-full md:w-[200px] p-3 md:text-right font-bold text-gray-600 flex items-center justify-start md:justify-end bg-gray-50">
-                                    วันที่เริ่มต้น :
+                                    <span class="text-red-500 ms-1">*</span>วันที่เริ่มต้น :
                                 </div>
                                 <div class="flex-1 p-2 flex items-center">
                                     <div class="relative w-full">
@@ -175,7 +175,7 @@
                                 class="flex-1 flex flex-col md:flex-row border-t md:border-t-0 md:border-l border-gray-100">
                                 <div
                                     class="w-full md:w-[150px] p-3 md:text-right font-bold text-gray-600 flex items-center justify-start md:justify-end bg-gray-50">
-                                    วันที่สิ้นสุด :
+                                    <span class="text-red-500 ms-1">*</span>วันที่สิ้นสุด :
                                 </div>
                                 <div class="flex-1 p-2 flex items-center">
                                     <div class="relative w-full">
@@ -201,7 +201,7 @@
                             <div class="flex-1 flex flex-col md:flex-row">
                                 <div
                                     class="w-full md:w-[200px] p-3 md:text-right font-bold text-gray-600 flex items-center justify-start md:justify-end bg-gray-50">
-                                    วันที่เปิดลงทะเบียน :
+                                    <span class="text-red-500 ms-1">*</span>วันที่เปิดลงทะเบียน :
                                 </div>
                                 <div class="flex-1 p-2 flex items-center">
                                     <div class="relative w-full">
@@ -225,7 +225,7 @@
                                 class="flex-1 flex flex-col md:flex-row border-t md:border-t-0 md:border-l border-gray-100">
                                 <div
                                     class="w-full md:w-[150px] p-3 md:text-right font-bold text-gray-600 flex items-center justify-start md:justify-end bg-gray-50">
-                                    วันที่ปิดลงทะเบียน :
+                                    <span class="text-red-500 ms-1">*</span>วันที่ปิดลงทะเบียน :
                                 </div>
                                 <div class="flex-1 p-2 flex items-center">
                                     <div class="relative w-full">
@@ -250,7 +250,7 @@
                             <div class="flex-1 flex flex-col md:flex-row">
                                 <div
                                     class="w-full md:w-[200px] p-3 md:text-right font-bold text-gray-600 flex items-center justify-start md:justify-end bg-gray-50">
-                                    จำนวนที่นั่ง :
+                                    <span class="text-red-500 ms-1">*</span>จำนวนที่นั่ง :
                                 </div>
                                 <div class="flex-1 p-2 flex items-center">
                                     <input type="number" name="seats_total"
@@ -343,7 +343,17 @@
 
                     </div>
 
-                    <div class="flex justify-center mt-6 pt-4 gap-4">
+                    <div class="p-4 text-sm text-gray-600">
+                        <label>หมายเหตุ: </label>
+                        <ul class="list-disc ps-5 text-sm text-gray-600">
+                            <li>ช่องที่มีเครื่องหมาย <span class="text-red-500">*</span> จำเป็นต้องกรอก</li>
+                            <li>วันที่และเวลาต่างๆ ใช้รูปแบบ ISO format (YYYY-MM-DDTHH:MM) เช่น 2024-12-31T23:59</li>
+                            <li>หากเลือก "ปิดรับลงทะเบียนอัตโนมัติเมื่อที่นั่งเต็ม" ระบบจะปิดการลงทะเบียนทันทีเมื่อจำนวนผู้ลงทะเบียนถึงจำนวนที่นั่งทั้งหมด</li>
+                            <li>หากเลือก "อนุมัติการลงทะเบียนอัตโนมัติ" ระบบจะอนุมัติการลงทะเบียนของผู้ใช้ทันทีที่มีการลงทะเบียนโดยไม่ต้องรอการอนุมัติจากผู้ดูแล</li>
+                        </ul>
+                    </div>
+
+                    <div class="flex justify-center mt-4 gap-4">
                         <button type="submit" onclick="printAllData()"
                             class="text-gray-900 bg-blue-400 focus:ring-4 focus:outline-none font-bold rounded-lg text-lg px-8 py-2.5 text-center shadow-md transition-all">
                             ยืนยัน

@@ -213,7 +213,7 @@
                     <div class="mb-4">
                         <h4 class="text-lg font-semibold text-heading">ตารางการใช้สถานที่</h4>
                         <p class="text-md text-body">สถานที่: <span id="display_room_name" class="font-bold">-</span></p>
-                        <p class="text-sm text-body">* แสดงการจองสถานที่ในอนาคต (เฉพาะที่ยังไม่สิ้นสุด)</p>
+                        <p class="text-sm text-body"><span class="text-red-500 ms-1">*</span> ตารางนี้แสดงช่วงเวลาในการใช้สถานที่ของการอบรมอื่นๆ</p>
                     </div>
                     <div class="overflow-x-auto">
                         <table class="pt-2 w-full text-sm text-left border border-default">

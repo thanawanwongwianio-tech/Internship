@@ -26,12 +26,12 @@
             @method('PUT')
             @endif
             <div class="mb-6">
-                <label for="course_name_th" class="block mb-2 text-sm font-medium text-gray-900">ชื่อหลักสูตรอบรม (ภาษาไทย)</label>
+                <label for="course_name_th" class="block mb-2 text-sm font-medium text-gray-900"><span class="text-red-500">*</span>ชื่อหลักสูตรอบรม (ภาษาไทย)</label>
                 <input type="text" id="course_name_th" name="course_name_th" placeholder="กรอกชื่อหลักสูตรอบรม (ภาษาไทย)" value="{{ old('course_name_th', $course->course_name_th ?? '') }}"
                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
             </div>
             <div class="mb-6">
-                <label for="course_name_en" class="block mb-2 text-sm font-medium text-gray-900">ชื่อหลักสูตรอบรม (ภาษาอังกฤษ)</label>
+                <label for="course_name_en" class="block mb-2 text-sm font-medium text-gray-900"><span class="text-red-500">*</span>ชื่อหลักสูตรอบรม (ภาษาอังกฤษ)</label>
                 <input type="text" id="course_name_en" name="course_name_en" placeholder="กรอกชื่อหลักสูตรอบรม (ภาษาอังกฤษ)" value="{{ old('course_name_en', $course->course_name_en ?? '') }}"
                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
             </div>
@@ -69,7 +69,13 @@
                     <span id="status-text" class="select-none ms-3 text-sm font-medium text-heading">เปิดใช้งาน</span>
                 </label>
             </div>
-            <div class="flex items-center gap-4">
+            <div class="text-sm text-gray-600">
+                <label>หมายเหตุ: </label>
+                <ul class="list-disc ps-5 text-sm text-gray-600">
+                    <li>ช่องที่มีเครื่องหมาย <span class="text-red-500">*</span> จำเป็นต้องกรอก</li>
+                </ul>
+            </div>
+            <div class="flex items-center pt-4 gap-4">
                 <button type="submit"
                     class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center">ยืนยัน</button>
                 <button type="button" onclick="window.location='{{ route('course.index') }}'"
