@@ -409,7 +409,7 @@ class EnrollmentController extends Controller
         // ลายเซ็น
         $sigPath = public_path('asset/images/signature_certificate.png');
         if (file_exists($sigPath)) {
-            $pdf->Image($sigPath, 118, 144, 60, 0);
+            $pdf->Image($sigPath, 120, 140, 55, 0);
         }
 
         // QR Code & Verify Link
