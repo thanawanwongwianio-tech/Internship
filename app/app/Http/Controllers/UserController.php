@@ -110,7 +110,6 @@ class UserController extends Controller
             'lastname_en' => 'required|string|max:255',  // เพิ่ม
             'phone_number' => 'required|string|max:20',
             'contact_address' => 'nullable|string',
-            // ... (เงื่อนไข required_if เดิมของ affiliation ปล่อยไว้เหมือนเดิม)
             'faculty_id' => 'nullable|exists:Faculty,faculty_id',
             'department' => 'nullable|exists:Department,department_id',
             'institute' => 'nullable|string|max:255',
