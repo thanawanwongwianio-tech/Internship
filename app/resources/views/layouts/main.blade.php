@@ -177,6 +177,20 @@
     </script>
     @stack('scripts')
     @livewireScripts
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+@if(session('success'))
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    Swal.fire({
+        icon: 'success',
+        title: 'สำเร็จ',
+        text: '{{ session('success') }}',
+        confirmButtonColor: '#16a34a'
+    });
+});
+</script>
+@endif
 </body>
 
 </html>
